@@ -1,0 +1,1 @@
+Extraia bloco_03 na raiz da biblioteca. As três variantes são preservadas separadamente; os HTMLs incorporam os recursos de cada tela e seu motor original adaptado para leitura interna. Navegação de aplicativo permanece simulada. Editores e ferramentas auxiliares não foram exportados.

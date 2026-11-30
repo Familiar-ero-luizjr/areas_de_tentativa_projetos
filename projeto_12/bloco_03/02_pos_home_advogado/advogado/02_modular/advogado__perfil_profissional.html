@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carregando tela…</title>
+  <style>
+/* Casca macro: posição e responsividade. Componentes cuidam do conteúdo interno. */
+:root{--primary:#10233f;--primary-soft:#173c6b;--gold:#b88932;--page:#eef2f6;--surface:#fff;--line:#dbe3ee;--text:#172033;--muted:#667085;--main-max:720px;--main-padding-x:16px;--main-padding-top:22px;--main-padding-bottom:28px;--section-gap:12px;--nav-desktop-width:210px;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{min-width:320px;min-height:100%;margin:0}body{min-height:100dvh;background:var(--page);color:var(--text);overflow-x:hidden}#screen-root,.screen-runtime{min-height:100dvh;background:var(--page)}screen-section{display:block;width:100%}.screen-slot{min-width:0;width:100%}
+.screen-slot--header{position:sticky;top:0;z-index:30;background:var(--page)}.screen-slot--header>screen-section+screen-section{margin-top:0}
+.screen-layout{min-height:calc(100dvh - 1px);display:block}.screen-slot--main{width:min(100%,var(--main-max));margin:0 auto;padding:var(--main-padding-top) var(--main-padding-x) calc(var(--main-padding-bottom) + 76px)}.screen-slot--main>screen-section+screen-section{margin-top:var(--section-gap)}
+.screen-slot--navigation{position:fixed;z-index:20;right:0;bottom:0;left:0}.screen-slot--navigation:not([data-active="true"]){display:none}.screen-slot--menu,.screen-slot--modal,.screen-slot--popup,.screen-slot--alert{height:0;position:relative;z-index:40}.screen-slot--modal{z-index:50}.screen-slot--popup{z-index:60}.screen-slot--alert{z-index:70}
+@media(min-width:900px){.screen-layout{display:grid;grid-template-columns:var(--nav-desktop-width) minmax(0,1fr);align-items:start}.screen-runtime:not([data-has-navigation="true"]) .screen-layout{grid-template-columns:minmax(0,1fr)}.screen-slot--navigation{position:sticky;top:0;right:auto;bottom:auto;left:auto;grid-column:1;grid-row:1;align-self:start;min-height:100%;padding-top:18px}.screen-slot--main{grid-column:2;grid-row:1;padding-bottom:var(--main-padding-bottom)}.screen-runtime:not([data-has-navigation="true"]) .screen-slot--main{grid-column:1}}
+.screen-loading,.screen-error{width:min(100% - 32px,720px);margin:32px auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;line-height:1.55}.screen-error h1{margin:0 0 8px;color:var(--primary);font-size:20px}.screen-error code{display:block;margin-top:12px;padding:10px;border-radius:8px;background:#eef2f6;overflow-wrap:anywhere}.section-runtime-warning{max-width:var(--main-max,720px);margin:12px auto;padding:12px 14px;border:1px dashed #b8c2cf;border-radius:12px;background:#fff;color:#334155;display:grid;gap:4px}
+
+</style>
+</head>
+<body>
+  <!--
+    O construtor de fluxos enxerga somente este index.html.
+    A composição interna é definida em screen.json e montada pelo engine.
+  -->
+  <main id="screen-root" aria-live="polite"></main>
+  <script type="application/json" id="screen-resources">{"/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/screen.json": "{\n  \"schemaVersion\": \"5.0.0\",\n  \"screen\": {\n    \"key\": \"advogado.perfil_profissional\",\n    \"name\": \"Meu Perfil\",\n    \"title\": \"Meu Perfil — AdvogadoJá+\",\n    \"feature\": \"advogado\",\n    \"featureLabel\": \"Advogado\",\n    \"section\": \"perfil\",\n    \"sectionLabel\": \"Perfil\",\n    \"order\": 1,\n    \"flutterRoute\": \"/professional/profile\",\n    \"screenId\": \"scr_advogado_perfil_profissional\"\n  },\n  \"layout\": {\n    \"preset\": \"mobile-first-adaptive\",\n    \"mainMaxWidth\": \"720px\",\n    \"mainPaddingX\": \"16px\",\n    \"mainPaddingTop\": \"22px\",\n    \"mainPaddingBottom\": \"28px\",\n    \"sectionGap\": \"12px\",\n    \"desktopNavigationWidth\": \"210px\",\n    \"navigationBehavior\": {\n      \"mobile\": \"bottom\",\n      \"desktop\": \"left\"\n    }\n  },\n  \"theme\": {\n    \"primary\": \"#10233f\",\n    \"primarySoft\": \"#173c6b\",\n    \"gold\": \"#b88932\",\n    \"page\": \"#eef2f6\",\n    \"surface\": \"#ffffff\",\n    \"line\": \"#dbe3ee\",\n    \"text\": \"#172033\",\n    \"muted\": \"#667085\"\n  },\n  \"state\": {\n    \"profileTab\": \"personal\"\n  },\n  \"stateLabels\": {\n    \"online\": {\n      \"on\": {\n        \"status\": \"Online\",\n        \"copy\": \"Recebendo novas solicitações\"\n      },\n      \"off\": {\n        \"status\": \"Offline\",\n        \"copy\": \"Pausado para novas solicitações\"\n      }\n    }\n  },\n  \"routes\": {\n    \"advogado.home_advogado\": {\n      \"name\": \"Início\",\n      \"flutterRoute\": \"/professional/home\"\n    },\n    \"advogado.atendimentos_advogado\": {\n      \"name\": \"Atendimentos\",\n      \"flutterRoute\": \"/professional/appointments\"\n    },\n    \"advogado.perfil_profissional\": {\n      \"name\": \"Meu Perfil\",\n      \"flutterRoute\": \"/professional/profile\"\n    },\n    \"advogado.assinatura.gestao_assinatura\": {\n      \"name\": \"Planos\",\n      \"flutterRoute\": \"/subscription\"\n    },\n    \"escritorio.gestao.escritorio\": {\n      \"name\": \"Escritório\",\n      \"flutterRoute\": \"/office\"\n    },\n    \"advogado.configuracao.configuracao\": {\n      \"name\": \"Configurações\",\n      \"flutterRoute\": \"/professional/settings\"\n    },\n    \"notificacoes.lista.notificacoes\": {\n      \"name\": \"Notificações\",\n      \"flutterRoute\": \"/notifications\"\n    },\n    \"auth.sessao.entrar\": {\n      \"name\": \"Entrar\",\n      \"flutterRoute\": \"/entrar\"\n    }\n  },\n  \"enginePolicy\": {\n    \"sectionFailure\": \"isolate\",\n    \"missingSection\": \"skip\",\n    \"unknownSlot\": \"reject\",\n    \"unsafeSource\": \"reject\",\n    \"placementRule\": \"A chave de composition define categoria e slot. O source deve começar pela mesma categoria.\",\n    \"dependencyRule\": \"O pacote final aceita apenas sources locais. Cópias de outras telas precisam ser materializadas localmente antes da exportação.\"\n  },\n  \"slots\": {\n    \"header\": {\n      \"purpose\": \"Faixa superior de largura total.\",\n      \"flow\": \"vertical\"\n    },\n    \"main\": {\n      \"purpose\": \"Conteúdo central responsivo. No desktop é centralizado; no mobile ocupa a largura disponível.\",\n      \"flow\": \"vertical\"\n    },\n    \"navigation\": {\n      \"purpose\": \"Navegação principal. Mobile: inferior. Desktop: lateral esquerda.\",\n      \"flow\": \"adaptive\"\n    },\n    \"menu\": {\n      \"purpose\": \"Menus sobrepostos, como drawer lateral.\",\n      \"flow\": \"layer\"\n    },\n    \"modal\": {\n      \"purpose\": \"Modais sobre a tela.\",\n      \"flow\": \"layer\"\n    },\n    \"popup\": {\n      \"purpose\": \"Pop-ups, toasts e avisos flutuantes.\",\n      \"flow\": \"layer\"\n    },\n    \"alert\": {\n      \"purpose\": \"Alertas independentes sobre a tela.\",\n      \"flow\": \"layer\"\n    }\n  },\n  \"organization\": {\n    \"rule\": \"Categorias são pastas de primeiro nível; componentes são subpastas. Pastas vazias não precisam existir.\",\n    \"categories\": {\n      \"header\": {\n        \"optional\": true\n      },\n      \"main\": {\n        \"optional\": true\n      },\n      \"navigation\": {\n        \"optional\": true\n      },\n      \"menu\": {\n        \"optional\": true\n      },\n      \"modal\": {\n        \"optional\": true\n      },\n      \"popup\": {\n        \"optional\": true\n      },\n      \"alert\": {\n        \"optional\": true\n      }\n    }\n  },\n  \"composition\": {\n    \"header\": [\n      {\n        \"id\": \"app-header\",\n        \"source\": \"header/app-header\",\n        \"order\": 10,\n        \"sourceType\": \"local\",\n        \"enabled\": true,\n        \"required\": false,\n        \"slot\": \"header\",\n        \"componentId\": \"cmp_advogado_perfil_profissional_header_app_header\"\n      },\n      {\n        \"id\": \"titlebar\",\n        \"source\": \"header/titlebar\",\n        \"order\": 20,\n        \"sourceType\": \"local\",\n        \"enabled\": true,\n        \"required\": false,\n        \"slot\": \"header\",\n        \"componentId\": \"cmp_advogado_perfil_profissional_header_titlebar\"\n      }\n    ],\n    \"main\": [\n      {\n        \"id\": \"content\",\n        \"source\": \"main/content\",\n        \"order\": 30,\n        \"sourceType\": \"local\",\n        \"enabled\": true,\n        \"required\": false,\n        \"slot\": \"main\",\n        \"componentId\": \"cmp_advogado_perfil_profissional_main_content\"\n      }\n    ],\n    \"navigation\": [],\n    \"menu\": [\n      {\n        \"id\": \"drawer\",\n        \"source\": \"menu/drawer\",\n        \"order\": 10,\n        \"sourceType\": \"local\",\n        \"enabled\": true,\n        \"required\": false,\n        \"slot\": \"menu\",\n        \"componentId\": \"cmp_advogado_perfil_profissional_menu_drawer\"\n      }\n    ],\n    \"modal\": [\n      {\n        \"id\": \"route-modal\",\n        \"source\": \"modal/route-modal\",\n        \"order\": 10,\n        \"sourceType\": \"local\",\n        \"enabled\": true,\n        \"required\": false,\n        \"slot\": \"modal\",\n        \"componentId\": \"cmp_advogado_perfil_profissional_modal_route_modal\"\n      }\n    ],\n    \"popup\": [\n      {\n        \"id\": \"status-toast\",\n        \"source\": \"popup/status-toast\",\n        \"slot\": \"popup\",\n        \"order\": 10,\n        \"sourceType\": \"local\",\n        \"enabled\": true,\n        \"required\": false,\n        \"componentId\": \"cmp_advogado_perfil_profissional_popup_status_toast\"\n      }\n    ]\n  },\n  \"package\": {\n    \"type\": \"self-contained-screen\",\n    \"layer\": \"presentation\",\n    \"feature\": \"advogado\",\n    \"variant\": \"Telas propostas em construção\"\n  },\n  \"runtime\": {}\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/header/app-header/section.json": "{\n  \"id\": \"app-header\",\n  \"name\": \"Cabeçalho Profissional\",\n  \"kind\": \"header\",\n  \"data\": {\n    \"brand\": \"AdvogadoJá+\",\n    \"role\": \"Profissional\",\n    \"menuLabel\": \"Abrir menu\",\n    \"notificationsGoto\": \"notificacoes.lista.notificacoes\",\n    \"notificationsLabel\": \"Abrir notificações\",\n    \"unreadCount\": \"2\"\n  },\n  \"defaultSlot\": \"header\"\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/header/app-header/template.html": "\u003cheader class=\"app-header\">\n  \u003cbutton class=\"app-menu-button\" type=\"button\" data-action=\"drawer.open\" aria-label=\"{{menuLabel}}\">\n    \u003cspan>\u003c/span>\u003cspan>\u003c/span>\u003cspan>\u003c/span>\n  \u003c/button>\n\n  \u003cdiv class=\"app-brand\">\n    \u003cimg src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPlPDrW1ib2xvIEFkdm9nYWRvSsOhPC90aXRsZT4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iMzQiIHI9IjkuMyIvPgogICAgPHBhdGggZD0iTTI4IDYwLjVDMTUuMSA2NC4xIDggNzAuMiA4IDc3LjIgOCA4OC42IDI2LjggOTcgNTAgOTdzNDItOC40IDQyLTE5LjhjMC03LTcuMS0xMy4xLTIwLTE2LjciLz4KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+CiAgPC9nPgo8L3N2Zz4K\" alt=\"\">\n    \u003cdiv class=\"app-brand-copy\">\n      \u003cstrong>{{brand}}\u003c/strong>\n      \u003csmall>{{role}}\u003c/small>\n    \u003c/div>\n  \u003c/div>\n\n  \u003cbutton class=\"app-notifications\" type=\"button\" data-goto=\"{{notificationsGoto}}\" aria-label=\"{{notificationsLabel}}\">\n    \u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n      \u003cpath d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4\">\u003c/path>\n    \u003c/svg>\n    \u003cspan class=\"app-notifications-badge\">{{unreadCount}}\u003c/span>\n  \u003c/button>\n\u003c/header>\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/header/app-header/style.css": ".app-header {\n  min-height: 64px;\n  display: grid;\n  grid-template-columns: 42px minmax(0,1fr) 42px;\n  gap: 10px;\n  align-items: center;\n  padding: 8px 14px;\n  background: var(--primary);\n  color: #fff;\n  box-shadow: 0 4px 14px rgba(16,35,63,.18);\n}\n.app-menu-button,\n.app-notifications {\n  width: 40px;\n  height: 40px;\n  display: grid;\n  place-content: center;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: #fff;\n  cursor: pointer;\n}\n.app-menu-button { gap: 4px; }\n.app-menu-button span {\n  width: 20px;\n  height: 2px;\n  border-radius: 9px;\n  background: currentColor;\n}\n.app-brand {\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n}\n.app-brand img {\n  width: 28px;\n  height: 28px;\n  object-fit: contain;\n  filter: brightness(0) invert(1);\n}\n.app-brand-copy { min-width: 0; }\n.app-brand-copy strong,\n.app-brand-copy small { display:block; }\n.app-brand-copy strong {\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  font-size:16px;\n  letter-spacing:-.02em;\n}\n.app-brand-copy small {\n  margin-top:1px;\n  font-size:9px;\n  font-weight:800;\n  letter-spacing:.08em;\n  text-transform:uppercase;\n  opacity:.72;\n}\n.app-notifications {\n  position: relative;\n  justify-self: end;\n}\n.app-notifications svg {\n  width: 22px;\n  height: 22px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.7;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.app-notifications-badge {\n  position:absolute;\n  top:4px;\n  right:2px;\n  min-width:16px;\n  height:16px;\n  padding:0 4px;\n  display:grid;\n  place-items:center;\n  border:2px solid var(--primary);\n  border-radius:999px;\n  background:#ef4444;\n  color:#fff;\n  font-size:9px;\n  font-weight:800;\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/header/titlebar/section.json": "{\n  \"id\": \"titlebar\",\n  \"name\": \"Barra de título\",\n  \"kind\": \"titlebar\",\n  \"data\": {\n    \"title\": \"Meu Perfil\"\n  },\n  \"defaultSlot\": \"header\"\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/header/titlebar/template.html": "\u003cdiv class=\"app-titlebar\">\u003cstrong>{{title}}\u003c/strong>\u003c/div>\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/header/titlebar/style.css": ".app-titlebar{padding:10px 18px;border-bottom:1px solid var(--line);background:#fff;color:var(--primary);font-size:13px;}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/main/content/section.json": "{\n  \"id\": \"content\",\n  \"name\": \"Meu Perfil\",\n  \"kind\": \"content\",\n  \"data\": {\n    \"title\": \"Meu Perfil\",\n    \"subtitle\": \"Revise e atualize seus dados pessoais, acadêmicos e profissionais.\",\n    \"tabs\": [\n      {\n        \"id\": \"personal\",\n        \"label\": \"Pessoal\"\n      },\n      {\n        \"id\": \"academic\",\n        \"label\": \"Acadêmico\"\n      },\n      {\n        \"id\": \"professional\",\n        \"label\": \"Profissional\"\n      }\n    ],\n    \"practiceAreas\": [\n      \"Criminal\",\n      \"Cível\",\n      \"Trabalhista\",\n      \"Consumidor\",\n      \"Família\",\n      \"Previdenciário\",\n      \"Direito Intelectual\",\n      \"Tributário\",\n      \"Trânsito\",\n      \"Imobiliário\",\n      \"Bancário\",\n      \"Empresarial\"\n    ]\n  },\n  \"defaultSlot\": \"main\"\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/main/content/template.html": "\u003csection class=\"profile-shell\" aria-labelledby=\"profile-title\">\n  \u003cdiv class=\"profile-heading\">\n    \u003cdiv class=\"profile-avatar\">DP\u003c/div>\n    \u003cdiv>\n      \u003cspan class=\"profile-eyebrow\">Área profissional\u003c/span>\n      \u003ch1 id=\"profile-title\">{{title}}\u003c/h1>\n      \u003cp>{{subtitle}}\u003c/p>\n    \u003c/div>\n  \u003c/div>\n\n  \u003cdiv class=\"profile-tabs\" role=\"tablist\" aria-label=\"Seções do perfil\">\n    {{#each tabs}}\n    \u003cbutton type=\"button\" role=\"tab\" data-action=\"profile.tab\" data-tab=\"{{id}}\" aria-selected=\"false\">{{label}}\u003c/button>\n    {{/each}}\n  \u003c/div>\n\n  \u003cdiv class=\"profile-panels\">\n    \u003csection data-profile-panel=\"personal\">\n      \u003cform class=\"profile-form\" data-profile-form data-profile-section=\"personal\">\n        \u003cdiv class=\"section-head\">\n          \u003cdiv>\u003ch2>Dados pessoais\u003c/h2>\u003cp>Informações da sua conta e contato privado.\u003c/p>\u003c/div>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Nome\u003c/span>\u003cinput type=\"text\" name=\"name\" value=\"João\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Sobrenome\u003c/span>\u003cinput type=\"text\" name=\"surname\" value=\"Silva\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Nome de usuário\u003c/span>\u003cinput type=\"text\" name=\"username\" value=\"joaosilva\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>CPF\u003c/span>\u003cinput type=\"text\" name=\"cpf\" value=\"000.000.000-00\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Data de nascimento\u003c/span>\u003cinput type=\"date\" name=\"birthday\" value=\"1985-04-15\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Gênero\u003c/span>\n            \u003cselect name=\"gender\">\n              \u003coption>Feminino\u003c/option>\n              \u003coption selected>Masculino\u003c/option>\n              \u003coption>Prefiro não informar\u003c/option>\n            \u003c/select>\n          \u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"section-divider\">\u003c/div>\n        \u003cdiv class=\"subsection-title\">\u003ch3>Contato\u003c/h3>\u003cp>Telefone e e-mail não são exibidos publicamente por padrão.\u003c/p>\u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>E-mail\u003c/span>\u003cinput type=\"email\" name=\"email\" value=\"joao@exemplo.com\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Telefone com DDI\u003c/span>\u003cinput type=\"tel\" name=\"phone\" value=\"+55 79 99999-9999\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"section-divider\">\u003c/div>\n        \u003cdiv class=\"subsection-title\">\u003ch3>Endereço\u003c/h3>\u003cp>Endereço associado à conta.\u003c/p>\u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>CEP\u003c/span>\u003cinput type=\"text\" name=\"zipCode\" value=\"49000-000\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Logradouro\u003c/span>\u003cinput type=\"text\" name=\"address\" value=\"Rua Exemplo\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid three\">\n          \u003clabel class=\"field\">\u003cspan>Número\u003c/span>\u003cinput type=\"text\" name=\"addressNumber\" value=\"123\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Complemento\u003c/span>\u003cinput type=\"text\" name=\"complement\" value=\"Sala 4\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Bairro\u003c/span>\u003cinput type=\"text\" name=\"neighborhood\" value=\"Centro\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Cidade\u003c/span>\u003cinput type=\"text\" name=\"city\" value=\"Aracaju\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>UF\u003c/span>\u003cselect name=\"uf\">\u003coption>SP\u003c/option>\u003coption selected>SE\u003c/option>\u003coption>RJ\u003c/option>\u003coption>MG\u003c/option>\u003c/select>\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"form-actions\">\n          \u003cbutton class=\"primary-button\" type=\"submit\">Salvar alterações\u003c/button>\n        \u003c/div>\n      \u003c/form>\n    \u003c/section>\n\n    \u003csection data-profile-panel=\"academic\" hidden>\n      \u003cform class=\"profile-form\" data-profile-form data-profile-section=\"academic\">\n        \u003cdiv class=\"section-head\">\n          \u003cdiv>\u003ch2>Dados acadêmicos\u003c/h2>\u003cp>Formação utilizada no seu cadastro profissional.\u003c/p>\u003c/div>\n        \u003c/div>\n\n        \u003clabel class=\"field\">\u003cspan>Instituição de ensino\u003c/span>\u003cinput type=\"text\" name=\"educationInstitution\" value=\"Universidade Exemplo\">\u003c/label>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Cidade da instituição\u003c/span>\u003cinput type=\"text\" name=\"educationInstitutionCity\" value=\"Aracaju\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Curso\u003c/span>\u003cinput type=\"text\" name=\"educationCourse\" value=\"Direito\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Ano de conclusão\u003c/span>\u003cinput type=\"number\" name=\"graduationYear\" value=\"2009\" min=\"1950\" max=\"2100\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Especialização\u003c/span>\u003cinput type=\"text\" name=\"specialization\" value=\"Direito Civil\">\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"form-actions\">\n          \u003cbutton class=\"primary-button\" type=\"submit\">Salvar alterações\u003c/button>\n        \u003c/div>\n      \u003c/form>\n    \u003c/section>\n\n    \u003csection data-profile-panel=\"professional\" hidden>\n      \u003cform class=\"profile-form\" data-profile-form data-profile-section=\"professional\">\n        \u003cdiv class=\"section-head\">\n          \u003cdiv>\u003ch2>Dados profissionais\u003c/h2>\u003cp>Informações que compõem sua apresentação profissional na plataforma.\u003c/p>\u003c/div>\n        \u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Nome profissional\u003c/span>\u003cinput type=\"text\" name=\"professionalName\" value=\"Dr. João Silva\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>Ano de início da atuação\u003c/span>\u003cinput type=\"number\" name=\"practiceStartYear\" value=\"2010\" min=\"1950\" max=\"2100\">\u003c/label>\n        \u003c/div>\n\n        \u003clabel class=\"field\">\u003cspan>Descrição da atuação profissional\u003c/span>\u003ctextarea name=\"jobDescription\" rows=\"3\">Atuação consultiva e contenciosa com foco em demandas cíveis.\u003c/textarea>\u003c/label>\n        \u003clabel class=\"field\">\u003cspan>Experiência profissional\u003c/span>\u003ctextarea name=\"experience\" rows=\"4\">Experiência em atendimento individual e empresarial, elaboração de pareceres e acompanhamento processual.\u003c/textarea>\u003c/label>\n        \u003clabel class=\"field\">\u003cspan>Biografia profissional\u003c/span>\u003ctextarea name=\"bio\" rows=\"4\">Advogado com atuação voltada à comunicação clara e orientação objetiva ao cliente.\u003c/textarea>\u003c/label>\n\n        \u003cdiv class=\"section-divider\">\u003c/div>\n        \u003cdiv class=\"subsection-title\">\u003ch3>Áreas de atuação\u003c/h3>\u003cp>Use o mesmo catálogo jurídico utilizado na busca do cliente.\u003c/p>\u003c/div>\n\n        \u003cdiv class=\"check-grid\">\n          {{#each practiceAreas}}\n          \u003clabel class=\"check-option\">\u003cinput type=\"checkbox\" value=\"{{this}}\">\u003cspan>{{this}}\u003c/span>\u003c/label>\n          {{/each}}\n        \u003c/div>\n\n        \u003cdiv class=\"section-divider\">\u003c/div>\n        \u003cdiv class=\"subsection-title\">\u003ch3>Localização pública\u003c/h3>\u003cp>Cidade e UF exibidas no seu perfil profissional.\u003c/p>\u003c/div>\n\n        \u003cdiv class=\"field-grid two\">\n          \u003clabel class=\"field\">\u003cspan>Cidade de atendimento\u003c/span>\u003cinput type=\"text\" name=\"professionalCity\" value=\"Aracaju\">\u003c/label>\n          \u003clabel class=\"field\">\u003cspan>UF\u003c/span>\u003cselect name=\"professionalUf\">\u003coption>SP\u003c/option>\u003coption selected>SE\u003c/option>\u003coption>RJ\u003c/option>\u003coption>MG\u003c/option>\u003c/select>\u003c/label>\n        \u003c/div>\n\n        \u003cdiv class=\"profile-note\">\n          \u003cstrong>Validação da OAB\u003c/strong>\n          \u003cspan>A validação da OAB não é editada nesta tela. Ela fica em Configurações.\u003c/span>\n        \u003c/div>\n\n        \u003cdiv class=\"form-actions\">\n          \u003cbutton class=\"primary-button\" type=\"submit\">Salvar alterações\u003c/button>\n        \u003c/div>\n      \u003c/form>\n    \u003c/section>\n  \u003c/div>\n\n  \u003cdiv class=\"profile-toast\" data-profile-toast role=\"status\" aria-live=\"polite\" hidden>\u003c/div>\n\u003c/section>\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/main/content/style.css": ".profile-shell {\n  width: 100%;\n  display: grid;\n  gap: 16px;\n}\n\n.profile-heading {\n  display: grid;\n  grid-template-columns: auto minmax(0,1fr);\n  gap: 13px;\n  align-items: center;\n}\n\n.profile-avatar {\n  width: 58px;\n  height: 58px;\n  display: grid;\n  place-items: center;\n  border-radius: 18px;\n  background: var(--primary);\n  color: #fff;\n  font-size: 17px;\n  font-weight: 900;\n  letter-spacing: .03em;\n}\n\n.profile-eyebrow {\n  display: block;\n  margin-bottom: 4px;\n  color: var(--gold);\n  font-size: 10px;\n  font-weight: 900;\n  letter-spacing: .08em;\n  text-transform: uppercase;\n}\n\n.profile-heading h1 {\n  margin: 0;\n  color: var(--primary);\n  font-size: 23px;\n  line-height: 1.1;\n  letter-spacing: -.025em;\n}\n\n.profile-heading p {\n  max-width: 620px;\n  margin: 6px 0 0;\n  color: var(--muted);\n  font-size: 13px;\n  line-height: 1.5;\n}\n\n.profile-tabs {\n  display: grid;\n  grid-template-columns: repeat(3,minmax(0,1fr));\n  gap: 6px;\n  padding: 5px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  background: #f8fafc;\n}\n\n.profile-tabs button {\n  min-height: 44px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: #667085;\n  font-size: 12px;\n  font-weight: 800;\n  cursor: pointer;\n}\n\n.profile-tabs button.is-active {\n  background: #fff;\n  color: var(--primary);\n  box-shadow: 0 1px 4px rgba(16,35,63,.10);\n}\n\n.profile-panels > section[hidden] {\n  display: none !important;\n}\n\n.profile-form {\n  display: grid;\n  gap: 14px;\n  padding: 16px;\n  border: 1px solid var(--line);\n  border-radius: 17px;\n  background: #fff;\n  box-shadow: 0 2px 8px rgba(16,35,63,.035);\n}\n\n.section-head h2,\n.subsection-title h3 {\n  margin: 0;\n  color: var(--primary);\n}\n\n.section-head h2 { font-size: 18px; }\n.subsection-title h3 { font-size: 15px; }\n\n.section-head p,\n.subsection-title p {\n  margin: 4px 0 0;\n  color: var(--muted);\n  font-size: 12px;\n  line-height: 1.5;\n}\n\n.field-grid {\n  display: grid;\n  gap: 12px;\n}\n.field-grid.two { grid-template-columns: repeat(2,minmax(0,1fr)); }\n.field-grid.three { grid-template-columns: repeat(3,minmax(0,1fr)); }\n\n.field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n\n.field span {\n  color: #344054;\n  font-size: 11px;\n  font-weight: 800;\n}\n\n.field input,\n.field select,\n.field textarea {\n  width: 100%;\n  min-width: 0;\n  min-height: 44px;\n  padding: 10px 11px;\n  border: 1px solid #d0d5dd;\n  border-radius: 10px;\n  background: #fff;\n  color: var(--text);\n  font: inherit;\n  font-size: 13px;\n  outline: none;\n  box-sizing: border-box;\n}\n\n.field textarea {\n  resize: vertical;\n  line-height: 1.5;\n}\n\n.field input:focus,\n.field select:focus,\n.field textarea:focus {\n  border-color: var(--primary-soft);\n  box-shadow: 0 0 0 3px rgba(30,64,111,.08);\n}\n\n.section-divider {\n  height: 1px;\n  margin: 4px 0;\n  background: var(--line);\n}\n\n.check-grid {\n  display: grid;\n  grid-template-columns: repeat(2,minmax(0,1fr));\n  gap: 8px;\n}\n\n.check-option {\n  min-height: 42px;\n  display: flex;\n  gap: 9px;\n  align-items: center;\n  padding: 9px 10px;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  background: #fafbfc;\n  color: #344054;\n  font-size: 12px;\n  cursor: pointer;\n}\n\n.check-option input {\n  width: 17px;\n  height: 17px;\n  accent-color: var(--primary);\n}\n\n.profile-note {\n  display: grid;\n  gap: 4px;\n  padding: 12px 13px;\n  border: 1px solid #e6d7aa;\n  border-radius: 12px;\n  background: #fffaf0;\n}\n\n.profile-note strong {\n  color: #76520d;\n  font-size: 12px;\n}\n\n.profile-note span {\n  color: #725c31;\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.form-actions {\n  display: flex;\n  justify-content: flex-end;\n  padding-top: 2px;\n}\n\n.primary-button {\n  min-height: 44px;\n  padding: 0 18px;\n  border: 0;\n  border-radius: 11px;\n  background: var(--primary);\n  color: #fff;\n  font-weight: 800;\n  cursor: pointer;\n}\n\n.profile-toast {\n  padding: 11px 13px;\n  border-radius: 11px;\n  background: #ecfdf3;\n  color: #087443;\n  font-size: 12px;\n  font-weight: 800;\n  text-align: center;\n}\n\n.profile-toast[hidden] {\n  display: none !important;\n}\n\n@media (max-width: 620px) {\n  .field-grid.two,\n  .field-grid.three,\n  .check-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .profile-tabs {\n    grid-template-columns: 1fr;\n  }\n\n  .profile-heading {\n    align-items: start;\n  }\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/menu/drawer/section.json": "{\n  \"id\": \"drawer\",\n  \"name\": \"Menu lateral Profissional\",\n  \"kind\": \"drawer\",\n  \"data\": {\n    \"avatar\": \"DP\",\n    \"name\": \"Dr. Profissional\",\n    \"subtitle\": \"PROFISSIONAL\",\n    \"showOnline\": true,\n    \"items\": [\n      {\n        \"goto\": \"advogado.home_advogado\",\n        \"label\": \"Início\",\n        \"icon\": \"M3 11.5 12 4l9 7.5M5 10v10h14V10M9 20v-6h6v6\"\n      },\n      {\n        \"goto\": \"advogado.atendimentos_advogado\",\n        \"label\": \"Atendimentos\",\n        \"icon\": \"M4 5h16v12H7l-3 3V5zM8 9h8M8 13h5\"\n      },\n      {\n        \"goto\": \"advogado.perfil_profissional\",\n        \"label\": \"Meu Perfil\",\n        \"icon\": \"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8\"\n      },\n      {\n        \"goto\": \"advogado.assinatura.gestao_assinatura\",\n        \"label\": \"Planos\",\n        \"icon\": \"M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM1 10h22\"\n      },\n      {\n        \"goto\": \"escritorio.gestao.escritorio\",\n        \"label\": \"Escritório\",\n        \"icon\": \"M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"\n      },\n      {\n        \"goto\": \"advogado.configuracao.configuracao\",\n        \"label\": \"Configurações\",\n        \"icon\": \"M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2 3.46-.08-.02a1.7 1.7 0 0 0-1.84.34l-.57.33a1.7 1.7 0 0 0-.85 1.57V22h-4v-.08a1.7 1.7 0 0 0-.85-1.57l-.57-.33a1.7 1.7 0 0 0-1.84-.34l-.08.02-2-3.46.06-.06A1.7 1.7 0 0 0 4.6 15v-.66a1.7 1.7 0 0 0-.99-1.54l-.07-.04v-4l.07-.04a1.7 1.7 0 0 0 .99-1.54v-.66a1.7 1.7 0 0 0-.34-1.02l-.06-.08 2-3.46.08.02a1.7 1.7 0 0 0 1.84-.34l.57-.33A1.7 1.7 0 0 0 9.54.08V0h4v.08a1.7 1.7 0 0 0 .85 1.57l.57.33a1.7 1.7 0 0 0 1.84.34l.08-.02 2 3.46-.06.08a1.7 1.7 0 0 0-.34 1.02v.66a1.7 1.7 0 0 0 .99 1.54l.07.04v4l-.07.04a1.7 1.7 0 0 0-.99 1.54z\"\n      }\n    ],\n    \"logoutGoto\": \"auth.sessao.entrar\",\n    \"logoutLabel\": \"Sair\",\n    \"footer\": \"Versão: 1.0.55\",\n    \"emergencyLabel\": \"Disque 190\"\n  },\n  \"defaultSlot\": \"menu\"\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/menu/drawer/template.html": "\u003caside class=\"prototype-drawer\" data-overlay-root aria-hidden=\"true\">\n  \u003cbutton class=\"drawer-backdrop\" type=\"button\" data-action=\"drawer.close\" aria-label=\"Fechar menu\">\u003c/button>\n  \u003cdiv class=\"drawer-panel\">\n    \u003cdiv class=\"drawer-top\">\n      \u003cdiv class=\"drawer-identity\">\n        \u003cdiv class=\"drawer-avatar\">{{avatar}}\u003c/div>\n        \u003cdiv class=\"drawer-profile\">\u003cstrong>{{name}}\u003c/strong>\u003csmall>{{subtitle}}\u003c/small>\u003c/div>\n      \u003c/div>\n    \u003c/div>\n    {{#if showOnline}}\u003cbutton class=\"drawer-online\" type=\"button\" data-action=\"online.toggle\" data-online-root>\n      \u003cspan class=\"online-dot\">\u003c/span>\u003cspan class=\"drawer-online-copy\">\u003cstrong data-online-status>Online\u003c/strong>\u003csmall data-online-copy>Recebendo novas solicitações\u003c/small>\u003c/span>\u003ci class=\"online-switch\">\u003cb>\u003c/b>\u003c/i>\n    \u003c/button>{{/if}}\n    \u003cnav class=\"drawer-nav\" aria-label=\"Menu principal\">\n      {{#each items}}\u003cbutton type=\"button\" data-goto=\"{{goto}}\">\u003csvg class=\"drawer-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"{{icon}}\">\u003c/path>\u003c/svg>\u003cspan>{{label}}\u003c/span>\u003c/button>{{/each}}\n    \u003c/nav>\n    \u003cdiv class=\"drawer-footer\">\n      \u003cdiv class=\"drawer-footer-top\">\n        \u003cbutton class=\"drawer-logout\" type=\"button\" data-goto=\"{{logoutGoto}}\">\u003csvg class=\"drawer-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10\">\u003c/path>\u003c/svg>\u003cspan>{{logoutLabel}}\u003c/span>\u003c/button>\n        \u003csmall>{{footer}}\u003c/small>\n      \u003c/div>\n      \u003cbutton class=\"drawer-emergency\" type=\"button\" data-action=\"emergency.mock\">{{emergencyLabel}}\u003c/button>\n    \u003c/div>\n  \u003c/div>\n\u003c/aside>\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/menu/drawer/style.css": ".prototype-drawer {\n  position: fixed;\n  z-index: 40;\n  inset: 0;\n  display: none;\n}\n\n.prototype-drawer.open { display: block; }\n\n.drawer-backdrop {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  border: 0;\n  background: rgba(7, 16, 30, .60);\n}\n\n.drawer-panel {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: min(80vw, 360px);\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  background: #3b4a7d;\n  color: #fff;\n  box-shadow: 12px 0 30px rgba(0, 0, 0, .32);\n}\n\n.drawer-top {\n  flex: 0 0 auto;\n  min-height: 106px;\n  padding: 30px 22px 20px;\n  display: flex;\n  align-items: center;\n}\n\n.drawer-identity {\n  min-width: 0;\n  display: flex;\n  gap: 14px;\n  align-items: center;\n}\n\n.drawer-avatar {\n  flex: 0 0 56px;\n  width: 56px;\n  height: 56px;\n  display: grid;\n  place-items: center;\n  border: 2px solid rgba(255, 255, 255, .20);\n  border-radius: 50%;\n  background: #dbeafe;\n  color: #1e3a8a;\n  font-size: 20px;\n  font-weight: 800;\n}\n\n.drawer-profile { min-width: 0; }\n.drawer-profile strong,\n.drawer-profile small { display: block; }\n.drawer-profile strong {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 16px;\n  font-weight: 600;\n}\n.drawer-profile small {\n  margin-top: 2px;\n  color: #bfdbfe;\n  font-size: 11px;\n  font-weight: 400;\n  text-transform: lowercase;\n}\n\n.drawer-online {\n  flex: 0 0 auto;\n  width: calc(100% - 44px);\n  margin: 0 22px 10px;\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  gap: 10px;\n  align-items: center;\n  border: 1px solid rgba(255, 255, 255, .18);\n  border-radius: 10px;\n  padding: 10px 12px;\n  background: rgba(255, 255, 255, .08);\n  color: #fff;\n  text-align: left;\n  cursor: pointer;\n}\n.drawer-online-copy strong,\n.drawer-online-copy small { display: block; }\n.drawer-online-copy strong { font-size: 13px; }\n.drawer-online-copy small { margin-top: 2px; color: #bfdbfe; font-size: 10px; }\n.online-dot {\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  background: #4ade80;\n  box-shadow: 0 0 0 4px rgba(74, 222, 128, .14);\n}\n.drawer-online.is-offline .online-dot { background: #98a2b3; box-shadow: none; }\n.online-switch { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #22c55e; }\n.online-switch b { position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }\n.drawer-online.is-offline .online-switch { background: #64748b; }\n.drawer-online.is-offline .online-switch b { right: 19px; }\n\n.drawer-nav {\n  flex: 1 1 auto;\n  min-height: 0;\n  display: block;\n  margin: 0;\n  padding: 0 0 8px;\n  overflow-x: hidden;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  -webkit-overflow-scrolling: touch;\n  scrollbar-width: thin;\n  scrollbar-color: rgba(255, 255, 255, .35) transparent;\n}\n.drawer-nav::-webkit-scrollbar { width: 5px; }\n.drawer-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(255, 255, 255, .35); }\n\n.drawer-nav button {\n  width: 100%;\n  min-height: 51px;\n  padding: 14px 22px;\n  border: 0;\n  border-bottom: 1px solid rgba(255, 255, 255, .10);\n  background: transparent;\n  color: #f8fafc;\n  display: flex;\n  gap: 15px;\n  align-items: center;\n  text-align: left;\n  font-size: 14px;\n  font-weight: 400;\n  cursor: pointer;\n}\n.drawer-nav button:hover { background: rgba(255, 255, 255, .08); }\n.drawer-icon { flex: 0 0 20px; width: 20px; height: 20px; color: #aebee5; }\n\n.drawer-footer {\n  flex: 0 0 auto;\n  margin-top: 0;\n  padding: 16px 22px 30px;\n  display: flex;\n  flex-direction: column;\n  gap: 22px;\n  background: rgba(0, 0, 0, .10);\n}\n.drawer-footer-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }\n.drawer-logout {\n  min-height: 32px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: #f8fafc;\n  display: flex;\n  gap: 10px;\n  align-items: center;\n  font-size: 14px;\n  cursor: pointer;\n}\n.drawer-logout svg { width: 18px; height: 18px; color: #aebee5; }\n.drawer-footer small { color: #aebee5; font-size: 10px; }\n.drawer-emergency {\n  min-height: 41px;\n  border: 1px solid rgba(255, 255, 255, .54);\n  border-radius: 999px;\n  background: transparent;\n  color: #fff;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.drawer-emergency:hover { background: rgba(255, 255, 255, .08); }\n\n@media (max-width: 420px) {\n  .drawer-panel { width: 80vw; }\n  .drawer-top { padding-top: 24px; }\n}\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/modal/route-modal/section.json": "{\n  \"id\": \"route-modal\",\n  \"name\": \"Modal de navegação simulada\",\n  \"kind\": \"route-modal\",\n  \"data\": {},\n  \"defaultSlot\": \"modal\"\n}", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/modal/route-modal/template.html": "\u003cdiv class=\"route-modal\" data-overlay-root aria-hidden=\"true\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Navegação simulada\">\n  \u003cdiv class=\"route-card\">\n    \u003cp class=\"kicker\">Tela modular · navegação simulada\u003c/p>\n    \u003ch2 data-route-title>Navegação simulada\u003c/h2>\n    \u003cp data-route-text>Esta ação não abre outra tela nesta biblioteca.\u003c/p>\n    \u003ccode data-route-code>\u003c/code>\n    \u003cbutton type=\"button\" data-action=\"route.close\">Fechar\u003c/button>\n  \u003c/div>\n\u003c/div>\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/modal/route-modal/style.css": ".route-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;padding:18px;background:rgba(15,23,42,.52)}.route-modal.open{display:flex}.route-card{width:min(100%,520px);border-radius:18px;padding:18px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.25)}.kicker{margin:0 0 7px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.route-card h2{margin:0 0 8px;color:var(--primary);font-size:20px}.route-card p:not(.kicker){margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}.route-card code{display:block;overflow-wrap:anywhere;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#eef2f6;color:var(--primary);font:700 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}.route-card button{width:100%;min-height:46px;border:0;border-radius:11px;background:var(--primary);color:#fff;font-weight:800;cursor:pointer}\n\n", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/popup/status-toast/section.json": "{\n  \"id\": \"status-toast\",\n  \"name\": \"Toast de alteração de status\",\n  \"kind\": \"status-toast\",\n  \"data\": {\n    \"message\": \"Status atualizado\"\n  },\n  \"defaultSlot\": \"popup\"\n}", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/popup/status-toast/template.html": "\u003cdiv class=\"status-toast\" data-toast-root role=\"status\" aria-live=\"polite\">\u003cspan data-toast-text>{{message}}\u003c/span>\u003c/div>", "/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/popup/status-toast/style.css": ".status-toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:10px 14px;border-radius:999px;background:#10233f;color:#fff;font-size:13px;box-shadow:0 10px 30px #0003;transition:.2s ease}.status-toast.show{opacity:1;transform:translate(-50%,0)}@media(min-width:900px){.status-toast{bottom:28px}}"}</script>
+<script type="module">
+const resources=JSON.parse(document.getElementById("screen-resources").textContent);
+const fetch=async(url)=>{const key=new URL(url).pathname;const found=Object.prototype.hasOwnProperty.call(resources,key);return new Response(found?resources[key]:null,{status:found?200:404});};
+const ROOT = document.querySelector('#screen-root');
+const SCREEN_URL = new URL('../screen.json', "https://bundle.invalid/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/engine/screen-engine.js");
+const SECTION_BASE_URL = new URL('./section-base.css', "https://bundle.invalid/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/engine/screen-engine.js");
+const STANDARD_SLOTS = Object.freeze(['header','main','navigation','menu','modal','popup','alert']);
+const SCREEN_PARAMS=new URL(location.href).searchParams;const EDITOR_MODE=false;const STUDIO_MODE=false;
+const PROTOTYPE_MODE = new URL(location.href).searchParams.get('mode') === 'prototype';
+let studioStore = null;
+
+const runtime = { config:null, sectionBaseCss:'', sections:new Map(), state:{}, diagnostics:[], shell:null, toastTimer:null };
+boot().catch(showBootError);
+
+async function boot(){
+  ROOT.innerHTML='<div class="screen-loading">Montando tela…</div>';
+  const [baseConfig, sectionBaseCss] = await Promise.all([fetchJson(SCREEN_URL), fetchText(SECTION_BASE_URL)]);
+  const baseErrors = validateScreenConfig(baseConfig);
+  if(baseErrors.length) throw new Error('screen.json inválido: '+baseErrors.join(' | '));
+
+  let config=baseConfig;
+  if(STUDIO_MODE){
+    try{
+      studioStore=await import(new URL('../_editor-core/idb.js', "https://bundle.invalid/ferramentas_v2/telas/features/advogado/screens/perfil_profissional/engine/screen-engine.js"));
+      const draft=await studioStore.getDraft(studioStore.visualScreenKey(baseConfig.screen.key));
+      if(draft){
+        const draftErrors=validateScreenConfig(draft);
+        if(draftErrors.length) console.warn('[Studio] Rascunho de screen.json inválido; usando arquivo base.',draftErrors);
+        else config=draft;
+      }
+    }catch(error){ console.warn('[Studio] Não foi possível carregar rascunho:',error); }
+  }
+
+  runtime.config=config;
+  runtime.sectionBaseCss=sectionBaseCss;
+  runtime.state=structuredClone(config.state||{});
+  applyScreenMetadata(config);
+  buildRuntimeShell();
+  if(EDITOR_MODE)mountStudioToolbar();
+
+  for(const entry of flattenComposition(config.composition||{})){
+    try{ await mountSection(entry); }
+    catch(error){ handleSectionFailure(entry,error); }
+  }
+
+  setProfileTab(runtime.state.profileTab||'personal');
+  bindProfileForms();
+  refreshOnlineBindings();
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAllOverlays(); });
+  window.ModularScreen=Object.freeze({
+    getConfig:()=>structuredClone(runtime.config),
+    getState:()=>structuredClone(runtime.state),
+    listSections:()=>[...runtime.sections.keys()],
+    getDiagnostics:()=>structuredClone(runtime.diagnostics),
+    getStructure:()=>[...runtime.sections.values()].map(s=>({id:s.id,kind:s.manifest.kind||null,slot:s.slot,order:s.entry.order??null,source:s.entry.source})),
+    emit:dispatchScreenEvent
+  });
+  window.dispatchEvent(new CustomEvent('modular-screen:ready',{detail:{screen:config.screen,feature:config.screen?.feature||null,slots:STANDARD_SLOTS,sections:window.ModularScreen.getStructure()}}));
+}
+
+function validateScreenConfig(config){
+  const errors=[];
+  if(!isPlainObject(config)) return ['raiz precisa ser objeto'];
+  if(!config.screen?.key) errors.push('screen.key é obrigatório');
+  if(!isPlainObject(config.composition)) errors.push('composition precisa ser objeto');
+  const ids=new Set();
+  for(const [group,list] of Object.entries(config.composition||{})){
+    if(!STANDARD_SLOTS.includes(group)){ errors.push(`grupo desconhecido: ${group}`); continue; }
+    if(!Array.isArray(list)){ errors.push(`composition.${group} precisa ser array`); continue; }
+    for(const [i,entry] of list.entries()){
+      if(!isPlainObject(entry)){ errors.push(`${group}[${i}] precisa ser objeto`); continue; }
+      if(!entry.id) errors.push(`${group}[${i}] sem id`);
+      else if(ids.has(entry.id)) errors.push(`id duplicado: ${entry.id}`); else ids.add(entry.id);
+      if(!isSafeLocalSource(entry.source)) errors.push(`${entry.id||group}: source local inválido`);
+      else if(entry.source.split('/')[0]!==group) errors.push(`${entry.id||group}: source deve viver em ${group}/`);
+      if(entry.slot && !STANDARD_SLOTS.includes(entry.slot)) errors.push(`${entry.id||group}: slot desconhecido ${entry.slot}`);
+      if(entry.slot && entry.slot!==group) errors.push(`${entry.id||group}: slot explícito deve coincidir com o grupo ${group}`);
+      if(entry.sourceType && entry.sourceType!=='local') errors.push(`${entry.id||group}: apenas sourceType local é aceito no pacote final`);
+    }
+  }
+  return errors;
+}
+
+function isSafeLocalSource(source){
+  if(typeof source!=='string'||!source.trim()) return false;
+  const s=source.trim().replaceAll('\\','/');
+  if(s.startsWith('/')||s.startsWith('./')||s.includes('://')||s.includes('?')||s.includes('#')) return false;
+  const parts=s.split('/');
+  if(parts.some(p=>!p||p==='.'||p==='..')) return false;
+  return parts.every(p=>/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(p));
+}
+
+function flattenComposition(composition){
+  const entries=[]; let idx=0;
+  for(const slotName of STANDARD_SLOTS){
+    const list=composition?.[slotName]; if(!Array.isArray(list)) continue;
+    for(const entry of list){
+      if(!entry||entry.enabled===false) continue;
+      entries.push({...entry,slot:slotName,__configIndex:idx++});
+    }
+  }
+  return entries.sort((a,b)=>STANDARD_SLOTS.indexOf(a.slot)-STANDARD_SLOTS.indexOf(b.slot)||normalizeOrder(a.order)-normalizeOrder(b.order)||a.__configIndex-b.__configIndex);
+}
+
+function buildRuntimeShell(){
+  const preset=runtime.config.layout?.preset||'mobile-first-adaptive';
+  ROOT.innerHTML=`<div class="screen-runtime" data-screen-runtime data-layout-preset="${escapeHtml(preset)}">
+    <div class="screen-slot screen-slot--header" data-slot="header"></div>
+    <div class="screen-layout" data-screen-layout>
+      <nav class="screen-slot screen-slot--navigation" data-slot="navigation" aria-label="Navegação da tela"></nav>
+      <main class="screen-slot screen-slot--main" data-slot="main"></main>
+    </div>
+    <div class="screen-slot screen-slot--menu" data-slot="menu"></div>
+    <div class="screen-slot screen-slot--modal" data-slot="modal"></div>
+    <div class="screen-slot screen-slot--popup" data-slot="popup"></div>
+    <div class="screen-slot screen-slot--alert" data-slot="alert"></div>
+  </div>`;
+  runtime.shell=ROOT.querySelector('[data-screen-runtime]');
+}
+
+function applyScreenMetadata(config){
+  document.title=config.screen?.title||config.screen?.name||'Tela modular';
+  
+  document.body.dataset.screenKey=config.screen?.key||'';
+  for(const [name,value] of Object.entries(config.theme||{})){
+    document.documentElement.style.setProperty(name.startsWith('--')?name:`--${camelToKebab(name)}`,String(value));
+  }
+  const layout=config.layout||{};
+  const vars={'--main-max':layout.mainMaxWidth,'--main-padding-x':layout.mainPaddingX,'--main-padding-top':layout.mainPaddingTop,'--main-padding-bottom':layout.mainPaddingBottom,'--section-gap':layout.sectionGap,'--nav-desktop-width':layout.desktopNavigationWidth};
+  for(const [key,value] of Object.entries(vars)) if(value!=null) document.documentElement.style.setProperty(key,String(value));
+}
+
+async function mountSection(entry){
+  if(!isSafeLocalSource(entry.source)) throw new Error(`source inseguro: ${entry.source}`);
+  const slotName=entry.slot;
+  if(!STANDARD_SLOTS.includes(slotName)) throw new Error(`slot desconhecido: ${slotName}`);
+  const baseUrl=new URL(normalizeDir(entry.source),SCREEN_URL);
+  let manifest,template,css,studioDraft=null;
+  if(STUDIO_MODE&&studioStore){
+    try{ studioDraft=await studioStore.getDraft(studioStore.visualSectionKey(runtime.config.screen.key,entry.source)); }
+    catch(error){ console.warn('[Studio] Falha ao ler rascunho do componente:',error); }
+  }
+  if(studioDraft){
+    manifest=structuredClone(studioDraft.manifest||{}); template=studioDraft.template||''; css=studioDraft.css||'';
+  }else{
+    [manifest,template,css]=await Promise.all([fetchJson(new URL('section.json',baseUrl)),fetchText(new URL('template.html',baseUrl)),fetchOptionalText(new URL('style.css',baseUrl))]);
+  }
+  const manifestErrors=validateManifest(manifest,entry,slotName);
+  if(manifestErrors.length) throw new Error(manifestErrors.join(' | '));
+  const id=entry.id||manifest.id;
+  if(runtime.sections.has(id)) throw new Error(`id duplicado em runtime: ${id}`);
+  const slot=ROOT.querySelector(`[data-slot="${cssEscape(slotName)}"]`);
+  if(!slot) throw new Error(`slot ausente no shell: ${slotName}`);
+  const host=document.createElement('screen-section');
+  Object.assign(host.dataset,{sectionId:id,sectionKind:manifest.kind||'content',sectionSource:entry.source,sourceType:'local',slot:slotName,order:String(entry.order??'')});
+  const shadow=host.attachShadow({mode:'open'});
+  const mergedData=deepMerge(structuredClone(manifest.data||{}),entry.overrides||{});
+  shadow.innerHTML=`<style>${runtime.sectionBaseCss}\n${css}</style>${renderTemplate(template,{...mergedData,_screen:runtime.config.screen||{},_state:runtime.state})}`;
+  slot.appendChild(host); slot.dataset.active='true'; runtime.shell.dataset[`has${toDatasetKey(slotName)}`]='true';
+  runtime.sections.set(id,{id,host,shadow,manifest,entry,data:mergedData,slot:slotName}); wireSectionEvents(runtime.sections.get(id));
+}
+
+function validateManifest(manifest,entry,slotName){
+  const errors=[];
+  if(!isPlainObject(manifest)) return ['section.json precisa ser objeto'];
+  if(!manifest.id) errors.push('manifest sem id');
+  if(manifest.defaultSlot&&!STANDARD_SLOTS.includes(manifest.defaultSlot)) errors.push(`defaultSlot inválido: ${manifest.defaultSlot}`);
+  if(manifest.defaultSlot&&manifest.defaultSlot!==slotName) errors.push(`defaultSlot ${manifest.defaultSlot} difere do grupo ${slotName}`);
+  if(entry.id&&manifest.id&&entry.id!==manifest.id) errors.push(`id do screen.json (${entry.id}) difere do manifest (${manifest.id})`);
+  return errors;
+}
+
+function handleSectionFailure(entry,error){
+  const diagnostic={type:'section-load-error',sectionId:entry.id||null,source:entry.source||null,slot:entry.slot||null,required:entry.required===true,message:error?.message||String(error)};
+  runtime.diagnostics.push(diagnostic);
+  if(entry.required===true){ console.error('[Tela modular] Seção obrigatória indisponível:',diagnostic); renderRequiredSectionError(entry,error); }
+  else console.warn('[Tela modular] Seção ignorada:',diagnostic);
+}
+function renderRequiredSectionError(entry,error){
+  const slotName=STANDARD_SLOTS.includes(entry.slot)?entry.slot:'main'; const slot=ROOT.querySelector(`[data-slot="${cssEscape(slotName)}"]`)||ROOT.querySelector('[data-slot="main"]'); if(!slot)return;
+  const host=document.createElement('div'); host.className='section-runtime-warning'; host.innerHTML=`<strong>Seção obrigatória indisponível</strong><span>${escapeHtml(entry.id||entry.source||'Seção')}</span><small>${escapeHtml(error?.message||String(error))}</small>`; slot.appendChild(host); slot.dataset.active='true';
+}
+
+function wireSectionEvents(section){
+  section.shadow.addEventListener('click',event=>{
+    const actionable=event.composedPath().find(node=>node instanceof Element&&(node.hasAttribute?.('data-action')||node.hasAttribute?.('data-goto'))); if(!actionable)return;
+    const action=actionable.getAttribute('data-action'),goto=actionable.getAttribute('data-goto'); if(action)handleAction(action,actionable,section); if(goto)handleNavigation(goto,actionable,section);
+  });
+}
+function handleAction(action,element,section){
+  switch(action){
+    case 'drawer.open': setOverlayOpen('drawer',true); break;
+    case 'drawer.close': setOverlayOpen('drawer',false); break;
+    case 'route.close': setOverlayOpen('route-modal',false); break;
+    case 'online.toggle':
+      runtime.state.online=!Boolean(runtime.state.online); refreshOnlineBindings(); showStatusToast(runtime.state.online?'Você está Online':'Você está Offline'); dispatchScreenEvent('state.change',{key:'online',value:runtime.state.online}); break;
+    case 'profile.tab':
+      setProfileTab(element?.dataset?.tab||'personal');
+      break;
+    default: dispatchScreenEvent(action,{sectionId:section.id,dataset:{...element.dataset}});
+  }
+}
+function handleNavigation(targetId,element,section){
+  const route=runtime.config.routes?.[targetId]||{};
+  const detail={type:'navigate',from:runtime.config.screen?.key||null,target:targetId,action:(element?.dataset?.prototypeAction||element?.textContent||targetId).trim(),route,sectionId:section?.id||null,sourceDataset:{...(element?.dataset||{})}};
+  window.dispatchEvent(new CustomEvent('modular-screen:navigate',{detail}));
+  if(PROTOTYPE_MODE&&window.parent&&window.parent!==window){window.parent.postMessage({source:'modular-screen',...detail},location.origin);return}
+  const modalSection=findSectionByKind('route-modal');
+  if(modalSection){
+    const title=modalSection.shadow.querySelector('[data-route-title]'),text=modalSection.shadow.querySelector('[data-route-text]'),code=modalSection.shadow.querySelector('[data-route-code]');
+    if(title)title.textContent=route.name||`Ir para ${targetId}`; if(text)text.textContent=route.description||'Navegação simulada nesta tela isolada.'; if(code)code.textContent=route.flutterRoute||targetId; setOverlayOpen('route-modal',true);
+  }
+  if(window.parent&&window.parent!==window)window.parent.postMessage({source:'modular-screen',...detail},'*');
+}
+function setOverlayOpen(kind,open){ const section=findSectionByKind(kind); if(!section)return; const root=section.shadow.querySelector('[data-overlay-root]')||section.shadow.firstElementChild; if(!root)return; root.classList.toggle('open',Boolean(open)); root.setAttribute('aria-hidden',open?'false':'true'); }
+function closeAllOverlays(){ setOverlayOpen('drawer',false); setOverlayOpen('route-modal',false); }
+function findSectionByKind(kind){ return [...runtime.sections.values()].find(s=>s.manifest.kind===kind)||null; }
+function refreshOnlineBindings(){
+  const online=Boolean(runtime.state.online); const copy=runtime.config.stateLabels?.online||{on:{status:'Online',copy:'Recebendo novas solicitações'},off:{status:'Offline',copy:'Pausado para novas solicitações'}}; const current=online?copy.on:copy.off;
+  for(const section of runtime.sections.values()){ section.shadow.querySelectorAll('[data-online-root]').forEach(el=>el.classList.toggle('is-offline',!online)); section.shadow.querySelectorAll('[data-online-status]').forEach(el=>el.textContent=current.status); section.shadow.querySelectorAll('[data-online-copy]').forEach(el=>el.textContent=current.copy); }
+}
+function setProfileTab(tab){
+  const allowed=['personal','academic','professional'];
+  const selected=allowed.includes(tab)?tab:'personal';
+  runtime.state.profileTab=selected;
+  for(const section of runtime.sections.values()){
+    section.shadow.querySelectorAll('[data-action="profile.tab"]').forEach(btn=>{
+      const active=btn.dataset.tab===selected;
+      btn.classList.toggle('is-active',active);
+      btn.setAttribute('aria-selected',active?'true':'false');
+      btn.tabIndex=active?0:-1;
+    });
+    section.shadow.querySelectorAll('[data-profile-panel]').forEach(panel=>{
+      panel.hidden=panel.dataset.profilePanel!==selected;
+    });
+  }
+  dispatchScreenEvent('state.change',{key:'profileTab',value:selected});
+}
+
+function bindProfileForms(){
+  for(const section of runtime.sections.values()){
+    section.shadow.querySelectorAll('[data-profile-form]').forEach(form=>{
+      if(form.dataset.bound==='true') return;
+      form.dataset.bound='true';
+      form.addEventListener('submit',(event)=>{
+        event.preventDefault();
+        const toast=section.shadow.querySelector('[data-profile-toast]');
+        if(toast){
+          toast.textContent='Alterações salvas no protótipo.';
+          toast.hidden=false;
+          clearTimeout(runtime.profileToastTimer);
+          runtime.profileToastTimer=setTimeout(()=>{toast.hidden=true;},2200);
+        }
+        dispatchScreenEvent('profile.save',{section:form.dataset.profileSection||''});
+      });
+    });
+  }
+}
+
+function showStatusToast(message){
+  const section=findSectionByKind('status-toast'); if(!section)return; const root=section.shadow.querySelector('[data-toast-root]'); const text=section.shadow.querySelector('[data-toast-text]'); if(!root)return; if(text)text.textContent=message; root.classList.add('show'); clearTimeout(runtime.toastTimer); runtime.toastTimer=setTimeout(()=>root.classList.remove('show'),1800);
+}
+function dispatchScreenEvent(type,detail={}){ window.dispatchEvent(new CustomEvent(`modular-screen:${type}`,{detail})); }
+
+function renderTemplate(template,data){
+  let output=template; const eachRe=/{{#each\s+([\w.$-]+)}}([\s\S]*?){{\/each}}/g; let guard=0;
+  while(eachRe.test(output)&&guard++<50){ eachRe.lastIndex=0; output=output.replace(eachRe,(_,path,block)=>{ const items=getPath(data,path); if(!Array.isArray(items))return''; return items.map((item,index)=>renderTemplate(block,{...data,...(isPlainObject(item)?item:{value:item}),$index:index,$value:item})).join(''); }); }
+  output=output.replace(/{{#if\s+([\w.$-]+)}}([\s\S]*?){{\/if}}/g,(_,path,block)=>getPath(data,path)?renderTemplate(block,data):'');
+  return output.replace(/{{\s*([\w.$-]+)\s*}}/g,(_,path)=>escapeHtml(getPath(data,path)??''));
+}
+function getPath(obj,path){ if(path==='$value')return obj.$value; if(path==='$index')return obj.$index; return String(path).split('.').reduce((acc,key)=>acc==null?undefined:acc[key],obj); }
+function deepMerge(base,patch){ if(!isPlainObject(base)||!isPlainObject(patch))return structuredClone(patch); for(const[key,value]of Object.entries(patch)){ if(isPlainObject(value)&&isPlainObject(base[key]))base[key]=deepMerge(base[key],value); else base[key]=structuredClone(value); } return base; }
+function isPlainObject(v){return v!=null&&typeof v==='object'&&!Array.isArray(v)}
+function normalizeOrder(v){const n=Number(v);return Number.isFinite(n)?n:1000}
+function escapeHtml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')}
+async function fetchJson(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${r.status} ao carregar ${url.pathname}`);return r.json()}
+async function fetchText(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${r.status} ao carregar ${url.pathname}`);return r.text()}
+async function fetchOptionalText(url){const r=await fetch(url,{cache:'no-store'});if(r.status===404)return'';if(!r.ok)throw new Error(`${r.status} ao carregar ${url.pathname}`);return r.text()}
+function normalizeDir(p){return p.endsWith('/')?p:`${p}/`}
+function camelToKebab(v){return v.replace(/[A-Z]/g,c=>`-${c.toLowerCase()}`)}
+function cssEscape(v){return window.CSS?.escape?CSS.escape(v):String(v).replace(/["\\]/g,'\\$&')}
+function toDatasetKey(v){return v.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()).replace(/^./,c=>c.toUpperCase())}
+function mountStudioToolbar(){
+  const toolbar=document.createElement('div'); toolbar.setAttribute('data-studio-toolbar',''); toolbar.style.cssText='position:fixed;right:10px;top:10px;z-index:2147483647;display:flex;gap:6px;padding:6px;background:#10233fee;border:1px solid #ffffff33;border-radius:10px;box-shadow:0 8px 24px #0003;font:12px system-ui';
+  const visual=new URL('./visual/',location.href),spec=new URL('./specification/',location.href); toolbar.innerHTML=`<a href="${visual.href}" target="_blank" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:7px;background:#173c6b">Visual ↗</a><a href="${spec.href}" target="_blank" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:7px;background:#b88932">Especificação ↗</a>`; document.body.appendChild(toolbar);
+}
+function showBootError(error){ console.error(error); const fileMode=location.protocol==='file:'; ROOT.innerHTML=`<div class="screen-error"><h1>Não foi possível montar a tela</h1><p>${escapeHtml(error.message||String(error))}</p>${fileMode?'<p>Abra esta pasta por um servidor local. Ex.: <code>python -m http.server 8000</code></p>':''}</div>`; }
+
+</script>
+</body>
+</html>
