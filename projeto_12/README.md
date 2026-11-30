@@ -10,4 +10,4 @@ O `bloco.json` é opcional: sem ele o motor descobre arquivos HTML recursivament
 ## Visualização
 Clique no card e selecione uma tela pelo menu. Filtre categoria, perfil ou modelo, pesquise pelo nome/ID e alterne a largura de prévia. O botão Abrir original abre o HTML sem a moldura do catálogo. Os 94 HTMLs do Bloco 01 foram preservados byte a byte do pacote anterior; a navegação do catálogo é externa às telas, por iframe, para não modificar os protótipos. Interações internas continuam sujeitas ao comportamento original. `origem.json` preserva a rastreabilidade.
 
-Utilize apenas blocos confiáveis. Abrir `index.html` por duplo clique não permite descoberta automática. Servidores estáticos sem listagem de diretórios, como GitHub Pages, não oferecem descoberta automática de pastas.
+Utilize apenas blocos confiáveis. Abrir `index.html` por duplo clique não permite descoberta automática. No GitHub Pages, a página consulta a árvore pública da branch `main` pela API do GitHub e o botão Atualizar refaz a consulta. Novos blocos precisam estar publicados no repositório; a API pública pode limitar a quantidade de consultas e a publicação pode levar alguns minutos.
