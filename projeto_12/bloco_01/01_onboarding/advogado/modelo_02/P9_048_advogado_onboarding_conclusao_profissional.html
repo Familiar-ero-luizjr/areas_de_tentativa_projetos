@@ -3,6 +3,215 @@
 
 /* O shell de desenvolvimento não modifica a tela visual. */
 #status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}#controls[hidden]{display:none!important}#controls{position:fixed;bottom:8px;right:8px;max-width:min(96vw,440px);max-height:60vh;overflow:auto;z-index:99999;box-shadow:0 8px 26px #10233f22;border-radius:9px;}
+</style><style id="restored-original-css">
+:root {
+  display: block;
+  width: 100%;
+  color: var(--text, #172033);
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+.prototype-drawer {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: none;
+}
+
+.prototype-drawer.open { display: block; }
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(7, 16, 30, .60);
+}
+
+.drawer-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(80vw, 360px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #3b4a7d;
+  color: #fff;
+  box-shadow: 12px 0 30px rgba(0, 0, 0, .32);
+}
+
+.drawer-top {
+  flex: 0 0 auto;
+  min-height: 106px;
+  padding: 30px 22px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.drawer-identity {
+  min-width: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.drawer-avatar {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, .20);
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.drawer-profile { min-width: 0; }
+.drawer-profile strong,
+.drawer-profile small { display: block; }
+.drawer-profile strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+}
+.drawer-profile small {
+  margin-top: 2px;
+  color: #bfdbfe;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+.drawer-online {
+  flex: 0 0 auto;
+  width: calc(100% - 44px);
+  margin: 0 22px 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.drawer-online-copy strong,
+.drawer-online-copy small { display: block; }
+.drawer-online-copy strong { font-size: 13px; }
+.drawer-online-copy small { margin-top: 2px; color: #bfdbfe; font-size: 10px; }
+.online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, .14);
+}
+.drawer-online.is-offline .online-dot { background: #98a2b3; box-shadow: none; }
+.online-switch { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #22c55e; }
+.online-switch b { position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.drawer-online.is-offline .online-switch { background: #64748b; }
+.drawer-online.is-offline .online-switch b { right: 19px; }
+
+.drawer-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .35) transparent;
+}
+.drawer-nav::-webkit-scrollbar { width: 5px; }
+.drawer-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(255, 255, 255, .35); }
+
+.drawer-nav button {
+  width: 100%;
+  min-height: 51px;
+  padding: 14px 22px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  background: transparent;
+  color: #f8fafc;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.drawer-nav button:hover { background: rgba(255, 255, 255, .08); }
+.drawer-icon { flex: 0 0 20px; width: 20px; height: 20px; color: #aebee5; }
+
+.drawer-footer {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding: 16px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: rgba(0, 0, 0, .10);
+}
+.drawer-footer-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.drawer-logout {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f8fafc;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+.drawer-logout svg { width: 18px; height: 18px; color: #aebee5; }
+.drawer-footer small { color: #aebee5; font-size: 10px; }
+.drawer-emergency {
+  min-height: 41px;
+  border: 1px solid rgba(255, 255, 255, .54);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drawer-emergency:hover { background: rgba(255, 255, 255, .08); }
+
+@media (max-width: 420px) {
+  .drawer-panel { width: 80vw; }
+  .drawer-top { padding-top: 24px; }
+}
+
+.draft-root{font:14px/1.5 system-ui,sans-serif;background:#f2f6fb;min-height:100vh;color:#192b43}.draft-header{background:#10233f;color:white;padding:18px;font-weight:700}.draft-main{padding:25px 20px}.draft-main h1{font-size:22px;margin:0 0 12px}.draft-note{border:1px dashed #b88932;padding:12px;border-radius:10px;color:#845b20;background:#fff8e8}
+.aj-layout-app-header{position:relative;z-index:35;min-height:64px!important;width:100%;display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;gap:10px;align-items:center;padding:8px 14px!important;background:#10233f!important;color:#fff!important;box-shadow:0 4px 14px rgba(16,35,63,.18);font-family:Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+.aj-layout-app-header.aj-public{grid-template-columns:minmax(0,1fr)!important;padding:10px 18px!important}
+.aj-layout-brand{min-width:0;display:flex;align-items:center;gap:9px}.aj-layout-brand img{width:28px;height:28px;flex:none;object-fit:contain;filter:brightness(0) invert(1)}
+.aj-layout-brand-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}.aj-layout-brand-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.16;letter-spacing:-.02em;font-weight:800}.aj-layout-brand-copy small{font-size:9px;margin-top:2px;letter-spacing:.075em;text-transform:uppercase;font-weight:800;opacity:.74}
+.aj-layout-icon-button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;padding:0}.aj-layout-icon-button:hover{background:#ffffff15}.aj-layout-icon-button:focus-visible,.aj-layout-drawer button:focus-visible{outline:3px solid #9bc1fa;outline-offset:2px}
+.aj-layout-icon-button.app-menu-button{display:grid;place-content:center;gap:4px}.aj-layout-icon-button.app-menu-button span{display:block;width:20px;height:2px;border-radius:9px;background:currentColor}
+.aj-layout-icon-button.app-notifications{position:relative;justify-self:end}.aj-layout-icon-button.app-notifications svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aj-layout-badge{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 3px;border:2px solid #10233f;border-radius:999px;display:grid;place-items:center;background:#ef4444;color:#fff;font-size:9px;font-weight:850}
+.aj-layout-app-header.aj-public .app-menu-button,.aj-layout-app-header.aj-public .app-notifications{display:none!important}
+
 </style></head><body><div id="screen-root"></div><div id="status" role="status" aria-live="polite">Carregando contrato…</div><div id="controls" hidden></div><script type="application/json" id="embedded-screen">{"identidade":{"id":"advogado.onboarding.conclusao_profissional","tipo":"tela","namespace":"advogado","nome":"Onboarding profissional concluído","nomeExibicao":"Onboarding profissional concluído"},"classificacao":{"localizacao":{"caminho":"02/telas/advogado/onboarding/conclusao_profissional/P9_048_advogado_onboarding_conclusao_profissional/documento.json"},"perfilRef":"advogado","jornadaRefs":["advogado"],"subjornadaRefs":["advogado.onboarding"]},"estrutura":{"html":{"raizRef":"screen.root","composicao":{"screen.root":{"id":"screen.root","componenteRef":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.root","paiRef":null,"alvoRef":null,"ordem":1,"props":{}},"screen.main.01":{"id":"screen.main.01","componenteRef":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.main.01","paiRef":"screen.root","alvoRef":null,"ordem":12,"props":{}},"screen.header":{"id":"screen.header","componenteRef":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.header","paiRef":"screen.root","alvoRef":null,"ordem":5,"props":{}}}},"css":{"tokens":{"--primary":"#10233f","--gold":"#b88932","--page":"#eef2f6","--surface":"#fff","--line":"#dbe3ee","--text":"#172033","--muted":"#667085"},"regras":[{"id":"advogado.onboarding.conclusao_profissional.estilo.base","ordem":10,"css":"b1.01\nb1.05\nb1.04\ncanonica"}]}},"estados":{},"interacoes":[],"navegacao":{"rotas":[]},"dados":{"fontes":[],"operacoes":[]},"mocks":{"cenarios":[]}}</script><script type="application/json" id="embedded-components">{"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.header":{"identidade":{"id":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.header","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.header","nomeExibicao":"screen.header"},"estrutura":{"html":{"raizRef":"layout_header_app.n0001","elementos":{"layout_header_app.n0001":{"tag":"header","paiRef":null,"ordem":10,"atributos":{"class":"aj-layout-app-header app-header aj-public","data-aj-canonical":"layout.header.app","data-profile":"advogado","data-variante":"publico"},"texto":""},"layout_header_app.n0002":{"tag":"div","paiRef":"layout_header_app.n0001","ordem":20,"atributos":{"class":"aj-layout-brand"},"texto":""},"layout_header_app.n0003":{"tag":"img","paiRef":"layout_header_app.n0002","ordem":30,"atributos":{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K","alt":""},"texto":""},"layout_header_app.n0004":{"tag":"div","paiRef":"layout_header_app.n0002","ordem":40,"atributos":{"class":"aj-layout-brand-copy"},"texto":""},"layout_header_app.n0005":{"tag":"strong","paiRef":"layout_header_app.n0004","ordem":50,"atributos":{},"texto":""},"layout_header_app.n0006":{"tag":"#text","paiRef":"layout_header_app.n0005","ordem":60,"atributos":{},"texto":"AdvogadoJá+"},"layout_header_app.n0007":{"tag":"small","paiRef":"layout_header_app.n0004","ordem":70,"atributos":{},"texto":""},"layout_header_app.n0008":{"tag":"#text","paiRef":"layout_header_app.n0007","ordem":80,"atributos":{},"texto":"Profissional"}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.header.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[]},"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.main.01":{"identidade":{"id":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.main.01","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.main.01","nomeExibicao":"screen.main.01"},"estrutura":{"html":{"raizRef":"atual.draft.root","elementos":{"atual.draft.root":{"tag":"div","ordem":12,"atributos":{"class":"draft-root"},"texto":""},"atual.draft.header":{"tag":"header","paiRef":"atual.draft.root","ordem":1,"atributos":{"class":"draft-header"},"texto":"AdvogadoJá · Rascunho"},"atual.draft.main":{"tag":"main","paiRef":"atual.draft.root","ordem":2,"atributos":{"class":"draft-main"},"texto":""},"atual.draft.title":{"tag":"h1","paiRef":"atual.draft.main","ordem":1,"atributos":{},"texto":"Onboarding profissional concluído"},"atual.draft.desc":{"tag":"p","paiRef":"atual.draft.main","ordem":2,"atributos":{},"texto":"Confirmar dados enviados e orientar a etapa de OAB."},"atual.draft.note":{"tag":"p","paiRef":"atual.draft.main","ordem":3,"atributos":{"class":"draft-note"},"texto":"Interface provisória para revisão. Nenhuma função de produção foi homologada."}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.main.01.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[]},"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.root":{"identidade":{"id":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.root","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.root","nomeExibicao":"screen.root"},"estrutura":{"html":{"raizRef":"screen.root","elementos":{"screen.root":{"tag":"div","ordem":1,"atributos":{"class":"screen-runtime b1-screen-runtime"},"texto":""}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.onboarding.conclusao_profissional.P9_048_advogado_onboarding_conclusao_profissional.screen.root.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[]}}</script><script>/* AdvogadoJá | Motor universal de tela | V10
    Nenhuma verificação de perfil, namespace ou nome de tela.
    Carrega somente o contrato JSON e o catálogo de componentes.

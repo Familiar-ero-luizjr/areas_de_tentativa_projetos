@@ -3,6 +3,231 @@
 
 /* O shell de desenvolvimento não modifica a tela visual. */
 #status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}#controls[hidden]{display:none!important}#controls{position:fixed;bottom:8px;right:8px;max-width:min(96vw,440px);max-height:60vh;overflow:auto;z-index:99999;box-shadow:0 8px 26px #10233f22;border-radius:9px;}
+</style><style id="restored-original-css">
+:root {
+  display: block;
+  width: 100%;
+  color: var(--text, #172033);
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+.prototype-drawer {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: none;
+}
+
+.prototype-drawer.open { display: block; }
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(7, 16, 30, .60);
+}
+
+.drawer-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(80vw, 360px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #3b4a7d;
+  color: #fff;
+  box-shadow: 12px 0 30px rgba(0, 0, 0, .32);
+}
+
+.drawer-top {
+  flex: 0 0 auto;
+  min-height: 106px;
+  padding: 30px 22px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.drawer-identity {
+  min-width: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.drawer-avatar {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, .20);
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.drawer-profile { min-width: 0; }
+.drawer-profile strong,
+.drawer-profile small { display: block; }
+.drawer-profile strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+}
+.drawer-profile small {
+  margin-top: 2px;
+  color: #bfdbfe;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+.drawer-online {
+  flex: 0 0 auto;
+  width: calc(100% - 44px);
+  margin: 0 22px 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.drawer-online-copy strong,
+.drawer-online-copy small { display: block; }
+.drawer-online-copy strong { font-size: 13px; }
+.drawer-online-copy small { margin-top: 2px; color: #bfdbfe; font-size: 10px; }
+.online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, .14);
+}
+.drawer-online.is-offline .online-dot { background: #98a2b3; box-shadow: none; }
+.online-switch { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #22c55e; }
+.online-switch b { position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.drawer-online.is-offline .online-switch { background: #64748b; }
+.drawer-online.is-offline .online-switch b { right: 19px; }
+
+.drawer-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .35) transparent;
+}
+.drawer-nav::-webkit-scrollbar { width: 5px; }
+.drawer-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(255, 255, 255, .35); }
+
+.drawer-nav button {
+  width: 100%;
+  min-height: 51px;
+  padding: 14px 22px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  background: transparent;
+  color: #f8fafc;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.drawer-nav button:hover { background: rgba(255, 255, 255, .08); }
+.drawer-icon { flex: 0 0 20px; width: 20px; height: 20px; color: #aebee5; }
+
+.drawer-footer {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding: 16px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: rgba(0, 0, 0, .10);
+}
+.drawer-footer-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.drawer-logout {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f8fafc;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+.drawer-logout svg { width: 18px; height: 18px; color: #aebee5; }
+.drawer-footer small { color: #aebee5; font-size: 10px; }
+.drawer-emergency {
+  min-height: 41px;
+  border: 1px solid rgba(255, 255, 255, .54);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drawer-emergency:hover { background: rgba(255, 255, 255, .08); }
+
+@media (max-width: 420px) {
+  .drawer-panel { width: 80vw; }
+  .drawer-top { padding-top: 24px; }
+}
+
+.draft-root{font:14px/1.5 system-ui,sans-serif;background:#f2f6fb;min-height:100vh;color:#192b43}.draft-header{background:#10233f;color:white;padding:18px;font-weight:700}.draft-main{padding:25px 20px}.draft-main h1{font-size:22px;margin:0 0 12px}.draft-note{border:1px dashed #b88932;padding:12px;border-radius:10px;color:#845b20;background:#fff8e8}
+.aj-layout-app-header{position:relative;z-index:35;min-height:64px!important;width:100%;display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;gap:10px;align-items:center;padding:8px 14px!important;background:#10233f!important;color:#fff!important;box-shadow:0 4px 14px rgba(16,35,63,.18);font-family:Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+.aj-layout-app-header.aj-public{grid-template-columns:minmax(0,1fr)!important;padding:10px 18px!important}
+.aj-layout-brand{min-width:0;display:flex;align-items:center;gap:9px}.aj-layout-brand img{width:28px;height:28px;flex:none;object-fit:contain;filter:brightness(0) invert(1)}
+.aj-layout-brand-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}.aj-layout-brand-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.16;letter-spacing:-.02em;font-weight:800}.aj-layout-brand-copy small{font-size:9px;margin-top:2px;letter-spacing:.075em;text-transform:uppercase;font-weight:800;opacity:.74}
+.aj-layout-icon-button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;padding:0}.aj-layout-icon-button:hover{background:#ffffff15}.aj-layout-icon-button:focus-visible,.aj-layout-drawer button:focus-visible{outline:3px solid #9bc1fa;outline-offset:2px}
+.aj-layout-icon-button.app-menu-button{display:grid;place-content:center;gap:4px}.aj-layout-icon-button.app-menu-button span{display:block;width:20px;height:2px;border-radius:9px;background:currentColor}
+.aj-layout-icon-button.app-notifications{position:relative;justify-self:end}.aj-layout-icon-button.app-notifications svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aj-layout-badge{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 3px;border:2px solid #10233f;border-radius:999px;display:grid;place-items:center;background:#ef4444;color:#fff;font-size:9px;font-weight:850}
+.aj-layout-app-header.aj-public .app-menu-button,.aj-layout-app-header.aj-public .app-notifications{display:none!important}
+
+.aj-layout-titlebar{width:100%;min-height:38px;display:flex;align-items:center;padding:10px 18px;border-bottom:1px solid #dbe3ee;background:#fff;color:#10233f;font:700 13px/1.35 Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+.aj-layout-titlebar strong{font-weight:700;font-size:13px}
+
+.aj-layout-drawer.prototype-drawer{position:fixed!important;inset:0!important;z-index:9998!important;display:none!important;pointer-events:none}.aj-layout-drawer.prototype-drawer.open{display:block!important;pointer-events:auto}
+.aj-layout-drawer .aj-layout-backdrop{position:absolute;inset:0;width:100%;border:0;background:rgba(7,16,30,.60);cursor:pointer}
+.aj-layout-drawer .aj-layout-panel{position:absolute;inset:0 auto 0 0;width:min(80vw,360px);max-width:100vw;display:flex;flex-direction:column;overflow:hidden;background:#3b4a7d;color:#fff;box-shadow:12px 0 30px #0005;font-family:Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+.aj-layout-drawer .aj-layout-identity{display:flex;align-items:center;gap:13px;padding:29px 20px 17px;flex:none}.aj-layout-avatar{width:52px;height:52px;flex:none;display:grid;place-items:center;border:2px solid #ffffff40;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-size:18px;font-weight:850}
+.aj-layout-status{min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:9px;margin:0 20px 10px;padding:9px 12px;border:1px solid #ffffff33;border-radius:10px;background:#ffffff12;color:#fff;cursor:pointer;font-size:12px;text-align:left}.aj-layout-status[hidden]{display:none!important}.aj-layout-status .aj-status-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#4ade80}.aj-layout-drawer[data-disponibilidade="offline"] .aj-status-dot{background:#b8c0cb}.aj-layout-status b{font-size:12px}.aj-layout-status small{font-size:10px;display:block;color:#bfd4f4}.aj-layout-status-copy{flex:1}
+.aj-layout-drawer .drawer-nav{display:block;min-height:0;overflow-y:auto;overflow-x:hidden;flex:1;overscroll-behavior:contain;padding-bottom:8px}.aj-layout-drawer .drawer-nav button{width:100%;min-height:49px;display:flex;align-items:center;gap:13px;padding:12px 20px;border:0;border-bottom:1px solid #ffffff1d;background:transparent;color:#fff;text-align:left;font:500 13px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer}.aj-layout-drawer .drawer-nav button:hover{background:#ffffff15}.aj-layout-drawer .drawer-nav svg{width:19px;height:19px;flex:none;stroke:#bcccec;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.aj-layout-drawer .drawer-nav button strong{font-weight:650;flex:1}.aj-layout-drawer .drawer-nav .aj-subitem{min-height:41px;padding-left:49px;font-size:12px;background:#00000013}.aj-layout-drawer .drawer-nav .aj-subitem svg{width:15px;height:15px}.aj-layout-drawer .drawer-nav .aj-item-hint{margin-left:auto;font-size:10px;opacity:.8}.aj-layout-drawer .drawer-nav .aj-menu-group{background:#ffffff0c}.aj-layout-drawer .drawer-nav .aj-menu-group b{font-size:12px}
+.aj-layout-drawer [data-aj-group-content="estudante"],.aj-layout-drawer [data-aj-group-content="escritorio"]{display:none!important}.aj-layout-drawer[data-estudante-menu="aberto"] [data-aj-group-content="estudante"]{display:flex!important}.aj-layout-drawer[data-escritorio-menu="aberto"] [data-aj-group-content="escritorio"]{display:flex!important}
+.aj-layout-drawer[data-plano="sem_plano"] [data-aj-protegido],.aj-layout-drawer[data-plano="pendente"] [data-aj-protegido],.aj-layout-drawer[data-plano="vencido"] [data-aj-protegido]{opacity:.52}
+.aj-layout-drawer[data-oab="restricted"] [data-aj-oab-only="enabled"]{opacity:.5}
+.aj-layout-drawer[data-permissao="auditor"] [data-aj-admin-only="gestor"],.aj-layout-drawer[data-permissao="operador"] [data-aj-admin-only="gestor"]{opacity:.5}
+.aj-layout-drawer[data-vinculo-escritorio="sem_escritorio"] [data-aj-requer-escritorio],.aj-layout-drawer[data-vinculo-escritorio="convite_pendente"] [data-aj-requer-escritorio],.aj-layout-drawer[data-vinculo-escritorio="suspenso"] [data-aj-requer-escritorio]{opacity:.5}
+.aj-layout-drawer .aj-layout-footer{padding:14px 20px 23px;background:#00000019;flex:none;font-size:11px}.aj-layout-footer-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.aj-layout-footer button{border:0;background:transparent;color:#fff;font-size:13px;padding:6px 0;cursor:pointer}.aj-layout-footer small{font-size:10px;color:#b0c2df}.aj-layout-emergency{width:100%;margin-top:12px;padding:10px!important;border:1px solid #ffffff80!important;border-radius:99px!important;font-weight:750!important}
+
 </style></head><body><div id="screen-root"></div><div id="status" role="status" aria-live="polite">Carregando contrato…</div><div id="controls" hidden></div><script type="application/json" id="embedded-screen">{"identidade":{"id":"advogado.assinatura.resultado_checkout","tipo":"tela","namespace":"advogado","nome":"Resultado do checkout","nomeExibicao":"Resultado do checkout"},"classificacao":{"localizacao":{"caminho":"02/telas/advogado/assinatura/resultado_checkout/P9_020_advogado_assinatura_resultado_checkout/documento.json"},"perfilRef":"advogado","jornadaRefs":["advogado"],"subjornadaRefs":["advogado.operacao.assinatura"]},"estrutura":{"html":{"raizRef":"screen.root","composicao":{"screen.root":{"id":"screen.root","componenteRef":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.root","paiRef":null,"alvoRef":null,"ordem":1,"props":{}},"screen.main.01":{"id":"screen.main.01","componenteRef":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.main.01","paiRef":"screen.root","alvoRef":null,"ordem":12,"props":{}},"screen.header":{"id":"screen.header","componenteRef":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header","paiRef":"screen.root","alvoRef":null,"ordem":5,"props":{}},"screen.titlebar":{"id":"screen.titlebar","componenteRef":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.titlebar","paiRef":"screen.root","alvoRef":null,"ordem":6,"props":{}},"screen.drawer":{"id":"screen.drawer","componenteRef":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer","paiRef":"screen.root","alvoRef":null,"ordem":900,"props":{}}}},"css":{"tokens":{"--primary":"#10233f","--gold":"#b88932","--page":"#eef2f6","--surface":"#fff","--line":"#dbe3ee","--text":"#172033","--muted":"#667085"},"regras":[{"id":"advogado.assinatura.resultado_checkout.estilo.base","ordem":10,"css":"b1.01\nb1.05\nb1.04\ncanonica\ncanonica\ncanonica"}]}},"estados":{"screen_drawer_painel":{"id":"estado.advogado.assinatura.resultado_checkout.screen_drawer_painel","inicial":"fechado","opcoes":{"fechado":{"id":"estado.advogado.assinatura.resultado_checkout.screen_drawer_painel.fechado","alvos":[]}}},"painel":{"id":"estado.advogado.assinatura.resultado_checkout.painel","inicial":"fechado","opcoes":{"fechado":{"id":"estado.advogado.assinatura.resultado_checkout.painel.fechado","alvos":[]},"aberto":{"id":"estado.advogado.assinatura.resultado_checkout.painel.aberto","alvos":[]}}},"acessoOab":{"id":"estado.advogado.assinatura.resultado_checkout.acessoOab","inicial":"enabled","opcoes":{"enabled":{"id":"estado.advogado.assinatura.resultado_checkout.acessoOab.enabled","alvos":[]},"restricted":{"id":"estado.advogado.assinatura.resultado_checkout.acessoOab.restricted","alvos":[]}}},"disponibilidade":{"id":"estado.advogado.assinatura.resultado_checkout.disponibilidade","inicial":"online","opcoes":{"online":{"id":"estado.advogado.assinatura.resultado_checkout.disponibilidade.online","alvos":[]},"offline":{"id":"estado.advogado.assinatura.resultado_checkout.disponibilidade.offline","alvos":[]}}},"vinculoEscritorio":{"id":"estado.advogado.assinatura.resultado_checkout.vinculoEscritorio","inicial":"sem_escritorio","opcoes":{"sem_escritorio":{"id":"estado.advogado.assinatura.resultado_checkout.vinculoEscritorio.sem_escritorio","alvos":[]},"convite_pendente":{"id":"estado.advogado.assinatura.resultado_checkout.vinculoEscritorio.convite_pendente","alvos":[]},"ativo":{"id":"estado.advogado.assinatura.resultado_checkout.vinculoEscritorio.ativo","alvos":[]},"suspenso":{"id":"estado.advogado.assinatura.resultado_checkout.vinculoEscritorio.suspenso","alvos":[]}}},"grupoEscritorio":{"id":"estado.advogado.assinatura.resultado_checkout.grupoEscritorio","inicial":"fechado","opcoes":{"fechado":{"id":"estado.advogado.assinatura.resultado_checkout.grupoEscritorio.fechado","alvos":[]},"aberto":{"id":"estado.advogado.assinatura.resultado_checkout.grupoEscritorio.aberto","alvos":[]}}}},"interacoes":[],"navegacao":{"rotas":[]},"dados":{"fontes":[],"operacoes":[]},"mocks":{"cenarios":[]}}</script><script type="application/json" id="embedded-components">{"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.root":{"identidade":{"id":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.root","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.root","nomeExibicao":"screen.root"},"estrutura":{"html":{"raizRef":"screen.root","elementos":{"screen.root":{"tag":"div","ordem":1,"atributos":{"class":"screen-runtime b1-screen-runtime"},"texto":""}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.root.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[]},"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer":{"identidade":{"id":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer","nomeExibicao":"screen.drawer"},"estrutura":{"html":{"raizRef":"layout_menu_drawer.n0001","elementos":{"layout_menu_drawer.n0001":{"tag":"aside","paiRef":null,"ordem":10,"atributos":{"class":"aj-layout-drawer prototype-drawer","data-aj-canonical":"layout.menu.drawer","data-perfil":"advogado","data-plano":"sem_plano","data-estudante-menu":"fechado","data-escritorio-menu":"fechado","data-oab":"enabled","data-permissao":"gestor","data-disponibilidade":"online","aria-hidden":"true"},"texto":""},"layout_menu_drawer.n0002":{"tag":"button","paiRef":"layout_menu_drawer.n0001","ordem":20,"atributos":{"class":"aj-layout-backdrop drawer-backdrop","data-action":"drawer.close","type":"button","aria-label":"Fechar menu"},"texto":""},"layout_menu_drawer.n0003":{"tag":"div","paiRef":"layout_menu_drawer.n0001","ordem":30,"atributos":{"class":"aj-layout-panel drawer-panel"},"texto":""},"layout_menu_drawer.n0004":{"tag":"div","paiRef":"layout_menu_drawer.n0003","ordem":40,"atributos":{"class":"aj-layout-identity"},"texto":""},"layout_menu_drawer.n0005":{"tag":"div","paiRef":"layout_menu_drawer.n0004","ordem":50,"atributos":{"class":"aj-layout-avatar"},"texto":""},"layout_menu_drawer.n0006":{"tag":"#text","paiRef":"layout_menu_drawer.n0005","ordem":60,"atributos":{},"texto":"DP"},"layout_menu_drawer.n0007":{"tag":"div","paiRef":"layout_menu_drawer.n0004","ordem":70,"atributos":{},"texto":""},"layout_menu_drawer.n0008":{"tag":"strong","paiRef":"layout_menu_drawer.n0007","ordem":80,"atributos":{},"texto":""},"layout_menu_drawer.n0009":{"tag":"#text","paiRef":"layout_menu_drawer.n0008","ordem":90,"atributos":{},"texto":"Dr. Profissional"},"layout_menu_drawer.n0010":{"tag":"small","paiRef":"layout_menu_drawer.n0007","ordem":100,"atributos":{},"texto":""},"layout_menu_drawer.n0011":{"tag":"#text","paiRef":"layout_menu_drawer.n0010","ordem":110,"atributos":{},"texto":"PROFISSIONAL"},"layout_menu_drawer.n0012":{"tag":"button","paiRef":"layout_menu_drawer.n0003","ordem":120,"atributos":{"type":"button","class":"aj-layout-status","data-aj-toggle":"disponibilidade"},"texto":""},"layout_menu_drawer.n0013":{"tag":"span","paiRef":"layout_menu_drawer.n0012","ordem":130,"atributos":{"class":"aj-status-dot"},"texto":""},"layout_menu_drawer.n0014":{"tag":"span","paiRef":"layout_menu_drawer.n0012","ordem":140,"atributos":{"class":"aj-layout-status-copy"},"texto":""},"layout_menu_drawer.n0015":{"tag":"b","paiRef":"layout_menu_drawer.n0014","ordem":150,"atributos":{"data-aj-online-label":""},"texto":""},"layout_menu_drawer.n0016":{"tag":"#text","paiRef":"layout_menu_drawer.n0015","ordem":160,"atributos":{},"texto":"Online"},"layout_menu_drawer.n0017":{"tag":"small","paiRef":"layout_menu_drawer.n0014","ordem":170,"atributos":{"data-aj-online-copy":""},"texto":""},"layout_menu_drawer.n0018":{"tag":"#text","paiRef":"layout_menu_drawer.n0017","ordem":180,"atributos":{},"texto":"Recebendo novas solicitações"},"layout_menu_drawer.n0019":{"tag":"span","paiRef":"layout_menu_drawer.n0012","ordem":190,"atributos":{},"texto":""},"layout_menu_drawer.n0020":{"tag":"#text","paiRef":"layout_menu_drawer.n0019","ordem":200,"atributos":{},"texto":"⏻"},"layout_menu_drawer.n0021":{"tag":"nav","paiRef":"layout_menu_drawer.n0003","ordem":210,"atributos":{"class":"drawer-nav","aria-label":"Menu principal"},"texto":""},"layout_menu_drawer.n0022":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":220,"atributos":{"type":"button","class":"","data-aj-route":"advogado.home"},"texto":""},"layout_menu_drawer.n0023":{"tag":"svg","paiRef":"layout_menu_drawer.n0022","ordem":230,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0024":{"tag":"path","paiRef":"layout_menu_drawer.n0023","ordem":240,"atributos":{"d":"M3 11.5 12 4l9 7.5M5 10v10h14V10M9 20v-6h6v6"},"texto":""},"layout_menu_drawer.n0025":{"tag":"strong","paiRef":"layout_menu_drawer.n0022","ordem":250,"atributos":{},"texto":""},"layout_menu_drawer.n0026":{"tag":"#text","paiRef":"layout_menu_drawer.n0025","ordem":260,"atributos":{},"texto":"Início"},"layout_menu_drawer.n0027":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":270,"atributos":{"type":"button","class":"","data-aj-route":"advogado.configuracao.validacao_oab"},"texto":""},"layout_menu_drawer.n0028":{"tag":"svg","paiRef":"layout_menu_drawer.n0027","ordem":280,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0029":{"tag":"path","paiRef":"layout_menu_drawer.n0028","ordem":290,"atributos":{"d":"M5 12l4 4L19 6M4 4h16v16H4z"},"texto":""},"layout_menu_drawer.n0030":{"tag":"strong","paiRef":"layout_menu_drawer.n0027","ordem":300,"atributos":{},"texto":""},"layout_menu_drawer.n0031":{"tag":"#text","paiRef":"layout_menu_drawer.n0030","ordem":310,"atributos":{},"texto":"Validar OAB"},"layout_menu_drawer.n0032":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":320,"atributos":{"type":"button","class":"","data-aj-route":"advogado.atendimentos.lista","data-aj-oab-only":"enabled"},"texto":""},"layout_menu_drawer.n0033":{"tag":"svg","paiRef":"layout_menu_drawer.n0032","ordem":330,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0034":{"tag":"path","paiRef":"layout_menu_drawer.n0033","ordem":340,"atributos":{"d":"M8 4h8M6 6h12v15H6zM9 11h6M9 15h6"},"texto":""},"layout_menu_drawer.n0035":{"tag":"strong","paiRef":"layout_menu_drawer.n0032","ordem":350,"atributos":{},"texto":""},"layout_menu_drawer.n0036":{"tag":"#text","paiRef":"layout_menu_drawer.n0035","ordem":360,"atributos":{},"texto":"Atendimentos"},"layout_menu_drawer.n0037":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":370,"atributos":{"type":"button","class":"","data-aj-route":"advogado.perfil.profissional"},"texto":""},"layout_menu_drawer.n0038":{"tag":"svg","paiRef":"layout_menu_drawer.n0037","ordem":380,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0039":{"tag":"path","paiRef":"layout_menu_drawer.n0038","ordem":390,"atributos":{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87"},"texto":""},"layout_menu_drawer.n0040":{"tag":"strong","paiRef":"layout_menu_drawer.n0037","ordem":400,"atributos":{},"texto":""},"layout_menu_drawer.n0041":{"tag":"#text","paiRef":"layout_menu_drawer.n0040","ordem":410,"atributos":{},"texto":"Meu perfil"},"layout_menu_drawer.n0042":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":420,"atributos":{"type":"button","class":"","data-aj-route":"advogado.assinatura.gestao_assinatura"},"texto":""},"layout_menu_drawer.n0043":{"tag":"svg","paiRef":"layout_menu_drawer.n0042","ordem":430,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0044":{"tag":"path","paiRef":"layout_menu_drawer.n0043","ordem":440,"atributos":{"d":"M3 5h18v14H3zM3 10h18M7 15h4"},"texto":""},"layout_menu_drawer.n0045":{"tag":"strong","paiRef":"layout_menu_drawer.n0042","ordem":450,"atributos":{},"texto":""},"layout_menu_drawer.n0046":{"tag":"#text","paiRef":"layout_menu_drawer.n0045","ordem":460,"atributos":{},"texto":"Planos"},"layout_menu_drawer.n0047":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":470,"atributos":{"class":"aj-menu-group","type":"button","data-aj-toggle":"escritorio"},"texto":""},"layout_menu_drawer.n0048":{"tag":"svg","paiRef":"layout_menu_drawer.n0047","ordem":480,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0049":{"tag":"path","paiRef":"layout_menu_drawer.n0048","ordem":490,"atributos":{"d":"M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"},"texto":""},"layout_menu_drawer.n0050":{"tag":"strong","paiRef":"layout_menu_drawer.n0047","ordem":500,"atributos":{},"texto":""},"layout_menu_drawer.n0051":{"tag":"#text","paiRef":"layout_menu_drawer.n0050","ordem":510,"atributos":{},"texto":"Escritório"},"layout_menu_drawer.n0052":{"tag":"span","paiRef":"layout_menu_drawer.n0047","ordem":520,"atributos":{"class":"aj-item-hint","data-aj-caret":"escritorio"},"texto":""},"layout_menu_drawer.n0053":{"tag":"#text","paiRef":"layout_menu_drawer.n0052","ordem":530,"atributos":{},"texto":"▸"},"layout_menu_drawer.n0054":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":540,"atributos":{"type":"button","class":"aj-subitem","data-aj-route":"escritorio.gestao.escritorio","data-aj-group-content":"escritorio","data-aj-requer-escritorio":"ativo"},"texto":""},"layout_menu_drawer.n0055":{"tag":"svg","paiRef":"layout_menu_drawer.n0054","ordem":550,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0056":{"tag":"path","paiRef":"layout_menu_drawer.n0055","ordem":560,"atributos":{"d":"M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"},"texto":""},"layout_menu_drawer.n0057":{"tag":"strong","paiRef":"layout_menu_drawer.n0054","ordem":570,"atributos":{},"texto":""},"layout_menu_drawer.n0058":{"tag":"#text","paiRef":"layout_menu_drawer.n0057","ordem":580,"atributos":{},"texto":"Visão do escritório"},"layout_menu_drawer.n0059":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":590,"atributos":{"type":"button","class":"aj-subitem","data-aj-route":"escritorio.equipe.equipe","data-aj-group-content":"escritorio","data-aj-requer-escritorio":"ativo"},"texto":""},"layout_menu_drawer.n0060":{"tag":"svg","paiRef":"layout_menu_drawer.n0059","ordem":600,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0061":{"tag":"path","paiRef":"layout_menu_drawer.n0060","ordem":610,"atributos":{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87"},"texto":""},"layout_menu_drawer.n0062":{"tag":"strong","paiRef":"layout_menu_drawer.n0059","ordem":620,"atributos":{},"texto":""},"layout_menu_drawer.n0063":{"tag":"#text","paiRef":"layout_menu_drawer.n0062","ordem":630,"atributos":{},"texto":"Equipe jurídica"},"layout_menu_drawer.n0064":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":640,"atributos":{"type":"button","class":"aj-subitem","data-aj-route":"escritorio.equipe.convites","data-aj-group-content":"escritorio"},"texto":""},"layout_menu_drawer.n0065":{"tag":"svg","paiRef":"layout_menu_drawer.n0064","ordem":650,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0066":{"tag":"path","paiRef":"layout_menu_drawer.n0065","ordem":660,"atributos":{"d":"M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"},"texto":""},"layout_menu_drawer.n0067":{"tag":"strong","paiRef":"layout_menu_drawer.n0064","ordem":670,"atributos":{},"texto":""},"layout_menu_drawer.n0068":{"tag":"#text","paiRef":"layout_menu_drawer.n0067","ordem":680,"atributos":{},"texto":"Convites"},"layout_menu_drawer.n0069":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":690,"atributos":{"type":"button","class":"aj-subitem","data-aj-route":"escritorio.distribuicao.distribuicao_interna","data-aj-group-content":"escritorio","data-aj-requer-escritorio":"ativo"},"texto":""},"layout_menu_drawer.n0070":{"tag":"svg","paiRef":"layout_menu_drawer.n0069","ordem":700,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0071":{"tag":"path","paiRef":"layout_menu_drawer.n0070","ordem":710,"atributos":{"d":"M8 4h8M6 6h12v15H6zM9 11h6M9 15h6"},"texto":""},"layout_menu_drawer.n0072":{"tag":"strong","paiRef":"layout_menu_drawer.n0069","ordem":720,"atributos":{},"texto":""},"layout_menu_drawer.n0073":{"tag":"#text","paiRef":"layout_menu_drawer.n0072","ordem":730,"atributos":{},"texto":"Distribuição interna"},"layout_menu_drawer.n0074":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":740,"atributos":{"type":"button","class":"aj-subitem","data-aj-route":"escritorio.configuracao.dados","data-aj-group-content":"escritorio"},"texto":""},"layout_menu_drawer.n0075":{"tag":"svg","paiRef":"layout_menu_drawer.n0074","ordem":750,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0076":{"tag":"path","paiRef":"layout_menu_drawer.n0075","ordem":760,"atributos":{"d":"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"},"texto":""},"layout_menu_drawer.n0077":{"tag":"strong","paiRef":"layout_menu_drawer.n0074","ordem":770,"atributos":{},"texto":""},"layout_menu_drawer.n0078":{"tag":"#text","paiRef":"layout_menu_drawer.n0077","ordem":780,"atributos":{},"texto":"Dados do escritório"},"layout_menu_drawer.n0079":{"tag":"button","paiRef":"layout_menu_drawer.n0021","ordem":790,"atributos":{"type":"button","class":"","data-aj-route":"advogado.configuracao.configuracao"},"texto":""},"layout_menu_drawer.n0080":{"tag":"svg","paiRef":"layout_menu_drawer.n0079","ordem":800,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_menu_drawer.n0081":{"tag":"path","paiRef":"layout_menu_drawer.n0080","ordem":810,"atributos":{"d":"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"},"texto":""},"layout_menu_drawer.n0082":{"tag":"strong","paiRef":"layout_menu_drawer.n0079","ordem":820,"atributos":{},"texto":""},"layout_menu_drawer.n0083":{"tag":"#text","paiRef":"layout_menu_drawer.n0082","ordem":830,"atributos":{},"texto":"Configurações"},"layout_menu_drawer.n0084":{"tag":"div","paiRef":"layout_menu_drawer.n0003","ordem":840,"atributos":{"class":"aj-layout-footer"},"texto":""},"layout_menu_drawer.n0085":{"tag":"div","paiRef":"layout_menu_drawer.n0084","ordem":850,"atributos":{"class":"aj-layout-footer-row"},"texto":""},"layout_menu_drawer.n0086":{"tag":"button","paiRef":"layout_menu_drawer.n0085","ordem":860,"atributos":{"type":"button","data-aj-route":"auth.sessao.entrar"},"texto":""},"layout_menu_drawer.n0087":{"tag":"#text","paiRef":"layout_menu_drawer.n0086","ordem":870,"atributos":{},"texto":"Sair"},"layout_menu_drawer.n0088":{"tag":"small","paiRef":"layout_menu_drawer.n0085","ordem":880,"atributos":{},"texto":""},"layout_menu_drawer.n0089":{"tag":"#text","paiRef":"layout_menu_drawer.n0088","ordem":890,"atributos":{},"texto":"Versão: 1.0.55"},"layout_menu_drawer.n0090":{"tag":"button","paiRef":"layout_menu_drawer.n0084","ordem":900,"atributos":{"class":"aj-layout-emergency","type":"button","data-aj-route":"emergencia.190"},"texto":""},"layout_menu_drawer.n0091":{"tag":"#text","paiRef":"layout_menu_drawer.n0090","ordem":910,"atributos":{},"texto":"Disque 190"}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0002","elementoRef":"layout_menu_drawer.n0002","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0012","elementoRef":"layout_menu_drawer.n0012","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0022","elementoRef":"layout_menu_drawer.n0022","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0027","elementoRef":"layout_menu_drawer.n0027","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0032","elementoRef":"layout_menu_drawer.n0032","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0037","elementoRef":"layout_menu_drawer.n0037","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0042","elementoRef":"layout_menu_drawer.n0042","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0047","elementoRef":"layout_menu_drawer.n0047","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0054","elementoRef":"layout_menu_drawer.n0054","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0059","elementoRef":"layout_menu_drawer.n0059","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0064","elementoRef":"layout_menu_drawer.n0064","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0069","elementoRef":"layout_menu_drawer.n0069","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0074","elementoRef":"layout_menu_drawer.n0074","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0079","elementoRef":"layout_menu_drawer.n0079","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0086","elementoRef":"layout_menu_drawer.n0086","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.drawer.layout_menu_drawer.n0090","elementoRef":"layout_menu_drawer.n0090","evento":"click"}]},"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.main.01":{"identidade":{"id":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.main.01","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.main.01","nomeExibicao":"screen.main.01"},"estrutura":{"html":{"raizRef":"atual.draft.root","elementos":{"atual.draft.root":{"tag":"div","ordem":12,"atributos":{"class":"draft-root"},"texto":""},"atual.draft.header":{"tag":"header","paiRef":"atual.draft.root","ordem":1,"atributos":{"class":"draft-header"},"texto":"AdvogadoJá · Rascunho"},"atual.draft.main":{"tag":"main","paiRef":"atual.draft.root","ordem":2,"atributos":{"class":"draft-main"},"texto":""},"atual.draft.title":{"tag":"h1","paiRef":"atual.draft.main","ordem":1,"atributos":{},"texto":"Resultado do checkout"},"atual.draft.desc":{"tag":"p","paiRef":"atual.draft.main","ordem":2,"atributos":{},"texto":"Exibir resultado de pagamento integralmente fictício."},"atual.draft.note":{"tag":"p","paiRef":"atual.draft.main","ordem":3,"atributos":{"class":"draft-note"},"texto":"Interface provisória para revisão. Nenhuma função de produção foi homologada."}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.main.01.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[]},"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.titlebar":{"identidade":{"id":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.titlebar","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.titlebar","nomeExibicao":"screen.titlebar"},"estrutura":{"html":{"raizRef":"layout_header_title.n0001","elementos":{"layout_header_title.n0001":{"tag":"div","paiRef":null,"ordem":10,"atributos":{"class":"aj-layout-titlebar","data-aj-canonical":"layout.header.title"},"texto":""},"layout_header_title.n0002":{"tag":"strong","paiRef":"layout_header_title.n0001","ordem":20,"atributos":{"data-aj-title":""},"texto":""},"layout_header_title.n0003":{"tag":"#text","paiRef":"layout_header_title.n0002","ordem":30,"atributos":{},"texto":"Resultado do checkout"}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.titlebar.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[]},"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header":{"identidade":{"id":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header","tipo":"componente","namespace":"v21.02","nome":"v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header","nomeExibicao":"screen.header"},"estrutura":{"html":{"raizRef":"layout_header_app.n0001","elementos":{"layout_header_app.n0001":{"tag":"header","paiRef":null,"ordem":10,"atributos":{"class":"aj-layout-app-header app-header aj-internal","data-aj-canonical":"layout.header.app","data-profile":"advogado","data-variante":"autenticado"},"texto":""},"layout_header_app.n0002":{"tag":"button","paiRef":"layout_header_app.n0001","ordem":20,"atributos":{"class":"aj-layout-icon-button app-menu-button","type":"button","data-action":"drawer.open","aria-label":"Abrir menu"},"texto":""},"layout_header_app.n0003":{"tag":"span","paiRef":"layout_header_app.n0002","ordem":30,"atributos":{},"texto":""},"layout_header_app.n0004":{"tag":"span","paiRef":"layout_header_app.n0002","ordem":40,"atributos":{},"texto":""},"layout_header_app.n0005":{"tag":"span","paiRef":"layout_header_app.n0002","ordem":50,"atributos":{},"texto":""},"layout_header_app.n0006":{"tag":"div","paiRef":"layout_header_app.n0001","ordem":60,"atributos":{"class":"aj-layout-brand"},"texto":""},"layout_header_app.n0007":{"tag":"img","paiRef":"layout_header_app.n0006","ordem":70,"atributos":{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K","alt":""},"texto":""},"layout_header_app.n0008":{"tag":"div","paiRef":"layout_header_app.n0006","ordem":80,"atributos":{"class":"aj-layout-brand-copy"},"texto":""},"layout_header_app.n0009":{"tag":"strong","paiRef":"layout_header_app.n0008","ordem":90,"atributos":{},"texto":""},"layout_header_app.n0010":{"tag":"#text","paiRef":"layout_header_app.n0009","ordem":100,"atributos":{},"texto":"AdvogadoJá+"},"layout_header_app.n0011":{"tag":"small","paiRef":"layout_header_app.n0008","ordem":110,"atributos":{},"texto":""},"layout_header_app.n0012":{"tag":"#text","paiRef":"layout_header_app.n0011","ordem":120,"atributos":{},"texto":"Profissional"},"layout_header_app.n0013":{"tag":"button","paiRef":"layout_header_app.n0001","ordem":130,"atributos":{"class":"aj-layout-icon-button app-notifications","type":"button","data-aj-route":"notificacoes.lista.notificacoes","aria-label":"Notificações"},"texto":""},"layout_header_app.n0014":{"tag":"svg","paiRef":"layout_header_app.n0013","ordem":140,"atributos":{"aria-hidden":"true","viewBox":"0 0 24 24"},"texto":""},"layout_header_app.n0015":{"tag":"path","paiRef":"layout_header_app.n0014","ordem":150,"atributos":{"d":"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"},"texto":""},"layout_header_app.n0016":{"tag":"span","paiRef":"layout_header_app.n0013","ordem":160,"atributos":{"class":"aj-layout-badge"},"texto":""},"layout_header_app.n0017":{"tag":"#text","paiRef":"layout_header_app.n0016","ordem":170,"atributos":{},"texto":"2"}},"vinculos":[],"colecoes":[],"condicionais":[]},"css":{"tokens":{},"regras":[{"id":"css.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header.wrapper","ordem":0,"css":".v21-instance-wrapper{display:contents}"}]}},"estados":{},"interacoes":[{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header.layout_header_app.n0002","elementoRef":"layout_header_app.n0002","evento":"click"},{"id":"event.v21.02.telas.advogado.assinatura.resultado_checkout.P9_020_advogado_assinatura_resultado_checkout.screen.header.layout_header_app.n0013","elementoRef":"layout_header_app.n0013","evento":"click"}]}}</script><script>/* AdvogadoJá | Motor universal de tela | V10
    Nenhuma verificação de perfil, namespace ou nome de tela.
    Carrega somente o contrato JSON e o catálogo de componentes.
