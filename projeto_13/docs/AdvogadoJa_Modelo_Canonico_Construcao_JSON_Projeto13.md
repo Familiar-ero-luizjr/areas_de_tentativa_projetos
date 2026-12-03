@@ -1575,3 +1575,8 @@ Formalizar schema versionado e catálogos de propriedades, expressões, ações,
 Fonte: `projeto_13.zip`, arquivos `index.html`, `estilo.css`, `motor_estudio.js`, `motor_tela.js`, `contrato_aplicacao.json`, `estudio.json` e a versão anterior deste documento. Esta revisão substitui a descrição de `1.0.0-draft` e do slot único `page_content`, alinhando-a à gramática `2.0.0-visual-draft` e à arquitetura de dois motores e dois JSONs. Mantém o objetivo original de construir árvores semânticas portáveis, sem apresentar propostas não implementadas como funcionalidades prontas.
 
 O exemplo integral foi extraído do contrato, com dependências verificadas. A atualização é documental: não modifica o código, o catálogo, os JSONs da aplicação, as telas ou o comportamento de navegação; não constitui nova homologação visual ou teste de execução de todos os estados. Não houve alteração no GitHub.
+
+
+## Revisão posterior — Homes e menus condicionais
+
+Consulte [Atualizacao_Homes_e_Contextos.md](Atualizacao_Homes_e_Contextos.md) para as alterações deste pacote. As descrições anteriores de itens por instância e ausência de contexto compartilhado representam o contrato anterior à revisão.
