@@ -1,2 +1,2 @@
-// Configuração local do index independente. O prebuild gera a versão publicada.
-window.AJ_CENTRAL_CONFIG={front:'http://localhost:3000/app',mock:'http://localhost:3003/painel/'};
+// Modo de demonstração estático.
+window.AJ_CENTRAL_CONFIG={front:'aplicacoes/front/index.html',mock:'aplicacoes/mock/index.html'};
