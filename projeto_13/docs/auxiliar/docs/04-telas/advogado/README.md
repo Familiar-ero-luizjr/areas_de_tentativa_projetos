@@ -51,3 +51,15 @@
 - [Termos e privacidade](configuracoes/termos-e-privacidade.md) — `lawyer_termos_e_privacidade`
 - [Preferências salvas](configuracoes/preferencias-salvas.md) — `consents_saved`
 - [Central de suporte](configuracoes/central-de-suporte.md) — `law_support`
+
+## onboarding
+- [Dados acadêmicos](onboarding/dados-academicos.md) — `lawyer_academic`
+- [Dados profissionais](onboarding/dados-profissionais.md) — `lawyer_professional`
+- [Dados da OAB](onboarding/dados-da-oab.md) — `lawyer_oab`
+- [Áreas de atuação](onboarding/areas-de-atuacao.md) — `lawyer_areas`
+- [Perfil profissional](onboarding/perfil-profissional.md) — `lawyer_public`
+- [Disponibilidade inicial](onboarding/disponibilidade-inicial.md) — `lawyer_availability`
+- [Escolha de escritório (opcional)](onboarding/escolha-de-escritorio-opcional.md) — `office_intent`
+- [Revisão profissional](onboarding/revisao-profissional.md) — `lawyer_review`
+- [Cadastro profissional concluído](onboarding/cadastro-profissional-concluido.md) — `lawyer_onboarding_complete`
+- [Dados do escritório (opcional)](../escritorio/vinculo/criar-escritorio.md) — `office_create`

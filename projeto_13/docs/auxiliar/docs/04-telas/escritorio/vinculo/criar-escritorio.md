@@ -11,15 +11,21 @@ Tela de dados do escritório (opcional). Textos de orientação apresentados: Su
 Sessão Advogado. Fluxo de criação, solicitação ou convite disponível antes do vínculo ativo, via Configurações.
 
 ## 3. Composição visual e componentes
+
+**H2-A no estado 0:** Advogado, sem menu nem sino; título Dados do escritório (opcional). **H3-A no estado 1:** Advogado, menu e sino sem badge de exemplo; título Criar escritório.
+
+Estado 0 sem menu. Estado 1 usa menu Advogado contextual; o macroitem Escritório só aparece quando o vínculo estiver ativo.
+
+[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md)
 [Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
 - [Cabeçalho compartilhado](../../../02-componentes/header.md) (`header`).
 - [Barra de título](../../../02-componentes/title-header.md) (`title_header`).
-- `header`: showMenu: ; showNotifications: ; subtitle: Advogado; layoutRegion: header.
+- `header`: showMenu: false; showNotifications: false; subtitle: Advogado; layoutRegion: header.
 - `title_header`: title: Dados do escritório (opcional); layoutRegion: title.
 
 ### Estrutura visual — estado de referência
 A ordem abaixo acompanha a hierarquia dos elementos; valores de tamanho estão em pixels quando numéricos. Textos e valores exibidos são exemplos de interface, não registros reais.
-- **header** `shared_header_grid_s0_0` · showMenu: ; showNotifications: ; subtitle: Advogado; layoutRegion: header
+- **header** `shared_header_grid_s0_0` · showMenu: false; showNotifications: false; subtitle: Advogado; layoutRegion: header
 - **title_header** `shared_title_0` · title: Dados do escritório (opcional); layoutRegion: title
 - **scroll** `scroll_s0` · layoutRegion: main · backgroundColor=#eef2f6, color=#172033, fontSize=16.0, fontWeight=400, lineHeight=normal, minHeight=, height=auto, width=100%, textAlign=start, position=relative, overflowY=visible
   - **container** `container_s0_1` · role: main · backgroundColor=#eef2f6, color=#172033, fontSize=16.0, fontWeight=400, lineHeight=normal, minHeight=100%, maxWidth=100%, width=100%, textAlign=start
@@ -143,3 +149,7 @@ Aplicar o padrão de estados transitórios do documento de componentes. Não apr
 
 ---
 [Índice geral](../../../README.md)
+
+## Contexto adicional — onboarding profissional
+
+No estado inicial (0), usar H2-A, marca original e subtítulo Advogado; menu e sino ocultos; barra de título Dados do escritório (opcional). O estado 1 Pós-Home permanece H3-A. Entradas: [Escolha de escritório (opcional)](../../advogado/onboarding/escolha-de-escritorio-opcional.md). Continuar leva a [Revisão profissional](../../advogado/onboarding/revisao-profissional.md); Voltar retorna à escolha de escritório. [Jornada de onboarding](../../../05-jornadas/advogado/onboarding.md).

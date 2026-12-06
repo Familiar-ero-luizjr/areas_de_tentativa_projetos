@@ -12,3 +12,5 @@
 - [IA Jurídica](ia-juridica.md) — 6 variações
 - [Notificações](notificacoes.md) — 2 variações
 - [Sair](sair.md) — 1 variações
+
+- [Onboarding](onboarding.md) — 2 variações

@@ -11,15 +11,21 @@ Tela de leitura de documentos legais. Textos de orientação apresentados: Minut
 Área pública de autenticação. Redefinição de senha depende do fluxo de recuperação; cadastro mantém o tipo de conta escolhido.
 
 ## 3. Composição visual e componentes
+
+**H1 — AUTH:** marca original, subtítulo oculto, menu e sino ausentes. Barra de título branca com o título da etapa; sem botão Voltar embutido.
+
+Não instanciar `menu_drawer` nesta etapa.
+
+[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md)
 [Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
 - [Cabeçalho compartilhado](../../../02-componentes/header.md) (`header`).
 - [Barra de título](../../../02-componentes/title-header.md) (`title_header`).
-- `header`: showMenu: ; showNotifications: ; subtitle: ; layoutRegion: header.
+- `header`: showMenu: false; showNotifications: false; subtitle: ; layoutRegion: header.
 - `title_header`: title: Termos de Uso; layoutRegion: title.
 
 ### Estrutura visual — estado de referência
 A ordem abaixo acompanha a hierarquia dos elementos; valores de tamanho estão em pixels quando numéricos. Textos e valores exibidos são exemplos de interface, não registros reais.
-- **header** `shared_header_grid_s0_0_0` · showMenu: ; showNotifications: ; subtitle: ; layoutRegion: header
+- **header** `shared_header_grid_s0_0_0` · showMenu: false; showNotifications: false; subtitle: ; layoutRegion: header
 - **title_header** `shared_title_0` · title: Termos de Uso; layoutRegion: title
 - **scroll** `scroll_s0` · layoutRegion: main · backgroundColor=#eef2f6, color=#172033, fontSize=16.0, fontWeight=400, lineHeight=normal, minHeight=, height=auto, width=100%, textAlign=start, position=relative, overflowY=visible
   - **container** `n0` · backgroundColor=#eef2f6, color=#172033, fontSize=16.0, fontWeight=400, lineHeight=normal, minHeight=, height=auto, maxWidth=100%, width=100%, textAlign=start
@@ -59,7 +65,7 @@ As ações com destino explícito são listadas abaixo. Ações locais alteram s
 | 1 | Política de Privacidade | Título: Política de Privacidade; Textos: Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais. · 1. Dados tratados · O cadastro solicita dados de identificação, contato, endereço e acesso. Outros dados poderão ser solicitados conforme o perfil e as funcionalidades utilizadas. · 2. Finalidades · Os dados destinam-se à criação e segurança da conta, comunicação, funcionamento da plataforma e prestação dos serviços solicitados. · 3. Compartilhamento · A versão final deve identificar as situações de compartilhamento, fornecedores, destinatários e eventuais transferências de dados. · 4. Proteção e retenção · As credenciais devem ser protegidas e o acesso aos dados limitado às finalidades necessárias. Os prazos de retenção e descarte serão definidos na política final. · 5. Direitos e contato · A política definitiva deverá indicar o responsável pelo tratamento, o canal de atendimento e os procedimentos para solicitações relacionadas a dados pessoais. · Voltar aos termos e privacidade · Ações/campos: Voltar aos termos e privacidade |
 
 ### Estado 1 — Política de Privacidade
-- `shared_header_grid_s0_0_0` header — showMenu: ; showNotifications: ; subtitle: ; layoutRegion: header
+- `shared_header_grid_s0_0_0` header — showMenu: false; showNotifications: false; subtitle: ; layoutRegion: header
 - `shared_title_0` title_header — title: Política de Privacidade; layoutRegion: title
 - `legal_notice` text — Minuta ilustrativa · v0.1 · não vigente. Sujeita à revisão jurídica e validação das práticas reais.
 - `legal_0_0` text — 1. Dados tratados

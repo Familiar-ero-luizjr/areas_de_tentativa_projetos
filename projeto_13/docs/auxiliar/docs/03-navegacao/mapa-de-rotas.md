@@ -122,3 +122,24 @@
 | `ia_results` | [Resultados da pesquisa](../04-telas/ia-juridica/pesquisa/resultados.md) | `/advogado/ia-juridica/pesquisa/resultados` | ia-juridica |
 
 `ia_read_2` utiliza a mesma rota/documento de `ia_read_1`, variando o identificador do julgado.
+
+
+## Onboarding (novas telas)
+
+| ID | Tela | Rota | Área |
+|---|---|---|---|
+| `client_onboarding_location` | [Localização](../04-telas/cliente/onboarding/localizacao.md) | `/cliente/onboarding/localizacao` | cliente |
+| `client_contact_preferences` | [Preferências de contato (opcional)](../04-telas/cliente/onboarding/preferencias-de-contato-opcional.md) | `/cliente/onboarding/preferencias-de-contato-opcional` | cliente |
+| `client_onboarding_complete` | [Onboarding concluído](../04-telas/cliente/onboarding/onboarding-concluido.md) | `/cliente/onboarding/onboarding-concluido` | cliente |
+| `lawyer_academic` | [Dados acadêmicos](../04-telas/advogado/onboarding/dados-academicos.md) | `/advogado/onboarding/dados-academicos` | advogado |
+| `lawyer_professional` | [Dados profissionais](../04-telas/advogado/onboarding/dados-profissionais.md) | `/advogado/onboarding/dados-profissionais` | advogado |
+| `lawyer_oab` | [Dados da OAB](../04-telas/advogado/onboarding/dados-da-oab.md) | `/advogado/onboarding/dados-da-oab` | advogado |
+| `lawyer_areas` | [Áreas de atuação](../04-telas/advogado/onboarding/areas-de-atuacao.md) | `/advogado/onboarding/areas-de-atuacao` | advogado |
+| `lawyer_public` | [Perfil profissional](../04-telas/advogado/onboarding/perfil-profissional.md) | `/advogado/onboarding/perfil-profissional` | advogado |
+| `lawyer_availability` | [Disponibilidade inicial](../04-telas/advogado/onboarding/disponibilidade-inicial.md) | `/advogado/onboarding/disponibilidade-inicial` | advogado |
+| `office_intent` | [Escolha de escritório (opcional)](../04-telas/advogado/onboarding/escolha-de-escritorio-opcional.md) | `/advogado/onboarding/escolha-de-escritorio-opcional` | advogado |
+| `lawyer_review` | [Revisão profissional](../04-telas/advogado/onboarding/revisao-profissional.md) | `/advogado/onboarding/revisao-profissional` | advogado |
+| `client_location_manual` | [Informe sua localização](../04-telas/cliente/onboarding/informe-sua-localizacao.md) | `/cliente/onboarding/informe-sua-localizacao` | cliente |
+| `client_location_confirm` | [Confirme sua localização](../04-telas/cliente/onboarding/confirme-sua-localizacao.md) | `/cliente/onboarding/confirme-sua-localizacao` | cliente |
+| `client_location_unavailable` | [Localização indisponível](../04-telas/cliente/onboarding/localizacao-indisponivel.md) | `/cliente/onboarding/localizacao-indisponivel` | cliente |
+| `lawyer_onboarding_complete` | [Cadastro profissional concluído](../04-telas/advogado/onboarding/cadastro-profissional-concluido.md) | `/advogado/onboarding/cadastro-profissional-concluido` | advogado |

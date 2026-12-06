@@ -11,13 +11,21 @@ Tela de login. Textos de orientação apresentados: Entre na sua conta · Acesse
 Área pública de autenticação. Redefinição de senha depende do fluxo de recuperação; cadastro mantém o tipo de conta escolhido.
 
 ## 3. Composição visual e componentes
+
+**H1 — AUTH:** marca original, subtítulo oculto, menu e sino ausentes. Barra de título branca com o título da etapa; sem botão Voltar embutido.
+
+Não instanciar `menu_drawer` nesta etapa.
+
+[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md)
 [Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
 - [Cabeçalho compartilhado](../../../02-componentes/header.md) (`header`).
-- `header`: showMenu: ; showNotifications: ; subtitle: ; layoutRegion: header.
+- `header`: showMenu: false; showNotifications: false; subtitle: vazio; layoutRegion: header.
+- `title_header`: title: Login; layoutRegion: title.
 
 ### Estrutura visual — estado de referência
 A ordem abaixo acompanha a hierarquia dos elementos; valores de tamanho estão em pixels quando numéricos. Textos e valores exibidos são exemplos de interface, não registros reais.
-- **header** `shared_header_grid_s0_0_0` · showMenu: ; showNotifications: ; subtitle: ; layoutRegion: header
+- **header** `shared_header_grid_s0_0_0` · showMenu: false; showNotifications: false; subtitle: ; layoutRegion: header
+- **title_header** `login_title` · title: Login; layoutRegion: title
 - **scroll** `scroll_s0` · layoutRegion: main · backgroundColor=#eef2f6, width=100%
   - **container** `n5` · role: region · width=100%
     - **text** `n10` — Entre na sua conta · role: heading · color=#10233f, fontSize=27, fontWeight=700, width=100%, textAlign=center

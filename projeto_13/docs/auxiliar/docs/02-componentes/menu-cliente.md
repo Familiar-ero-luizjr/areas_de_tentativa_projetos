@@ -12,3 +12,6 @@
 - [Área Estudante](../04-telas/estudante/inicio/home-estudante.md) — plano ativo. Escritório e IA não pertencem ao menu Cliente.
 
 Rodapé: Sair, versão, Disque 190. O menu não substitui a Home; abre como overlay.
+
+## Referência visual normativa
+[Definição do menu Cliente v1.0](../../menus/AdvogadoJa_Menu_Home_Cliente_Definicao_v1.0.md). A composição permanece a mesma nas telas internas; não recriar menus locais.

@@ -54,6 +54,16 @@ docs/
 │   │   ├── inicio/
 │   │   │   ├── home-advogado.md
 │   │   │   └── sem-solicitacoes.md
+│   │   ├── onboarding/
+│   │   │   ├── areas-de-atuacao.md
+│   │   │   ├── cadastro-profissional-concluido.md
+│   │   │   ├── dados-academicos.md
+│   │   │   ├── dados-da-oab.md
+│   │   │   ├── dados-profissionais.md
+│   │   │   ├── disponibilidade-inicial.md
+│   │   │   ├── escolha-de-escritorio-opcional.md
+│   │   │   ├── perfil-profissional.md
+│   │   │   └── revisao-profissional.md
 │   │   ├── perfil/
 │   │   │   ├── academico.md
 │   │   │   ├── alteracoes-salvas.md
@@ -93,6 +103,13 @@ docs/
 │   │   │   ├── home-cliente.md
 │   │   │   ├── nenhum-profissional-encontrado.md
 │   │   │   └── perfil-publico-do-profissional.md
+│   │   ├── onboarding/
+│   │   │   ├── confirme-sua-localizacao.md
+│   │   │   ├── informe-sua-localizacao.md
+│   │   │   ├── localizacao-indisponivel.md
+│   │   │   ├── localizacao.md
+│   │   │   ├── onboarding-concluido.md
+│   │   │   └── preferencias-de-contato-opcional.md
 │   │   ├── perfil/
 │   │   │   ├── alteracoes-salvas.md
 │   │   │   ├── confirmar-exclusao.md
@@ -180,6 +197,7 @@ docs/
 │       └── README.md
 ├── 05-jornadas/
 │   ├── advogado/
+│   │   ├── README.md
 │   │   ├── area-estudante.md
 │   │   ├── atendimentos.md
 │   │   ├── configuracoes.md
@@ -189,14 +207,15 @@ docs/
 │   │   ├── inicio.md
 │   │   ├── meu-perfil.md
 │   │   ├── notificacoes.md
+│   │   ├── onboarding.md
 │   │   ├── planos.md
-│   │   ├── README.md
 │   │   ├── sair.md
 │   │   └── validar-oab.md
 │   ├── auth/
-│   │   ├── autenticacao-e-cadastro.md
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── autenticacao-e-cadastro.md
 │   └── cliente/
+│       ├── README.md
 │       ├── area-estudante.md
 │       ├── configuracoes.md
 │       ├── contatos-liberados.md
@@ -204,8 +223,8 @@ docs/
 │       ├── meu-perfil.md
 │       ├── minhas-solicitacoes.md
 │       ├── notificacoes.md
+│       ├── onboarding.md
 │       ├── planos.md
-│       ├── README.md
 │       └── sair.md
 ├── ARVORE.md
 └── README.md

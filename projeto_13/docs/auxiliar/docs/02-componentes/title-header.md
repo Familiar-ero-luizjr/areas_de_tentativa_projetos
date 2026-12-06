@@ -12,4 +12,4 @@ Componente compartilhado. A tela informa as propriedades de contexto; preservar 
 - `title_header_text` · text — `props.title` · color=#10233f, fontSize=13, fontWeight=700, lineHeight=19
 
 ## Uso
-Exibir o título específico da tela abaixo do header. Nas telas complementares há botão de voltar na faixa de título; voltar preserva o contexto anterior.
+Exibir o título específico da tela abaixo do header. A barra recebe apenas `title`; não contém botão Voltar. Quando previsto, Voltar fica no Main e preserva o contexto anterior. Login usa título literal Login.

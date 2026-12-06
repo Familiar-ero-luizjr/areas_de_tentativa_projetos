@@ -109,3 +109,6 @@ Componente compartilhado. A tela informa as propriedades de contexto; preservar 
 - IA Jurídica: acesso independente, somente plano ativo que inclui IA; não substituir Home.
 - Sair no rodapé; Disque 190 abre confirmação/canal externo, sem disparar chamada por simples visualização.
 - Permissões internas do escritório e eventual OAB obrigatória para IA/Escritório não foram definidas; não assumir novas restrições.
+
+## Padronização de apresentação
+Usar a mesma composição em toda área autenticada: identificação, disponibilidade quando aplicável, itens permanentes, bloco Áreas adicionais condicional e rodapé. Escritório e Estudante começam recolhidos; clicar expande os quatro/cinco subitens, sem navegar. IA Jurídica é item direto. Não exibir módulos não ativos. Não exibir menu em H0, H1 ou H2. Consulte [menu cliente](menu-cliente.md) e [menu advogado](menu-advogado.md).

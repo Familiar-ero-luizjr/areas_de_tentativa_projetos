@@ -23,3 +23,6 @@
 Online/Offline aparece somente após validação da OAB.
 
 Rodapé: Sair, versão, Disque 190. O menu não substitui a Home; abre como overlay.
+
+## Referência visual normativa
+[Definição do menu Advogado v1.0](../../menus/AdvogadoJa_Menu_Home_Advogado_Definicao_v1.0.md). A composição permanece a mesma nas telas internas; não recriar menus locais.

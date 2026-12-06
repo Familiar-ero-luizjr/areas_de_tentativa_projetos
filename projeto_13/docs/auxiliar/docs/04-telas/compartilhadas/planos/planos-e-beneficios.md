@@ -11,6 +11,12 @@ Tela de planos e benefícios. Textos de orientação apresentados: Planos e bene
 Sessão Cliente ou Advogado, com dados e opções do perfil em uso. Preservar o perfil ao navegar.
 
 ## 3. Composição visual e componentes
+
+**H3-C/H3-A — perfil de origem:** marca original, subtítulo do perfil, menu e sino presentes; badge somente quando houver contagem de não lidas. Barra de título branca, apenas título. Voltar, quando previsto, pertence ao Main.
+
+Menu do perfil de origem, nunca troca o perfil por Estudante, Escritório ou IA Jurídica. Aplicar visibilidade por OAB, vínculo e plano conforme o perfil.
+
+[Header](../../../02-componentes/header.md) · [Barra de título](../../../02-componentes/title-header.md) · [Menu lateral](../../../02-componentes/menu-drawer.md) · [Cliente](../../../02-componentes/menu-cliente.md) · [Advogado](../../../02-componentes/menu-advogado.md)
 [Layout Base, identidade visual e responsividade](../../../01-design-visual/identidade-visual.md). [Padrões de interação](../../../02-componentes/padroes-de-interacao.md).
 - [Cabeçalho compartilhado](../../../02-componentes/header.md) (`header`).
 - [Barra de título](../../../02-componentes/title-header.md) (`title_header`).

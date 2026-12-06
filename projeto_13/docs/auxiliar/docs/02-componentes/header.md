@@ -25,8 +25,16 @@ Componente compartilhado. A tela informa as propriedades de contexto; preservar 
 - `bell` · image · height=22, width=22
 - `badge` · text — `props.notificationCount` · backgroundColor=#d9b65b, color=#10233f, fontSize=10, fontWeight=800, borderRadius=10, textAlign=center, position=absolute
 
-## Variações de uso
-- Autenticação: marca sem menu e sem notificações, conforme Login e cadastro.
-- Sessão ativa: subtítulo do perfil, menu lateral e sino quando previstos na tela; contador de não lidas é dinâmico.
-- Telas complementares: header de 64 px, marca e menu; não acrescentar sino onde não está previsto.
-- Menu abre overlay sem trocar a tela. Notificações abre a lista de avisos.
+## Variações de uso — revisão 1.1
+| Modelo | Contexto | Subtítulo | Menu | Sino | Barra de título |
+|---|---|---|---|---|---|
+| H0 | Splash e boas-vindas | — | Não | Não | Não |
+| H1 | AUTH, login e cadastro | Oculto | Não | Não | Sim |
+| H2-C | Onboarding cliente | Cliente | Não | Não | Sim |
+| H2-A | Onboarding advogado | Advogado | Não | Não | Sim |
+| H3-C | Home/Pós-Home cliente | Cliente | Sim | Sim | Sim |
+| H3-A | Home/Pós-Home advogado | Advogado | Sim | Sim | Sim |
+
+Login: título literal **Login**. Escritório, Estudante e IA preservam perfil de origem. `office_create` estado 0 usa H2-A; estado 1 usa H3-A. Badge condicional; não ocultar sino na ausência de badge. As telas complementares internas seguem H3 sem exceção. Menu abre overlay sem trocar tela; sino abre Notificações. Header e barra de título não rolam com o Main. O botão Voltar, quando necessário, pertence ao Main.
+
+[Definição visual completa v1.1](../../headers/AdvogadoJa_Headers_Definicao_v1.1.md).

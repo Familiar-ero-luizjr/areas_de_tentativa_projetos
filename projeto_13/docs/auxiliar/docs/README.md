@@ -16,20 +16,20 @@ Especificação funcional e visual das telas dos catálogos Cliente e Advogado, 
 | Área | MDs individuais |
 |---|---:|
 | [auth](04-telas/auth/README.md) | 9 |
-| [cliente](04-telas/cliente/README.md) | 21 |
-| [advogado](04-telas/advogado/README.md) | 38 |
+| [cliente](04-telas/cliente/README.md) | 27 |
+| [advogado](04-telas/advogado/README.md) | 47 |
 | [escritorio](04-telas/escritorio/README.md) | 19 |
 | [estudante](04-telas/estudante/README.md) | 12 |
 | [ia-juridica](04-telas/ia-juridica/README.md) | 8 |
 | [compartilhadas](04-telas/compartilhadas/README.md) | 9 |
-| **Total** | **116** |
+| **Total** | **131** |
 
 ## Abrangência
 
 - Cliente: 46 variações, 175 etapas.
 - Advogado: 100 variações, 390 etapas.
 - Autenticação: 9 telas, 7 sequências organizadas por ações de acesso, recuperação e cadastro.
-- 324 definições/variações de estado das telas documentadas, contando os estados disponíveis nos catálogos e auth, inclusive os 145 de Planos e benefícios. Uma mesma tela tem um MD, não um arquivo por estado. Os dois exemplos de Leitura do julgado são reunidos em um MD.
+- 339 definições/variações de estado das telas documentadas, contando os estados disponíveis nos catálogos e auth, inclusive os 145 de Planos e benefícios. Uma mesma tela tem um MD, não um arquivo por estado. Os dois exemplos de Leitura do julgado são reunidos em um MD.
 
 ## Como usar
 
@@ -38,3 +38,7 @@ Comece pela jornada do item do menu; abra o link da tela que deseja detalhar. Co
 ## Convenções e limites
 
 As rotas funcionais foram normalizadas neste pacote a partir da identidade das telas. Os fluxos de autenticação foram organizados a partir dos rótulos e etapas de cadastro; os detalhes de confirmação de e-mail, força de senha e expiração de links não foram fixados. Não há novas telas fora deste recorte. As ações das jornadas são especificações de experiência; onde a sequência não comprova um botão, ela aparece como transição de etapa. Os exemplos de valores, planos, nomes, estados de conta e textos legais são demonstrativos; os textos jurídicos finais exigem validação. Papéis internos de Escritório e condições comerciais de IA permanecem sem definição adicional. Foram preservadas as regras discutidas de visibilidade por plano, OAB e vínculo.
+
+## Onboarding
+
+[Cliente](05-jornadas/cliente/onboarding.md): 5 variações. [Advogado](05-jornadas/advogado/onboarding.md): 2 variações. 16 telas conferidas, 15 novos MDs e uma tela de escritório compartilhada atualizada.

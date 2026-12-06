@@ -9,3 +9,5 @@
 - [Área Estudante](area-estudante.md) — 9 variações
 - [Notificações](notificacoes.md) — 2 variações
 - [Sair](sair.md) — 1 variações
+
+- [Onboarding](onboarding.md) — 5 variações

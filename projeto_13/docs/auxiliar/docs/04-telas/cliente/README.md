@@ -30,3 +30,11 @@
 - [Configurações](configuracoes/configuracoes.md) — `client_settings`
 - [Preferências salvas](configuracoes/preferencias-salvas.md) — `settings_saved`
 - [Suporte](configuracoes/suporte.md) — `client_support`
+
+## onboarding
+- [Localização](onboarding/localizacao.md) — `client_onboarding_location`
+- [Confirme sua localização](onboarding/confirme-sua-localizacao.md) — `client_location_confirm`
+- [Preferências de contato (opcional)](onboarding/preferencias-de-contato-opcional.md) — `client_contact_preferences`
+- [Onboarding concluído](onboarding/onboarding-concluido.md) — `client_onboarding_complete`
+- [Informe sua localização](onboarding/informe-sua-localizacao.md) — `client_location_manual`
+- [Localização indisponível](onboarding/localizacao-indisponivel.md) — `client_location_unavailable`
