@@ -13,5 +13,5 @@ Componente compartilhado. A tela informa as propriedades de contexto; preservar 
 - `brand_labels` · column · justifyContent=center
 - `brand_name` · row · gap=2, alignItems=center
 - `name` · text — AdvogadoJá · color=#ffffff, fontSize=16, fontWeight=800
-- `plus` · text — Plus · color=#d9b65b, fontSize=10, fontWeight=800
+- `plus` · text — Plus · color=#d9b65b, fontSize=10, fontWeight=800, elevado e inclinado 16° para cima à direita (CSS `rotate(-16deg)`)
 - `subtitle` · text — `props.subtitle` · color=#dbe3ee, fontSize=10, fontWeight=600

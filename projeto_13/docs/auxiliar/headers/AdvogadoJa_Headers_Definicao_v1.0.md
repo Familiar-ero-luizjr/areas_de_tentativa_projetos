@@ -86,7 +86,7 @@ Todos os valores abaixo são extraídos de `structure.styles.rules` dos componen
 | Grupo | Linha, gap 9 px, alinhamento central, mínimo horizontal zero |
 | Símbolo | SVG original incorporado no contrato; 28 × 28 px; contain; não encolhe; alt AdvogadoJá Plus |
 | Nome | AdvogadoJá, branco, 16 px, peso 800 |
-| Sufixo | Plus, dourado `#d9b65b`, 10 px, peso 800 |
+| Sufixo | Plus, dourado `#d9b65b`, 10 px, peso 800, elevado e inclinado 16° para cima à direita |
 | Linha do nome | Gap 2 px, alinhamento central, permite quebra (`flexWrap: wrap`) |
 | Coluna de textos | Mínimo zero, justificação central |
 | Subtítulo | 10 px, peso 600, `#dbe3ee`; só aparece se recebido |
