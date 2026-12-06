@@ -8,8 +8,8 @@ if(!process.env.NEXT_PUBLIC_AJ_FRONT_BASE){
  for(const name of ['index.html','estilo.css','motor.js','configuracao.js','jornadas.js','dados',...Array.from({length:8},(_,i)=>'modulo_'+(i+1))])fs.cpSync(path.join(root,name),path.join(target,name),{recursive:true});
  fs.writeFileSync(path.join(target,'configuracao.js'),"window.AJ_CENTRAL_CONFIG={front:'/app/',mock:'aplicacoes/mock/index.html'};\n");
  const dest=path.join(target,'aplicacoes');fs.mkdirSync(dest,{recursive:true});fs.copyFileSync(path.join(root,'aplicacoes/estilo.css'),path.join(dest,'estilo.css'));
- fs.cpSync(path.join(root,'aplicacoes/mock'),path.join(dest,'mock'),{recursive:true,filter:src=>!src.endsWith('teste.mjs')});
+ fs.cpSync(path.join(root,'aplicacoes/mock'),path.join(dest,'mock'),{recursive:true,filter:src=>!/(?:teste[^/]*\.mjs|\.md)$/.test(src)});
  for(const [name,from,to] of [['index.html','../front/app/','/app/'],['motor.mjs','../front/redefinir-senha/','/redefinir-senha/']]){const file=path.join(dest,'mock',name);fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(from,to));}
 }
-fs.mkdirSync(generated,{recursive:true});for(const name of ['runtime.mjs','area-cliente.mjs','errors.mjs','runtime.d.mts'])fs.copyFileSync(path.join(root,'aplicacoes/mock',name),path.join(generated,name));
+fs.mkdirSync(generated,{recursive:true});for(const name of ['runtime.mjs','area-cliente.mjs','domains.mjs','errors.mjs','runtime.d.mts'])fs.copyFileSync(path.join(root,'aplicacoes/mock',name),path.join(generated,name));
 console.log('Mock local preparado; fontes Next não copiadas para public.');
