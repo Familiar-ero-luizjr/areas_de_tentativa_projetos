@@ -7,7 +7,7 @@ import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('registration_review'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AppHeader variant="routes"/>
+<AppHeader variant="routes" title="Revisão do cadastro"/>
 <section className={"registration"}>
 <div className={"registration__shell"}>
 <div className={"registration__intro"}>

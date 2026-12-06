@@ -7,7 +7,7 @@ import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('password_recovery'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AppHeader variant="routes"/>
+<AppHeader variant="routes" title="Recuperação de senha"/>
 <div role="heading" aria-level={1} style={{padding:"12px 18px",background:"white",fontWeight:800,color:"#10233f",borderBottom:"1px solid #dbe3ee"}}>Recuperação de senha</div>
 <main className={"simple"}>
 <form onSubmit={e => { e.preventDefault(); void act("send_instructions", e.currentTarget); }}>

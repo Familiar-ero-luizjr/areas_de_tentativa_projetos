@@ -8,14 +8,14 @@ import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('login'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AppHeader variant="routes"/>
+<AppHeader variant="routes" title="Login"/>
 <section className={"login"}>
 <div className={"login__shell"}>
 <div className={"login__brand"}>
 <h1 >{"Entre na sua conta"}</h1>
 <p >{"Acesse sua jornada na plataforma."}</p>
 </div>
-<p style={{textAlign:"center",fontSize:12,color:"#667085"}}>Ambiente de teste · e-mail .test · código demo1234. Não use dados reais.</p>
+
 <form className={"card"} id={"login-form"} onSubmit={e => { e.preventDefault(); void act("sign_in", e.currentTarget); }}>
 <div className={"field"}>
 <input id={"email"} type={"email"} placeholder={" "} required={true} name={"email"} autoComplete={"email"} value={String(draft["email"] ?? "")} onChange={e => change("email",e.target.value)} />

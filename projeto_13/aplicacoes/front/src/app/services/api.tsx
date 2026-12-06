@@ -11,10 +11,10 @@ const mockAdapter:AxiosAdapter=async config=>{
     return makeResponse(response.status,response.data);
   }catch(error){
     const status=error instanceof MockError?error.status:503;
-    const message=error instanceof Error?error.message:'Falha no Mock local.';
+    const message=error instanceof Error?error.message:'Não foi possível concluir a operação.';
     throw new AxiosError(message,'ERR_BAD_RESPONSE',config,undefined,makeResponse(status,{message,code:error instanceof MockError?error.code:'MOCK_UNAVAILABLE'}));
   }
 };
 const api=axios.create({baseURL:'/',adapter:mockAdapter,timeout:15000});
-export function apiError(error:unknown){return axios.isAxiosError(error)?(error.response?.data?.message||error.message||'Falha no Mock local.'):error instanceof Error?error.message:'Erro inesperado.';}
+export function apiError(error:unknown){return axios.isAxiosError(error)?(error.response?.data?.message||error.message||'Não foi possível concluir a operação.'):error instanceof Error?error.message:'Erro inesperado.';}
 export default api;

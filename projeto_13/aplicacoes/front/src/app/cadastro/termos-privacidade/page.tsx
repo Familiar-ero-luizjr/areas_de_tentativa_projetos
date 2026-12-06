@@ -7,7 +7,7 @@ import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('consents'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AppHeader variant="routes"/>
+<AppHeader variant="routes" title="Termos e privacidade"/>
 <section className={"registration"}>
 <div className={"registration__shell"}>
 <div className={"registration__intro"}>
