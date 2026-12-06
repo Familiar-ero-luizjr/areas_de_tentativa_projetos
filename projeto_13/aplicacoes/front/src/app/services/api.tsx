@@ -1,3 +1,4 @@
+import {centralPath} from '../utils/deployPaths';
 import axios, {AxiosError, type AxiosAdapter} from 'axios';
 // Transport local: mantém os contratos HTTP, sem fetch de API externa.
 const mockAdapter:AxiosAdapter=async config=>{
@@ -6,7 +7,7 @@ const mockAdapter:AxiosAdapter=async config=>{
   const makeResponse=(status:number,data:unknown)=>({status,statusText:String(status),data,headers:{},config});
   try{
     const body=typeof config.data==='string'?JSON.parse(config.data):config.data??{};
-    const response=await browserMock().handle(config.method??'GET',config.url??'',body);
+    const response=await browserMock({base:centralPath('/dados/aplicacoes/')}).handle(config.method??'GET',config.url??'',body);
     return makeResponse(response.status,response.data);
   }catch(error){
     const status=error instanceof MockError?error.status:503;

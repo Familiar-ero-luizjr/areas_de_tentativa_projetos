@@ -1,4 +1,5 @@
 'use client';
+import {frontPath} from '@/app/utils/deployPaths';
 import React from 'react';
 import { ScreenStyle } from '@/app/styles/welcome';
 import { useScreen } from '@/app/hooks/useScreen';
@@ -9,7 +10,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 <section className={"welcome"}>
 <div className={"welcome__layout"}>
 <div className={"welcome__image"}>
-<img src={"/identidade/3903a71143163cde.png"} alt={"Profissionais da advocacia"} />
+<img src={frontPath("/identidade/3903a71143163cde.png")} alt={"Profissionais da advocacia"} />
 </div>
 <div className={"welcome__copy"}>
 <p className={"eyebrow"}>

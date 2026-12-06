@@ -1,1 +1,1 @@
-window.AJ_CENTRAL_CONFIG={front:'/app/',mock:'aplicacoes/mock/index.html'};
+window.AJ_CENTRAL_CONFIG={front:'aplicacoes/front/app/',mock:'aplicacoes/mock/index.html'};

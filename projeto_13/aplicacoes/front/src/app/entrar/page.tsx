@@ -1,4 +1,5 @@
 'use client';
+import {frontPath} from '@/app/utils/deployPaths';
 import React from 'react';
 import AppHeader from '@/app/components/Headers/AppHeader';
 import { ScreenStyle } from '@/app/styles/login';
@@ -24,7 +25,7 @@ export default function Page(){ const {draft,change,act,status,busy}=useScreen('
 <input id={"password"} type={"password"} placeholder={" "} required={true} name={"password"} autoComplete={"current-password"} value={String(draft["password"] ?? "")} onChange={e => change("password",e.target.value)} />
 <label htmlFor={"password"}>{"Senha"}</label>
 </div>
-<a className={"help"} href={"/esqueceu-senha"} onClick={e => {e.preventDefault(); void act("recover_password");}}>{"Esqueci minha senha"}</a>
+<a className={"help"} href={frontPath("/esqueceu-senha/")} onClick={e => {e.preventDefault(); void act("recover_password");}}>{"Esqueci minha senha"}</a>
 <button className={"button"} type="submit" disabled={busy}>{"Entrar"}</button>
 <div className={"divider"}>{"ou"}</div>
 <button className={"secondary"} type={"button"} disabled={true} title={"Login social não habilitado nesta versão"} onClick={e => {void act("google_sign_in",e.currentTarget.form);}}>{"Continuar com Google"}</button>

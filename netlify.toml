@@ -1,0 +1,9 @@
+[build]
+  base = "."
+  command = "node scripts/build-catalog.cjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  AJ_SITE_BASE = ""
+  NEXT_TELEMETRY_DISABLED = "1"

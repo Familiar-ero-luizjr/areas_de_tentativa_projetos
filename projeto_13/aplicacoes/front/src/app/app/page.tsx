@@ -1,4 +1,5 @@
 'use client';
+import {frontPath} from '@/app/utils/deployPaths';
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -19,7 +20,7 @@ export default function Page() {
     <Splash>
       <div>
         <div className="mark">
-          <Image src="/identidade/3ca03e19ad338716.svg" alt="" width={41} height={41} priority />
+          <Image src={frontPath("/identidade/3ca03e19ad338716.svg")} alt="" width={41} height={41} priority />
         </div>
         <h1>AdvogadoJá<span>Plus</span></h1>
       </div>

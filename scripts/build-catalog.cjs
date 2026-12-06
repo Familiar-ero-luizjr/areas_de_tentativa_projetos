@@ -1,0 +1,42 @@
+// Build único do catálogo: Netlify (raiz) e GitHub Pages (subdiretório).
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const front = path.join(root, 'projeto_13', 'aplicacoes', 'front');
+const out = path.join(front, 'out');
+const dist = path.join(root, 'dist');
+const projects = [...Array.from({length:9}, (_,i)=>`Projeto_${i+1}`), ...Array.from({length:4},(_,i)=>`projeto_${i+10}`)];
+function siteBase(value = '') {
+  if (value === '' || value === '/') return '';
+  if (!/^\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\/?$/.test(value) || value.split('/').some(x=>x==='.'||x==='..')) throw new Error('AJ_SITE_BASE inválido');
+  return value.replace(/\/$/, '');
+}
+function buildEnv(value) {
+  const base=siteBase(value), central=base+'/projeto_13';
+  return {...process.env, NEXT_PUBLIC_AJ_CATALOG_BASE:central, NEXT_PUBLIC_AJ_FRONT_BASE:central+'/aplicacoes/front', NEXT_PUBLIC_DEV_LEGAL_PREVIEW:'true', NEXT_PUBLIC_AJ_HOMOLOGATION:'true', NEXT_PUBLIC_LEGAL_VERSION:'development-preview', NEXT_TELEMETRY_DISABLED:'1'};
+}
+function assemble(source=root, compiled=out, target=dist) {
+  for (const item of ['index.html','app/index.html','entrar/index.html','cliente/home/index.html','_next','identidade']) if(!fs.existsSync(path.join(compiled,item))) throw new Error('Exportação Next incompleta: '+item);
+  fs.rmSync(target,{recursive:true,force:true});fs.mkdirSync(target,{recursive:true});
+  fs.copyFileSync(path.join(source,'index.html'),path.join(target,'index.html'));
+  const filter = file => {
+    const rel=path.relative(source,file).split(path.sep), name=rel.at(-1);
+    if(rel[0]==='projeto_13' && rel[1]==='aplicacoes' && rel[2]==='front')return false;
+    return !['.git','node_modules','.next'].includes(name) && !/^\.env(?:\.|$)/.test(name) && !/\.(pem|key)$/i.test(name);
+  };
+  for (const project of projects)fs.cpSync(path.join(source,project),path.join(target,project),{recursive:true,filter});
+  const destination=path.join(target,'projeto_13','aplicacoes','front');
+  fs.cpSync(compiled,destination,{recursive:true,filter:file=>!['_redirects','_headers'].includes(path.basename(file))});
+  fs.writeFileSync(path.join(target,'.nojekyll'),'');
+  fs.writeFileSync(path.join(target,'_headers'),'/projeto_13/aplicacoes/front/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: frame-ancestors \'self\'; connect-src \'self\'\n');
+  console.log('Catálogo pronto:',target);
+}
+function main(){
+  const env=buildEnv(process.env.AJ_SITE_BASE), npm=process.platform==='win32'?'npm.cmd':'npm';
+  const run=args=>execFileSync(npm,args,{cwd:front,env,stdio:'inherit',shell:process.platform==='win32'});
+  run(['ci','--no-audit','--no-fund']);run(['run','test:mock']);run(['run','build']);
+  assemble();
+}
+if(require.main===module)main();
+module.exports={siteBase,buildEnv,assemble};

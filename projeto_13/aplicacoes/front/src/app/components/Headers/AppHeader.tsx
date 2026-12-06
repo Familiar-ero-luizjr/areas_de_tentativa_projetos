@@ -1,4 +1,5 @@
 "use client";
+import {frontPath} from '@/app/utils/deployPaths';
 import {createGlobalStyle} from 'styled-components';
 const HeaderStyle=createGlobalStyle`
 .aj-layout-app-header{position:relative;z-index:35;min-height:64px!important;width:100%;display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;gap:10px;align-items:center;padding:8px 14px!important;background:#10233f!important;color:#fff!important;box-shadow:0 4px 14px rgba(16,35,63,.18);font-family:Inter,"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
@@ -25,5 +26,5 @@ const HeaderStyle=createGlobalStyle`
 type Props={variant:'routes'}|{variant:'board';profile:'Cliente'|'Advogado'}|{variant:'home';profile:'Cliente'|'Advogado';notifications:number;onMenu:()=>void;onNotifications:()=>void};
 export default function AppHeader(p:Props){return <><HeaderStyle/><header className={'aj-layout-app-header '+(p.variant==='home'?'aj-internal':p.variant==='board'?'aj-board':'aj-public')}>
 {p.variant==='home'&&<button type="button" className="aj-layout-icon-button app-menu-button" aria-label="Abrir menu" onClick={p.onMenu}><span/><span/><span/></button>}
-<div className="aj-layout-brand"><img src="/identidade/aj-header-logo.svg" alt=""/><div className="aj-layout-brand-copy"><strong>AdvogadoJá<sup className="brand-plus">Plus</sup></strong>{p.variant!=='routes'&&<small>{p.profile}</small>}</div></div>
+<div className="aj-layout-brand"><img src={frontPath("/identidade/aj-header-logo.svg")} alt=""/><div className="aj-layout-brand-copy"><strong>AdvogadoJá<sup className="brand-plus">Plus</sup></strong>{p.variant!=='routes'&&<small>{p.profile}</small>}</div></div>
 {p.variant==='home'&&<button type="button" className="aj-layout-icon-button app-notifications" aria-label="Notificações" onClick={p.onNotifications}><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>{p.notifications>0&&<span className="aj-layout-badge">{p.notifications}</span>}</button>}</header></>}

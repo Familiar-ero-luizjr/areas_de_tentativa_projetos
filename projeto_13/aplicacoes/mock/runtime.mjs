@@ -40,4 +40,4 @@ export function createMock({storage,fetcher,base='/projeto_13/dados/aplicacoes/'
  return {init,handle,decide,reset,state:()=>clone(load()),user:()=>{const u=session(load());return u?publicUser(u):null;}};
 }
 let instance;
-export function browserMock(){return instance??=createMock({notify:()=>window.dispatchEvent(new Event('aj-next-mock-change'))});}
+export function browserMock(options={}){return instance??=createMock({...options,notify:()=>window.dispatchEvent(new Event('aj-next-mock-change'))});}
