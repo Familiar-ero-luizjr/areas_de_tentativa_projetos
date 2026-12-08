@@ -9,7 +9,7 @@ A Central de Conclusão é o módulo 9. O menu Telas e Jornadas abre o catálogo
 ## Abrir e trabalhar
 
 1. Extraia `projeto_14.zip`. Dentro da pasta `projeto_14`, execute `python -m http.server 8080` e abra `http://localhost:8080/`. (Alternativa: qualquer servidor estático HTTP.) A Central pode ser usada sem instalar Next.js.
-2. Abra Central de Engenharia → Central de Conclusão. Consulte os blocos, as pendências, as telas, variáveis e o catálogo atual de planos. Em Telas e Jornadas, modo Navegar, use **Registrar ajuste na Central** para preencher a rota automaticamente.
+2. Abra Central de Engenharia → Cronograma → Revisão sequencial. Comece em C01, Splash; avance pelos caminhos e etapas. Consulte `docs/PROTOCOLO_CONCLUSAO.md`. Use a Central de Conclusão para decisões, pendências, telas, variáveis e catálogo de planos. Em Telas e Jornadas, modo Navegar, use **Registrar ajuste na Central** para preencher a rota automaticamente.
 3. Registre somente a decisão necessária: descrição, bloco, rotas, entidades/campos existentes e evidência, quando aplicável. Rotas vazias abrangem todo o bloco; selecione rotas específicas para alterações pontuais. Não marque implementado/validado sem evidência.
 4. Em Sincronização e entregas, visualize os arquivos afetados. **Aplicar nos módulos deste navegador** atualiza Mapa, Banco, Cronograma, Tarefas e Entregas nas chaves locais. Abra/recarregue os módulos para ver os dados. O registro persiste no navegador; exporte para fazer backup.
 5. **Exportar transação JSON** usa SHA-256 dos arquivos carregados. Requer contexto seguro (localhost/HTTPS). Em seguida, na raiz do projeto, execute:
@@ -37,3 +37,7 @@ A ferramenta verifica todos os caminhos/hashes antes da gravação e limita os a
 - `node aplicacoes/mock/teste.mjs`, `teste-dominios.mjs`, `teste-jornadas.mjs`: aprovados.
 - Interface da Central testada em Chromium carregando os mesmos scripts e dados inline com armazenamento em memória: edição, sincronização, plano, link e responsividade. O ambiente bloqueou o acesso HTTP local do navegador; a integração completa por servidor e o download pelo navegador precisam de confirmação no ambiente do projeto.
 - Validação da transação via CLI com hashes testada. Não foi executado o build Next.js completo nem homologadas todas as rotas e integrações nesta revisão.
+
+## Revisão sequencial
+
+O cronograma contém as linhas de execução e o cursor, com referências às prévias existentes. A nova visão do Módulo 5 permite salvar checklist, situação e evidência por ocorrência, abrir a prévia exata e registrar decisão no Módulo 9. As páginas adicionais do Front são verificadas em H02. Veja `docs/PROTOCOLO_CONCLUSAO.md` e `docs/ATUALIZACAO_REVISAO_SEQUENCIAL.md`.
