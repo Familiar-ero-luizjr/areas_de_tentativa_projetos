@@ -24,7 +24,8 @@ export function createMock({storage,fetcher,base='/projeto_14/dados/aplicacoes/'
  function email(v){const e=String(v||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.test$/.test(e))fail(400,'INVALID_EMAIL','Informe um e-mail válido para este ambiente.');return e;}
  function code(v){if(v!==CODE)fail(400,'DEMO_CODE','Senha inválida para este ambiente.');}
  function text(v,k){if(typeof v!=='string'||!v.trim()||v.length>200)fail(400,'INVALID_INPUT','Campo inválido: '+k);return v.trim();}
- function serialize(fn){const guarded=()=>globalThis.navigator?.locks?.request?globalThis.navigator.locks.request(KEY,fn):fn();const next=queue.then(guarded,guarded);queue=next.catch(()=>{});return next;}
+ // O callback assíncrono libera o Web Lock também quando a operação lança um erro síncrono no Node.
+ function serialize(fn){const guarded=()=>globalThis.navigator?.locks?.request?globalThis.navigator.locks.request(KEY,async()=>fn()):fn();const next=queue.then(guarded,guarded);queue=next.catch(()=>{});return next;}
  async function handle(method,path,body={}){await init();return serialize(async()=>{let x=load(),result,status=200;const url=new URL(path,'https://mock.invalid'),route=url.pathname.replace(/\/$/,'');method=method.toUpperCase();
  const d=domains(x);d.expire();
  const trace=(state,status,code)=>{state.api_logs.unshift({at:new Date(time(state)).toISOString(),method,route,status,code:code||null});state.api_logs=state.api_logs.slice(0,250);};
