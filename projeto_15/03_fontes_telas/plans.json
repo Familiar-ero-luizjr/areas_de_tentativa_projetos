@@ -1,0 +1,2064 @@
+{
+  "identity": {
+    "id": "plans",
+    "type": "page",
+    "name": "Planos e benefícios"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "cliente",
+      "planos"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Cliente",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": "2"
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Planos e benefícios"
+            }
+          },
+          {
+            "id": "v0_cap_2",
+            "type": "container",
+            "styleRefs": [
+              "observed_2"
+            ],
+            "children": [
+              {
+                "id": "v0_cap_3",
+                "type": "container",
+                "styleRefs": [
+                  "observed_3"
+                ],
+                "children": [
+                  {
+                    "id": "v0_cap_4",
+                    "type": "text",
+                    "styleRefs": [
+                      "observed_4"
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 1
+                    },
+                    "text": "Pagamento"
+                  },
+                  {
+                    "id": "v0_cap_6",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_5"
+                    ],
+                    "children": [
+                      {
+                        "id": "v0_cap_7",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_6"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Plano Estudante"
+                      },
+                      {
+                        "id": "v0_cap_9",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_10",
+                            "type": "text",
+                            "text": "R$ 19,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v0_cap_11",
+                            "type": "text",
+                            "text": " · ",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v0_cap_12",
+                            "type": "text",
+                            "text": "08/12/2026",
+                            "styleRefs": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v0_cap_13",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "text": "Pendente"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v0_cap_15",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_5"
+                    ],
+                    "children": [
+                      {
+                        "id": "v0_cap_16",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "text": "Aguardando confirmação do pagamento."
+                      },
+                      {
+                        "id": "v0_cap_18",
+                        "type": "grid",
+                        "styleRefs": [
+                          "observed_9"
+                        ],
+                        "children": [
+                          {
+                            "id": "v0_cap_19",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_20",
+                                "type": "text",
+                                "text": "Minha assinatura",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_21",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "v0_cap_22",
+                            "type": "button",
+                            "styleRefs": [
+                              "observed_10"
+                            ],
+                            "properties": {
+                              "disabled": false,
+                              "accessibleName": ""
+                            },
+                            "children": [
+                              {
+                                "id": "v0_cap_23",
+                                "type": "text",
+                                "text": "Ver planos",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v0_cap_24",
+                                "type": "text",
+                                "text": " ›",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "observed_0": {
+            "width": "390px",
+            "height": "64px",
+            "minHeight": "64px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "gap": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "Inter, \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "position": "relative",
+            "zIndex": 35,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "columns": [
+              42,
+              250,
+              42
+            ]
+          },
+          "observed_1": {
+            "width": "390px",
+            "minHeight": "38px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "borderBottomWidth": "1px",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderBottomStyle": "solid",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "Inter, Arial, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": 700,
+            "lineHeight": "17.55px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 0,
+            "flexWrap": "nowrap"
+          },
+          "observed_2": {
+            "height": "717.453px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_3": {
+            "paddingTop": "18px",
+            "paddingRight": "16px",
+            "paddingBottom": "32px",
+            "paddingLeft": "16px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_4": {
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "lineHeight": "34.8px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_5": {
+            "paddingTop": "18px",
+            "paddingRight": "18px",
+            "paddingBottom": "18px",
+            "paddingLeft": "18px",
+            "marginBottom": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "14px",
+            "borderTopRightRadius": "14px",
+            "borderBottomLeftRadius": "14px",
+            "borderBottomRightRadius": "14px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_6": {
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 700,
+            "lineHeight": "20.8px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_7": {
+            "marginTop": "14px",
+            "marginBottom": "14px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_8": {
+            "width": "70.0156px",
+            "paddingTop": "4px",
+            "paddingRight": "8px",
+            "paddingBottom": "4px",
+            "paddingLeft": "8px",
+            "borderTopLeftRadius": "6px",
+            "borderTopRightRadius": "6px",
+            "borderBottomLeftRadius": "6px",
+            "borderBottomRightRadius": "6px",
+            "backgroundColor": "rgb(238, 243, 248)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "12px",
+            "fontWeight": 700,
+            "lineHeight": "17.4px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "inline": true
+          },
+          "observed_9": {
+            "gap": "8px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "columns": [
+              305
+            ]
+          },
+          "observed_10": {
+            "width": "305px",
+            "height": "48px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "marginTop": "4px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(203, 213, 225)",
+            "borderRightColor": "rgb(203, 213, 225)",
+            "borderBottomColor": "rgb(203, 213, 225)",
+            "borderLeftColor": "rgb(203, 213, 225)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "left",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          }
+        }
+      }
+    },
+    {
+      "id": 100,
+      "elements": {
+        "id": "capture_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "v100_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v100_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Planos e benefícios"
+            }
+          },
+          {
+            "id": "v100_cap_2",
+            "type": "container",
+            "styleRefs": [
+              "observed_2"
+            ],
+            "children": [
+              {
+                "id": "v100_cap_3",
+                "type": "container",
+                "styleRefs": [
+                  "observed_3"
+                ],
+                "children": [
+                  {
+                    "id": "v100_cap_4",
+                    "type": "text",
+                    "styleRefs": [
+                      "observed_4"
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 1
+                    },
+                    "text": "Planos e benefícios"
+                  },
+                  {
+                    "id": "v100_cap_6",
+                    "type": "text",
+                    "styleRefs": [
+                      "observed_5"
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 2
+                    },
+                    "text": "Planos e benefícios"
+                  },
+                  {
+                    "id": "v100_cap_8",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_9",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Advogado Essencial"
+                      },
+                      {
+                        "id": "v100_cap_11",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_12",
+                            "type": "text",
+                            "text": "R$ 49,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_13",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_14",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_15",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_16",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_17",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recursos da área Advogado."
+                      },
+                      {
+                        "id": "v100_cap_19",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_21",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_22",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Ouro / Executivo"
+                      },
+                      {
+                        "id": "v100_cap_24",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_25",
+                            "type": "text",
+                            "text": "R$ 79,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_26",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_27",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_28",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_29",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_30",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recursos da área Advogado."
+                      },
+                      {
+                        "id": "v100_cap_32",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_34",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_35",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Advogado Plus"
+                      },
+                      {
+                        "id": "v100_cap_37",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_38",
+                            "type": "text",
+                            "text": "R$ 99,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_39",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_40",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_41",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_42",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_43",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recursos da área Advogado."
+                      },
+                      {
+                        "id": "v100_cap_45",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_47",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_48",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Ouro / Sociedade"
+                      },
+                      {
+                        "id": "v100_cap_50",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_51",
+                            "type": "text",
+                            "text": "R$ 149,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_52",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_53",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_54",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_55",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_56",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recursos da área Advogado."
+                      },
+                      {
+                        "id": "v100_cap_58",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_60",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_61",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Sociedade Plus"
+                      },
+                      {
+                        "id": "v100_cap_63",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_64",
+                            "type": "text",
+                            "text": "R$ 199,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_65",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_66",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_67",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_68",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_69",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recursos da área Advogado."
+                      },
+                      {
+                        "id": "v100_cap_71",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_73",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_74",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Plano Estudante"
+                      },
+                      {
+                        "id": "v100_cap_76",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_77",
+                            "type": "text",
+                            "text": "R$ 19,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_78",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_79",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_80",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_81",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_82",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Acesso à Área Estudante após validação acadêmica."
+                      },
+                      {
+                        "id": "v100_cap_84",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_86",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_87",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Cursos especializados"
+                      },
+                      {
+                        "id": "v100_cap_89",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_90",
+                            "type": "text",
+                            "text": "R$ 19,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_91",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_92",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_93",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_94",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_95",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recurso adicional da assinatura."
+                      },
+                      {
+                        "id": "v100_cap_97",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_99",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_100",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Créditos de inteligência artificial"
+                      },
+                      {
+                        "id": "v100_cap_102",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_103",
+                            "type": "text",
+                            "text": "R$ 19,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_104",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_105",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_106",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_107",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_108",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recurso adicional da assinatura."
+                      },
+                      {
+                        "id": "v100_cap_110",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_112",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_113",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Pesquisa de jurisprudências"
+                      },
+                      {
+                        "id": "v100_cap_115",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_116",
+                            "type": "text",
+                            "text": "R$ 24,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_117",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_118",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_119",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_120",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_121",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Pesquisa e leitura de jurisprudências."
+                      },
+                      {
+                        "id": "v100_cap_123",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_125",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_126",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Documentos e contratos"
+                      },
+                      {
+                        "id": "v100_cap_128",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_129",
+                            "type": "text",
+                            "text": "R$ 19,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_130",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_131",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_132",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_133",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_134",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recurso adicional da assinatura."
+                      },
+                      {
+                        "id": "v100_cap_136",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_138",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_139",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Biblioteca jurídica premium"
+                      },
+                      {
+                        "id": "v100_cap_141",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_142",
+                            "type": "text",
+                            "text": "R$ 29,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_143",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_144",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_145",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_146",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_147",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recurso adicional da assinatura."
+                      },
+                      {
+                        "id": "v100_cap_149",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_151",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_152",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Advogados adicionais"
+                      },
+                      {
+                        "id": "v100_cap_154",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_155",
+                            "type": "text",
+                            "text": "R$ 39,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_156",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_157",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_158",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_159",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_160",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recurso adicional da assinatura."
+                      },
+                      {
+                        "id": "v100_cap_162",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "v100_cap_164",
+                    "type": "container",
+                    "styleRefs": [
+                      "observed_6"
+                    ],
+                    "children": [
+                      {
+                        "id": "v100_cap_165",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_7"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        },
+                        "text": "Benefícios e seguros"
+                      },
+                      {
+                        "id": "v100_cap_167",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_8"
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 2
+                        },
+                        "children": [
+                          {
+                            "id": "v100_cap_168",
+                            "type": "text",
+                            "text": "R$ 29,90",
+                            "styleRefs": []
+                          },
+                          {
+                            "id": "v100_cap_169",
+                            "type": "text",
+                            "styleRefs": [
+                              "observed_9"
+                            ],
+                            "children": [
+                              {
+                                "id": "v100_cap_170",
+                                "type": "text",
+                                "text": "/ ",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_171",
+                                "type": "text",
+                                "text": "30",
+                                "styleRefs": []
+                              },
+                              {
+                                "id": "v100_cap_172",
+                                "type": "text",
+                                "text": " dias",
+                                "styleRefs": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "v100_cap_173",
+                        "type": "text",
+                        "styleRefs": [
+                          "observed_10"
+                        ],
+                        "text": "Recurso adicional da assinatura."
+                      },
+                      {
+                        "id": "v100_cap_175",
+                        "type": "button",
+                        "styleRefs": [
+                          "observed_11"
+                        ],
+                        "properties": {
+                          "disabled": false,
+                          "accessibleName": ""
+                        },
+                        "text": "Contratar"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "layoutRegion": "main"
+            }
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "observed_0": {
+            "width": "390px",
+            "height": "64px",
+            "minHeight": "64px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "gap": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "Inter, \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "position": "relative",
+            "zIndex": 35,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "alignItems": "center",
+            "columns": [
+              42,
+              250,
+              42
+            ]
+          },
+          "observed_1": {
+            "width": "390px",
+            "minHeight": "38px",
+            "paddingTop": "10px",
+            "paddingRight": "18px",
+            "paddingBottom": "10px",
+            "paddingLeft": "18px",
+            "borderBottomWidth": "1px",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderBottomStyle": "solid",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "Inter, Arial, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": 700,
+            "lineHeight": "17.55px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 0,
+            "flexWrap": "nowrap"
+          },
+          "observed_2": {
+            "height": "717.453px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "flexBasis": "0%",
+            "flexWrap": "nowrap"
+          },
+          "observed_3": {
+            "paddingTop": "18px",
+            "paddingRight": "16px",
+            "paddingBottom": "32px",
+            "paddingLeft": "16px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_4": {
+            "marginTop": "8px",
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "lineHeight": "34.8px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_5": {
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": 700,
+            "lineHeight": "28.6px",
+            "textAlign": "start",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_6": {
+            "paddingTop": "18px",
+            "paddingRight": "18px",
+            "paddingBottom": "18px",
+            "paddingLeft": "18px",
+            "marginBottom": "12px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(219, 227, 238)",
+            "borderRightColor": "rgb(219, 227, 238)",
+            "borderBottomColor": "rgb(219, 227, 238)",
+            "borderLeftColor": "rgb(219, 227, 238)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "14px",
+            "borderTopRightRadius": "14px",
+            "borderBottomLeftRadius": "14px",
+            "borderBottomRightRadius": "14px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_7": {
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": 700,
+            "lineHeight": "20.8px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_8": {
+            "marginBottom": "8px",
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": 700,
+            "lineHeight": "28.6px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_9": {
+            "color": "rgb(16, 35, 63)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "18.3333px",
+            "fontWeight": 700,
+            "lineHeight": "23.8333px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "inline": true
+          },
+          "observed_10": {
+            "marginTop": "14px",
+            "marginBottom": "14px",
+            "color": "rgb(23, 32, 51)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "start",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap"
+          },
+          "observed_11": {
+            "width": "86.3594px",
+            "height": "48px",
+            "minHeight": "48px",
+            "maxWidth": "100%",
+            "paddingTop": "11px",
+            "paddingRight": "13px",
+            "paddingBottom": "11px",
+            "paddingLeft": "13px",
+            "marginTop": "4px",
+            "borderTopWidth": "1px",
+            "borderRightWidth": "1px",
+            "borderBottomWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(16, 35, 63)",
+            "borderRightColor": "rgb(16, 35, 63)",
+            "borderBottomColor": "rgb(16, 35, 63)",
+            "borderLeftColor": "rgb(16, 35, 63)",
+            "borderTopStyle": "solid",
+            "borderRightStyle": "solid",
+            "borderBottomStyle": "solid",
+            "borderLeftStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "backgroundColor": "rgb(16, 35, 63)",
+            "color": "rgb(255, 255, 255)",
+            "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "lineHeight": "20.3px",
+            "textAlign": "center",
+            "overflowWrap": "anywhere",
+            "opacity": 1,
+            "objectFit": "fill",
+            "flexGrow": 0,
+            "flexShrink": 1,
+            "flexWrap": "nowrap",
+            "inline": true
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Cliente · Plano Estudante · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/cliente/planos",
+      "sourceProfile": "cliente",
+      "sourceContext": {},
+      "previewValues": {}
+    },
+    {
+      "id": 100,
+      "name": "Advogado · Contratar acesso à IA · estado 0",
+      "conditions": [],
+      "structureRef": 100,
+      "navigationRef": 100,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/planos",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 100,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rev_menu_true_0",
+      "origin": {
+        "nodeRef": "shared_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "rev_menu_false_1",
+      "origin": {
+        "nodeRef": "rev_close_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "menuContext": {
+        "profile": "shared",
+        "hasClient": false,
+        "hasLawyer": false,
+        "oab": "none",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "shared",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

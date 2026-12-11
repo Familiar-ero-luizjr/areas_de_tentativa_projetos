@@ -1,0 +1,663 @@
+{
+  "identity": {
+    "id": "lawyer_disponibilidade",
+    "type": "page",
+    "name": "Disponibilidade"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "disponibilidade"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Disponibilidade"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "schedule",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "schedule_text",
+                        "type": "text",
+                        "text": "A agenda liga Online no início e Offline no fim de cada intervalo. Mudança manual vale até a próxima transição, sem alterar agenda. OAB não validada impede Online.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "status",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "status_label",
+                        "type": "text",
+                        "text": "Status atual: Offline",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "toggle",
+                        "type": "button",
+                        "text": "Ficar online",
+                        "styleRefs": [
+                          "primary",
+                          "disabled"
+                        ],
+                        "properties": {
+                          "disabled": true
+                        }
+                      },
+                      {
+                        "id": "gate",
+                        "type": "text",
+                        "text": "Exemplo: OAB pendente.",
+                        "styleRefs": [
+                          "small"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "agenda",
+                    "type": "button",
+                    "text": "Agenda semanal",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "preferences",
+                    "type": "button",
+                    "text": "Preferências de atendimento",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "radius",
+                    "type": "button",
+                    "text": "Localização e raio",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    },
+    {
+      "id": 100,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Disponibilidade"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "schedule",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "schedule_text",
+                        "type": "text",
+                        "text": "A agenda liga Online no início e Offline no fim de cada intervalo. Mudança manual vale até a próxima transição, sem alterar agenda. OAB não validada impede Online.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "status",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "status_label",
+                        "type": "text",
+                        "text": "Status atual: Offline",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "toggle",
+                        "type": "button",
+                        "text": "Ficar online",
+                        "styleRefs": [
+                          "primary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      },
+                      {
+                        "id": "gate",
+                        "type": "text",
+                        "text": "OAB validada; alteração manual disponível.",
+                        "styleRefs": [
+                          "small"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "agenda",
+                    "type": "button",
+                    "text": "Agenda semanal",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "preferences",
+                    "type": "button",
+                    "text": "Preferências de atendimento",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "radius",
+                    "type": "button",
+                    "text": "Localização e raio",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Atendimento presencial · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/disponibilidade/disponibilidade",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    },
+    {
+      "id": 100,
+      "name": "OAB validada · Offline",
+      "conditions": [],
+      "structureRef": 100,
+      "navigationRef": 100,
+      "sourceContext": {
+        "oab": "valid"
+      },
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 100,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rev_menu_true_0",
+      "origin": {
+        "nodeRef": "shared_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "rev_menu_false_1",
+      "origin": {
+        "nodeRef": "rev_close_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

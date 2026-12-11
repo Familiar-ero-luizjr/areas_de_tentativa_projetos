@@ -1,0 +1,610 @@
+{
+  "identity": {
+    "id": "office_adicionar_advogado",
+    "type": "page",
+    "name": "Adicionar advogado"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "escritorio"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Convidar advogado"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "invite_info",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "invite_info_text",
+                        "type": "text",
+                        "text": "Pode convidar advogado ainda não cadastrado. A inscrição OAB + UF identifica o convite, não o CPF. Enviar e-mail de convite; validade 72 horas.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "invite",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "oab_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "oab_number_label",
+                            "type": "text",
+                            "text": "Número da OAB *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "oab_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "oab_number",
+                              "fieldName": "oab_number",
+                              "required": true,
+                              "accessibleName": "Número da OAB",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.oab_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "oab_uf_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "oab_uf_label",
+                            "type": "text",
+                            "text": "UF da inscrição *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "oab_uf",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "oab_uf",
+                              "fieldName": "oab_uf",
+                              "required": true,
+                              "accessibleName": "UF da inscrição",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AC",
+                                  "value": "AC",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AL",
+                                  "value": "AL",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AP",
+                                  "value": "AP",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AM",
+                                  "value": "AM",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "BA",
+                                  "value": "BA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "CE",
+                                  "value": "CE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "DF",
+                                  "value": "DF",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "ES",
+                                  "value": "ES",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "GO",
+                                  "value": "GO",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MA",
+                                  "value": "MA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MT",
+                                  "value": "MT",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MS",
+                                  "value": "MS",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MG",
+                                  "value": "MG",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PA",
+                                  "value": "PA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PB",
+                                  "value": "PB",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PR",
+                                  "value": "PR",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PE",
+                                  "value": "PE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PI",
+                                  "value": "PI",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RJ",
+                                  "value": "RJ",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RN",
+                                  "value": "RN",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RS",
+                                  "value": "RS",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RO",
+                                  "value": "RO",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RR",
+                                  "value": "RR",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SC",
+                                  "value": "SC",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SP",
+                                  "value": "SP",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SE",
+                                  "value": "SE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "TO",
+                                  "value": "TO",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.oab_uf"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "email_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "email_label",
+                            "type": "text",
+                            "text": "E-mail do convidado *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "email",
+                            "type": "input",
+                            "properties": {
+                              "type": "email",
+                              "name": "email",
+                              "fieldName": "email",
+                              "required": true,
+                              "accessibleName": "E-mail do convidado",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.email"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "send",
+                    "type": "button",
+                    "text": "Enviar convite",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Equipe jurídica · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/escritorio/equipe/adicionar-advogado",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rev_menu_true_0",
+      "origin": {
+        "nodeRef": "shared_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "rev_menu_false_1",
+      "origin": {
+        "nodeRef": "rev_close_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "oab_number": "",
+      "oab_uf": "",
+      "email": "",
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [
+      {
+        "id": "rev_0_oab_number",
+        "nodeRef": "oab_number",
+        "type": "text",
+        "required": true,
+        "binding": "data.oab_number",
+        "label": "Número da OAB",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_oab_uf",
+        "nodeRef": "oab_uf",
+        "type": "select",
+        "required": true,
+        "binding": "data.oab_uf",
+        "label": "UF da inscrição",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_email",
+        "nodeRef": "email",
+        "type": "email",
+        "required": true,
+        "binding": "data.email",
+        "label": "E-mail do convidado",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

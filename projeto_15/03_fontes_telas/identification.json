@@ -1,0 +1,2738 @@
+{
+  "identity": {
+    "id": "identification",
+    "type": "page",
+    "name": "Dados pessoais"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "auth",
+      "registration",
+      "identification"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Dados pessoais",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "identity",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "ident_title",
+                        "type": "text",
+                        "text": "Identificação",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "name_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "name_label",
+                            "type": "text",
+                            "text": "Nome *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "name",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "name",
+                              "fieldName": "name",
+                              "required": true,
+                              "accessibleName": "Nome",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.name"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "middle_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "middle_label",
+                            "type": "text",
+                            "text": "Nome do meio",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "middle",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "middle",
+                              "fieldName": "middle",
+                              "required": false,
+                              "accessibleName": "Nome do meio",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.middle"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "surname_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "surname_label",
+                            "type": "text",
+                            "text": "Sobrenome *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "surname",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "surname",
+                              "fieldName": "surname",
+                              "required": true,
+                              "accessibleName": "Sobrenome",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.surname"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "social_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "social_label",
+                            "type": "text",
+                            "text": "Nome social",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "social",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "social",
+                              "fieldName": "social",
+                              "required": false,
+                              "accessibleName": "Nome social",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.social"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "cpf_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "cpf_label",
+                            "type": "text",
+                            "text": "CPF *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "cpf",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "cpf",
+                              "fieldName": "cpf",
+                              "required": true,
+                              "accessibleName": "CPF",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.cpf"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "cpf_hint",
+                            "type": "text",
+                            "text": "CPF único; validação matemática, sem consulta paga.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "birth_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "birth_label",
+                            "type": "text",
+                            "text": "Data de nascimento *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "birth",
+                            "type": "input",
+                            "properties": {
+                              "type": "date",
+                              "name": "birth",
+                              "fieldName": "birth",
+                              "required": true,
+                              "accessibleName": "Data de nascimento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.birth"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "birth_hint",
+                            "type": "text",
+                            "text": "Idade mínima: 18 anos.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "gender_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "gender_label",
+                            "type": "text",
+                            "text": "Gênero",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "gender",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "gender",
+                              "fieldName": "gender",
+                              "required": false,
+                              "accessibleName": "Gênero",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.gender"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "nationality_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "nationality_label",
+                            "type": "text",
+                            "text": "Nacionalidade",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "nationality",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "nationality",
+                              "fieldName": "nationality",
+                              "required": false,
+                              "accessibleName": "Nacionalidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.nationality"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "marital_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "marital_label",
+                            "type": "text",
+                            "text": "Estado civil",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "marital",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "marital",
+                              "fieldName": "marital",
+                              "required": false,
+                              "accessibleName": "Estado civil",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.marital"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "photo_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "photo_label",
+                            "type": "text",
+                            "text": "Foto de perfil",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "photo",
+                            "type": "input",
+                            "properties": {
+                              "type": "file",
+                              "name": "photo",
+                              "fieldName": "photo",
+                              "required": false,
+                              "accessibleName": "Foto de perfil",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.photo"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "photo_hint",
+                            "type": "text",
+                            "text": "Opcional; iniciais se ausente.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "contact",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "contact_title",
+                        "type": "text",
+                        "text": "Contato",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "email_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "email_label",
+                            "type": "text",
+                            "text": "E-mail *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "email",
+                            "type": "input",
+                            "properties": {
+                              "type": "email",
+                              "name": "email",
+                              "fieldName": "email",
+                              "required": true,
+                              "accessibleName": "E-mail",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.email"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "phone_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "phone_label",
+                            "type": "text",
+                            "text": "Celular com DDI *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "phone",
+                            "type": "input",
+                            "properties": {
+                              "type": "tel",
+                              "name": "phone",
+                              "fieldName": "phone",
+                              "required": true,
+                              "accessibleName": "Celular com DDI",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.phone"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "phone_hint",
+                            "type": "text",
+                            "text": "Formato internacional; sem SMS na V1.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "residential",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "address_title",
+                        "type": "text",
+                        "text": "Endereço residencial (privado)",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "addr_country_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_country_label",
+                            "type": "text",
+                            "text": "País / código do país *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_country",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_country",
+                              "fieldName": "addr_country",
+                              "required": true,
+                              "accessibleName": "País / código do país",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_country"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_zip_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_zip_label",
+                            "type": "text",
+                            "text": "CEP / código postal *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_zip",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_zip",
+                              "fieldName": "addr_zip",
+                              "required": true,
+                              "accessibleName": "CEP / código postal",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_zip"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "addr_zip_hint",
+                            "type": "text",
+                            "text": "Brasil: ViaCEP; preenchimento manual disponível.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_street_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_street_label",
+                            "type": "text",
+                            "text": "Logradouro *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_street",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_street",
+                              "fieldName": "addr_street",
+                              "required": true,
+                              "accessibleName": "Logradouro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_street"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_number_label",
+                            "type": "text",
+                            "text": "Número ou S/N *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_number",
+                              "fieldName": "addr_number",
+                              "required": true,
+                              "accessibleName": "Número ou S/N",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_complement_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_complement_label",
+                            "type": "text",
+                            "text": "Complemento",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_complement",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_complement",
+                              "fieldName": "addr_complement",
+                              "required": false,
+                              "accessibleName": "Complemento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_complement"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_district_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_district_label",
+                            "type": "text",
+                            "text": "Bairro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_district",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_district",
+                              "fieldName": "addr_district",
+                              "required": false,
+                              "accessibleName": "Bairro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_district"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_district2_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_district2_label",
+                            "type": "text",
+                            "text": "Distrito",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_district2",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_district2",
+                              "fieldName": "addr_district2",
+                              "required": false,
+                              "accessibleName": "Distrito",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_district2"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_city_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_city_label",
+                            "type": "text",
+                            "text": "Cidade *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_city",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_city",
+                              "fieldName": "addr_city",
+                              "required": true,
+                              "accessibleName": "Cidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_city"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_region_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_region_label",
+                            "type": "text",
+                            "text": "UF / região *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_region",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_region",
+                              "fieldName": "addr_region",
+                              "required": true,
+                              "accessibleName": "UF / região",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_region"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "security",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "security_title",
+                        "type": "text",
+                        "text": "Acesso e segurança",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "password_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "password_label",
+                            "type": "text",
+                            "text": "Senha *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "password",
+                            "type": "input",
+                            "properties": {
+                              "type": "password",
+                              "name": "password",
+                              "fieldName": "password",
+                              "required": true,
+                              "accessibleName": "Senha",
+                              "placeholder": "",
+                              "minLength": 8
+                            },
+                            "value": {
+                              "ref": "data.password"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "password_hint",
+                            "type": "text",
+                            "text": "Mínimo de 8 caracteres; sem composição obrigatória.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "password_confirmation_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "password_confirmation_label",
+                            "type": "text",
+                            "text": "Confirmar senha *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "password_confirmation",
+                            "type": "input",
+                            "properties": {
+                              "type": "password",
+                              "name": "password_confirmation",
+                              "fieldName": "password_confirmation",
+                              "required": true,
+                              "accessibleName": "Confirmar senha",
+                              "placeholder": "",
+                              "minLength": 8
+                            },
+                            "value": {
+                              "ref": "data.password_confirmation"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    },
+    {
+      "id": 100,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v100_cap_1",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v100_cap_2",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Dados pessoais"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "identity",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "ident_title",
+                        "type": "text",
+                        "text": "Identificação",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "name_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "name_label",
+                            "type": "text",
+                            "text": "Nome *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "name",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "name",
+                              "fieldName": "name",
+                              "required": true,
+                              "accessibleName": "Nome",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.name"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "middle_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "middle_label",
+                            "type": "text",
+                            "text": "Nome do meio",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "middle",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "middle",
+                              "fieldName": "middle",
+                              "required": false,
+                              "accessibleName": "Nome do meio",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.middle"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "surname_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "surname_label",
+                            "type": "text",
+                            "text": "Sobrenome *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "surname",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "surname",
+                              "fieldName": "surname",
+                              "required": true,
+                              "accessibleName": "Sobrenome",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.surname"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "social_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "social_label",
+                            "type": "text",
+                            "text": "Nome social",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "social",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "social",
+                              "fieldName": "social",
+                              "required": false,
+                              "accessibleName": "Nome social",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.social"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "cpf_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "cpf_label",
+                            "type": "text",
+                            "text": "CPF *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "cpf",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "cpf",
+                              "fieldName": "cpf",
+                              "required": true,
+                              "accessibleName": "CPF",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.cpf"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "cpf_hint",
+                            "type": "text",
+                            "text": "CPF único; validação matemática, sem consulta paga.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "birth_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "birth_label",
+                            "type": "text",
+                            "text": "Data de nascimento *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "birth",
+                            "type": "input",
+                            "properties": {
+                              "type": "date",
+                              "name": "birth",
+                              "fieldName": "birth",
+                              "required": true,
+                              "accessibleName": "Data de nascimento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.birth"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "birth_hint",
+                            "type": "text",
+                            "text": "Idade mínima: 18 anos.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "gender_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "gender_label",
+                            "type": "text",
+                            "text": "Gênero",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "gender",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "gender",
+                              "fieldName": "gender",
+                              "required": false,
+                              "accessibleName": "Gênero",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.gender"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "nationality_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "nationality_label",
+                            "type": "text",
+                            "text": "Nacionalidade",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "nationality",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "nationality",
+                              "fieldName": "nationality",
+                              "required": false,
+                              "accessibleName": "Nacionalidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.nationality"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "marital_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "marital_label",
+                            "type": "text",
+                            "text": "Estado civil",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "marital",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "marital",
+                              "fieldName": "marital",
+                              "required": false,
+                              "accessibleName": "Estado civil",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.marital"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "photo_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "photo_label",
+                            "type": "text",
+                            "text": "Foto de perfil",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "photo",
+                            "type": "input",
+                            "properties": {
+                              "type": "file",
+                              "name": "photo",
+                              "fieldName": "photo",
+                              "required": false,
+                              "accessibleName": "Foto de perfil",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.photo"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "photo_hint",
+                            "type": "text",
+                            "text": "Opcional; iniciais se ausente.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "contact",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "contact_title",
+                        "type": "text",
+                        "text": "Contato",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "email_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "email_label",
+                            "type": "text",
+                            "text": "E-mail *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "email",
+                            "type": "input",
+                            "properties": {
+                              "type": "email",
+                              "name": "email",
+                              "fieldName": "email",
+                              "required": true,
+                              "accessibleName": "E-mail",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.email"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "phone_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "phone_label",
+                            "type": "text",
+                            "text": "Celular com DDI *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "phone",
+                            "type": "input",
+                            "properties": {
+                              "type": "tel",
+                              "name": "phone",
+                              "fieldName": "phone",
+                              "required": true,
+                              "accessibleName": "Celular com DDI",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.phone"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "phone_hint",
+                            "type": "text",
+                            "text": "Formato internacional; sem SMS na V1.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "residential",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "address_title",
+                        "type": "text",
+                        "text": "Endereço residencial (privado)",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "addr_country_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_country_label",
+                            "type": "text",
+                            "text": "País / código do país *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_country",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_country",
+                              "fieldName": "addr_country",
+                              "required": true,
+                              "accessibleName": "País / código do país",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_country"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_zip_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_zip_label",
+                            "type": "text",
+                            "text": "CEP / código postal *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_zip",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_zip",
+                              "fieldName": "addr_zip",
+                              "required": true,
+                              "accessibleName": "CEP / código postal",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_zip"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "addr_zip_hint",
+                            "type": "text",
+                            "text": "Brasil: ViaCEP; preenchimento manual disponível.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_street_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_street_label",
+                            "type": "text",
+                            "text": "Logradouro *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_street",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_street",
+                              "fieldName": "addr_street",
+                              "required": true,
+                              "accessibleName": "Logradouro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_street"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_number_label",
+                            "type": "text",
+                            "text": "Número ou S/N *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_number",
+                              "fieldName": "addr_number",
+                              "required": true,
+                              "accessibleName": "Número ou S/N",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_complement_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_complement_label",
+                            "type": "text",
+                            "text": "Complemento",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_complement",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_complement",
+                              "fieldName": "addr_complement",
+                              "required": false,
+                              "accessibleName": "Complemento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_complement"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_district_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_district_label",
+                            "type": "text",
+                            "text": "Bairro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_district",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_district",
+                              "fieldName": "addr_district",
+                              "required": false,
+                              "accessibleName": "Bairro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_district"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_district2_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_district2_label",
+                            "type": "text",
+                            "text": "Distrito",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_district2",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_district2",
+                              "fieldName": "addr_district2",
+                              "required": false,
+                              "accessibleName": "Distrito",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_district2"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_city_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_city_label",
+                            "type": "text",
+                            "text": "Cidade *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_city",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_city",
+                              "fieldName": "addr_city",
+                              "required": true,
+                              "accessibleName": "Cidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_city"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "addr_region_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "addr_region_label",
+                            "type": "text",
+                            "text": "UF / região *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "addr_region",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "addr_region",
+                              "fieldName": "addr_region",
+                              "required": true,
+                              "accessibleName": "UF / região",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.addr_region"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "security",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "security_title",
+                        "type": "text",
+                        "text": "Acesso e segurança",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "password_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "password_label",
+                            "type": "text",
+                            "text": "Senha *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "password",
+                            "type": "input",
+                            "properties": {
+                              "type": "password",
+                              "name": "password",
+                              "fieldName": "password",
+                              "required": true,
+                              "accessibleName": "Senha",
+                              "placeholder": "",
+                              "minLength": 8
+                            },
+                            "value": {
+                              "ref": "data.password"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "password_hint",
+                            "type": "text",
+                            "text": "Mínimo de 8 caracteres; sem composição obrigatória.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "password_confirmation_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "password_confirmation_label",
+                            "type": "text",
+                            "text": "Confirmar senha *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "password_confirmation",
+                            "type": "input",
+                            "properties": {
+                              "type": "password",
+                              "name": "password_confirmation",
+                              "fieldName": "password_confirmation",
+                              "required": true,
+                              "accessibleName": "Confirmar senha",
+                              "placeholder": "",
+                              "minLength": 8
+                            },
+                            "value": {
+                              "ref": "data.password_confirmation"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "previewValues": {}
+    },
+    {
+      "id": 100,
+      "name": "Advogado · Criar conta · estado 0",
+      "conditions": [],
+      "structureRef": 100,
+      "navigationRef": 100,
+      "sourceState": 0,
+      "sourceRoute": "/cadastro/dados-pessoais/identificacao",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 100,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "name": "",
+      "middle": "",
+      "surname": "",
+      "social": "",
+      "cpf": "",
+      "birth": "",
+      "gender": "",
+      "nationality": "",
+      "marital": "",
+      "photo": "",
+      "email": "",
+      "phone": "+55",
+      "addr_country": "BR",
+      "addr_zip": "",
+      "addr_street": "",
+      "addr_number": "",
+      "addr_complement": "",
+      "addr_district": "",
+      "addr_district2": "",
+      "addr_city": "",
+      "addr_region": "",
+      "password": "",
+      "password_confirmation": "",
+      "menuContext": {
+        "profile": "shared",
+        "hasClient": false,
+        "hasLawyer": false,
+        "oab": "none",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "shared",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "rev_0_name",
+        "nodeRef": "name",
+        "type": "text",
+        "required": true,
+        "binding": "data.name",
+        "label": "Nome",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_middle",
+        "nodeRef": "middle",
+        "type": "text",
+        "required": false,
+        "binding": "data.middle",
+        "label": "Nome do meio",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_surname",
+        "nodeRef": "surname",
+        "type": "text",
+        "required": true,
+        "binding": "data.surname",
+        "label": "Sobrenome",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_social",
+        "nodeRef": "social",
+        "type": "text",
+        "required": false,
+        "binding": "data.social",
+        "label": "Nome social",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_cpf",
+        "nodeRef": "cpf",
+        "type": "text",
+        "required": true,
+        "binding": "data.cpf",
+        "label": "CPF",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_birth",
+        "nodeRef": "birth",
+        "type": "date",
+        "required": true,
+        "binding": "data.birth",
+        "label": "Data de nascimento",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_gender",
+        "nodeRef": "gender",
+        "type": "text",
+        "required": false,
+        "binding": "data.gender",
+        "label": "Gênero",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_nationality",
+        "nodeRef": "nationality",
+        "type": "text",
+        "required": false,
+        "binding": "data.nationality",
+        "label": "Nacionalidade",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_marital",
+        "nodeRef": "marital",
+        "type": "text",
+        "required": false,
+        "binding": "data.marital",
+        "label": "Estado civil",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_photo",
+        "nodeRef": "photo",
+        "type": "file",
+        "required": false,
+        "binding": "data.photo",
+        "label": "Foto de perfil",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_email",
+        "nodeRef": "email",
+        "type": "email",
+        "required": true,
+        "binding": "data.email",
+        "label": "E-mail",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_phone",
+        "nodeRef": "phone",
+        "type": "tel",
+        "required": true,
+        "binding": "data.phone",
+        "label": "Celular com DDI",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_country",
+        "nodeRef": "addr_country",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_country",
+        "label": "País / código do país",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_zip",
+        "nodeRef": "addr_zip",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_zip",
+        "label": "CEP / código postal",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_street",
+        "nodeRef": "addr_street",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_street",
+        "label": "Logradouro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_number",
+        "nodeRef": "addr_number",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_number",
+        "label": "Número ou S/N",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_complement",
+        "nodeRef": "addr_complement",
+        "type": "text",
+        "required": false,
+        "binding": "data.addr_complement",
+        "label": "Complemento",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_district",
+        "nodeRef": "addr_district",
+        "type": "text",
+        "required": false,
+        "binding": "data.addr_district",
+        "label": "Bairro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_district2",
+        "nodeRef": "addr_district2",
+        "type": "text",
+        "required": false,
+        "binding": "data.addr_district2",
+        "label": "Distrito",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_city",
+        "nodeRef": "addr_city",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_city",
+        "label": "Cidade",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_addr_region",
+        "nodeRef": "addr_region",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_region",
+        "label": "UF / região",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_password",
+        "nodeRef": "password",
+        "type": "password",
+        "required": true,
+        "binding": "data.password",
+        "label": "Senha",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_password_confirmation",
+        "nodeRef": "password_confirmation",
+        "type": "password",
+        "required": true,
+        "binding": "data.password_confirmation",
+        "label": "Confirmar senha",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_100_name",
+        "nodeRef": "name",
+        "type": "text",
+        "required": true,
+        "binding": "data.name",
+        "label": "Nome",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_middle",
+        "nodeRef": "middle",
+        "type": "text",
+        "required": false,
+        "binding": "data.middle",
+        "label": "Nome do meio",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_surname",
+        "nodeRef": "surname",
+        "type": "text",
+        "required": true,
+        "binding": "data.surname",
+        "label": "Sobrenome",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_social",
+        "nodeRef": "social",
+        "type": "text",
+        "required": false,
+        "binding": "data.social",
+        "label": "Nome social",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_cpf",
+        "nodeRef": "cpf",
+        "type": "text",
+        "required": true,
+        "binding": "data.cpf",
+        "label": "CPF",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_birth",
+        "nodeRef": "birth",
+        "type": "date",
+        "required": true,
+        "binding": "data.birth",
+        "label": "Data de nascimento",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_gender",
+        "nodeRef": "gender",
+        "type": "text",
+        "required": false,
+        "binding": "data.gender",
+        "label": "Gênero",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_nationality",
+        "nodeRef": "nationality",
+        "type": "text",
+        "required": false,
+        "binding": "data.nationality",
+        "label": "Nacionalidade",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_marital",
+        "nodeRef": "marital",
+        "type": "text",
+        "required": false,
+        "binding": "data.marital",
+        "label": "Estado civil",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_photo",
+        "nodeRef": "photo",
+        "type": "file",
+        "required": false,
+        "binding": "data.photo",
+        "label": "Foto de perfil",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_email",
+        "nodeRef": "email",
+        "type": "email",
+        "required": true,
+        "binding": "data.email",
+        "label": "E-mail",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_phone",
+        "nodeRef": "phone",
+        "type": "tel",
+        "required": true,
+        "binding": "data.phone",
+        "label": "Celular com DDI",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_country",
+        "nodeRef": "addr_country",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_country",
+        "label": "País / código do país",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_zip",
+        "nodeRef": "addr_zip",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_zip",
+        "label": "CEP / código postal",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_street",
+        "nodeRef": "addr_street",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_street",
+        "label": "Logradouro",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_number",
+        "nodeRef": "addr_number",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_number",
+        "label": "Número ou S/N",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_complement",
+        "nodeRef": "addr_complement",
+        "type": "text",
+        "required": false,
+        "binding": "data.addr_complement",
+        "label": "Complemento",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_district",
+        "nodeRef": "addr_district",
+        "type": "text",
+        "required": false,
+        "binding": "data.addr_district",
+        "label": "Bairro",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_district2",
+        "nodeRef": "addr_district2",
+        "type": "text",
+        "required": false,
+        "binding": "data.addr_district2",
+        "label": "Distrito",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_city",
+        "nodeRef": "addr_city",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_city",
+        "label": "Cidade",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_addr_region",
+        "nodeRef": "addr_region",
+        "type": "text",
+        "required": true,
+        "binding": "data.addr_region",
+        "label": "UF / região",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_password",
+        "nodeRef": "password",
+        "type": "password",
+        "required": true,
+        "binding": "data.password",
+        "label": "Senha",
+        "stateRef": 100
+      },
+      {
+        "id": "rev_100_password_confirmation",
+        "nodeRef": "password_confirmation",
+        "type": "password",
+        "required": true,
+        "binding": "data.password_confirmation",
+        "label": "Confirmar senha",
+        "stateRef": 100
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

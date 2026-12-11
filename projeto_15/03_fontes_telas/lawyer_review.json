@@ -1,0 +1,509 @@
+{
+  "identity": {
+    "id": "lawyer_review",
+    "type": "page",
+    "name": "Revisão profissional"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Revisão profissional"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "pro_review",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "pro_review_text",
+                        "type": "text",
+                        "text": "Edite a etapa original; Continuar válido retorna à revisão. Formação e OAB podem estar não informadas.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "rev_academic",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_academic_label",
+                        "type": "text",
+                        "text": "Dados acadêmicos",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_academic_summary",
+                        "type": "text",
+                        "text": "Opcional",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_academic",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "rev_professional",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_professional_label",
+                        "type": "text",
+                        "text": "Dados profissionais",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_professional_summary",
+                        "type": "text",
+                        "text": "Nome e apresentação",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_professional",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "rev_oab",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_oab_label",
+                        "type": "text",
+                        "text": "OAB",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_oab_summary",
+                        "type": "text",
+                        "text": "Pode estar pendente ou não informada",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_oab",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "rev_areas",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_areas_label",
+                        "type": "text",
+                        "text": "Áreas de atuação",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_areas_summary",
+                        "type": "text",
+                        "text": "Catálogo existente; ao menos uma área",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_areas",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "rev_public",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_public_label",
+                        "type": "text",
+                        "text": "Perfil e localização",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_public_summary",
+                        "type": "text",
+                        "text": "Localização obrigatória",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_public",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "rev_availability",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_availability_label",
+                        "type": "text",
+                        "text": "Modalidade",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_availability_summary",
+                        "type": "text",
+                        "text": "Obrigatória",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_availability",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "rev_office",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "rev_office_label",
+                        "type": "text",
+                        "text": "Escritório",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "rev_office_summary",
+                        "type": "text",
+                        "text": "Opcional; exige OAB validada",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      },
+                      {
+                        "id": "edit_office",
+                        "type": "button",
+                        "text": "Editar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "finish",
+                    "type": "button",
+                    "text": "Concluir cadastro profissional",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/onboarding/revisao-profissional",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

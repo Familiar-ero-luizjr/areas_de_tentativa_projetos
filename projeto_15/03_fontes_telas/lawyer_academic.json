@@ -1,0 +1,504 @@
+{
+  "identity": {
+    "id": "lawyer_academic",
+    "type": "page",
+    "name": "Dados acadêmicos"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Dados acadêmicos"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "academic_note",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "academic_note_text",
+                        "type": "text",
+                        "text": "Todos os dados acadêmicos são opcionais. Preencha agora ou posteriormente.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "education",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "institution_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "institution_label",
+                            "type": "text",
+                            "text": "Instituição",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "institution",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "institution",
+                              "fieldName": "institution",
+                              "required": false,
+                              "accessibleName": "Instituição",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.institution"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "city_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "city_label",
+                            "type": "text",
+                            "text": "Cidade da instituição",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "city",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "city",
+                              "fieldName": "city",
+                              "required": false,
+                              "accessibleName": "Cidade da instituição",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.city"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "course_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "course_label",
+                            "type": "text",
+                            "text": "Curso",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "course",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "course",
+                              "fieldName": "course",
+                              "required": false,
+                              "accessibleName": "Curso",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.course"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "year_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "year_label",
+                            "type": "text",
+                            "text": "Ano de conclusão",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "year",
+                            "type": "input",
+                            "properties": {
+                              "type": "number",
+                              "name": "year",
+                              "fieldName": "year",
+                              "required": false,
+                              "accessibleName": "Ano de conclusão",
+                              "placeholder": "",
+                              "min": 0
+                            },
+                            "value": {
+                              "ref": "data.year"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "specialization_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "specialization_label",
+                            "type": "text",
+                            "text": "Especialização",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "specialization",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "specialization",
+                              "fieldName": "specialization",
+                              "required": false,
+                              "accessibleName": "Especialização",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.specialization"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "skip",
+                    "type": "button",
+                    "text": "Informar depois",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/onboarding/dados-academicos",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "institution": "",
+      "city": "",
+      "course": "",
+      "year": "",
+      "specialization": "",
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "rev_0_institution",
+        "nodeRef": "institution",
+        "type": "text",
+        "required": false,
+        "binding": "data.institution",
+        "label": "Instituição",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_city",
+        "nodeRef": "city",
+        "type": "text",
+        "required": false,
+        "binding": "data.city",
+        "label": "Cidade da instituição",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_course",
+        "nodeRef": "course",
+        "type": "text",
+        "required": false,
+        "binding": "data.course",
+        "label": "Curso",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_year",
+        "nodeRef": "year",
+        "type": "number",
+        "required": false,
+        "binding": "data.year",
+        "label": "Ano de conclusão",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_specialization",
+        "nodeRef": "specialization",
+        "type": "text",
+        "required": false,
+        "binding": "data.specialization",
+        "label": "Especialização",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

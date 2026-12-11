@@ -1,0 +1,876 @@
+{
+  "identity": {
+    "id": "lawyer_oab",
+    "type": "page",
+    "name": "Dados da OAB"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Dados da OAB"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "oab_note",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "oab_note_text",
+                        "type": "text",
+                        "text": "Informe a inscrição principal agora ou depois. Sem OAB validada, atendimentos e escritório ficam bloqueados.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "primary",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "primary_title",
+                        "type": "text",
+                        "text": "Inscrição principal",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "primary_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "primary_number_label",
+                            "type": "text",
+                            "text": "Número da OAB",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "primary_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "primary_number",
+                              "fieldName": "primary_number",
+                              "required": false,
+                              "accessibleName": "Número da OAB",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.primary_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "primary_uf_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "primary_uf_label",
+                            "type": "text",
+                            "text": "UF da OAB",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "primary_uf",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "primary_uf",
+                              "fieldName": "primary_uf",
+                              "required": false,
+                              "accessibleName": "UF da OAB",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AC",
+                                  "value": "AC",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AL",
+                                  "value": "AL",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AP",
+                                  "value": "AP",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AM",
+                                  "value": "AM",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "BA",
+                                  "value": "BA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "CE",
+                                  "value": "CE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "DF",
+                                  "value": "DF",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "ES",
+                                  "value": "ES",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "GO",
+                                  "value": "GO",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MA",
+                                  "value": "MA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MT",
+                                  "value": "MT",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MS",
+                                  "value": "MS",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MG",
+                                  "value": "MG",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PA",
+                                  "value": "PA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PB",
+                                  "value": "PB",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PR",
+                                  "value": "PR",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PE",
+                                  "value": "PE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PI",
+                                  "value": "PI",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RJ",
+                                  "value": "RJ",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RN",
+                                  "value": "RN",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RS",
+                                  "value": "RS",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RO",
+                                  "value": "RO",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RR",
+                                  "value": "RR",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SC",
+                                  "value": "SC",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SP",
+                                  "value": "SP",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SE",
+                                  "value": "SE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "TO",
+                                  "value": "TO",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.primary_uf"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "primary_proof_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "primary_proof_label",
+                            "type": "text",
+                            "text": "Comprovante (se necessário)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "primary_proof",
+                            "type": "input",
+                            "properties": {
+                              "type": "file",
+                              "name": "primary_proof",
+                              "fieldName": "primary_proof",
+                              "required": false,
+                              "accessibleName": "Comprovante (se necessário)",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.primary_proof"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "supplement",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "supp_title",
+                        "type": "text",
+                        "text": "Inscrições suplementares (opcionais)",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "supp1_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "supp1_number_label",
+                            "type": "text",
+                            "text": "Número da OAB",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "supp1_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "supp1_number",
+                              "fieldName": "supp1_number",
+                              "required": false,
+                              "accessibleName": "Número da OAB",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.supp1_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "supp1_uf_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "supp1_uf_label",
+                            "type": "text",
+                            "text": "UF da OAB",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "supp1_uf",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "supp1_uf",
+                              "fieldName": "supp1_uf",
+                              "required": false,
+                              "accessibleName": "UF da OAB",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AC",
+                                  "value": "AC",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AL",
+                                  "value": "AL",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AP",
+                                  "value": "AP",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "AM",
+                                  "value": "AM",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "BA",
+                                  "value": "BA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "CE",
+                                  "value": "CE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "DF",
+                                  "value": "DF",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "ES",
+                                  "value": "ES",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "GO",
+                                  "value": "GO",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MA",
+                                  "value": "MA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MT",
+                                  "value": "MT",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MS",
+                                  "value": "MS",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "MG",
+                                  "value": "MG",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PA",
+                                  "value": "PA",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PB",
+                                  "value": "PB",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PR",
+                                  "value": "PR",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PE",
+                                  "value": "PE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "PI",
+                                  "value": "PI",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RJ",
+                                  "value": "RJ",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RN",
+                                  "value": "RN",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RS",
+                                  "value": "RS",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RO",
+                                  "value": "RO",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "RR",
+                                  "value": "RR",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SC",
+                                  "value": "SC",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SP",
+                                  "value": "SP",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "SE",
+                                  "value": "SE",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "TO",
+                                  "value": "TO",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.supp1_uf"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "supp1_proof_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "supp1_proof_label",
+                            "type": "text",
+                            "text": "Comprovante (se necessário)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "supp1_proof",
+                            "type": "input",
+                            "properties": {
+                              "type": "file",
+                              "name": "supp1_proof",
+                              "fieldName": "supp1_proof",
+                              "required": false,
+                              "accessibleName": "Comprovante (se necessário)",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.supp1_proof"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "add_supp",
+                        "type": "button",
+                        "text": "Adicionar outra inscrição suplementar",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      },
+                      {
+                        "id": "supp_hint",
+                        "type": "text",
+                        "text": "Cada inscrição será validada individualmente.",
+                        "styleRefs": [
+                          "small"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "skip",
+                    "type": "button",
+                    "text": "Informar depois",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/onboarding/dados-da-oab",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "primary_number": "",
+      "primary_uf": "",
+      "primary_proof": "",
+      "supp1_number": "",
+      "supp1_uf": "",
+      "supp1_proof": "",
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "rev_0_primary_number",
+        "nodeRef": "primary_number",
+        "type": "text",
+        "required": false,
+        "binding": "data.primary_number",
+        "label": "Número da OAB",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_primary_uf",
+        "nodeRef": "primary_uf",
+        "type": "select",
+        "required": false,
+        "binding": "data.primary_uf",
+        "label": "UF da OAB",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_primary_proof",
+        "nodeRef": "primary_proof",
+        "type": "file",
+        "required": false,
+        "binding": "data.primary_proof",
+        "label": "Comprovante (se necessário)",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_supp1_number",
+        "nodeRef": "supp1_number",
+        "type": "text",
+        "required": false,
+        "binding": "data.supp1_number",
+        "label": "Número da OAB",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_supp1_uf",
+        "nodeRef": "supp1_uf",
+        "type": "select",
+        "required": false,
+        "binding": "data.supp1_uf",
+        "label": "UF da OAB",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_supp1_proof",
+        "nodeRef": "supp1_proof",
+        "type": "file",
+        "required": false,
+        "binding": "data.supp1_proof",
+        "label": "Comprovante (se necessário)",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

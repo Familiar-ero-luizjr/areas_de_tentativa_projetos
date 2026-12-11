@@ -1,0 +1,630 @@
+{
+  "identity": {
+    "id": "account_type",
+    "type": "page",
+    "name": "Criar conta"
+  },
+  "classification": {
+    "profileRef": "common",
+    "namespace": [
+      "auth",
+      "registration",
+      "account_type"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false
+            }
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Perfil inicial",
+              "layoutRegion": "title"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "id_note",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "id_note_text",
+                        "type": "text",
+                        "text": "Uma conta pode ter Cliente e Advogado. Escolha o primeiro perfil; ele define a Home após o Login.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "choose",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "initial_profile_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "initial_profile_label",
+                            "type": "text",
+                            "text": "Como deseja começar? *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "initial_profile",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "initial_profile",
+                              "fieldName": "initial_profile",
+                              "required": true,
+                              "accessibleName": "Como deseja começar?",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Cliente",
+                                  "value": "client",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Advogado",
+                                  "value": "lawyer",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.initial_profile"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    },
+    {
+      "id": 100,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v100_cap_1",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v100_cap_2",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Perfil inicial"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "id_note",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "id_note_text",
+                        "type": "text",
+                        "text": "Uma conta pode ter Cliente e Advogado. Escolha o primeiro perfil; ele define a Home após o Login.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "choose",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "initial_profile_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "initial_profile_label",
+                            "type": "text",
+                            "text": "Como deseja começar? *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "initial_profile",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "initial_profile",
+                              "fieldName": "initial_profile",
+                              "required": true,
+                              "accessibleName": "Como deseja começar?",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Cliente",
+                                  "value": "client",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Advogado",
+                                  "value": "lawyer",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.initial_profile"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "previewValues": {}
+    },
+    {
+      "id": 100,
+      "name": "Advogado · Criar conta · estado 0",
+      "conditions": [],
+      "structureRef": 100,
+      "navigationRef": 100,
+      "sourceState": 0,
+      "sourceRoute": "/cadastro/tipo-conta",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    },
+    {
+      "id": 100,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "initial_profile": "",
+      "menuContext": {
+        "profile": "shared",
+        "hasClient": false,
+        "hasLawyer": false,
+        "oab": "none",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "shared",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "rev_0_initial_profile",
+        "nodeRef": "initial_profile",
+        "type": "select",
+        "required": true,
+        "binding": "data.initial_profile",
+        "label": "Como deseja começar?",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_100_initial_profile",
+        "nodeRef": "initial_profile",
+        "type": "select",
+        "required": true,
+        "binding": "data.initial_profile",
+        "label": "Como deseja começar?",
+        "stateRef": 100
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

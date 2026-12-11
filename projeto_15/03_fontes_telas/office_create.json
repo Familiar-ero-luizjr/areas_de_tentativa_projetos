@@ -1,0 +1,1399 @@
+{
+  "identity": {
+    "id": "office_create",
+    "type": "page",
+    "name": "Dados do escritório (opcional)"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "escritorio"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Dados do escritório"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "office_condition",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "office_condition_text",
+                        "type": "text",
+                        "text": "Criação: OAB validada e nenhum vínculo ativo. Escritório individual ou coletivo, físico ou digital. Não constitui sociedade formal automaticamente.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "office",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "office_name_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_name_label",
+                            "type": "text",
+                            "text": "Nome do escritório *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_name",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_name",
+                              "fieldName": "office_name",
+                              "required": true,
+                              "accessibleName": "Nome do escritório",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_name"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_mode_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_mode_label",
+                            "type": "text",
+                            "text": "Modalidade de atendimento",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_mode",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "office_mode",
+                              "fieldName": "office_mode",
+                              "required": false,
+                              "accessibleName": "Modalidade de atendimento",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Online",
+                                  "value": "online",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Presencial",
+                                  "value": "presencial",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Híbrido",
+                                  "value": "hybrid",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.office_mode"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "cnpj_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "cnpj_label",
+                            "type": "text",
+                            "text": "CNPJ (opcional)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "cnpj",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "cnpj",
+                              "fieldName": "cnpj",
+                              "required": false,
+                              "accessibleName": "CNPJ (opcional)",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.cnpj"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "formal_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "formal_label",
+                            "type": "text",
+                            "text": "Sociedade formal?",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "formal",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "formal",
+                              "fieldName": "formal",
+                              "required": false,
+                              "accessibleName": "Sociedade formal?",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Não",
+                                  "value": "no",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Sim",
+                                  "value": "yes",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.formal"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "society_registration_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "society_registration_label",
+                            "type": "text",
+                            "text": "Registro da sociedade na OAB (se formal)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "society_registration",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "society_registration",
+                              "fieldName": "society_registration",
+                              "required": false,
+                              "accessibleName": "Registro da sociedade na OAB (se formal)",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.society_registration"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "society_uf_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "society_uf_label",
+                            "type": "text",
+                            "text": "UF do registro (se formal)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "society_uf",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "society_uf",
+                              "fieldName": "society_uf",
+                              "required": false,
+                              "accessibleName": "UF do registro (se formal)",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.society_uf"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "logo_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "logo_label",
+                            "type": "text",
+                            "text": "Logotipo",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "logo",
+                            "type": "input",
+                            "properties": {
+                              "type": "file",
+                              "name": "logo",
+                              "fieldName": "logo",
+                              "required": false,
+                              "accessibleName": "Logotipo",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.logo"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "description_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "description_label",
+                            "type": "text",
+                            "text": "Descrição",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "description",
+                            "type": "input",
+                            "properties": {
+                              "type": "multiline",
+                              "name": "description",
+                              "fieldName": "description",
+                              "required": false,
+                              "accessibleName": "Descrição",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.description"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "institutional",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "contact_label",
+                        "type": "text",
+                        "text": "Contatos institucionais opcionais",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "reuse_contact_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reuse_contact_label",
+                            "type": "text",
+                            "text": "Reutilizar contatos profissionais",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reuse_contact",
+                            "type": "input",
+                            "properties": {
+                              "type": "checkbox",
+                              "name": "reuse_contact",
+                              "fieldName": "reuse_contact",
+                              "required": false,
+                              "accessibleName": "Reutilizar contatos profissionais",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reuse_contact"
+                            },
+                            "styleRefs": [
+                              "check"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "email_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "email_label",
+                            "type": "text",
+                            "text": "E-mail",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "email",
+                            "type": "input",
+                            "properties": {
+                              "type": "email",
+                              "name": "email",
+                              "fieldName": "email",
+                              "required": false,
+                              "accessibleName": "E-mail",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.email"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "phone_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "phone_label",
+                            "type": "text",
+                            "text": "Telefone",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "phone",
+                            "type": "input",
+                            "properties": {
+                              "type": "tel",
+                              "name": "phone",
+                              "fieldName": "phone",
+                              "required": false,
+                              "accessibleName": "Telefone",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.phone"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "whatsapp_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "whatsapp_label",
+                            "type": "text",
+                            "text": "WhatsApp",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "whatsapp",
+                            "type": "input",
+                            "properties": {
+                              "type": "tel",
+                              "name": "whatsapp",
+                              "fieldName": "whatsapp",
+                              "required": false,
+                              "accessibleName": "WhatsApp",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.whatsapp"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "address",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "address_label",
+                        "type": "text",
+                        "text": "Endereço se houver atendimento presencial",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "reuse_address_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reuse_address_label",
+                            "type": "text",
+                            "text": "Reutilizar endereço profissional mediante confirmação",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reuse_address",
+                            "type": "input",
+                            "properties": {
+                              "type": "checkbox",
+                              "name": "reuse_address",
+                              "fieldName": "reuse_address",
+                              "required": false,
+                              "accessibleName": "Reutilizar endereço profissional mediante confirmação",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reuse_address"
+                            },
+                            "styleRefs": [
+                              "check"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_country_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_country_label",
+                            "type": "text",
+                            "text": "País / código do país",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_country",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_country",
+                              "fieldName": "office_country",
+                              "required": false,
+                              "accessibleName": "País / código do país",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_country"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_zip_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_zip_label",
+                            "type": "text",
+                            "text": "CEP / código postal",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_zip",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_zip",
+                              "fieldName": "office_zip",
+                              "required": false,
+                              "accessibleName": "CEP / código postal",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_zip"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "office_zip_hint",
+                            "type": "text",
+                            "text": "Brasil: ViaCEP; preenchimento manual disponível.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_street_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_street_label",
+                            "type": "text",
+                            "text": "Logradouro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_street",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_street",
+                              "fieldName": "office_street",
+                              "required": false,
+                              "accessibleName": "Logradouro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_street"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_number_label",
+                            "type": "text",
+                            "text": "Número ou S/N",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_number",
+                              "fieldName": "office_number",
+                              "required": false,
+                              "accessibleName": "Número ou S/N",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_complement_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_complement_label",
+                            "type": "text",
+                            "text": "Complemento",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_complement",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_complement",
+                              "fieldName": "office_complement",
+                              "required": false,
+                              "accessibleName": "Complemento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_complement"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_district_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_district_label",
+                            "type": "text",
+                            "text": "Bairro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_district",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_district",
+                              "fieldName": "office_district",
+                              "required": false,
+                              "accessibleName": "Bairro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_district"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_district2_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_district2_label",
+                            "type": "text",
+                            "text": "Distrito",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_district2",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_district2",
+                              "fieldName": "office_district2",
+                              "required": false,
+                              "accessibleName": "Distrito",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_district2"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_city_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_city_label",
+                            "type": "text",
+                            "text": "Cidade",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_city",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_city",
+                              "fieldName": "office_city",
+                              "required": false,
+                              "accessibleName": "Cidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_city"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "office_region_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "office_region_label",
+                            "type": "text",
+                            "text": "UF / região",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "office_region",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "office_region",
+                              "fieldName": "office_region",
+                              "required": false,
+                              "accessibleName": "UF / região",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.office_region"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "save",
+                    "type": "button",
+                    "text": "Criar escritório",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/escritorio/vinculo/criar-escritorio",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rev_menu_true_0",
+      "origin": {
+        "nodeRef": "shared_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "rev_menu_false_1",
+      "origin": {
+        "nodeRef": "rev_close_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "office_name": "",
+      "office_mode": "",
+      "cnpj": "",
+      "formal": "",
+      "society_registration": "",
+      "society_uf": "",
+      "logo": "",
+      "description": "",
+      "reuse_contact": false,
+      "email": "",
+      "phone": "",
+      "whatsapp": "",
+      "reuse_address": false,
+      "office_country": "BR",
+      "office_zip": "",
+      "office_street": "",
+      "office_number": "",
+      "office_complement": "",
+      "office_district": "",
+      "office_district2": "",
+      "office_city": "",
+      "office_region": "",
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [
+      {
+        "id": "rev_0_office_name",
+        "nodeRef": "office_name",
+        "type": "text",
+        "required": true,
+        "binding": "data.office_name",
+        "label": "Nome do escritório",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_mode",
+        "nodeRef": "office_mode",
+        "type": "select",
+        "required": false,
+        "binding": "data.office_mode",
+        "label": "Modalidade de atendimento",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_cnpj",
+        "nodeRef": "cnpj",
+        "type": "text",
+        "required": false,
+        "binding": "data.cnpj",
+        "label": "CNPJ (opcional)",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_formal",
+        "nodeRef": "formal",
+        "type": "select",
+        "required": false,
+        "binding": "data.formal",
+        "label": "Sociedade formal?",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_society_registration",
+        "nodeRef": "society_registration",
+        "type": "text",
+        "required": false,
+        "binding": "data.society_registration",
+        "label": "Registro da sociedade na OAB (se formal)",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_society_uf",
+        "nodeRef": "society_uf",
+        "type": "text",
+        "required": false,
+        "binding": "data.society_uf",
+        "label": "UF do registro (se formal)",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_logo",
+        "nodeRef": "logo",
+        "type": "file",
+        "required": false,
+        "binding": "data.logo",
+        "label": "Logotipo",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_description",
+        "nodeRef": "description",
+        "type": "multiline",
+        "required": false,
+        "binding": "data.description",
+        "label": "Descrição",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reuse_contact",
+        "nodeRef": "reuse_contact",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.reuse_contact",
+        "label": "Reutilizar contatos profissionais",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_email",
+        "nodeRef": "email",
+        "type": "email",
+        "required": false,
+        "binding": "data.email",
+        "label": "E-mail",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_phone",
+        "nodeRef": "phone",
+        "type": "tel",
+        "required": false,
+        "binding": "data.phone",
+        "label": "Telefone",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_whatsapp",
+        "nodeRef": "whatsapp",
+        "type": "tel",
+        "required": false,
+        "binding": "data.whatsapp",
+        "label": "WhatsApp",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reuse_address",
+        "nodeRef": "reuse_address",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.reuse_address",
+        "label": "Reutilizar endereço profissional mediante confirmação",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_country",
+        "nodeRef": "office_country",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_country",
+        "label": "País / código do país",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_zip",
+        "nodeRef": "office_zip",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_zip",
+        "label": "CEP / código postal",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_street",
+        "nodeRef": "office_street",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_street",
+        "label": "Logradouro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_number",
+        "nodeRef": "office_number",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_number",
+        "label": "Número ou S/N",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_complement",
+        "nodeRef": "office_complement",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_complement",
+        "label": "Complemento",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_district",
+        "nodeRef": "office_district",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_district",
+        "label": "Bairro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_district2",
+        "nodeRef": "office_district2",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_district2",
+        "label": "Distrito",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_city",
+        "nodeRef": "office_city",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_city",
+        "label": "Cidade",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_office_region",
+        "nodeRef": "office_region",
+        "type": "text",
+        "required": false,
+        "binding": "data.office_region",
+        "label": "UF / região",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

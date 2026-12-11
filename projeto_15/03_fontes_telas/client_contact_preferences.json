@@ -1,0 +1,454 @@
+{
+  "identity": {
+    "id": "client_contact_preferences",
+    "type": "page",
+    "name": "Preferências de contato (opcional)"
+  },
+  "classification": {
+    "profileRef": "client",
+    "namespace": [
+      "client",
+      "onboarding",
+      "contact_preferences"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "shared_header_grid_s0_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Cliente",
+              "showMenu": false,
+              "showNotifications": false
+            },
+            "children": []
+          },
+          {
+            "id": "shared_title_0",
+            "componentRef": "title_header",
+            "properties": {
+              "title": "Preferências de contato",
+              "layoutRegion": "title"
+            },
+            "children": []
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "optional",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "optional_text",
+                        "type": "text",
+                        "text": "Opcional. Nenhum canal selecionado inicialmente; não autoriza divulgação automática nem marketing.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "methods",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "whatsapp_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "whatsapp_label",
+                            "type": "text",
+                            "text": "WhatsApp",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "whatsapp",
+                            "type": "input",
+                            "properties": {
+                              "type": "checkbox",
+                              "name": "whatsapp",
+                              "fieldName": "whatsapp",
+                              "required": false,
+                              "accessibleName": "WhatsApp",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.whatsapp"
+                            },
+                            "styleRefs": [
+                              "check"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "phone_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "phone_label",
+                            "type": "text",
+                            "text": "Ligação",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "phone",
+                            "type": "input",
+                            "properties": {
+                              "type": "checkbox",
+                              "name": "phone",
+                              "fieldName": "phone",
+                              "required": false,
+                              "accessibleName": "Ligação",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.phone"
+                            },
+                            "styleRefs": [
+                              "check"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "email_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "email_label",
+                            "type": "text",
+                            "text": "E-mail",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "email",
+                            "type": "input",
+                            "properties": {
+                              "type": "checkbox",
+                              "name": "email",
+                              "fieldName": "email",
+                              "required": false,
+                              "accessibleName": "E-mail",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.email"
+                            },
+                            "styleRefs": [
+                              "check"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "best_time_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "best_time_label",
+                            "type": "text",
+                            "text": "Melhor horário (opcional)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "best_time",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "best_time",
+                              "fieldName": "best_time",
+                              "required": false,
+                              "accessibleName": "Melhor horário (opcional)",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.best_time"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "save",
+                    "type": "button",
+                    "text": "Salvar e continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "skip",
+                    "type": "button",
+                    "text": "Continuar sem selecionar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Inicial",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "whatsapp": false,
+      "phone": false,
+      "email": false,
+      "best_time": "",
+      "menuContext": {
+        "profile": "client",
+        "hasClient": true,
+        "hasLawyer": false,
+        "oab": "none",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "client",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "rev_0_whatsapp",
+        "nodeRef": "whatsapp",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.whatsapp",
+        "label": "WhatsApp",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_phone",
+        "nodeRef": "phone",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.phone",
+        "label": "Ligação",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_email",
+        "nodeRef": "email",
+        "type": "checkbox",
+        "required": false,
+        "binding": "data.email",
+        "label": "E-mail",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_best_time",
+        "nodeRef": "best_time",
+        "type": "text",
+        "required": false,
+        "binding": "data.best_time",
+        "label": "Melhor horário (opcional)",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

@@ -1,0 +1,957 @@
+{
+  "identity": {
+    "id": "lawyer_public",
+    "type": "page",
+    "name": "Perfil profissional"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "onboarding"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": false,
+              "showNotifications": false,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Perfil profissional"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "public",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "bio_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "bio_label",
+                            "type": "text",
+                            "text": "Biografia profissional",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "bio",
+                            "type": "input",
+                            "properties": {
+                              "type": "multiline",
+                              "name": "bio",
+                              "fieldName": "bio",
+                              "required": false,
+                              "accessibleName": "Biografia profissional",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.bio"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "site_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "site_label",
+                            "type": "text",
+                            "text": "Site",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "site",
+                            "type": "input",
+                            "properties": {
+                              "type": "url",
+                              "name": "site",
+                              "fieldName": "site",
+                              "required": false,
+                              "accessibleName": "Site",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.site"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "linkedin_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "linkedin_label",
+                            "type": "text",
+                            "text": "LinkedIn",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "linkedin",
+                            "type": "input",
+                            "properties": {
+                              "type": "url",
+                              "name": "linkedin",
+                              "fieldName": "linkedin",
+                              "required": false,
+                              "accessibleName": "LinkedIn",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.linkedin"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "instagram_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "instagram_label",
+                            "type": "text",
+                            "text": "Instagram",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "instagram",
+                            "type": "input",
+                            "properties": {
+                              "type": "url",
+                              "name": "instagram",
+                              "fieldName": "instagram",
+                              "required": false,
+                              "accessibleName": "Instagram",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.instagram"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "professional_location",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "loc_title",
+                        "type": "text",
+                        "text": "Localização profissional obrigatória",
+                        "styleRefs": [
+                          "section"
+                        ]
+                      },
+                      {
+                        "id": "origin_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "origin_label",
+                            "type": "text",
+                            "text": "Origem da localização *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "origin",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "origin",
+                              "fieldName": "origin",
+                              "required": true,
+                              "accessibleName": "Origem da localização",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Reutilizar endereço cadastrado",
+                                  "value": "reuse",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "GPS",
+                                  "value": "gps",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Outro endereço",
+                                  "value": "manual",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.origin"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_country_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_country_label",
+                            "type": "text",
+                            "text": "País / código do país",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_country",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_country",
+                              "fieldName": "professional_country",
+                              "required": false,
+                              "accessibleName": "País / código do país",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_country"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_zip_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_zip_label",
+                            "type": "text",
+                            "text": "CEP / código postal",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_zip",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_zip",
+                              "fieldName": "professional_zip",
+                              "required": false,
+                              "accessibleName": "CEP / código postal",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_zip"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "professional_zip_hint",
+                            "type": "text",
+                            "text": "Brasil: ViaCEP; preenchimento manual disponível.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_street_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_street_label",
+                            "type": "text",
+                            "text": "Logradouro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_street",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_street",
+                              "fieldName": "professional_street",
+                              "required": false,
+                              "accessibleName": "Logradouro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_street"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_number_label",
+                            "type": "text",
+                            "text": "Número ou S/N",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_number",
+                              "fieldName": "professional_number",
+                              "required": false,
+                              "accessibleName": "Número ou S/N",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_complement_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_complement_label",
+                            "type": "text",
+                            "text": "Complemento",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_complement",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_complement",
+                              "fieldName": "professional_complement",
+                              "required": false,
+                              "accessibleName": "Complemento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_complement"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_district_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_district_label",
+                            "type": "text",
+                            "text": "Bairro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_district",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_district",
+                              "fieldName": "professional_district",
+                              "required": false,
+                              "accessibleName": "Bairro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_district"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_district2_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_district2_label",
+                            "type": "text",
+                            "text": "Distrito",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_district2",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_district2",
+                              "fieldName": "professional_district2",
+                              "required": false,
+                              "accessibleName": "Distrito",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_district2"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_city_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_city_label",
+                            "type": "text",
+                            "text": "Cidade",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_city",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_city",
+                              "fieldName": "professional_city",
+                              "required": false,
+                              "accessibleName": "Cidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_city"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "professional_region_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "professional_region_label",
+                            "type": "text",
+                            "text": "UF / região",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "professional_region",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "professional_region",
+                              "fieldName": "professional_region",
+                              "required": false,
+                              "accessibleName": "UF / região",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.professional_region"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "confirm_location",
+                        "type": "button",
+                        "text": "Confirmar localização / ajustar ponto",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      },
+                      {
+                        "id": "loc_hint",
+                        "type": "text",
+                        "text": "Reutilização mediante confirmação e cópia independente. Se escolher outro endereço, preencher endereço completo.",
+                        "styleRefs": [
+                          "small"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "continue",
+                    "type": "button",
+                    "text": "Continuar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  },
+                  {
+                    "id": "back",
+                    "type": "button",
+                    "text": "Voltar",
+                    "styleRefs": [
+                      "secondary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Criar escritório · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/onboarding/perfil-profissional",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [],
+  "data": {
+    "values": {
+      "bio": "",
+      "site": "",
+      "linkedin": "",
+      "instagram": "",
+      "origin": "",
+      "professional_country": "BR",
+      "professional_zip": "",
+      "professional_street": "",
+      "professional_number": "",
+      "professional_complement": "",
+      "professional_district": "",
+      "professional_district2": "",
+      "professional_city": "",
+      "professional_region": "",
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {},
+    "fields": [
+      {
+        "id": "rev_0_bio",
+        "nodeRef": "bio",
+        "type": "multiline",
+        "required": false,
+        "binding": "data.bio",
+        "label": "Biografia profissional",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_site",
+        "nodeRef": "site",
+        "type": "url",
+        "required": false,
+        "binding": "data.site",
+        "label": "Site",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_linkedin",
+        "nodeRef": "linkedin",
+        "type": "url",
+        "required": false,
+        "binding": "data.linkedin",
+        "label": "LinkedIn",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_instagram",
+        "nodeRef": "instagram",
+        "type": "url",
+        "required": false,
+        "binding": "data.instagram",
+        "label": "Instagram",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_origin",
+        "nodeRef": "origin",
+        "type": "select",
+        "required": true,
+        "binding": "data.origin",
+        "label": "Origem da localização",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_country",
+        "nodeRef": "professional_country",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_country",
+        "label": "País / código do país",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_zip",
+        "nodeRef": "professional_zip",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_zip",
+        "label": "CEP / código postal",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_street",
+        "nodeRef": "professional_street",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_street",
+        "label": "Logradouro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_number",
+        "nodeRef": "professional_number",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_number",
+        "label": "Número ou S/N",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_complement",
+        "nodeRef": "professional_complement",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_complement",
+        "label": "Complemento",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_district",
+        "nodeRef": "professional_district",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_district",
+        "label": "Bairro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_district2",
+        "nodeRef": "professional_district2",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_district2",
+        "label": "Distrito",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_city",
+        "nodeRef": "professional_city",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_city",
+        "label": "Cidade",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_professional_region",
+        "nodeRef": "professional_region",
+        "type": "text",
+        "required": false,
+        "binding": "data.professional_region",
+        "label": "UF / região",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}

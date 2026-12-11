@@ -1,0 +1,934 @@
+{
+  "identity": {
+    "id": "radius",
+    "type": "page",
+    "name": "Atendimento presencial"
+  },
+  "classification": {
+    "profileRef": "lawyer",
+    "namespace": [
+      "advogado",
+      "disponibilidade"
+    ],
+    "journeys": []
+  },
+  "structure": [
+    {
+      "id": 0,
+      "elements": {
+        "id": "rev_regions",
+        "type": "column",
+        "children": [
+          {
+            "id": "v0_cap_0",
+            "componentRef": "header",
+            "properties": {
+              "layoutRegion": "header",
+              "subtitle": "Advogado",
+              "showMenu": true,
+              "showNotifications": true,
+              "menuNodeRef": "shared_menu",
+              "notificationsNodeRef": "shared_notifications",
+              "notificationCount": ""
+            }
+          },
+          {
+            "id": "v0_cap_1",
+            "componentRef": "title_header",
+            "properties": {
+              "layoutRegion": "title",
+              "title": "Localização e raio de atendimento"
+            }
+          },
+          {
+            "id": "rev_scroll",
+            "type": "scroll",
+            "styleRefs": [
+              "bodyWrap"
+            ],
+            "children": [
+              {
+                "id": "rev_body",
+                "type": "column",
+                "children": [
+                  {
+                    "id": "preferences",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "modality_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "modality_label",
+                            "type": "text",
+                            "text": "Modalidade *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "modality",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "modality",
+                              "fieldName": "modality",
+                              "required": true,
+                              "accessibleName": "Modalidade",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Online",
+                                  "value": "online",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Presencial",
+                                  "value": "presencial",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Híbrido",
+                                  "value": "hybrid",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.modality"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "radius_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "radius_label",
+                            "type": "text",
+                            "text": "Raio presencial (km)",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "radius",
+                            "type": "input",
+                            "properties": {
+                              "type": "number",
+                              "name": "radius",
+                              "fieldName": "radius",
+                              "required": false,
+                              "accessibleName": "Raio presencial (km)",
+                              "placeholder": "",
+                              "min": 0
+                            },
+                            "value": {
+                              "ref": "data.radius"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "radius_hint",
+                            "type": "text",
+                            "text": "Sem teto na V1. Online sem limite de distância.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "origin_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "origin_label",
+                            "type": "text",
+                            "text": "Referência geográfica *",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "origin",
+                            "type": "input",
+                            "properties": {
+                              "type": "select",
+                              "name": "origin",
+                              "fieldName": "origin",
+                              "required": true,
+                              "accessibleName": "Referência geográfica",
+                              "placeholder": "",
+                              "options": [
+                                {
+                                  "label": "Selecionar",
+                                  "value": "",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Endereço profissional cadastrado",
+                                  "value": "reuse",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "GPS",
+                                  "value": "gps",
+                                  "disabled": false
+                                },
+                                {
+                                  "label": "Outro endereço manual",
+                                  "value": "manual",
+                                  "disabled": false
+                                }
+                              ]
+                            },
+                            "value": {
+                              "ref": "data.origin"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_country_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_country_label",
+                            "type": "text",
+                            "text": "País / código do país",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_country",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_country",
+                              "fieldName": "reference_country",
+                              "required": false,
+                              "accessibleName": "País / código do país",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_country"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_zip_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_zip_label",
+                            "type": "text",
+                            "text": "CEP / código postal",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_zip",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_zip",
+                              "fieldName": "reference_zip",
+                              "required": false,
+                              "accessibleName": "CEP / código postal",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_zip"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          },
+                          {
+                            "id": "reference_zip_hint",
+                            "type": "text",
+                            "text": "Brasil: ViaCEP; preenchimento manual disponível.",
+                            "styleRefs": [
+                              "small"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_street_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_street_label",
+                            "type": "text",
+                            "text": "Logradouro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_street",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_street",
+                              "fieldName": "reference_street",
+                              "required": false,
+                              "accessibleName": "Logradouro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_street"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_number_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_number_label",
+                            "type": "text",
+                            "text": "Número ou S/N",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_number",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_number",
+                              "fieldName": "reference_number",
+                              "required": false,
+                              "accessibleName": "Número ou S/N",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_number"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_complement_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_complement_label",
+                            "type": "text",
+                            "text": "Complemento",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_complement",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_complement",
+                              "fieldName": "reference_complement",
+                              "required": false,
+                              "accessibleName": "Complemento",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_complement"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_district_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_district_label",
+                            "type": "text",
+                            "text": "Bairro",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_district",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_district",
+                              "fieldName": "reference_district",
+                              "required": false,
+                              "accessibleName": "Bairro",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_district"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_district2_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_district2_label",
+                            "type": "text",
+                            "text": "Distrito",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_district2",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_district2",
+                              "fieldName": "reference_district2",
+                              "required": false,
+                              "accessibleName": "Distrito",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_district2"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_city_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_city_label",
+                            "type": "text",
+                            "text": "Cidade",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_city",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_city",
+                              "fieldName": "reference_city",
+                              "required": false,
+                              "accessibleName": "Cidade",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_city"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "reference_region_wrap",
+                        "type": "column",
+                        "children": [
+                          {
+                            "id": "reference_region_label",
+                            "type": "text",
+                            "text": "UF / região",
+                            "styleRefs": [
+                              "label"
+                            ]
+                          },
+                          {
+                            "id": "reference_region",
+                            "type": "input",
+                            "properties": {
+                              "type": "text",
+                              "name": "reference_region",
+                              "fieldName": "reference_region",
+                              "required": false,
+                              "accessibleName": "UF / região",
+                              "placeholder": ""
+                            },
+                            "value": {
+                              "ref": "data.reference_region"
+                            },
+                            "styleRefs": [
+                              "input"
+                            ]
+                          }
+                        ],
+                        "styleRefs": [
+                          "root"
+                        ]
+                      },
+                      {
+                        "id": "adjust",
+                        "type": "button",
+                        "text": "Confirmar localização / ajustar ponto",
+                        "styleRefs": [
+                          "secondary"
+                        ],
+                        "properties": {
+                          "disabled": false
+                        }
+                      }
+                    ],
+                    "styleRefs": [
+                      "card"
+                    ]
+                  },
+                  {
+                    "id": "privacy",
+                    "type": "column",
+                    "children": [
+                      {
+                        "id": "privacy_text",
+                        "type": "text",
+                        "text": "Coordenadas exatas privadas. O raio se aplica somente ao atendimento presencial.",
+                        "styleRefs": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "styleRefs": [
+                      "notice"
+                    ]
+                  },
+                  {
+                    "id": "save",
+                    "type": "button",
+                    "text": "Salvar",
+                    "styleRefs": [
+                      "primary"
+                    ],
+                    "properties": {
+                      "disabled": false
+                    }
+                  }
+                ],
+                "styleRefs": [
+                  "root"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rev_shared_menu",
+            "componentRef": "menu_drawer",
+            "properties": {
+              "layoutRegion": "overlay",
+              "closeNodeRef": "rev_close_menu",
+              "logout": {
+                "label": "Sair",
+                "nodeRef": "menu_0_1_2_0_0"
+              },
+              "version": "Versão: 1.0.55",
+              "emergency": {
+                "label": "Disque 190",
+                "nodeRef": "menu_0_1_2_1"
+              }
+            },
+            "visibleWhen": {
+              "ref": "local.menuOpen"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {
+          "root": {
+            "width": "100%",
+            "gap": 14,
+            "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+            "color": "#172033",
+            "paddingBottom": 20
+          },
+          "title": {
+            "fontSize": 24,
+            "fontWeight": 800,
+            "color": "#10233f",
+            "lineHeight": "1.2"
+          },
+          "body": {
+            "fontSize": 13,
+            "lineHeight": "1.5",
+            "color": "#667085"
+          },
+          "label": {
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "card": {
+            "backgroundColor": "#ffffff",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 14,
+            "padding": 16,
+            "gap": 10,
+            "width": "100%"
+          },
+          "input": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 10,
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "padding": 10,
+            "fontSize": 14,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f"
+          },
+          "primary": {
+            "width": "100%",
+            "minHeight": 48,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#10233f",
+            "color": "#ffffff",
+            "fontSize": 14,
+            "fontWeight": 800
+          },
+          "secondary": {
+            "width": "100%",
+            "minHeight": 46,
+            "borderRadius": 11,
+            "padding": 12,
+            "backgroundColor": "#ffffff",
+            "color": "#10233f",
+            "borderWidth": 1,
+            "borderColor": "#cbd5e1",
+            "fontSize": 13,
+            "fontWeight": 700
+          },
+          "icon": {
+            "fontSize": 34,
+            "fontWeight": 800,
+            "color": "#b88932",
+            "textAlign": "center"
+          },
+          "notice": {
+            "backgroundColor": "#f8fafc",
+            "borderWidth": 1,
+            "borderColor": "#dbe3ee",
+            "borderRadius": 12,
+            "padding": 12,
+            "gap": 8,
+            "width": "100%"
+          },
+          "bodyWrap": {
+            "width": "100%",
+            "padding": 16,
+            "gap": 14,
+            "backgroundColor": "#eef2f6"
+          },
+          "small": {
+            "fontSize": 12,
+            "color": "#667085",
+            "lineHeight": "1.5"
+          },
+          "section": {
+            "fontSize": 17,
+            "fontWeight": 800,
+            "color": "#10233f"
+          },
+          "row": {
+            "gap": 8,
+            "alignItems": "center"
+          },
+          "disabled": {
+            "opacity": 0.55
+          },
+          "check": {
+            "width": 20,
+            "height": 20
+          },
+          "strong": {
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#10233f"
+          },
+          "spacer": {
+            "height": 8
+          }
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": 0,
+      "name": "Advogado · Atendimento presencial · estado 0",
+      "conditions": [],
+      "structureRef": 0,
+      "navigationRef": 0,
+      "sourceState": 0,
+      "sourceRoute": "/advogado/disponibilidade/atendimento-presencial",
+      "sourceProfile": "advogado",
+      "sourceContext": {},
+      "previewValues": {}
+    }
+  ],
+  "navigation": [
+    {
+      "id": 0,
+      "contexts": [],
+      "routes": [],
+      "entries": [],
+      "exits": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rev_menu_true_0",
+      "origin": {
+        "nodeRef": "shared_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "rev_menu_false_1",
+      "origin": {
+        "nodeRef": "rev_close_menu",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "set",
+          "targetRef": "local.menuOpen",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "data": {
+    "values": {
+      "modality": "",
+      "radius": "",
+      "origin": "",
+      "reference_country": "BR",
+      "reference_zip": "",
+      "reference_street": "",
+      "reference_number": "",
+      "reference_complement": "",
+      "reference_district": "",
+      "reference_district2": "",
+      "reference_city": "",
+      "reference_region": "",
+      "menuContext": {
+        "profile": "lawyer",
+        "hasClient": false,
+        "hasLawyer": true,
+        "oab": "pending",
+        "officeLink": "none",
+        "studentPlan": "none",
+        "firstProfile": "lawyer",
+        "aiBenefit": "none",
+        "accountRole": "MINHA CONTA"
+      }
+    },
+    "local": {
+      "menuOpen": false
+    },
+    "fields": [
+      {
+        "id": "rev_0_modality",
+        "nodeRef": "modality",
+        "type": "select",
+        "required": true,
+        "binding": "data.modality",
+        "label": "Modalidade",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_radius",
+        "nodeRef": "radius",
+        "type": "number",
+        "required": false,
+        "binding": "data.radius",
+        "label": "Raio presencial (km)",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_origin",
+        "nodeRef": "origin",
+        "type": "select",
+        "required": true,
+        "binding": "data.origin",
+        "label": "Referência geográfica",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_country",
+        "nodeRef": "reference_country",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_country",
+        "label": "País / código do país",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_zip",
+        "nodeRef": "reference_zip",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_zip",
+        "label": "CEP / código postal",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_street",
+        "nodeRef": "reference_street",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_street",
+        "label": "Logradouro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_number",
+        "nodeRef": "reference_number",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_number",
+        "label": "Número ou S/N",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_complement",
+        "nodeRef": "reference_complement",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_complement",
+        "label": "Complemento",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_district",
+        "nodeRef": "reference_district",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_district",
+        "label": "Bairro",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_district2",
+        "nodeRef": "reference_district2",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_district2",
+        "label": "Distrito",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_city",
+        "nodeRef": "reference_city",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_city",
+        "label": "Cidade",
+        "stateRef": 0
+      },
+      {
+        "id": "rev_0_reference_region",
+        "nodeRef": "reference_region",
+        "type": "text",
+        "required": false,
+        "binding": "data.reference_region",
+        "label": "UF / região",
+        "stateRef": 0
+      }
+    ],
+    "sources": [],
+    "operations": []
+  },
+  "mocks": []
+}
