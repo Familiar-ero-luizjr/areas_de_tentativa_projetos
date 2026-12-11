@@ -158,65 +158,62 @@
         }
       },
       {
-        "titulo": "Sincronizar minutas legais no Controle e abrir o protótipo modular no catálogo",
-        "motivo": "A Revisão Visual do Controle estava desatualizada após a inclusão de minutas no cadastro. A entrada do catálogo apontava para uma exportação que retornava 404 no GitHub Pages.",
-        "descricao": "Regenera as projeções e prévias independentes dos quatro estados de Termos de Uso e Política de Privacidade no cadastro, atualiza destinos de jornadas por perfil e a cópia offline. Deriva as variantes de componentes a partir das ocorrências quando não há exemplos próprios. Corrige a leitura UTF-8 no Windows e aponta o catálogo para o index modular.",
-        "decisoes": [],
+        "titulo": "Aprovação Q024–Q026 e diretrizes de implementação e publicação",
+        "motivo": "Conciliar decisões da sessão de questionário e orientar as três implementações sem modificar o design.",
+        "descricao": "Atualiza Questionário vigente, Central de decisões, projeções das Definições por bloco e política de testes e APK. Registra revisão das 56 perguntas pendentes entregue anteriormente e as três novas aprovações; não implementa funcionalidades.",
+        "decisoes": [
+          "DEC-BUS-001",
+          "DEC-BUS-002",
+          "DEC-BUS-003",
+          "DEC-ARQ-001",
+          "DEC-ARQ-002",
+          "DEC-ARQ-003",
+          "DEC-INF-001",
+          "DEC-INF-002"
+        ],
         "entidades": [
-          "consents",
-          "registration_legal_document",
-          "legal_document",
-          "legal_draft",
-          "client_settings",
-          "lawyer_termos_e_privacidade"
+          "Q024",
+          "Q025",
+          "Q026",
+          "client_home",
+          "radius",
+          "map_empty",
+          "paridade-prototipos",
+          "política de testes e publicação"
         ],
         "ambientes": {
           "controle": {
             "status": "validado",
-            "nota": "Projeções, catálogo de revisão, variantes do componente e cópia offline atualizados.",
-            "evidencia": "Validador estrutural, renderização automatizada e conferência do conteúdo dos quatro HTMLs gerados."
+            "nota": "Decisões e projeções atualizadas, cópia offline regenerada.",
+            "evidencia": "Validador de consistência estrutural executado; inventário 130 telas/344 estados."
           },
           "html": {
-            "status": "validado",
-            "nota": "Minutas ilustrativas por perfil no cadastro. Contrato agregado e HTML autocontido regenerados. Catálogo local abre o index modular.",
-            "evidencia": "Validação estrutural e quatro caminhos de ida e volta conferidos no visualizador do protótipo na revisão das minutas."
+            "status": "pendente",
+            "nota": "Aplicação das regras novas de busca e disponibilidade ainda não auditada/implementada nesta entrega."
           },
           "react": {
             "status": "futuro",
-            "nota": "Implementação ainda não criada."
+            "nota": "Estratégia React/Node/MongoDB aprovada; implementação futura."
           },
           "flutter": {
             "status": "futuro",
-            "nota": "Implementação ainda não criada."
+            "nota": "Estratégia Flutter/Firebase e política de APK aprovadas; implementação futura."
           }
         },
         "validacao": [
-          "O gerador renderizou 347 estados de 130 telas em 320, 390, 540 e 720 px sem reportar erros de navegador. A geração não constitui homologação visual integral.",
-          "O catálogo da Revisão Visual mostrou os quatro estados de leitura. Conferência dos quatro HTMLs gerados confirmou títulos, perfis, aviso de minuta e texto específico.",
-          "Foram conferidos os destinos C01.04, C01.05, A14.02 e A14.03 e as quatro variantes do componente no Controle.",
-          "Verificação de consistência antes do registro passou."
+          "Validação estrutural de inventário, contrato, projeções, referências e registro.",
+          "Conferência das aprovações Q024–Q026 e preservação dos 45 registros anteriores."
         ],
         "pendencias": [
-          "Confirmação jurídica e publicação de documentos oficiais.",
-          "Publicação das mudanças locais no GitHub Pages."
+          "Aplicação e teste das novas regras de busca nos protótipos.",
+          "Testes de volume, custo e latência por tecnologia; definir estratégia regional definitiva.",
+          "Q027 e demais questões pendentes; detalhes técnicos Q094–Q097."
         ],
         "id": "EVO-000002",
-        "data": "2026-12-11T19:27:59+00:00",
+        "data": "2026-12-11T19:57:16+00:00",
         "arquivos": [
           {
-            "arquivo": "README.md",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "controle/01_Componentes/app.js",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "controle/01_Componentes/data.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "controle/02_Definicoes/app.js",
+            "arquivo": "AGENTS.md",
             "operacao": "alterado"
           },
           {
@@ -224,97 +221,175 @@
             "operacao": "alterado"
           },
           {
+            "arquivo": "controle/03_Central_de_Decisoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/app.js",
+            "operacao": "alterado"
+          },
+          {
             "arquivo": "controle/04_Questionario/data.json",
             "operacao": "alterado"
           },
           {
-            "arquivo": "controle/05_Revisao_Visual/data.json",
+            "arquivo": "controle/ARQUITETURA_TRES_PROTOTIPOS.md",
             "operacao": "alterado"
           },
           {
-            "arquivo": "controle/05_Revisao_Visual/index.html",
+            "arquivo": "controle/LEIA-ME.md",
             "operacao": "alterado"
           },
           {
-            "arquivo": "controle/VALIDACAO_REVISAO_VISUAL.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "controle/gerar_offline.py",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "governanca/README.md",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "governanca/capturar_previas.py",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "governanca/gerar_previas.py",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "governanca/sincronizar.py",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "governanca/validar_consistencia.py",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "index.html",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/AUDITORIA_VISUAL.md",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/componentes/legal_draft.json",
+            "arquivo": "controle/POLITICA_TESTES_PUBLICACAO_APK.md",
             "operacao": "adicionado"
           },
           {
-            "arquivo": "prototipo/dados/catalogo_telas.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/dados/jornadas.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/dados/metadados.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/motores/motor_visualizador.js",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/telas/advogado/lawyer_termos_e_privacidade.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/telas/cliente/client_settings.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/telas/compartilhadas/legal_document.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/telas/compartilhadas/registration_legal_document.json",
-            "operacao": "alterado"
-          },
-          {
-            "arquivo": "prototipo/testes/VALIDACAO.md",
+            "arquivo": "governanca/docs/CRITERIOS_DE_CONSISTENCIA.md",
             "operacao": "alterado"
           }
         ],
         "inventario": {
           "telas": 130,
-          "estados": 347
+          "estados": 344
+        }
+      },
+      {
+        "titulo": "Aprovação Q027–Q037 e conciliação Q038/Q040",
+        "motivo": "Consolidar aprovações explícitas da conversa, sem reabrir regras já resolvidas.",
+        "descricao": "Atualiza Central de decisões, Questionário, Definições por bloco, política de testes, documentação e governança. Q033 passa a seis estados com Expirada pela aprovação da Q034. Q038 e Q040 conciliadas por equivalência direta. Registra DEC-ARQ-004. Não altera tela ou motor.",
+        "decisoes": [
+          "DEC-BUS-004",
+          "DEC-BUS-005",
+          "DEC-BUS-006",
+          "DEC-BUS-007",
+          "DEC-SOL-001",
+          "DEC-SOL-002",
+          "DEC-SOL-003",
+          "DEC-SOL-004",
+          "DEC-SOL-005",
+          "DEC-SOL-006",
+          "DEC-SOL-007",
+          "DEC-ARQ-004",
+          "DEC-BUS-001",
+          "DEC-BUS-002",
+          "DEC-BUS-003"
+        ],
+        "entidades": [
+          "Q027",
+          "Q028",
+          "Q029",
+          "Q030",
+          "Q031",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q040",
+          "client_home",
+          "professional_profile",
+          "map_empty",
+          "contact_confirm",
+          "client_request_detail",
+          "lawyer_analise_da_solicitacao",
+          "client_requests",
+          "lawyer_solicitacoes_recebidas",
+          "lawyer_atendimentos",
+          "requests_accepted",
+          "ongoing",
+          "requests_refused",
+          "lawyer_home",
+          "home_empty",
+          "no_attend",
+          "lawyer_aceitar_contato",
+          "accepted",
+          "lawyer_contato_liberado",
+          "client_contacts",
+          "external_contact_notice",
+          "call_confirm",
+          "contact_external",
+          "external_return",
+          "cancel_confirm"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Atualização documental e projeções; cópia offline regenerada.",
+            "evidencia": "validar_consistencia.py --antes-de-registrar: OK, 130 telas/344 estados; aprovações e referências consistentes."
+          },
+          "html": {
+            "status": "pendente",
+            "nota": "Regras aprovadas, sem implementação ou execução dos testes funcionais nesta entrega."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Estratégias documentadas; implementação e testes pendentes."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Estratégias documentadas; implementação, regras Firebase, testes de dispositivo e APK pendentes."
+          }
+        },
+        "validacao": [
+          "Validação estrutural da base EVO-000002 e da atualização: 130 telas/344 estados.",
+          "Conferência de 65 decisões, 57 perguntas cobertas, 40 pendentes; Q039 próxima.",
+          "TC-027 a TC-037 especificados, ainda não executados."
+        ],
+        "pendencias": [
+          "Implementar e testar as regras nos três ambientes, incluindo prazo de expiração, concorrência, reciprocidade e notificações.",
+          "Medir custo e desempenho reais; executar testes de segurança e paridade.",
+          "Q039 e demais perguntas não cobertas."
+        ],
+        "id": "EVO-000003",
+        "data": "2026-12-11T20:34:12+00:00",
+        "arquivos": [
+          {
+            "arquivo": "AGENTS.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/03_Central_de_Decisoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ARQUITETURA_TRES_PROTOTIPOS.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ATUALIZACAO_DOCUMENTAL.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/LEIA-ME.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/POLITICA_TESTES_PUBLICACAO_APK.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_DOCUMENTAL.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/docs/CRITERIOS_DE_CONSISTENCIA.md",
+            "operacao": "alterado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 344
         }
       }
     ]

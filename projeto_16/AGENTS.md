@@ -16,3 +16,9 @@ Escopo: este diretório e seus descendentes. Preserve a independência entre Con
 - Preencha uma ficha temporária fora do repositório, seguindo `governanca/ficha_exemplo.json`. Execute `python governanca/validar_consistencia.py --antes-de-registrar`, depois `python governanca/registrar_alteracao.py <ficha.json>`, e finalmente `python governanca/validar_consistencia.py`. Nenhuma tarefa pode ser declarada concluída se houver alteração não registrada ou inconsistência. Se houver bloqueio, registre-o como pendência, sem declarar validação inexistente.
 
 Documentação por assunto: `governanca/docs/`; especificações técnicas HTML/JSON: `prototipo/docs/`. As regras locais de cada ambiente complementam estas, nunca as anulam.
+
+## Diretrizes aprovadas em 11/12/2026
+- Consultar DEC-ARQ-001/002/003 e DEC-INF-001/002 antes de qualquer implementação: três tecnologias, processamento local prioritário, custo, qualidade, segurança e critérios de aceite.
+- Aplicar `controle/POLITICA_TESTES_PUBLICACAO_APK.md` para cada entrega, registrando evidências e bloqueando exposição de funcionalidades críticas com falhas. Produção restrita não substitui testes.
+
+- Aplicar DEC-ARQ-004: não concluir questão com parâmetros, limites ou comportamentos necessários indefinidos. Conciliar perguntas já respondidas; registrar aprovação e implementação separadamente.
