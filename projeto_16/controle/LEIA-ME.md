@@ -12,3 +12,8 @@ Cada pasta possui `index.html` (estrutura), `style.css` (visual), `app.js` (comp
 - As respostas do questionário continuam armazenadas no navegador conforme a implementação original; exporte um backup antes de mover de local.
 
 Não foram adicionadas regras de negócio ou telas administrativas.
+
+## Revisão visual sincronizada
+O módulo 05 (Todas as telas) contém 130 telas e 344 estados do Protótipo vigente no momento da atualização. São prévias HTML independentes, armazenadas no `05_Revisao_Visual/data.json`. A exportação individual incorpora o CSS e o código de revisão local, sem acessar arquivos do Protótipo. As larguras são reais; as quatro faixas responsivas derivam das regras atuais da referência. O catálogo permite abrir menus, seções e navegar por destinos explícitos; não compartilha a sessão simulada do Protótipo. Os demais módulos conservam suas definições e documentação próprias.
+
+O relatório `VALIDACAO_REVISAO_VISUAL.json` registra as capturas de referência usadas na geração. A geração offline do Controle continua sendo feita com `python gerar_offline.py`.
