@@ -2,7 +2,7 @@
 
 O Controle é o ambiente de documentação e revisão. `prototipo/` é a implementação HTML/JSON atual. React/Node e Flutter são implementações futuras, independentes, que deverão respeitar as mesmas definições de produto e design.
 
-Abra `index.html` para navegar ou `controle/index.html` para consultar o Controle. O HTML autocontido está em `prototipo/dist/Visualizador_Autocontido.html`. Consulte os READMEs locais para desenvolvimento.
+O catálogo `index.html` abre o protótipo modular em `prototipo/index.html`. Acesse `controle/index.html` para consultar o Controle. Para uso offline, gere a versão autocontida com `python exportar.py` na pasta `prototipo/`. Consulte os READMEs locais para desenvolvimento.
 
 ## Governança
 Antes de qualquer alteração, consulte `AGENTS.md` e `governanca/README.md`. O módulo 06 do Controle é a linha do tempo centralizada. Alterações de fontes exigem conciliação, validação e registro.

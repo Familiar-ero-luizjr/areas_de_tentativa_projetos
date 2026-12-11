@@ -1,9 +1,9 @@
 from pathlib import Path
-import sys,json,shutil
+import os,sys,json,shutil
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/'prototipo';sys.path.insert(0,str(root));from exportar import export,assemble
 out=Path(sys.argv[1])/'rendered.jsonl'; temp=Path(sys.argv[1])/'fresh.html';export(temp)
-html=temp.read_text(); marker='window.VisualizadorEstado=Object.freeze('
+html=temp.read_text(encoding='utf-8'); marker='window.VisualizadorEstado=Object.freeze('
 helper=r'''
 window.captureReview=async(items)=>{const results=[]; const f=document.createElement('iframe'); f.style.cssText='position:fixed;left:-3000px;top:0;border:0;height:844px';document.body.append(f);
 const widths=[320,390,540,720];
@@ -13,8 +13,9 @@ for(const [id,st] of items){const p=pages[id];prepareAssets(p);current=id;state=
 assert marker in html;html=html.replace(marker,helper+'\n'+marker,1)
 m=assemble();items=[(id,s['id']) for id,p in m['contract']['pages'].items() for s in p['states']];print('items',len(items),flush=True)
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path=shutil.which('chromium') or None,headless=True,args=['--no-sandbox']);p=b.new_page(viewport={'width':1440,'height':1000});errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.set_content(html,wait_until='load');p.wait_for_function('window.captureReview && window.VisualizadorEstado && document.getElementById("loading").hidden');
- with out.open('w') as f:
+ browser_path=os.environ.get('AJ_REVIEW_CHROMIUM') or shutil.which('chromium')
+ b=w.chromium.launch(executable_path=browser_path,headless=True,args=['--no-sandbox']);p=b.new_page(viewport={'width':1440,'height':1000});errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.set_content(html,wait_until='load');p.wait_for_function('window.captureReview && window.VisualizadorEstado && document.getElementById("loading").hidden');
+ with out.open('w',encoding='utf-8') as f:
   for i in range(0,len(items),20):
    rows=p.evaluate('(items)=>captureReview(items)',items[i:i+20]);
    for row in rows:f.write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')

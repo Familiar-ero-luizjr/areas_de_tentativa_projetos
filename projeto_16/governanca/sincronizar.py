@@ -25,7 +25,7 @@ def apply(m,regen):
   with tempfile.TemporaryDirectory() as tmp:
    run(G/'capturar_previas.py',tmp);run(G/'gerar_previas.py',tmp)
   manifest['referenciaVisual']=visual_signature(m);manifest['hashRevisao']=sha(C/'05_Revisao_Visual/data.json')
- a.update(components=copy.deepcopy(c['components']),layouts=copy.deepcopy(c['layouts']),css=(P/'estilos/tela.css').read_text())
+ a.update(components=copy.deepcopy(c['components']),layouts=copy.deepcopy(c['layouts']),css=(P/'estilos/tela.css').read_text(encoding='utf-8'))
  a['uses']={k:[{'id':i,'title':p['identity']['name']} for i,p in pages.items() if k in uses(p,c['components'])] for k in c['components']}
  a['variants']={k:v for k,v in a['variants'].items() if k in c['components']}
  for k in c['components']:a['variants'].setdefault(k,[])
@@ -42,11 +42,33 @@ def apply(m,regen):
     if n.get('componentRef')=='header':
      pr=n.get('properties',{});unique.setdefault(digest(pr),{'label':p['identity']['name'],'props':pr,'context':p.get('data',{}).get('values',{}).get('menuContext',{})})
   a['variants']['header']=list(unique.values())
+ # Components without curated variants can preview parameters already present in their consumers.
+ inferred={k:{} for k,variants in a['variants'].items()
+           if k!='header' and all(v.get('source')=='occurrence' for v in variants)}
+ for p in pages.values():
+  state_by_structure={st['structureRef']:st for st in reversed(p['states'])}
+  context=p['data'].get('values',{}).get('menuContext',{})
+  for structure in p['structure']:
+   state=state_by_structure.get(structure['id'],{})
+   for n in walk(structure['elements']):
+    ref=n.get('componentRef')
+    if ref not in inferred:continue
+    props={k:v for k,v in n.get('properties',{}).items() if k!='layoutRegion'}
+    label=p['identity']['name']
+    if len(p['states'])>1 and state.get('name'):label+=' · '+state['name']
+    inferred[ref].setdefault(digest([props,context]),{
+     'label':label,'props':props,'context':context,'source':'occurrence'})
+ for ref,variants in inferred.items():a['variants'][ref]=list(variants.values())
  # Copy renderer definitions at build time only; no runtime dependency between environments.
- motor=(P/'motores/motor_tela.js').read_text(); css=(P/'estilos/tela.css').read_text()
+ motor=(P/'motores/motor_tela.js').read_text(encoding='utf-8'); css=(P/'estilos/tela.css').read_text(encoding='utf-8')
+ # The Componentes module renders a component directly, without a page wrapper.
+ motor,count=re.subn(r'(window\.ScreenRenderer=Object\.freeze\(\{[^}]+)(\}\);)',
+                      lambda m: m[1]+('' if 'renderElement' in m[1].split(',') else ',renderElement')+m[2],
+                      motor,count=1)
+ if count!=1:raise SystemExit('A interface do motor mudou; revise o adaptador dos módulos do Controle.')
  for folder in ('01_Componentes','02_Definicoes'):
-  p=C/folder/'app.js'; text=p.read_text(); start=text.index('/* Motor da aplicação:');end=text.index('window.ScreenRenderer=Object.freeze',start);end=text.index('})();',end)+5
-  text=text[:start]+motor+'\n'+text[end:];text=re.sub(r'const previewCSS="data:text/css;base64,[^"]+"',lambda _: 'const previewCSS="data:text/css;base64,'+base64.b64encode(css.encode()).decode()+'"',text,count=1);p.write_text(text)
+  p=C/folder/'app.js'; text=p.read_text(encoding='utf-8'); start=text.index('/* Motor da aplicação:');end=text.index('window.ScreenRenderer=Object.freeze',start);end=text.index('})();',end)+5
+  text=text[:start]+motor+'\n'+text[end:];text=re.sub(r'const previewCSS="data:text/css;base64,[^"]+"',lambda _: 'const previewCSS="data:text/css;base64,'+base64.b64encode(css.encode()).decode()+'"',text,count=1);p.write_text(text,encoding='utf-8')
  b.update({k:copy.deepcopy(c[k]) for k in ('pages','components','layouts')});s['componentRefs']={k:{'file':'02_Definicoes/data.json','id':k} for k in c['components']}
  s['componentOverrides']={k:v for k,v in s.get('componentOverrides',{}).items() if k in c['components']}
  # Preserve normative fields, refresh explicit visual metadata from source.

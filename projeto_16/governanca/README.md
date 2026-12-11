@@ -10,7 +10,9 @@
 - `python governanca/validar_consistencia.py` — verificação final, incluindo alterações não registradas.
 - `python governanca/instalar_hook.py` — opcional, em repositório Git cuja raiz seja o Projeto 16; instala um pre-commit que bloqueia inconsistências. Não sobrescreve hook existente.
 
-A geração visual usa o motor de referência **somente durante a construção**. Em execução, o Controle mantém HTMLs, CSS, dados e motores próprios. O script atualiza as estruturas mecânicas, mas não infere aprovação de design, semântica de um documento ou novo destino de negócio. Revise textos normativos, variantes, classificação e decisões. Não feche uma tarefa com pendências ocultas. As estruturas de React e Flutter ainda são futuras; não são geradas automaticamente pelo sincronizador.
+A geração visual usa o motor de referência **somente durante a construção**. Em execução, o Controle mantém HTMLs, CSS, dados e motores próprios. Depois de editar uma fonte do protótipo, execute a sincronização para materializar as prévias atualizadas. Para usar uma instalação existente de Chrome ou Chromium nas capturas, indique o caminho completo do executável em `AJ_REVIEW_CHROMIUM`.
+
+O script atualiza as estruturas mecânicas. Revise separadamente aprovações de design, semântica do documento, destinos de negócio, textos normativos, variantes, classificação e decisões. Registre as pendências. React e Flutter são implementações futuras.
 
 O manifesto técnico guarda os hashes da versão registrada e da referência usada para gerar as prévias, sem duplicar arquivos históricos. A linha do tempo é `controle/06_Central_de_Evolucao/data.json`. A revisão visual inicial é uma adoção do catálogo vigente, não uma nova homologação visual. O registro de implantação inicial não representa o histórico anterior retroativamente.
 

@@ -156,6 +156,166 @@
           "telas": 130,
           "estados": 344
         }
+      },
+      {
+        "titulo": "Sincronizar minutas legais no Controle e abrir o protótipo modular no catálogo",
+        "motivo": "A Revisão Visual do Controle estava desatualizada após a inclusão de minutas no cadastro. A entrada do catálogo apontava para uma exportação que retornava 404 no GitHub Pages.",
+        "descricao": "Regenera as projeções e prévias independentes dos quatro estados de Termos de Uso e Política de Privacidade no cadastro, atualiza destinos de jornadas por perfil e a cópia offline. Deriva as variantes de componentes a partir das ocorrências quando não há exemplos próprios. Corrige a leitura UTF-8 no Windows e aponta o catálogo para o index modular.",
+        "decisoes": [],
+        "entidades": [
+          "consents",
+          "registration_legal_document",
+          "legal_document",
+          "legal_draft",
+          "client_settings",
+          "lawyer_termos_e_privacidade"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Projeções, catálogo de revisão, variantes do componente e cópia offline atualizados.",
+            "evidencia": "Validador estrutural, renderização automatizada e conferência do conteúdo dos quatro HTMLs gerados."
+          },
+          "html": {
+            "status": "validado",
+            "nota": "Minutas ilustrativas por perfil no cadastro. Contrato agregado e HTML autocontido regenerados. Catálogo local abre o index modular.",
+            "evidencia": "Validação estrutural e quatro caminhos de ida e volta conferidos no visualizador do protótipo na revisão das minutas."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Implementação ainda não criada."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Implementação ainda não criada."
+          }
+        },
+        "validacao": [
+          "O gerador renderizou 347 estados de 130 telas em 320, 390, 540 e 720 px sem reportar erros de navegador. A geração não constitui homologação visual integral.",
+          "O catálogo da Revisão Visual mostrou os quatro estados de leitura. Conferência dos quatro HTMLs gerados confirmou títulos, perfis, aviso de minuta e texto específico.",
+          "Foram conferidos os destinos C01.04, C01.05, A14.02 e A14.03 e as quatro variantes do componente no Controle.",
+          "Verificação de consistência antes do registro passou."
+        ],
+        "pendencias": [
+          "Confirmação jurídica e publicação de documentos oficiais.",
+          "Publicação das mudanças locais no GitHub Pages."
+        ],
+        "id": "EVO-000002",
+        "data": "2026-12-11T19:27:59+00:00",
+        "arquivos": [
+          {
+            "arquivo": "README.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/01_Componentes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/01_Componentes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/index.html",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_REVISAO_VISUAL.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/gerar_offline.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/README.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/capturar_previas.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/gerar_previas.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/sincronizar.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/validar_consistencia.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "index.html",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/AUDITORIA_VISUAL.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/componentes/legal_draft.json",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "prototipo/dados/catalogo_telas.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/dados/jornadas.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/dados/metadados.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/motores/motor_visualizador.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/advogado/lawyer_termos_e_privacidade.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/cliente/client_settings.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/legal_document.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/registration_legal_document.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/testes/VALIDACAO.md",
+            "operacao": "alterado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 347
+        }
       }
     ]
   }

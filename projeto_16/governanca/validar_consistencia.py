@@ -19,7 +19,7 @@ def validate(check_log=True,check_offline=True):
   ok(unpack_html(generated)==unpack_html(P/'dist/Visualizador_Autocontido.html'),'HTML autocontido desatualizado.')
  for k in ('pages','components','layouts'):ok(c[k]==b[k],f'Definições: {k} divergentes.')
  for k in ('components','layouts'):ok(c[k]==a[k],f'Componentes: {k} divergentes.')
- ok(a['css']==(P/'estilos/tela.css').read_text(),'CSS do módulo Componentes divergente.')
+ ok(a['css']==(P/'estilos/tela.css').read_text(encoding='utf-8'),'CSS do módulo Componentes divergente.')
  ok(set(s['pageMeta'])==ids,'Metadados das Definições: inventário divergente.')
  ok(set(q['pages'])==ids,'Metadados do Questionário: inventário divergente.')
  ok(set(cat['index'])==ids,'Revisão visual: páginas divergentes.')
