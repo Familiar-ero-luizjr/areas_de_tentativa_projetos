@@ -21,3 +21,10 @@
 - CUA abriu `ia_home` em 390 px e confirmou header, botão de notificações, título, campos e ações pela árvore acessível. A captura do sino falhou; aparência do ícone permanece sem validação visual final.
 - Barra inferior e ferramentas externas continuaram no visualizador. Interações e seções colapsáveis não foram percorridas exaustivamente.
 - Permanecem lacunas/decisões de conteúdo legal, composição desktop/tablet, dados de prévia, rolagem aninhada e as combinações não marcadas na matriz.
+
+## Minutas de Termos de Uso e Política de Privacidade
+
+- O validador estrutural passou com 130 telas, 108 roteiros, 7 componentes e 17 assets. A checagem do schema e a equivalência com o contrato gerado também passaram. O HTML autocontido foi regenerado.
+- No HTML autocontido via Live Server, foram abertos os dois documentos do cadastro para cada perfil em 390 px. O título, os trechos por perfil e o retorno à seleção foram conferidos.
+- Nas configurações de Cliente e Advogado, os dois botões abriram os documentos internos do perfil correspondente. O retorno também foi acionado.
+- Em 320 px, os Termos de Uso do Cliente no cadastro permitiram rolagem vertical e o conteúdo coube na largura útil. As demais combinações de estado e largura não foram verificadas nesta revisão.

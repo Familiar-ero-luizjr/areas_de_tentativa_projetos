@@ -3680,28 +3680,52 @@
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "back_to_client_settings",
+          "pageRef": "client_settings",
+          "stateRef": 0
+        }
+      ]
     },
     {
       "id": 1,
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "back_to_client_settings",
+          "pageRef": "client_settings",
+          "stateRef": 0
+        }
+      ]
     },
     {
       "id": 2,
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "back_to_lawyer_legal_2",
+          "pageRef": "lawyer_termos_e_privacidade",
+          "stateRef": 0
+        }
+      ]
     },
     {
       "id": 3,
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "back_to_lawyer_legal_3",
+          "pageRef": "lawyer_termos_e_privacidade",
+          "stateRef": 0
+        }
+      ]
     }
   ],
   "interactions": [
@@ -3830,6 +3854,51 @@
           "type": "set",
           "targetRef": "local.menuOpen",
           "value": false
+        }
+      ]
+    },
+    {
+      "id": "back_to_client_settings",
+      "origin": {
+        "nodeRef": "back",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "back_to_client_settings"
+        }
+      ]
+    },
+    {
+      "id": "back_to_lawyer_legal_2",
+      "origin": {
+        "nodeRef": "termos_e_privacidade_s2_2_0_0_0_0_0_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "back_to_lawyer_legal_2"
+        }
+      ]
+    },
+    {
+      "id": "back_to_lawyer_legal_3",
+      "origin": {
+        "nodeRef": "termos_e_privacidade_s3_2_0_0_0_0_0_0_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "back_to_lawyer_legal_3"
         }
       ]
     }

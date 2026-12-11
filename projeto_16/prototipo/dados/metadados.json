@@ -300,9 +300,9 @@
       },
       {
         "action": "Ler documentos",
-        "condition": "Termos ou privacidade",
-        "target": null,
-        "status": "pending"
+        "condition": "Documento selecionado e perfil do cadastro",
+        "target": "registration_legal_document",
+        "status": "review"
       },
       {
         "action": "Voltar",
@@ -799,14 +799,21 @@
   "registration_legal_document": {
     "title": "Leitura de documentos legais",
     "route": "/cadastro/documento-legal",
-    "current": "Prévia extraída do Front incorporado ao catálogo M1. Os estados e textos são os observados no cenário de origem.",
-    "rule": "Consultar o comportamento existente e ajustar durante a revisão da tela. A sequência não declara regras novas.",
+    "current": "Minutas de Termos de Uso e Política de Privacidade, com trechos compartilhados e complementos para Cliente e Advogado.",
+    "rule": "Abrir o documento escolhido para o perfil do cadastro e retornar à seleção. A leitura é apenas ilustrativa.",
     "vars": "Campos observados no contrato visual e contexto do cenário. Persistência e regras específicas devem ser verificadas no código quando houver alteração.",
-    "next": "Consultar a sequência selecionada.",
-    "status": "Referência existente",
+    "next": "Retornar aos termos e privacidade do cadastro.",
+    "status": "Minutas ilustrativas",
     "heading": "Leitura de documentos legais",
-    "notes": "A tela foi incorporada a partir do catálogo existente, sem decisão funcional nova. O laboratório guiado não executa operações do Front/Mock.",
-    "transitions": [],
+    "notes": "Base comum extraída do HTML AdvogadoJá Plus — Termos e privacidade. Minutas v0.1 não vigentes. A publicação das versões oficiais segue pendente em P14-003.",
+    "transitions": [
+      {
+        "action": "Voltar aos termos e privacidade",
+        "condition": "Leitura no cadastro",
+        "target": "consents",
+        "status": "review"
+      }
+    ],
     "sourceRefs": [
       {
         "kind": "Catálogo",

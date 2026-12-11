@@ -2980,14 +2980,36 @@
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "read_client_terms",
+          "pageRef": "legal_document",
+          "stateRef": 0
+        },
+        {
+          "id": "read_client_privacy_0",
+          "pageRef": "legal_document",
+          "stateRef": 1
+        }
+      ]
     },
     {
       "id": 1,
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "read_client_terms",
+          "pageRef": "legal_document",
+          "stateRef": 0
+        },
+        {
+          "id": "read_client_privacy_1",
+          "pageRef": "legal_document",
+          "stateRef": 1
+        }
+      ]
     }
   ],
   "interactions": [
@@ -3052,6 +3074,51 @@
           "type": "set",
           "targetRef": "local.menuOpen",
           "value": false
+        }
+      ]
+    },
+    {
+      "id": "read_client_terms",
+      "origin": {
+        "nodeRef": "terms",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "read_client_terms"
+        }
+      ]
+    },
+    {
+      "id": "read_client_privacy_0",
+      "origin": {
+        "nodeRef": "privacy_s0_2_0_0_0_0_1_3_2",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "read_client_privacy_0"
+        }
+      ]
+    },
+    {
+      "id": "read_client_privacy_1",
+      "origin": {
+        "nodeRef": "privacy_s1_2_0_0_0_0_1_3_2",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "read_client_privacy_1"
         }
       ]
     }

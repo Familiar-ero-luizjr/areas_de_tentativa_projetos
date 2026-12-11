@@ -948,7 +948,18 @@
       "contexts": [],
       "routes": [],
       "entries": [],
-      "exits": []
+      "exits": [
+        {
+          "id": "read_lawyer_terms",
+          "pageRef": "legal_document",
+          "stateRef": 2
+        },
+        {
+          "id": "read_lawyer_privacy",
+          "pageRef": "legal_document",
+          "stateRef": 3
+        }
+      ]
     }
   ],
   "interactions": [
@@ -981,6 +992,36 @@
           "type": "set",
           "targetRef": "local.menuOpen",
           "value": false
+        }
+      ]
+    },
+    {
+      "id": "read_lawyer_terms",
+      "origin": {
+        "nodeRef": "t_termos_de_uso_regras_de_utilizaca_s0_2_0_0_0_0_0_0_2_0",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "read_lawyer_terms"
+        }
+      ]
+    },
+    {
+      "id": "read_lawyer_privacy",
+      "origin": {
+        "nodeRef": "p_politica_de_privacidade_como_os_d_s0_2_0_0_0_0_0_0_2_1",
+        "event": "click"
+      },
+      "conditions": [],
+      "actions": [
+        {
+          "id": 0,
+          "type": "navigate",
+          "targetRef": "read_lawyer_privacy"
         }
       ]
     }

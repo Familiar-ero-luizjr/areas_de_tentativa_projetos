@@ -6,7 +6,15 @@ const root = path.resolve(__dirname, '..');
 const front = path.join(root, 'projeto_13', 'aplicacoes', 'front');
 const out = path.join(front, 'out');
 const dist = path.join(root, 'dist');
-const projects = [...Array.from({length:9}, (_,i)=>`Projeto_${i+1}`), ...Array.from({length:4},(_,i)=>`projeto_${i+10}`)];
+const projects = [...Array.from({length:9}, (_,i)=>`Projeto_${i+1}`), ...Array.from({length:4},(_,i)=>`projeto_${i+10}`), 'projeto_16'];
+const prototype16 = path.join('projeto_16', 'prototipo');
+
+function exportViewer16(source, target) {
+  const prototype = path.join(source, prototype16);
+  const output = path.join(target, prototype16, 'dist', 'Visualizador_Autocontido.html');
+  const python = process.env.AJ_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  execFileSync(python, ['-B', path.join(prototype, 'exportar.py'), output], { stdio: 'inherit' });
+}
 function siteBase(value = '') {
   if (value === '' || value === '/') return '';
   if (!/^\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\/?$/.test(value) || value.split('/').some(x=>x==='.'||x==='..')) throw new Error('AJ_SITE_BASE inválido');
@@ -23,9 +31,11 @@ function assemble(source=root, compiled=out, target=dist) {
   const filter = file => {
     const rel=path.relative(source,file).split(path.sep), name=rel.at(-1);
     if(rel[0]==='projeto_13' && rel[1]==='aplicacoes' && rel[2]==='front')return false;
-    return !['.git','node_modules','.next'].includes(name) && !/^\.env(?:\.|$)/.test(name) && !/\.(pem|key)$/i.test(name);
+    if(rel[0]==='projeto_16' && rel[1]==='prototipo' && rel[2]==='dist')return false;
+    return !['.git','node_modules','.next','__pycache__'].includes(name) && !/^\.env(?:\.|$)/.test(name) && !/\.(pem|key)$/i.test(name);
   };
   for (const project of projects)fs.cpSync(path.join(source,project),path.join(target,project),{recursive:true,filter});
+  exportViewer16(source, target);
   const destination=path.join(target,'projeto_13','aplicacoes','front');
   fs.cpSync(compiled,destination,{recursive:true,filter:file=>!['_redirects','_headers'].includes(path.basename(file))});
   fs.writeFileSync(path.join(target,'.nojekyll'),'');

@@ -380,7 +380,7 @@ Inventário estrutural recalculado dos JSONs modulares: 130 telas, 344 estados, 
 | A03 | `client_contact_preferences` | Contrato JSON / estilo | Largura de 57 px no botão “E-mail” não acomodava texto, padding e borda; largura fixa removida. | Corrigido e comparado em 320 e 390 px. |
 | A04 | `lawyer_review` | Contrato JSON / estilo | Status inline ignorava a separação vertical; larguras capturadas comprimiam a ação. | Corrigido nas amostras indicadas. |
 | A05 | `registration_review` | Estilo e dados de prévia | “Editar” tinha largura menor que o conteúdo. Traços nos campos representam dados de prévia ausentes e foram preservados. | Ação corrigida; conteúdo de dados ainda precisa de confirmação. |
-| A06 | `registration_legal_document` | Dados/conteúdo ausentes | O `main` só referencia header e não possui texto legal. C01-P05 ainda depende de conteúdo aprovado. | Aberto; não foi inventado texto. |
+| A06 | `registration_legal_document` | Dados/conteúdo ausentes | A tela antes exibia apenas o header. O corpo agora usa as minutas fornecidas, com complementos para Cliente e Advogado, e oferece retorno à seleção. | Preenchido e testado no protótipo. A versão jurídica oficial ainda depende de aprovação. |
 | A07 | `welcome` | Macro layout / rolagem | Inspeção em 390 px identificou rolagem aninhada na composição do hero/CTA. | Aberto para comparar alturas e determinar a região responsável antes de alterar. |
 | A08 | Desktop/tablet — inclusive `client_home` e conteúdo de formulários | Macro layout / contrato JSON | Amostra em 1280 px mantém conteúdo de `client_requests` e filtros/cards muito largos; falta decisão de largura máxima e composição desktop. | Aberto; requer decisão de design para não inventar breakpoint ou limite visual. |
 | A09 | Tela legal | Dados/asset ausente | O vazio no corpo decorre da ausência de conteúdo declarado no JSON, não de falha de renderização. | Vinculado a A06. |
@@ -416,7 +416,7 @@ Fontes alteradas nesta continuação:
 ## Lacunas e decisões necessárias
 
 1. Percorrer os 2.752 pares tela/estado/largura, inclusive `adaptar`, e testar interações/estados colapsáveis pendentes.
-2. Completar a leitura legal após aprovação de C01-P05.
+2. Validar e substituir as minutas de leitura legal quando as versões oficiais forem aprovadas.
 3. Definir composição tablet/desktop (largura máxima, grids e distribuição de formulários/cards) antes de corrigir A08.
 4. Confirmar se os valores vazios em `registration_review` são placeholders intencionais ou dados representativos obrigatórios.
 5. Confirmar em execução o fallback do sino na versão autocontida e na modular.

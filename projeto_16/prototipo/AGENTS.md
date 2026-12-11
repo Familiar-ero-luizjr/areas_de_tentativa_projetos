@@ -8,3 +8,6 @@ Este diretório contém exclusivamente o AdvogadoJá Plus. Edite fontes e docume
 - Ao adicionar/remover HTML publicado, atualize `index.html` no mesmo conjunto de alterações.
 - Use links relativos e não inclua segredos ou dados pessoais reais.
 - Execute `python testes/validar.py` para a validação estrutural. Registre explicitamente verificações visuais não executadas.
+
+## Governança interambientes
+Aplicam-se também as instruções de `../AGENTS.md`. Mudanças de telas, estados, componentes, serviços simulados e jornadas devem seguir o ciclo de sincronização, validação e registro em `../governanca/README.md`. Não manter um histórico paralelo no Protótipo. Não atualizar somente o HTML exportado: as fontes modulares permanecem a autoridade visual vigente.

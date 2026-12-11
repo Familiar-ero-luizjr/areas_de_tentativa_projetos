@@ -108,8 +108,14 @@ if(current==='password_recovery'&&is(x,'enviar','instruções','recuperar')){a.d
 if(current==='password_reset'&&is(x,'redefinir','alterar','salvar')){go('login','Validar token, senhas coincidentes e uso único; após sucesso, retornar ao Login.',S.reset);add('password_recovery','Token vencido/inválido · solicitar novo link');return a}
 if(current==='registration_complete'&&is(x,'acesso','login','entrar')){go('login','Retornar ao Login; a confirmação externa de e-mail é obrigatória antes de acessar áreas protegidas.');a.rules.push('O roteiro positivo representa a confirmação externa simulada, não realiza envio nem confirma conta.');return a}
 if(current==='registration_review'&&(is(x,'confirmar','criar conta','concluir')||lab.advance===x.id)){go('registration_complete','Enviar o cadastro completo após validações e consentimentos; conta única, confirmação de e-mail obrigatória.',S.register);return a}
-if(current==='consents'&&is(x,'termos','privacidade','documento')&&x.kind!=='campo'){go('registration_legal_document','Abrir documento legal. A referência visual disponível é a Política de privacidade; não há uma variante de Termos distinta neste estudo.');return a}
-if(current==='registration_legal_document'){if(is(x,'voltar','fechar','retorno'))go('consents','Retornar aos consentimentos; controle explícito ausente no contrato desta página.');return a}
+if(current==='consents'&&['n15','n20'].includes(x.id)){
+    const terms=x.id==='n15';
+    const professional=session.profile==='lawyer';
+    const documentState=professional?(terms?2:3):(terms?1:0);
+    a.description=terms?'Abrir a minuta dos Termos de Uso do perfil atual.':'Abrir a minuta da Política de Privacidade do perfil atual.';
+    add('registration_legal_document','Consulta no cadastro',documentState);
+    return a;
+}
 if(current==='client_onboarding_location'){if(is(x,'permitir','localização e continuar')){a.description='Solicitar permissão de localização; resultado simulado, sem usar geolocalização real.';add('client_location_confirm','Permissão concedida e município identificado');add('client_location_unavailable','Negada ou indisponível');return a}if(is(x,'manual','informar cidade')){go('client_location_manual','Escolher município manualmente.');return a}}
 if(current==='client_location_confirm'){if(is(x,'alterar')){go('client_location_manual','Corrigir cidade detectada.');return a}if(is(x,'confirmar')||lab.advance===x.id){go('client_contact_preferences','Confirmar referência de localização no rascunho.');return a}}
 if(current==='client_location_unavailable'){if(is(x,'manual')){go('client_location_manual','Informar município manualmente.');return a}if(is(x,'sem localização')){go('client_contact_preferences','Prosseguir sem referência de localização, conforme transição do estudo.');return a}if(is(x,'tentar')){go('client_onboarding_location','Retomar solicitação de localização.');return a}}
