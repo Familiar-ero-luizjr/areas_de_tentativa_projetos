@@ -4,7 +4,7 @@
 
 ## 1. Fontes e saídas
 
-`exportar.py` é o exportador vigente do HTML. `assemble()` lê cabeçalho do contrato, catálogo, JSONs de layout/componentes/páginas, dados documentais e manifesto de assets. Os assets são reunidos uma vez no modelo; referências `@AJ_ASSET:n` são resolvidas pelo visualizador em memória. `export()` insere o JSON, CSS e motores no `index.html`. A versão offline não requer servidor.
+`exportar.py` é o exportador vigente do HTML. `assemble()` lê cabeçalho do contrato, catálogo, JSONs de layout/componentes/páginas, dados documentais e manifesto de assets. Os assets são reunidos uma vez no modelo. O visualizador resolve referências `@AJ_ASSET:n` dos layouts e componentes ao iniciar, e as de cada tela na primeira abertura. `export()` insere o modelo em gzip codificado em Base64, junto com o CSS e os motores, no `index.html`. O navegador descompacta o modelo em memória com `DecompressionStream` e não precisa de servidor nem conexão de rede.
 
 `docs/gerar_contrato.py` usa a mesma função `assemble()` para produzir `dist/contrato_aplicacao.json`, resolvendo assets em data URI para que o contrato agregado seja utilizável diretamente como JSON. Não inclui jornadas e metadados externos no contrato canônico. A saída é gerada, não fonte de edição. O HTML mantém a deduplicação de assets já adotada pelo exportador.
 
