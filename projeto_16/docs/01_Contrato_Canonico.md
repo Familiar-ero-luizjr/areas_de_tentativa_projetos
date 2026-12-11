@@ -64,7 +64,7 @@ O título é outra instância, `componentRef: title_header`, `properties: {"layo
 
 `variants: [{"when":{"ref":"local.menuOpen"},"style":{...}}]` e `responsive: [{"minWidth":700,"style":{...}}]` pertencem à regra. `maxWidth` pode ser usado no mesmo intervalo. A aplicação ocorre por referência: regra, variantes compatíveis, regras responsivas compatíveis, e próxima referência.
 
-Expressões de valores aceitas pelo motor: `{"ref":"data.email"}`, `{"ref":"state.id","in":[0,1]}`, `{"eq":[{"ref":"context.pageRef"},"login"]}`, `{"all":[...]}`. Contextos relevantes: `data`, `local`, `context`, `state`, `props`, `componentData`, `layout`; o alias de repetição amplia o contexto. São expressões declarativas, não código executável.
+Expressões de valores aceitas pelo motor: `{"ref":"data.email"}`, `{"ref":"state.id","in":[0,1]}`, `{"eq":[{"ref":"context.pageRef"},"login"]}`, `{"all":[...]}`. Uma referência pode declarar `default` para fornecer um valor quando o caminho não resolve ou resulta em `null`/string vazia (por exemplo, parâmetro opcional de componente); a precedência continua sendo do valor explícito. Contextos relevantes: `data`, `local`, `context`, `state`, `props`, `componentData`, `layout`; o alias de repetição amplia o contexto. São expressões declarativas, não código executável.
 
 ## 5. Referências e integridade
 

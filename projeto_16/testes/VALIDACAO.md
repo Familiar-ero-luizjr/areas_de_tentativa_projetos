@@ -12,12 +12,12 @@
 
 ## Auditoria visual Projeto 16 — 11/12/2026
 
-- `python testes/validar.py`: passou — 24 telas, 12 roteiros, 6 componentes, 16 assets.
-- `python docs/gerar_contrato.py`: passou; `dist/contrato_aplicacao.json` regenerado a partir das fontes (24 páginas).
-- `python docs/gerar_contrato.py --check --schema`: passou; equivalência com as fontes e validação do schema confirmadas.
-- `python exportar.py`: passou; `dist/Visualizador_Autocontido.html` regenerado após os ajustes visuais (2.023.096 bytes).
+- `python testes/validar.py`: passou — 130 telas, 108 roteiros, 6 componentes e 17 assets.
+- `python docs/gerar_contrato.py`: passou; gerado `dist/contrato_aplicacao.json` com 130 páginas.
+- `python docs/gerar_contrato.py --check --schema`: passou; contrato equivalente às fontes e schema válido.
 - `node --check motores/motor_tela.js` e `node --check motores/motor_visualizador.js`: passaram.
-- Revisão visual manual registrada em `AUDITORIA_VISUAL.md`; cobre amostras indicadas na matriz, não todas as 280 combinações nem todas as interações. Escala 100% e equivalência modular/offline não foram verificadas nesta execução.
-- Interação manual observada: a seção “Contato” do cadastro pessoal expandiu e apresentou os campos de e-mail e telefone. Não constitui teste das demais seções.
-- Correção aplicada: espaçamento do link de recuperação no Login, `style_20.block = true` em suas cinco estruturas.
-- A02–A05 corrigidos nas amostras comparadas; A06–A08 permanecem abertos conforme `AUDITORIA_VISUAL.md`; conteúdo legal depende de texto aprovado (C01-P05).
+- `python exportar.py`: passou; `dist/Visualizador_Autocontido.html` regenerado (6.250.837 bytes).
+- A matriz em `AUDITORIA_VISUAL.md` lista 344 linhas; 35 combinações com marca visual (`V`/`C`). Das 106 telas adicionadas, 19 combinações têm observação registrada. Isso não é homologação integral.
+- CUA abriu `ia_home` em 390 px e confirmou header, botão de notificações, título, campos e ações pela árvore acessível. A captura do sino falhou; aparência do ícone permanece sem validação visual final.
+- Barra inferior e ferramentas externas continuaram no visualizador. Interações e seções colapsáveis não foram percorridas exaustivamente.
+- Permanecem lacunas/decisões de conteúdo legal, composição desktop/tablet, dados de prévia, rolagem aninhada e as combinações não marcadas na matriz.
