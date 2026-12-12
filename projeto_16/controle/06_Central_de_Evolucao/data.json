@@ -565,6 +565,388 @@
           "telas": 130,
           "estados": 347
         }
+      },
+      {
+        "titulo": "Registro das aprovações até Q077 e conciliação do catálogo Q061",
+        "motivo": "Consolidar decisões da conversa e sincronizar alteração de plans.json já presente no ZIP recebido.",
+        "descricao": "20 registros de decisão, 19 questões adicionais cobertas; Q061 parcial; Q078 pendente. Regeneração de derivados e revisão visual sem editar fontes de telas.",
+        "decisoes": [
+          "DEC-SOL-008",
+          "DEC-SOL-009",
+          "DEC-SOL-010",
+          "DEC-SOL-011",
+          "DEC-PER-001",
+          "DEC-PER-002",
+          "DEC-PER-003",
+          "DEC-PLA-001",
+          "DEC-PLA-002",
+          "DEC-PLA-003",
+          "DEC-PLA-004",
+          "DEC-PLA-005",
+          "DEC-PLA-006",
+          "DEC-EDU-001",
+          "DEC-EDU-002",
+          "DEC-EDU-003",
+          "DEC-EDU-004",
+          "DEC-ESC-005",
+          "DEC-ESC-006",
+          "DEC-ESC-007"
+        ],
+        "entidades": [
+          "academic_edit",
+          "accepted",
+          "client_profile",
+          "client_request_detail",
+          "close_lawyer",
+          "closed_lawyer",
+          "course_external",
+          "distribution_saved",
+          "experience_review",
+          "lawyer_analise_da_solicitacao",
+          "lawyer_assinatura",
+          "lawyer_historico_de_assinatura",
+          "lawyer_meu_perfil",
+          "lawyer_pagamento",
+          "lawyer_recusar_solicitacao",
+          "office_distribuicao_interna",
+          "office_equipe_juridica",
+          "office_home",
+          "office_member",
+          "office_overview_distribution",
+          "office_overview_team",
+          "office_team_full",
+          "ongoing",
+          "plans",
+          "professional_edit",
+          "profile_edit",
+          "profile_ok",
+          "profile_saved",
+          "refused",
+          "request_close",
+          "requests_refused",
+          "student_academic",
+          "student_access",
+          "student_catalog",
+          "student_checkout",
+          "student_complete",
+          "student_course",
+          "student_courses",
+          "student_history",
+          "student_home",
+          "student_plan",
+          "student_subscription"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Projeções e captura atualizadas.",
+            "evidencia": "validar_consistencia.py --antes-de-registrar; VALIDACAO_REVISAO_VISUAL.json"
+          },
+          "html": {
+            "status": "pendente",
+            "nota": "Derivados regenerados, fontes preservadas; implementação integral das regras não testada."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Implementação futura."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Implementação futura."
+          }
+        },
+        "validacao": [
+          "Validação estrutural pré-registro passou (130 telas, 332 estados).",
+          "Captura de 332 estados em quatro larguras sem erros de página reportados."
+        ],
+        "pendencias": [
+          "Q061: cotas IA, adicionais, capacidade de escritório e confirmação de preços de referência.",
+          "Q078 aguardando aprovação.",
+          "Homologações externas, revisão jurídica, parâmetros complementares e testes funcionais pendentes."
+        ],
+        "id": "EVO-000005",
+        "data": "2026-12-12T21:05:37+00:00",
+        "arquivos": [
+          {
+            "arquivo": "controle/01_Componentes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/01_Componentes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/03_Central_de_Decisoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/index.html",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ATUALIZACAO_DOCUMENTAL.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/POLITICA_TESTES_PUBLICACAO_APK.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_DOCUMENTAL.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_REVISAO_VISUAL.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/plans.json",
+            "operacao": "alterado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 332
+        }
+      },
+      {
+        "titulo": "Consolidação final das decisões Q061 e Q078–Q097",
+        "motivo": "Registrar aprovações restantes e identificar decisões provisórias.",
+        "descricao": "21 novos registros; 97 questões cobertas; suporte por e-mail, cotas, IA, Mock multiator e paridade. Fontes de tela e motores preservados.",
+        "decisoes": [
+          "DEC-PLA-001",
+          "DEC-PLA-007",
+          "DEC-ESC-008",
+          "DEC-IA-001",
+          "DEC-IA-002",
+          "DEC-IA-003",
+          "DEC-IA-004",
+          "DEC-IA-005",
+          "DEC-IA-006",
+          "DEC-CFG-001",
+          "DEC-NOT-001",
+          "DEC-NOT-002",
+          "DEC-CFG-002",
+          "DEC-SUP-001",
+          "DEC-SUP-002",
+          "DEC-AUTH-007",
+          "DEC-ACC-001",
+          "DEC-ACC-002",
+          "DEC-ARQ-005",
+          "DEC-ARQ-006",
+          "DEC-ARQ-007",
+          "DEC-ARQ-008"
+        ],
+        "entidades": [
+          "client_home",
+          "client_profile",
+          "client_settings",
+          "client_support",
+          "consents_saved",
+          "delete_confirm",
+          "delete_done",
+          "exit_confirm",
+          "ia_credits",
+          "ia_empty",
+          "ia_history",
+          "ia_home",
+          "ia_limit",
+          "ia_read_1",
+          "ia_read_2",
+          "ia_results",
+          "ia_saved",
+          "law_support",
+          "lawyer_assinatura",
+          "lawyer_configuracoes",
+          "lawyer_consentimentos",
+          "lawyer_home",
+          "lawyer_termos_e_privacidade",
+          "legal_document",
+          "login",
+          "notifications",
+          "office_data",
+          "office_edit",
+          "office_member",
+          "office_saved",
+          "plans",
+          "settings_saved",
+          "splash",
+          "student_plan",
+          "support_contact",
+          "support_help",
+          "support_tickets",
+          "ticket_detail",
+          "ticket_sent"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Projeções documentais consistentes.",
+            "evidencia": "validar_consistencia.py --antes-de-registrar"
+          },
+          "html": {
+            "status": "pendente",
+            "nota": "Fontes preservadas; adequação funcional e suporte por e-mail pendentes."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Implementação futura."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Implementação futura."
+          }
+        },
+        "validacao": [
+          "Validação estrutural e projeções; sem novos testes funcionais ou visuais."
+        ],
+        "pendencias": [
+          "Homologações externas e custos reais; preço/validade dos adicionais; revisão jurídica e retenção; parâmetros técnicos; adequação de telas e jornadas de suporte; implementação e testes dos três ambientes."
+        ],
+        "id": "EVO-000006",
+        "data": "2026-12-12T21:47:02+00:00",
+        "arquivos": [
+          {
+            "arquivo": "controle/01_Componentes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/03_Central_de_Decisoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ARQUITETURA_TRES_PROTOTIPOS.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/ATUALIZACAO_DOCUMENTAL.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/POLITICA_TESTES_PUBLICACAO_APK.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_DOCUMENTAL.json",
+            "operacao": "alterado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 332
+        }
+      },
+      {
+        "titulo": "Central de Padrões Visuais",
+        "motivo": "Proteger o padrão existente sem acumular comparações visuais permanentes.",
+        "descricao": "Nova pasta na raiz com referência modular compactada, hashes por fonte, diferenças JSON, regressão Chromium sob demanda, aprovação explícita de divergências e painel de leitura de relatórios; índice raiz e gate estrutural integrados. Nenhuma tela do aplicativo alterada.",
+        "decisoes": [],
+        "entidades": [],
+        "ambientes": {
+          "controle": {
+            "status": "implementado",
+            "nota": "Central independente na raiz e integração com registro existente."
+          },
+          "html": {
+            "status": "implementado",
+            "nota": "Validador estrutural e visual operacional; referência inicial Q097."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Adaptador de captura ainda não implementado."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Adaptador de captura ainda não implementado."
+          }
+        },
+        "validacao": [
+          "Teste estrutural: mutação temporária da matriz de transformação Plus em brand.json detectada e bloqueada; fonte restaurada.",
+          "Chromium: Splash inalterada, sete larguras, sete comparações sem divergências.",
+          "Chromium: mutação temporária do texto Plus na Splash detectada em sete larguras; fonte restaurada.",
+          "Validação de consistência anterior ao registro executada."
+        ],
+        "pendencias": [
+          "Regressão visual completa de todos os estados não executada; teste realizado na Splash.",
+          "Fluxo de promoção e painel importador ainda não testados ponta a ponta; gate visual oficial depende de execução do comando e revisão responsável.",
+          "Adaptadores React e Flutter futuros."
+        ],
+        "id": "EVO-000007",
+        "data": "2026-12-12T22:08:34+00:00",
+        "arquivos": [
+          {
+            "arquivo": "AGENTS.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/README.md",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/aprovar.py",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/captura.js",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/contrato.json",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/index.html",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/referencia.zip",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "central_padroes_visuais/validar.py",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "governanca/validar_consistencia.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "index.html",
+            "operacao": "alterado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 332
+        }
       }
     ]
   }

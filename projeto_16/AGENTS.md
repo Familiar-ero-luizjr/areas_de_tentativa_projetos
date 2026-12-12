@@ -22,3 +22,7 @@ Documentação por assunto: `governanca/docs/`; especificações técnicas HTML/
 - Aplicar `controle/POLITICA_TESTES_PUBLICACAO_APK.md` para cada entrega, registrando evidências e bloqueando exposição de funcionalidades críticas com falhas. Produção restrita não substitui testes.
 
 - Aplicar DEC-ARQ-004: não concluir questão com parâmetros, limites ou comportamentos necessários indefinidos. Conciliar perguntas já respondidas; registrar aprovação e implementação separadamente.
+
+## Proteção visual obrigatória
+- Consulte `central_padroes_visuais/README.md`. Antes de editar, confira a integridade estrutural; após alterações, execute `python central_padroes_visuais/validar.py --visual --relatorio` com caminho externo ao projeto. Em caso de fonte inalterada, selecione as telas pertinentes com `--tela`.
+- Não exporte oficialmente alterações de produto com divergência não autorizada ou teste visual pendente. Aprovação explícita do responsável vinculada ao relatório é necessária para promover referência; o agente não deve aprovar em seu nome. Registre na governança. Mudança funcional não autoriza redesenho, textos extras ou alteração de componentes compartilhados.

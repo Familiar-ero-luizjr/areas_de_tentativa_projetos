@@ -35,3 +35,8 @@ A organização das três implementações foi solicitada pelo responsável nest
 Consultar DEC-ARQ-001 a 004: otimização de custos sem perda de qualidade, definição por tecnologia e processamento local prioritário. Consultar DEC-BUS-001 a 007 para busca e perfil, DEC-SOL-001 a 007 para solicitações e contatos, e DEC-INF-001/002 para testes, publicação e APK. Para procedimentos de validação e evidências, consultar `POLITICA_TESTES_PUBLICACAO_APK.md`.
 
 A regra DEC-ARQ-004 exige valores iniciais, fronteiras e comportamentos definidos antes de encerrar cada questão. Não confundir aprovação documental com testes de implementação.
+
+
+## Complemento aprovado — Q094–Q097
+
+Consultar DEC-ARQ-005 a 008 na Central de Decisões. Cenários fictícios importáveis/exportáveis no HTML; Mock multiator e painel de simulação nos ambientes React e Flutter, exclusivos de desenvolvimento/testes. Contratos comuns, adaptadores independentes, migração progressiva e evidências centralizadas. A implementação ainda é futura.

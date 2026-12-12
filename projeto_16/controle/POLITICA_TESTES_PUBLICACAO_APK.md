@@ -68,3 +68,34 @@ Todos os casos abaixo são especificações de teste, não resultados executados
 | TC-037 | Para cada canal autorizado e não autorizado, simular app externo presente/ausente, contato inválido, falha detectável, cópia, discador e retorno | Abrir apenas canal permitido, confirmar ligação no discador, aviso e cópia disponíveis; estado/tela preservados; sem gravação de clique nem consulta exclusiva para abertura. |
 
 Para TC-027/031: verificar FCM em primeiro plano, segundo plano e app fechado quando suportado; permissões negadas e ausência de rede não garantem entrega. Medir leituras/escritas, processamento, bytes e custos indiretos com limites autorizados. Para TC-032/034/036: testar autorização no ambiente confiável, não somente na interface; corrigir falhas críticas antes da produção restrita.
+
+## Casos adicionais Q039–Q077
+
+Executar os critérios de aceite dos registros DEC-SOL-008 a 011, DEC-PER-001 a 003, DEC-PLA-001 a 006, DEC-EDU-001 a 004 e DEC-ESC-005 a 007, na Central de Decisões. Cada critério constitui caso pendente nos três ambientes. Usar relógio controlado, eventos duplicados e fora de ordem, dados sintéticos, autorização negativa e falhas de conexão quando aplicáveis. Registrar entradas, passos, esperado, obtido e evidência na ficha de teste. Não confundir captura visual com homologação funcional.
+
+
+## Aceite complementar Q061 e Q078–Q097
+
+Casos a executar nos três ambientes, conforme aplicabilidade; nenhum caso novo é declarado executado. Consultar os critérios canônicos na Central de Decisões:
+
+- DEC-PLA-007 (061): Testar saldo individual/coletivo, concorrência, reposição, falha, limite de equipe e ausência de cobrança automática.
+- DEC-ESC-008 (078): Testar autorização por campo, confirmação, falha e auditoria.
+- DEC-IA-001 (079): Validar citações contra documentos recuperados, filtros e ausência de fonte.
+- DEC-IA-002 (080): Testar zero resultados, fonte indisponível e ausência de referências fabricadas.
+- DEC-IA-003 (081): Verificar referência, link, metadados ausentes e exportação.
+- DEC-IA-004 (082): Testar isolamento, desativação do histórico, exclusão individual e geral.
+- DEC-IA-005 (083): Testar falhas, repetição idempotente, concorrência, saldo e reposição.
+- DEC-IA-006 (084): Testar saldo zero, histórico e ausência de cobrança automática.
+- DEC-CFG-001 (085): Testar cinco alterações em um envio, zero gravação sem mudança, falha e sincronização.
+- DEC-NOT-001 (086): Testar eventos, preferências, duplicidade e canais obrigatórios.
+- DEC-NOT-002 (087): Testar leitura, lote, contador, destino inválido e isolamento.
+- DEC-CFG-002 (088): Testar revogação, GPS negado, avisos essenciais e auditoria.
+- DEC-SUP-001 (089): Testar envio, confirmação, continuidade pelo e-mail e ausência de dependência de chamados internos.
+- DEC-SUP-002 (090): Testar campos, envio, falha, protocolo e prazo operacional.
+- DEC-AUTH-007 (091): Testar logout, cache, múltiplos dispositivos e acesso com credencial antiga.
+- DEC-ACC-001 (092): Testar desistência, prazo, cobranças, perfis e conclusão.
+- DEC-ACC-002 (093): Testar cada perfil, atendimento em curso, titularidade, retenção e terceiros.
+- DEC-ARQ-005 (094): Testar round-trip, incompatibilidade, arquivo inválido e reinício.
+- DEC-ARQ-006 (095): Testar cliente envia e advogado específico aceita/recusa, pagamento, validações, convites, rastreabilidade, troca de adaptador e bloqueio em produção.
+- DEC-ARQ-007 (096): Testar cenário multiator, paridade, troca de repositório, cache e bloqueio em produção.
+- DEC-ARQ-008 (097): Comparar IDs, resultados funcionais, capturas e evidências; falha de paridade impede homologação.

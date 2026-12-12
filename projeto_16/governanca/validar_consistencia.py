@@ -56,6 +56,18 @@ def validate(check_log=True,check_offline=True):
  if check_log:
   diff=changes(manifest['arquivos'],tracked());ok(not diff,'Mudanças sem registro: '+', '.join(x['arquivo'] for x in diff[:20])+(' …' if len(diff)>20 else ''))
   log=read(H)['evolution'];ok(manifest.get('hashHistorico')==sha(H),'Linha do tempo modificada fora do registrador.');ok(bool(log['records']) and log['records'][-1]['id']==manifest['ultimoRegistro'],'Linha do tempo/manifesto divergentes.')
+ # Proteção da referência visual; a regressão no navegador é um gate separado.
+ pv=ROOT/'central_padroes_visuais'
+ if pv.exists():
+  sys.path.insert(0,str(pv))
+  from validar import sources, sha as pv_sha
+  import zipfile
+  try:
+   expected=read(pv/'contrato.json')['arquivos']
+   with zipfile.ZipFile(pv/'referencia.zip') as z: baseline={k:pv_sha(z.read(k)) for k in z.namelist()}
+   ok(baseline==expected,'Central visual: referência corrompida.')
+   ok({k:pv_sha(v) for k,v in sources(ROOT).items()}==expected,'Central visual: fontes divergentes da referência; revisar antes de promover.')
+  except Exception as exc:errors.append('Central visual: '+str(exc))
  return errors,len(ids),len(states)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--antes-de-registrar',action='store_true'); a=p.parse_args(); e,n,s=validate(not a.antes_de_registrar)
