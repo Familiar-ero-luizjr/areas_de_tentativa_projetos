@@ -391,6 +391,180 @@
           "telas": 130,
           "estados": 344
         }
+      },
+      {
+        "titulo": "Restaurar a visualização dos seis módulos do Controle",
+        "motivo": "O conteúdo principal de quatro módulos ficava oculto por regras de CSS e o Questionário recebia uma projeção sem os dados necessários para mostrar o contexto das telas.",
+        "descricao": "Remove a ocultação, corrige os links avulsos da Revisão Visual, atualiza o gerador e o validador dos metadados do Questionário, mantém a leitura de revisões anteriores de respostas e regenera as projeções do Controle e a cópia offline.",
+        "decisoes": [],
+        "entidades": [
+          "Controle",
+          "Questionário",
+          "Revisão Visual",
+          "registration_legal_document"
+        ],
+        "ambientes": {
+          "controle": {
+            "status": "validado",
+            "nota": "Seis módulos exibiram conteúdo pelo índice central e pelo próprio index, incluindo teste offline pelo índice central.",
+            "evidencia": "Chromium isolado, navegação HTTP/arquivo local, lista de 97 perguntas, cobertura, resposta fictícia de revisão anterior e consulta das quatro minutas."
+          },
+          "html": {
+            "status": "validado",
+            "nota": "Contrato e derivados sincronizados com 130 telas e 347 estados.",
+            "evidencia": "Validador estrutural e geração das 347 prévias em 320, 390, 540 e 720 px, sem erros relatados pelo Chromium."
+          },
+          "react": {
+            "status": "futuro",
+            "nota": "Implementação ainda não criada."
+          },
+          "flutter": {
+            "status": "futuro",
+            "nota": "Implementação ainda não criada."
+          }
+        },
+        "validacao": [
+          "python governanca/sincronizar.py --aplicar --regerar-previas concluiu e atualizou as projeções.",
+          "Chromium isolado: conteúdo dos seis módulos pelo índice, em HTTP e via file://, e pelo index avulso em HTTP.",
+          "Questionário: todas as 97 perguntas, busca, cobertura de telas/jornadas e importação automática de uma resposta fictícia de revisão anterior.",
+          "Controle: prévias dos quatro documentos do cadastro por tipo e perfil; links avulsos resolveram para arquivos locais."
+        ],
+        "pendencias": [
+          "Publicação da correção local no GitHub Pages.",
+          "Homologação visual integral de todos os estados e resoluções."
+        ],
+        "id": "EVO-000004",
+        "data": "2026-12-11T20:49:50+00:00",
+        "arquivos": [
+          {
+            "arquivo": "README.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/01_Componentes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/01_Componentes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/01_Componentes/style.css",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/app.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/02_Definicoes/style.css",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/03_Central_de_Decisoes/style.css",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/04_Questionario/style.css",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/data.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/05_Revisao_Visual/index.html",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "controle/VALIDACAO_REVISAO_VISUAL.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/README.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/capturar_previas.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/core.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/gerar_previas.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/sincronizar.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "governanca/validar_consistencia.py",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "index.html",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/AUDITORIA_VISUAL.md",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/componentes/legal_draft.json",
+            "operacao": "adicionado"
+          },
+          {
+            "arquivo": "prototipo/dados/catalogo_telas.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/dados/jornadas.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/dados/metadados.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/motores/motor_visualizador.js",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/advogado/lawyer_termos_e_privacidade.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/cliente/client_settings.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/legal_document.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/telas/compartilhadas/registration_legal_document.json",
+            "operacao": "alterado"
+          },
+          {
+            "arquivo": "prototipo/testes/VALIDACAO.md",
+            "operacao": "alterado"
+          }
+        ],
+        "inventario": {
+          "telas": 130,
+          "estados": 347
+        }
       }
     ]
   }

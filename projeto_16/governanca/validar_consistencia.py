@@ -22,6 +22,11 @@ def validate(check_log=True,check_offline=True):
  ok(a['css']==(P/'estilos/tela.css').read_text(encoding='utf-8'),'CSS do módulo Componentes divergente.')
  ok(set(s['pageMeta'])==ids,'Metadados das Definições: inventário divergente.')
  ok(set(q['pages'])==ids,'Metadados do Questionário: inventário divergente.')
+ if set(s['pageMeta'])==ids:
+  expected=question_pages(pages,s['pageMeta'],q['questions'],q['blocks'],q['journeys'])
+  missing=[id for id,d in expected.items() if any(k not in q['pages'].get(id,{}) or q['pages'][id][k]!=d[k]
+           for k in ('states','occ','blocks','questions','observed'))]
+  ok(not missing,'Contexto das telas no Questionário desatualizado (estados, ocorrências, blocos, perguntas ou textos).')
  ok(set(cat['index'])==ids,'Revisão visual: páginas divergentes.')
  ok({(i,e['state']) for i,es in cat['index'].items() for e in es}==states,'Revisão visual: estados divergentes.')
  paths=[e['path'] for es in cat['index'].values() for e in es]

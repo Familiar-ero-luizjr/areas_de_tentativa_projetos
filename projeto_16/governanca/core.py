@@ -39,6 +39,24 @@ def journey_refs(js):
  for j in js:
   for r in j['paths']:
    for s in r['steps']: yield j['id'],r['id'],s['pageRef'],s.get('stateRef',0)
+def question_pages(pages, meta, questions, blocks, journeys):
+ result={}
+ for id,page in pages.items():
+  info=meta[id]
+  observed=[item['text'] for item in info.get('observedScenarios', [])
+            if isinstance(item.get('text'),str) and item['text'].strip()]
+  result[id]={**info,'states':len(page['states']),'occ':[],
+              'blocks':[],'questions':[],'observed':observed[:3]}
+ for journey,route,id,state in journey_refs(journeys):
+  if id in result:result[id]['occ'].append({'j':journey,'p':route,'s':state})
+ for block in blocks:
+  for id in block['pageRefs']:
+   if id in result:result[id]['blocks'].append(block['id'])
+ for question in questions:
+  for id in question.get('pages',[]):
+   if id in result:result[id]['questions'].append(question['id'])
+ return result
+
 def refs(n):
  if isinstance(n,dict):
   if isinstance(n.get('componentRef'),str):yield n['componentRef']

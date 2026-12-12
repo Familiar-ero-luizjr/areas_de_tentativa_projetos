@@ -95,13 +95,15 @@ def apply(m,regen):
   x['approvedRefs']=sorted(links)
   if links:q['approved'][x['id']]=[approved[k] for k in sorted(links)]
   x['journeys']=[j['id'] for j in js if any(i in x.get('pages',[]) for _,_,i,_ in journey_refs([j]))]
- q['pages']=copy.deepcopy(s['pageMeta']);q['journeys']=copy.deepcopy(js);q['blocks']=[{k:v for k,v in x.items() if k in ('id','title','pageRefs','decisionRefs')} for x in s['blocks']]
+ q['journeys']=copy.deepcopy(js)
+ q['blocks']=[{k:v for k,v in x.items() if k in ('id','title','pageRefs','decisionRefs')} for x in s['blocks']]
+ q['pages']=question_pages(pages,s['pageMeta'],q['questions'],q['blocks'],q['journeys'])
  q['counts']={'pages':len(pages),'states':len(states),'journeys':len(js),'paths':sum(len(j['paths']) for j in js),'steps':sum(1 for _ in journey_refs(js))}
  # Update normative projections using exact approvals; never edit Central itself.
  s['decisions']=[x for x in s['decisions'] if x['id'] not in approved]+[{'id':r['id'],'title':r['title'],'status':'approved','text':r['decision']+'\n\n'+'\n'.join('- '+v for v in r.get('rules',[]))+('\n\n'+r['notes'] if r.get('notes') else '')} for r in approved.values()]
  q['decisions']=copy.deepcopy(s['decisions'])
  oldhash=q['hash'];newhash=digest({k:v for k,v in q.items() if k not in ('hash','previousHashes')});q['hash']=newhash
- if oldhash!=newhash:q['previousHashes']=list(dict.fromkeys(q.get('previousHashes',[])+[oldhash]))
+ if oldhash!=newhash:q['previousHashes']=list(dict.fromkeys([oldhash]+q.get('previousHashes',[])))
  for k,v in [('components',a),('blocks',b),('questions',q)]:save(k,v)
  run(P/'docs/gerar_contrato.py');run(P/'exportar.py');manifest['jornadasPrototipo']=sorted(proto_ids);write(MAN,manifest);run(C/'gerar_offline.py')
  print('Projeções atualizadas. Revise regras textuais, blocos e variantes específicas, execute validações e registre a alteração.')

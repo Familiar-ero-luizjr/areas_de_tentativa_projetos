@@ -24,6 +24,8 @@ window.ScreenRenderer=Object.freeze({readContract,pageContract,renderScreen,visi
 
 
 
+
+
 ;
 
 'use strict';
