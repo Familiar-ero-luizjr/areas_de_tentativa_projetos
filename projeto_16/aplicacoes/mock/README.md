@@ -1,0 +1,1 @@
+Painel original autocontido em public/painel/index.html; demonstração isolada com localStorage. Prova Express em prova/ não compartilha estado com ele. Não há API comercial, nem servidor de simulação funcional homologado. Ver ../README.md e ../docs/FRONTEIRAS.md.
