@@ -1,18 +1,36 @@
 # AdvogadoJá Plus — aplicações
-**Entrega inicial, não homologada.** Extrair esta pasta `aplicacoes/` dentro de `projeto_16/`. O contrato existente é preservado byte a byte. Nenhum arquivo fora desta pasta é substituído.
 
-- `mock/public/painel/index.html`: HTML original autocontido, aberto diretamente no navegador. Sua base local NÃO é compartilhada com o servidor.
-- `mock/prova/`: prova Express de saúde e módulo puro de metadados, sem regras comerciais, persistência ou API administrativa.
-- `nextjs/frontend/`: código TSX nativo de diagnóstico; `nextjs/backend/`: prova Express de transporte ao Mock. Não são telas do produto.
-- `flutter/`: código Dart nativo de diagnóstico, sem WebView. Plataforma e pubspec definitivo dependem do scaffold oficial.
-- `docs/`: normas anexadas, matriz, conflitos, cobertura e evidências.
+Extraia a pasta `aplicacoes/` dentro de `projeto_16/` após fazer backup. Esta versão mantém as 33 rotas nativas do incremento anterior e separa duas APIs independentes. Não inclui builds, dependências instaladas, credenciais ou dados runtime.
 
-## Execução imediata
-Abra `mock/public/painel/index.html`. Para a prova independente de dependências: `cd mock/prova && node --test test/*.test.cjs`.
+## Modo inicial: Mock (dois terminais PowerShell)
 
-## Após aprovação da matriz COMP
-Resolver versões estáveis em projeto descartável, registrar lockfiles e runtime, validar instalação, lint, typecheck, builds e comunicação. Os arquivos `package.template.json` são inventários de dependências (não manifestos instaláveis); substituir os marcadores por versões aprovadas e gerar manifestos reais apenas após avaliação. Para Flutter, gerar scaffold oficial em diretório temporário, definir organização/app ID e plataformas aprovadas, integrar `lib/` sem sobrescrever fontes; resolver `http` e SDK e executar `flutter analyze`, `flutter test` e builds. Não usar `latest`, overrides ou instalações forçadas.
+Requer Node 22 (versões de servidor candidatas, não homologadas). Use exclusivamente dados fictícios.
 
-Prova após instalação aprovada: iniciar Mock em 127.0.0.1:3003, backend em 127.0.0.1:3002, Next em 3000 com `NEXT_PUBLIC_API_URL=http://localhost:3002`; Flutter com `--dart-define=API_URL=http://10.0.2.2:3002` no emulador Android, ajustando host/bind de forma explicitamente autorizada (loopback padrão não acessível em todos os dispositivos). O endpoint `/health` é somente diagnóstico, não valida autenticação nem integração comercial. Nenhum deploy Replit foi feito. Não expor as provas à internet.
+Terminal 1, a partir de `aplicacoes/`:
 
-A próxima entrega funcional exige resolução das fronteiras, homologação COMP e adequação do protótipo; não usar esta base como aplicação final.
+```powershell
+cd mock
+npm install
+$env:MOCK_ADMIN_KEY = 'substitua-por-chave-aleatoria-com-24-caracteres-ou-mais'
+$env:MOCK_SEED_PASSWORD = 'DefinaSenhaFicticia123!'
+npm start
+```
+
+Terminal 2:
+
+```powershell
+cd nextjs/frontend
+Copy-Item .env.example .env.local
+npm ci
+npm run dev
+```
+
+Abra http://localhost:3000 e o painel http://localhost:3003/painel. Contas iniciais: maria@example.test, carlos@example.test, pedro@example.test; senha definida na primeira inicialização. Use a chave administrativa apenas no painel. A API cliente não exige chave interna. As sessões são cookies HttpOnly distintos do backend. O painel original `mock/public/painel/index.html` é referência histórica, não conectado. Base central `mock/dados/runtime/base.json`; preserve a base existente migrando-a de `mock/prova/dados/runtime/base.json` se houver, com o servidor parado e backup. Sessões em memória expiram ao reiniciar. Não expor o Mock à internet.
+
+## Modo backend (opcional)
+
+Instale MongoDB local e configure `nextjs/backend/.env` a partir de `.env.example`, com segredo JWT aleatório de pelo menos 32 caracteres. Execute `npm install` e `npm start` em `nextjs/backend`. No `.env.local` do frontend, altere `NEXT_PUBLIC_API_MODE=backend` e reinicie o dev server (ou gere novo build). A API real não usa o Mock. Não existe fallback automático. O banco começa vazio; cadastro real e provedores externos ainda não estão integrados, portanto não é possível concluir uma jornada real de cadastro nesta entrega. Não conectar a banco de produção.
+
+## Escopo e limites
+
+Leia `docs/API_DUPLA.md` para cobertura e decisões. Contrato HTTP candidato `/v1`, compartilhado pelos adaptadores. O Mock mantém funcionalidades parciais do incremento anterior; não há cobertura integral do catálogo. As funções reais que não foram implementadas respondem 503, sem fabricar sucesso. Flutter permanece inalterado. IA futura. Build, instalação e testes HTTP/MongoDB não executados. Testes puros do Mock: `cd mock; npm test` (ou `node --test test/*.test.cjs`).

@@ -1,5 +1,3 @@
 'use client';
-import {ScreenBoundary} from '@/app/components/ScreenRuntime';
-import State0 from './State0';
-function Content({state}:{state:number}){switch(state){case 0: return <State0/>;default:return <State0/>;}}
-export default function Main(){return <ScreenBoundary screen="registration_complete" initialState={0} publicScreen={true}><Content state={0}/></ScreenBoundary>;}
+import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card} from '@/app/styles/forms';import {useRegistrationDraft} from '@/app/store/RegistrationDraft';
+export default function Main(){const {completed}=useRegistrationDraft();return <PublicPage title="Cadastro"><Card>{completed?<><h2>Cadastro concluído</h2><p>Verifique seu e-mail para confirmar a conta.</p></>:<p>Nenhum cadastro confirmado nesta sessão.</p>}<Link href="/entrar">Ir para login</Link></Card></PublicPage>;}

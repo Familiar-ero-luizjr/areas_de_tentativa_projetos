@@ -1,5 +1,3 @@
 'use client';
-import {ScreenBoundary} from '@/app/components/ScreenRuntime';
-import State0 from './State0';
-function Content({state}:{state:number}){switch(state){case 0: return <State0/>;default:return <State0/>;}}
-export default function Main(){return <ScreenBoundary screen="consents" initialState={0} publicScreen={true}><Content state={0}/></ScreenBoundary>;}
+import {useRouter} from 'next/navigation';import PublicPage from '@/app/components/PublicPage';import {Card,Form,Button,Secondary,Field} from '@/app/styles/forms';import {useRegistrationDraft} from '@/app/store/RegistrationDraft';
+export default function Main(){const router=useRouter();const {draft,save}=useRegistrationDraft();return <PublicPage title="Termos e privacidade"><Card><Secondary onClick={()=>router.push('/cadastro/documento-legal?tipo=termos')}>Termos de Uso ›</Secondary><Secondary onClick={()=>router.push('/cadastro/documento-legal?tipo=privacidade')}>Política de Privacidade ›</Secondary><Form onSubmit={e=>{e.preventDefault();router.push('/cadastro/revisao');}}><Field><span><input type="checkbox" checked={draft.legalAccepted==='true'} onChange={e=>save({legalAccepted:String(e.target.checked)})} required/> Li e aceito os Termos de Uso e a Política de Privacidade.</span></Field><Secondary type="button" onClick={()=>router.push('/cadastro/dados-pessoais/identificacao')}>Voltar</Secondary><Button disabled={draft.legalAccepted!=='true'}>Revisar cadastro</Button></Form></Card></PublicPage>;}

@@ -1,3 +1,5 @@
+> Registro histórico da fundação. Para o incremento atual, consulte [INCREMENTO_NEXT_MOCK.md](INCREMENTO_NEXT_MOCK.md).
+
 # Evidências desta entrega
 - Node v22.16.0 / npm 10.9.2 observados.
 - `node --test test/*.test.cjs` em mock/prova: 3 testes passaram (normalização do contrato de diagnóstico).

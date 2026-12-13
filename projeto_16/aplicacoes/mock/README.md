@@ -1,1 +1,2 @@
-Painel original autocontido em public/painel/index.html; demonstração isolada com localStorage. Prova Express em prova/ não compartilha estado com ele. Não há API comercial, nem servidor de simulação funcional homologado. Ver ../README.md e ../docs/FRONTEIRAS.md.
+# Mock central independente
+Execute `npm install` e `npm start` na raiz `mock/` conforme README das aplicações. API cliente `/v1`, painel `/painel`, administração `/admin` com chave exclusiva. Não há chave interna no navegador. Somente dados fictícios e loopback. O arquivo `public/painel/index.html` é referência histórica; o servidor usa `central.html`. Base `dados/runtime/base.json`, sessões em memória. Cobertura parcial em `../docs/API_DUPLA.md`.

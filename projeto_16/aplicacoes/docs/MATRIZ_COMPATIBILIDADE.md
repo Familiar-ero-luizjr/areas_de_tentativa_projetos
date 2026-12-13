@@ -1,3 +1,7 @@
+> Atualização: a topologia vigente e a cobertura deste incremento estão em `aplicacoes/docs/API_DUPLA.md`. Instruções anteriores de proxy e NEXT_PUBLIC_API_URL são históricas e não devem ser usadas.
+
+> Registro histórico da fundação. Para o incremento atual, consulte [INCREMENTO_NEXT_MOCK.md](INCREMENTO_NEXT_MOCK.md).
+
 # COMP — matriz preliminar, 12/12/2026
 Nenhuma baseline aprovada. Ambiente observado: Node 22.16.0, npm 10.9.2; Flutter/Dart ausentes. `npm view express version --fetch-retries=0 --fetch-timeout=5000` falhou EAI_AGAIN. Não fixar versões com base nisso.
 

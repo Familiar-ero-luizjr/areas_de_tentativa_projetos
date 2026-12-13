@@ -1,3 +1,5 @@
+> Registro histórico da fundação. Para o incremento atual, consulte [INCREMENTO_NEXT_MOCK.md](INCREMENTO_NEXT_MOCK.md).
+
 # Cobertura e critérios
 A demonstração HTML conserva a cobertura parcial original: cadastro, pendências, OAB/acadêmico, pagamentos, solicitações, IA, mapa esquemático, escritório, notificações, suporte, relógio e JSON local. Não equivale a execução dos requisitos. Não utilizar dados reais. A prova de transporte implementa exclusivamente saúde HTTP; sem persistência compartilhada, autenticação comercial, simulação de webhooks ou migração.
 

@@ -1,11 +1,3 @@
 'use client';
-import {ScreenBoundary} from '@/app/components/ScreenRuntime';
-import State0 from './State0';
-import State1 from './State1';
-import State2 from './State2';
-import State3 from './State3';
-function Content({state}:{state:number}){switch(state){case 0: return <State0/>;
-case 1: return <State1/>;
-case 2: return <State2/>;
-case 3: return <State3/>;default:return <State0/>;}}
-export default function Main(){return <ScreenBoundary screen="registration_legal_document" initialState={0} publicScreen={true}><Content state={0}/></ScreenBoundary>;}
+import {useEffect,useState} from 'react';import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card} from '@/app/styles/forms';
+export default function Main(){const [tipo,setTipo]=useState('');useEffect(()=>setTipo(new URLSearchParams(window.location.search).get('tipo')||''),[]);return <PublicPage title={tipo==='privacidade'?'Política de Privacidade':'Termos de Uso'}><Card><p>Documento oficial ainda não disponibilizado.</p><Link href="/cadastro/termos-privacidade">Voltar</Link></Card></PublicPage>;}

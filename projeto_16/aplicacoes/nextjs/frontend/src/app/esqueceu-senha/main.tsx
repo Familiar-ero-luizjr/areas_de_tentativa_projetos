@@ -1,5 +1,3 @@
 'use client';
-import {ScreenBoundary} from '@/app/components/ScreenRuntime';
-import State0 from './State0';
-function Content({state}:{state:number}){switch(state){case 0: return <State0/>;default:return <State0/>;}}
-export default function Main(){return <ScreenBoundary screen="password_recovery" initialState={0} publicScreen={true}><Content state={0}/></ScreenBoundary>;}
+import {useState} from 'react';import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card,Form,Field,Input,Button,Notice} from '@/app/styles/forms';import {identityGateway} from '@/app/auth/usuarios';import {useAsyncAction} from '@/app/hooks/useAsyncAction';
+export default function Main(){const [email,setEmail]=useState('');const [sent,setSent]=useState(false);const action=useAsyncAction();return <PublicPage title="Recuperação de senha"><Card><Form onSubmit={e=>{e.preventDefault();void action.run(async()=>{await identityGateway().recoverPassword(email.trim());setSent(true);});}}><Field>E-mail cadastrado<Input type="email" required value={email} onChange={e=>{setEmail(e.target.value);setSent(false);}}/></Field><Button disabled={action.busy}>Enviar instruções</Button></Form>{sent&&<p role="status">Se a conta existir, as instruções serão enviadas ao e-mail informado.</p>}{action.error&&<Notice role="alert">{action.error}</Notice>}<Link href="/entrar">Voltar</Link></Card></PublicPage>;}
