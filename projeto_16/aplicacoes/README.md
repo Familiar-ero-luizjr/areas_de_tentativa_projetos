@@ -34,3 +34,6 @@ Instale MongoDB local e configure `nextjs/backend/.env` a partir de `.env.exampl
 ## Escopo e limites
 
 Leia `docs/API_DUPLA.md` para cobertura e decisões. Contrato HTTP candidato `/v1`, compartilhado pelos adaptadores. O Mock mantém funcionalidades parciais do incremento anterior; não há cobertura integral do catálogo. As funções reais que não foram implementadas respondem 503, sem fabricar sucesso. Flutter permanece inalterado. IA futura. Build, instalação e testes HTTP/MongoDB não executados. Testes puros do Mock: `cd mock; npm test` (ou `node --test test/*.test.cjs`).
+
+## Incremento de endpoints
+Consulte [INCREMENTO_ENDPOINTS.md](docs/INCREMENTO_ENDPOINTS.md) para cobertura e pendências atuais.

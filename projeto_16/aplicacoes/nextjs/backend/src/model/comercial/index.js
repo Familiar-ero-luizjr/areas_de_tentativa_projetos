@@ -16,6 +16,7 @@ const subscription = new Schema(
     plan: String,
     status: String,
     until: Date,
+    renew: {type:Boolean,default:true},
   },
   { timestamps: true },
 );
@@ -43,6 +44,7 @@ const request = new Schema(
     released: [String],
     reason: { type: String, select: false },
     active: { type: Boolean, default: true },
+    rating: {score:Number,comment:String},
   },
   { timestamps: true },
 );
@@ -50,6 +52,7 @@ request.index(
   { client: 1, lawyer: 1 },
   { unique: true, partialFilterExpression: { active: true } },
 );
+office.index({"members.user":1},{unique:true});
 module.exports = {
   Notification: model("Notification", notification),
   Subscription: model("Subscription", subscription),
@@ -57,3 +60,6 @@ module.exports = {
   Office: model("Office", office),
   Request: model("Request", request),
 };
+const operation = new Schema({user:{type:oid,required:true,index:true},type:{type:String,required:true},data:{type:Schema.Types.Mixed,required:true},status:{type:String,default:'pendente'}},{timestamps:true});
+operation.index({user:1,type:1,status:1});
+module.exports.Operation=model('Operation',operation);

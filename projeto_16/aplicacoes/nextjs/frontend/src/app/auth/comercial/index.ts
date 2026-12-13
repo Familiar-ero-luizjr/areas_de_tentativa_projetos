@@ -1,10 +1,10 @@
 import type {Channel} from '../conta';
 export type Role='cliente'|'advogado'|'estudante';
 export type PlanId='cliente-essencial'|'advogado-essencial'|'advogado-plus'|'sociedade'|'sociedade-plus'|'estudante';
-export type Subscription={id:string;plan:PlanId;status:'pendente'|'ativo'|'vencido'|'cancelado';until:string|null};
+export type Subscription={id:string;plan:PlanId;status:'pendente'|'ativo'|'vencido'|'cancelado';until:string|null;renew?:boolean};
 export type Professional={id:string;name:string;oab:string;areas:string[];online:boolean;distanceKm:number;types:string[];bio?:string};
 export type RequestStatus='pendente'|'aceita'|'recusada'|'cancelada'|'encerrada'|'expirada';
-export type Request={id:string;name:string;area:string;type:'Prioritário'|'Consultoria';status:RequestStatus;deadline:string;description:string;channels:Channel[];released?:Partial<Record<Channel,string>>};
+export type Request={id:string;name:string;area:string;type:'Prioritário'|'Consultoria';status:RequestStatus;deadline:string;description:string;channels:Channel[];rating?:{score:number;comment:string};released?:Partial<Record<Channel,string>>};
 export type Course={id:string;name:string;description:string;modules:string[];progress:number;accessible:boolean};
 export type Office={id:string;name:string;modality:string;members:{id:string;name:string;role:string}[];distribution:string};
 export interface CommercialGateway{
