@@ -1,0 +1,3 @@
+'use client';
+import type {InputHTMLAttributes} from 'react';import usePasswordVisibility from '../hooks/usePasswordVisibility';
+export default function PasswordInput(props:InputHTMLAttributes<HTMLInputElement>){const {visible,toggle,type}=usePasswordVisibility();return <span style={{display:'contents'}}><input {...props} type={type} data-password-field="true" autoComplete={props.autoComplete??'new-password'}/><button type="button" onClick={toggle} aria-label={visible?'Ocultar senha':'Mostrar senha'} aria-pressed={visible} style={{fontSize:12,textAlign:'right',marginTop:4}}>{visible?'Ocultar':'Mostrar'}</button></span>;}

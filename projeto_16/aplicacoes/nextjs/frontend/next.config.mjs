@@ -1,1 +1,1 @@
-export default { reactStrictMode: true, compiler: { styledComponents: true } };
+export default {reactStrictMode:true,compiler:{styledComponents:true}};

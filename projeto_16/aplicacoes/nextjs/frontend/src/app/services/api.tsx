@@ -1,7 +1,5 @@
-import axios, { type AxiosInstance } from 'axios';
-let instance: AxiosInstance | undefined;
-export function api(): AxiosInstance {
-  const baseURL = process.env.NEXT_PUBLIC_API_URL;
-  if (!baseURL) throw new Error('API de teste não configurada');
-  return (instance ??= axios.create({ baseURL, timeout: 5000 }));
-}
+import axios from 'axios';
+export const api=axios.create({timeout:15000,withCredentials:true});
+// Explicitly disconnected until the commercial API contract is approved.
+api.interceptors.request.use(()=>Promise.reject(new Error('API ainda não integrada.')));
+export default api;

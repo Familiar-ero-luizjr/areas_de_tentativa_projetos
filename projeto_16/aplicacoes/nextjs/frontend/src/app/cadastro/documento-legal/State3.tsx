@@ -1,0 +1,4 @@
+'use client';
+import {useScreen} from '@/app/components/ScreenRuntime';
+import {Shared69b0b918dd53, Shared838ee0acfe76, Shared8b4adfa391bd, Sharedd5987ecbf2ea} from '@/app/components/VisualComponents';
+export default function State3(){const {act,keyboardAct,menuOpen,toggleSection,preventSubmit}=useScreen();return (<> <div className="screen-frame"><div className="region-header"><Shared838ee0acfe76/></div><div className="region-title"><Shared69b0b918dd53/></div><div className="region-main"><div className={"v405f15468fcc8"} data-node-ref={"legal_main"}><button className={"v1ed262aded2c0"} data-node-ref={"legal_back"} type={"button"} onClick={(e)=>act(e,{"kind":"navigate","href":"/cadastro/termos-privacidade"})}>{"← Voltar aos termos e privacidade"}</button><Sharedd5987ecbf2ea/></div></div></div> </>);}

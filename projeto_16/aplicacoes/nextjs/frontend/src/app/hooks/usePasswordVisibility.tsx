@@ -1,0 +1,1 @@
+'use client';import {useState} from 'react';export default function usePasswordVisibility(){const [visible,setVisible]=useState(false);return {visible,toggle:()=>setVisible(v=>!v),type:visible?'text':'password'} as const;}

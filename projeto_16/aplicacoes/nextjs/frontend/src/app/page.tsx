@@ -1,2 +1,2 @@
 import Main from './main';
-export default function Page() { return <Main />; }
+export default function Page(){return <Main/>;}
