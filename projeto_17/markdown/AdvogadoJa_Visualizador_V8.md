@@ -1329,13 +1329,21 @@ function visualPatch(doc, id) {
     const host=pick(ref); if(!host)return;
     const canvas=doc.createElement('canvas');
     canvas.dataset.ajMap=''; canvas.dataset.kind=kind; canvas.setAttribute('aria-hidden','true');
-    Object.assign(canvas.style,{display:'block',width:'100%',height:'220px',borderRadius:'12px',background:'#e9eee6'});
+    Object.assign(canvas.style,{display:'block',width:'100%',height:'220px',borderRadius:'12px',background:'#e9eee6',pointerEvents:'none'});
     if(overlay) {
       Object.assign(host.style,{position:'relative',overflow:'hidden',borderRadius:'12px'});
       Object.assign(canvas.style,{position:'absolute',inset:'0',height:'100%'});
       for(const child of host.children) Object.assign(child.style,{zIndex:'1'});
     } else {canvas.style.marginBottom='20px'; host.insertBefore(canvas,host.firstChild); return;}
     host.insertBefore(canvas,host.firstChild);
+  }
+  if (id==='client_home') {
+    // O fundo anterior era composto por faixas decorativas; os marcadores permanecem.
+    for (const suffix of ['0','1','2','3']) {
+      const decoration=pick('main_0_0_0_0_1_2_1_'+suffix);
+      if (decoration) decoration.style.display='none';
+    }
+    addReferenceMap('main_0_0_0_0_1_2_1','initial',true);
   }
   if(id==='client_onboarding_location') addReferenceMap('stack_s0_1_0_1','initial',true);
   if(id==='client_location_confirm') addReferenceMap('location_card','confirm',false);
