@@ -1,6 +1,6 @@
 # Publicação do catálogo — Netlify e GitHub Pages
 
-O build reúne os projetos 1 a 13 e o Projeto 16. O Projeto 13 tem seu Front Next.js compilado. Para o Projeto 16, o build também gera `projeto_16/prototipo/dist/Visualizador_Autocontido.html` dentro do artefato de publicação. A publicação não depende de Render, MongoDB ou Functions. Use somente dados fictícios.
+O build reúne os projetos 1 a 13 e os Projetos 16, 17 e 18. O Projeto 13 tem seu Front Next.js compilado. Para o Projeto 16, o build também gera `projeto_16/prototipo/dist/Visualizador_Autocontido.html` dentro do artefato de publicação. A publicação não depende de Render, MongoDB ou Functions. Use somente dados fictícios.
 
 ## Netlify
 - Base directory: raiz do repositório (vazio).

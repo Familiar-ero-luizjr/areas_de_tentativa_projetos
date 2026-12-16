@@ -1,3 +1,3 @@
-# Visualizador modular
-Abra a pasta com Live Server ou execute `python -m http.server 8000` e acesse localhost:8000. Alternativamente abra index.html diretamente e selecione a pasta dados no botão Abrir JSON local (Chrome/Edge).
-O manifesto dados/estrutura.json indexa os intervalos de linhas e referências. Os arquivos dados/blocos preservam o texto original em ordem. O motor não executa o código exibido. Blocos inteiramente recolhidos não são requisitados. As dobras são inferidas pela indentação, não por um parser sintático completo. O destaque é lexical simplificado. Exportar HTML recompõe o texto original.
+# Visualizador de código — AdvogadoJá Final
+
+Abra index.html via Live Server ou publique a pasta na Netlify. Para abrir sem servidor, use o seletor de pasta dados. Exportar recompõe o HTML original byte a byte. Os scripts originais não são executados. Dobras por tags e indentação; JSON originalmente em uma linha permanece em uma linha.
