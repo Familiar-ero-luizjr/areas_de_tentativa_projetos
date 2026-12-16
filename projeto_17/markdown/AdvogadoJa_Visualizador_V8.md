@@ -1216,6 +1216,10 @@
                     : contextFor(id, jid, variant),
                   onRendered: (doc) => {
                     try {
+                      if (id === 'registration_legal_document') {
+                        for (const ref of ['legal_back', 'legal_accept', 'legal_notice'])
+                          doc.querySelectorAll('[data-node-ref="' + ref + '"]').forEach(node => node.remove());
+                      }
                       visualPatch(doc, id);
                       clearTimeout(timer);
                       ok(doc);
@@ -1323,7 +1327,34 @@ function visualPatch(doc, id) {
   if (id==='client_location_confirm') apply('location_card',cardReference);
   if (id==='client_location_manual') apply('form',cardReference);
   if (id==='registration_legal_document') apply('legal_main',{...cardReference,maxWidth:'1150px',margin:'0 auto',lineHeight:'1.55'});
-  if (id==='client_requests') apply('page_content',{maxWidth:'1100px',margin:'0 auto',width:'100%',boxSizing:'border-box'});
+  if (id==='client_requests') {
+    apply('page_content',{maxWidth:'1100px',margin:'0 auto',width:'100%',boxSizing:'border-box'});
+    const names={'#AJ-1042':'Dr. Rafael Almeida','#AJ-1029':'Dra. Camila Ribeiro','#AJ-1038':'Dra. Ana Souza','#AJ-1032':'Dr. Pedro Martins','#MOCK-CL-01':'Dr. Felipe Costa','#MOCK-CL-02':'Dra. Marina Lopes'};
+    const list=pick('v170');
+    if (list) {
+      Object.assign(list.style,{display:'grid',gridTemplateColumns:'minmax(0,1fr)',gap:'12px',width:'100%'});
+      for (const item of list.children) {
+        if (item.tagName!=='BUTTON') continue;
+        const identifier=[...item.querySelectorAll('[data-node-ref]')].find(e=>names[e.textContent.trim()]);
+        const name=identifier && names[identifier.textContent.trim()];
+        if (identifier) identifier.style.display='none';
+        const info=[...item.children].find(e=>/^v172(?:_|$)/.test(e.dataset.nodeRef||''));
+        const meta=[...item.children].find(e=>/^v175(?:_|$)/.test(e.dataset.nodeRef||''));
+        const arrow=[...item.children].find(e=>/^v178(?:_|$)/.test(e.dataset.nodeRef||''));
+        Object.assign(item.style,{display:'flex',alignItems:'center',gap:'12px',width:'100%',height:'auto',minHeight:'80px',padding:'16px',textAlign:'left',border:'1px solid #dce4ed',borderRadius:'16px',background:'#fff',boxShadow:'0 6px 22px #11243f0a',boxSizing:'border-box'});
+        if(info) {
+          Object.assign(info.style,{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:'4px',flex:'1 1 0',minWidth:'0',width:'auto'});
+          if(name){const title=doc.createElement('strong');title.textContent=name;Object.assign(title.style,{fontSize:'15px',lineHeight:'1.35',color:'#11243f',overflowWrap:'anywhere'});info.prepend(title);}
+          for(const e of info.querySelectorAll('[data-node-ref]'))Object.assign(e.style,{maxWidth:'100%',whiteSpace:'normal',overflowWrap:'anywhere',lineHeight:'1.4'});
+        }
+        if(meta) {
+          Object.assign(meta.style,{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:'6px',width:'auto',minWidth:'fit-content'});
+          for(const e of meta.children){const t=e.textContent.trim();if(/^(Pendente|Aceita|Recusada)$/i.test(t))Object.assign(e.style,{display:'inline-block',width:'auto',height:'auto',padding:'5px 9px',borderRadius:'999px',fontSize:'12px',lineHeight:'1.25',fontWeight:'700',whiteSpace:'nowrap',backgroundColor:t==='Aceita'?'#e5f5eb':t==='Recusada'?'#fbeaea':'#fff3db',color:t==='Aceita'?'#16714a':t==='Recusada'?'#a74345':'#865d12'});}
+        }
+        if(arrow) arrow.style.display='none';
+      }
+    }
+  }
   if (id==='experience_review') apply('page_content',{maxWidth:'850px',margin:'0 auto',width:'100%',boxSizing:'border-box'});
   function addReferenceMap(ref, kind, overlay) {
     const host=pick(ref); if(!host)return;
