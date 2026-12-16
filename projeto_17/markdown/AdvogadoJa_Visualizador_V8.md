@@ -113,6 +113,21 @@
       [hidden] {
         display: none !important;
       }
+      #fullscreen-controls { display:none; }
+      body.fullscreen { grid-template-rows:minmax(0,1fr); background:#000; }
+      body.fullscreen > header, body.fullscreen > .toolbar,
+      body.fullscreen > .layout > aside { display:none !important; }
+      body.fullscreen > .layout { min-height:0; }
+      body.fullscreen #main { width:100vw; height:100dvh; overflow:hidden; background:#000; }
+      body.fullscreen #viewport-stage { width:100%; height:100%; min-width:0; min-height:0; padding:0; align-items:center; }
+      body.fullscreen #viewport-shell { margin:auto; }
+      body.fullscreen #fullscreen-controls { position:fixed; z-index:20; top:max(10px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); display:flex; gap:10px; padding:8px; border-radius:999px; background:#0f172acc; }
+      body.fullscreen #fullscreen-controls button { color:#fff; background:#1e293b; border-color:#64748b; min-width:100px; min-height:44px; }
+      body.fullscreen #fullscreen-controls #fullscreen-exit { min-width:48px; }
+      body.fullscreen #fullscreen-controls button:disabled { opacity:.45; }
+      @media (orientation:portrait) and (max-width:900px) {
+        body.fullscreen #viewport-shell { transform:rotate(90deg); }
+      }
       @media (max-width: 650px) {
         aside {
           width: min(240px, 45vw);
@@ -241,6 +256,7 @@
         </select></label
       ><button id="one">Exportar tela</button
       ><button id="journeyPdf">Exportar jornada</button
+      ><button id="fullscreen">Tela inteira</button
       ><span id="status" role="status" aria-live="polite">Carregando…</span>
     </section>
     <div class="layout">
@@ -250,6 +266,7 @@
         <nav id="list" aria-label="Telas"></nav>
       </aside>
       <main id="main" class="desktop">
+        <nav id="fullscreen-controls" aria-label="Navegar pelas telas"><button id="fullscreen-prev" type="button">← Voltar</button><button id="fullscreen-next" type="button">Avançar →</button><button id="fullscreen-exit" type="button" aria-label="Sair da tela inteira" title="Sair da tela inteira">Sair</button></nav>
         <div id="viewport-stage">
           <div id="viewport-shell">
             <iframe id="frame" title="Tela do AdvogadoJá"></iframe>
@@ -1051,6 +1068,7 @@
           "step",
           "pdfPolicy",
           "visual",
+          "fullscreen",
         ];
         function busy(value) {
           state.busy = value;
@@ -1331,6 +1349,9 @@ function visualPatch(doc, id) {
               }),
             );
             $("journeyPdf").disabled = state.busy || !state.journey;
+            const screenIndex = list.indexOf(state.screen);
+            $("fullscreen-prev").disabled = screenIndex <= 0;
+            $("fullscreen-next").disabled = screenIndex < 0 || screenIndex >= list.length - 1;
           }
           function select(id) {
             state.screen = id;
@@ -1339,6 +1360,26 @@ function visualPatch(doc, id) {
             syncSteps();
             render();
           }
+          function moveScreen(direction) {
+            const list = scope(state.journey), next = list.indexOf(state.screen) + direction;
+            if (next >= 0 && next < list.length) select(list[next]);
+          }
+          $("fullscreen").onclick = async () => {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+            document.body.classList.toggle("fullscreen", Boolean(document.fullscreenElement));
+            layoutViewport(); render();
+          };
+          $("fullscreen-prev").onclick = () => moveScreen(-1);
+          $("fullscreen-next").onclick = () => moveScreen(1);
+          $("fullscreen-exit").onclick = async () => {
+            if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+            document.body.classList.remove("fullscreen");
+            layoutViewport(); render();
+          };
+          document.addEventListener("fullscreenchange", () => {
+            document.body.classList.toggle("fullscreen", Boolean(document.fullscreenElement));
+            layoutViewport(); render();
+          });
           $("journey").append(
             option("", "Todas as telas"),
             ...[...journeys.values()].map((j) =>
