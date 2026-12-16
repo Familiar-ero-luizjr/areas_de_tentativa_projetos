@@ -1,4 +1,4 @@
-# AdvogadoJá — Visualizador Autocontido V5
+# AdvogadoJá — Visualizador Autocontido V8 Padronizado
 
 ```html
 <!DOCTYPE html>
@@ -6,7 +6,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AdvogadoJá — Visualizador autocontido</title>
+    <title>AdvogadoJá — Visualizador V8 Padronizado</title>
     <style>
       * {
         box-sizing: border-box;
@@ -200,7 +200,7 @@
       <label
         >Visual
         <select id="visual">
-          <option value="standard">Revisão MAIN (experimental)</option>
+          <option value="standard">V8 · Main padronizada (experimental)</option>
           <option value="original">Original</option>
         </select></label
       ><label
@@ -1095,7 +1095,7 @@
             return p;
           }
           // 02 — Registro e jornadas. Todos os IDs canônicos, inclusive fora de roteiros oficiais.
-          const ids = Object.keys(contract.pages);
+          const ids = [...new Set([...model.journeys.filter(j=>/^J/.test(j.id)).flatMap(j=>j.paths.flatMap(path=>path.steps.map(step=>step.pageRef))), ...Object.keys(contract.pages)])].filter(id=>contract.pages[id]);
           const journeys = new Map(model.journeys.map((j) => [j.id, j]));
           const title = (id) =>
             model.meta[id]?.title || contract.pages[id].identity.name || id;
@@ -1213,56 +1213,55 @@
               }
             });
           }
-          // V5 — revisão experimental, limitada à MAIN; sem CSS global.
-          // Evidência: matrizes 02/03: login e consents, n6, maxWidth 640,
-          // margens automáticas e paddingTop 20 a partir de 700px.
-          function visualPatch(doc, id) {
-            if ($("visual").value === "original") return;
-            const main = doc.querySelector('[data-node-ref="main_region"]');
-            if (!main) return;
-            const node = (ref) =>
-              main.querySelector('[data-node-ref="' + ref + '"]');
-            const protectedNode = (e) =>
-              e.closest(
-                'header,nav,footer,[data-node-ref="header_region"],[data-node-ref="title_region"],[data-node-ref="footer_region"],[role="navigation"],[role="menu"]',
-              );
-            for (const e of main.querySelectorAll(
-              "span,p,h1,h2,h3,div,button",
-            )) {
-              if (e.childElementCount || protectedNode(e)) continue;
-              const t = e.textContent.trim();
-              if (
-                /^(?:etapa de )?onboarding(?: do cliente| do advogado)?$/i.test(
-                  t,
-                )
-              )
-                e.style.display = "none";
-              else if (t === "Concluir onboarding")
-                e.textContent = "Concluir cadastro";
-            }
-            // Somente containers equivalentes identificados na matriz, sem mover nós.
-            if (
-              [
-                "client_onboarding_location",
-                "client_contact_preferences",
-                "client_onboarding_complete",
-              ].includes(id)
-            ) {
-              const host = node("container_s0_1_0");
-              if (host && !protectedNode(host)) {
-                Object.assign(host.style, {
-                  width: "100%",
-                  maxWidth: "640px",
-                  minWidth: "0",
-                  marginLeft: "auto",
-                  marginRight: "auto",
-                  boxSizing: "border-box",
-                });
-                if (doc.documentElement.clientWidth >= 700)
-                  host.style.paddingTop = "20px";
-              }
-            }
-          }
+function visualPatch(doc, id) {
+  if ($("visual").value === "original") return;
+  const main = doc.querySelector('[data-node-ref="main_region"]');
+  if (!main || ['splash','welcome'].includes(id)) return;
+  const ns = page(id).classification.namespace || [];
+  const onboarding = ns.includes('onboarding') || /^(client_location_|client_contact_preferences|office_intent|office_create_onboarding|lawyer_review)/.test(id);
+  const family = onboarding || ns.includes('auth') || /registration|password|account_type|identification|consents|checkout|_edit$|_confirm$/.test(id) ? 'form' : /_home$|overview|dashboard/.test(id) ? 'dashboard' : /requests|contacts|history|catalog|courses|tickets|results|invites|equipe|atendimentos/.test(id) ? 'list' : 'detail';
+  const width = doc.documentElement.clientWidth;
+  const gutter = width >= 1024 ? 32 : width >= 700 ? 24 : 16;
+  const cap = {form:640, dashboard:1120, list:960, detail:800}[family];
+  main.dataset.ajFamily = family;
+  const protectedNode = e => e.closest('header,nav,footer,[role=banner],[role=navigation],[role=menu],[role=contentinfo],[data-node-ref=overlay_region],[data-node-ref=header_region],[data-node-ref=title_region],[data-node-ref=footer_region]');
+  const set = (e, obj) => Object.assign(e.style,obj);
+  const scale = [12,14,16,18,20,24,28,32];
+  const spacing = [0,4,8,12,16,20,24,32,40,48,64];
+  const nearest = (n, values) => values.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);
+  const px = v => /^\d+(\.\d+)?px$/.test(v) ? parseFloat(v) : null;
+  for (const root of main.children) {
+    if (protectedNode(root)) continue;
+    set(root,{width:'100%',maxWidth:'100%',minWidth:'0',boxSizing:'border-box'});
+    // Keep full-width scroll/background; center the actual content wrapper.
+    const host = root.children.length === 1 && root.firstElementChild.tagName === 'DIV' ? root.firstElementChild : root;
+    set(host,{width:'100%',maxWidth:cap+'px',minWidth:'0',marginLeft:'auto',marginRight:'auto',paddingLeft:gutter+'px',paddingRight:gutter+'px',paddingTop:(width>=700?24:16)+'px',paddingBottom:'24px',boxSizing:'border-box'});
+    host.dataset.ajHost = '1';
+  }
+  for (const e of main.querySelectorAll('[data-node-ref]')) {
+    if (protectedNode(e) || e.hidden || e.style.display==='none') continue;
+    const st=e.style;
+    if (['absolute','fixed'].includes(st.position) || e.closest('[style*="position: absolute"]')) continue;
+    if (!e.dataset.ajHost) for (const k of ['paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginBottom','rowGap','columnGap','gap']) {
+      const n=px(st[k]); if(n!==null && n>0 && n<=64) st[k]=nearest(n,spacing)+'px';
+    }
+    if (e.matches('span,label,h1,h2,h3,h4,h5,h6,p,button,a,input,select,textarea') && !e.matches('input[type=checkbox],input[type=radio]')) {
+      const n=px(st.fontSize);
+      if(n!==null && n>=10 && n<=36) st.fontSize=nearest(n,scale)+'px';
+      if(e.matches('h1,h2,h3,h4,h5,h6')) {st.fontSize=(e.matches('h1')?24:e.matches('h2')?20:18)+'px';st.lineHeight='1.25';}
+      else if(!e.childElementCount && n!==null && n>=10 && n<=36) st.lineHeight='1.4';
+    }
+    if(e.matches('input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]),select,textarea')) {
+      st.minHeight='44px';st.maxWidth='100%';st.fontSize='16px';
+    }
+    if(e.matches('form') || (e.tagName==='DIV' && e.children.length && st.backgroundColor && /^(rgb\(255, 255, 255\)|#ffffff|white)$/.test(st.backgroundColor) && (px(st.paddingTop)||0)>=8 && (px(st.paddingLeft)||0)>=8)) {
+      set(e,{padding:'16px',borderRadius:'12px',maxWidth:'100%',boxSizing:'border-box'});
+    }
+    if(onboarding && !e.childElementCount && /^(?:etapa de )?onboarding(?: do cliente| do advogado)?$/i.test(e.textContent.trim())) e.style.display='none';
+    else if(onboarding && !e.childElementCount && e.textContent.trim()==='Concluir onboarding') e.textContent='Concluir cadastro';
+  }
+}
+
           $("visual").onchange = () => render();
 
           function occurrences() {
