@@ -1248,6 +1248,29 @@ function visualPatch(doc, id) {
   const spacing = [0,4,8,12,16,20,24,32,40,48,64];
   const nearest = (n, values) => values.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);
   const px = v => /^\d+(\.\d+)?px$/.test(v) ? parseFloat(v) : null;
+  // Marcadores e conteúdos responsivos das telas de localização e conclusão.
+  const pick = ref => main.querySelector('[data-node-ref="' + ref + '"]');
+  const apply = (ref, styles) => { const node = pick(ref); if (node) Object.assign(node.style, styles); };
+  if (id === 'client_onboarding_location') {
+    apply('stack_s0_1_0_1', {minHeight:'220px', width:'100%', overflow:'hidden', marginBottom:'24px'});
+    for (const [ref, left, top, size] of [
+      ['container_s0_1_0_1_0','34%','38%','26px'],
+      ['container_s0_1_0_1_1','68%','53%','22px']
+    ]) apply(ref,{left,top,right:'auto',bottom:'auto',width:size,height:size});
+  }
+  if (id === 'client_onboarding_complete') {
+    apply('container_s0_1_0', {display:'flex',flexDirection:'column',alignItems:'center',textAlign:'center',maxWidth:'560px',margin:'0 auto',padding:'24px 16px 32px'});
+    apply('text_s0_1_0_2',{fontSize:'24px',lineHeight:'1.25',margin:'0 0 12px',maxWidth:'100%'});
+    apply('text_s0_1_0_3',{fontSize:'16px',lineHeight:'1.5',margin:'0 0 24px',maxWidth:'48ch'});
+    apply('row_s0_1_0_4',{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:'8px',width:'100%',textAlign:'left',padding:'16px',marginBottom:'24px',boxSizing:'border-box'});
+    apply('ir_para_a_home_do_cliente_s0_1_0_5',{width:'100%',minHeight:'48px',maxWidth:'100%'});
+  }
+  if (id === 'lawyer_onboarding_complete') {
+    apply('v0_cap_6',{width:'100%',maxWidth:'560px',margin:'0 auto',padding:'24px 16px 32px',display:'flex',flexDirection:'column',alignItems:'center',textAlign:'center',boxSizing:'border-box'});
+    apply('v0_cap_9',{fontSize:'24px',lineHeight:'1.25',margin:'0 0 12px'});
+    apply('v0_cap_11',{fontSize:'16px',lineHeight:'1.5',margin:'0 0 24px',maxWidth:'48ch'});
+    apply('v0_cap_13',{width:'100%',maxWidth:'100%',minHeight:'48px'});
+  }
   for (const root of main.children) {
     if (protectedNode(root)) continue;
     set(root,{width:'100%',maxWidth:'100%',minWidth:'0',boxSizing:'border-box'});
@@ -1278,6 +1301,21 @@ function visualPatch(doc, id) {
     if(onboarding && !e.childElementCount && /^(?:etapa de )?onboarding(?: do cliente| do advogado)?$/i.test(e.textContent.trim())) e.style.display='none';
     else if(onboarding && !e.childElementCount && e.textContent.trim()==='Concluir onboarding') e.textContent='Concluir cadastro';
   }
+  // Superfície comum para conclusão e para os blocos de dados da localização.
+  const cardStyle = {
+    backgroundColor:'#ffffff', border:'1px solid #dbe3ee',
+    borderRadius:'14px', padding: width >= 700 ? '24px' : '16px',
+    boxSizing:'border-box', width:'100%', maxWidth:'100%'
+  };
+  if (id === 'client_onboarding_complete') {
+    apply('container_s0_1_0', {...cardStyle, maxWidth:'560px', margin:'24px auto'});
+  }
+  if (id === 'lawyer_onboarding_complete') {
+    apply('v0_cap_6', {...cardStyle, maxWidth:'560px', margin:'24px auto'});
+  }
+  if (id === 'client_location_confirm') apply('location_card', cardStyle);
+  if (id === 'client_location_manual') apply('form', cardStyle);
+
 }
 
           $("visual").onchange = () => render();
