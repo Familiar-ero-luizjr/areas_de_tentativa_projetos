@@ -1316,6 +1316,33 @@ function visualPatch(doc, id) {
   if (id === 'client_location_confirm') apply('location_card', cardStyle);
   if (id === 'client_location_manual') apply('form', cardStyle);
 
+  // Acabamento das Mains com base nas telas de referência.
+  const cardReference = {backgroundColor:'#fff',border:'1px solid #dce4ed',borderRadius:'16px',boxShadow:'0 6px 22px #11243f0a',padding:width>=700?'24px':'18px',boxSizing:'border-box'};
+  if (id==='client_onboarding_complete') apply('container_s0_1_0',cardReference);
+  if (id==='lawyer_onboarding_complete') apply('v0_cap_6',cardReference);
+  if (id==='client_location_confirm') apply('location_card',cardReference);
+  if (id==='client_location_manual') apply('form',cardReference);
+  if (id==='registration_legal_document') apply('legal_main',{...cardReference,maxWidth:'1150px',margin:'0 auto',lineHeight:'1.55'});
+  if (id==='client_requests') apply('page_content',{maxWidth:'1100px',margin:'0 auto',width:'100%',boxSizing:'border-box'});
+  if (id==='experience_review') apply('page_content',{maxWidth:'850px',margin:'0 auto',width:'100%',boxSizing:'border-box'});
+  function addReferenceMap(ref, kind, overlay) {
+    const host=pick(ref); if(!host)return;
+    const canvas=doc.createElement('canvas');
+    canvas.dataset.ajMap=''; canvas.dataset.kind=kind; canvas.setAttribute('aria-hidden','true');
+    Object.assign(canvas.style,{display:'block',width:'100%',height:'220px',borderRadius:'12px',background:'#e9eee6'});
+    if(overlay) {
+      Object.assign(host.style,{position:'relative',overflow:'hidden',borderRadius:'12px'});
+      Object.assign(canvas.style,{position:'absolute',inset:'0',height:'100%'});
+      for(const child of host.children) Object.assign(child.style,{zIndex:'1'});
+    } else {canvas.style.marginBottom='20px'; host.insertBefore(canvas,host.firstChild); return;}
+    host.insertBefore(canvas,host.firstChild);
+  }
+  if(id==='client_onboarding_location') addReferenceMap('stack_s0_1_0_1','initial',true);
+  if(id==='client_location_confirm') addReferenceMap('location_card','confirm',false);
+  if(id==='client_location_unavailable') addReferenceMap('onboard_body','off',false);
+function drawReferenceMaps(){main.querySelectorAll('canvas[data-aj-map]').forEach(canvas=>{const r=canvas.getBoundingClientRect();if(r.width<1||r.height<1)return;const d=Math.min(window.devicePixelRatio||1,2),w=r.width,h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);const ctx=canvas.getContext('2d');ctx.scale(d,d);let scale=Math.max(w/850,h/300);ctx.save();ctx.translate(w/2,h/2);ctx.scale(scale,scale);ctx.translate(-425,-150);const off=canvas.dataset.kind==='off';ctx.fillStyle='#e9eee6';ctx.fillRect(-900,-900,2600,2200);function road(points,width,color){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}function poly(points,color){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=color;ctx.fill()}poly([[680,-400],[620,0],[665,80],[634,160],[690,235],[665,360],[790,480],[1300,450],[1300,-400]],'#c5e1ed');road([[680,-140],[620,0],[665,80],[634,160],[690,235],[665,360]],7,'#b1d1df');poly([[55,-24],[183,-24],[207,55],[154,107],[44,87]],'#c9dfcb');poly([[467,158],[558,122],[611,176],[593,240],[488,251],[447,213]],'#c3dac4');poly([[40,217],[133,185],[188,248],[154,340],[15,340]],'#c3dac4');for(let i=-3;i<13;i++){for(let j=-5;j<8;j++){let x=i*77+31+(j%2)*11,y=j*48+13;if(x>590||x<38&&y>180||(x<205&&y<90)||(x>444&&x<620&&y>125&&y<250))continue;ctx.fillStyle=["#dce3db","#d9e0d8","#e1e5dd"][((i+j)%3+3)%3];ctx.fillRect(x,y,59,31)}}for(let x=-160;x<655;x+=77){road([[x-42,-260],[x+20,20],[x-15,132],[x+11,330],[x-51,500]],5,'#d5ddd9');road([[x-42,-260],[x+20,20],[x-15,132],[x+11,330],[x-51,500]],3,'#fdfdfb')}for(let y=-145;y<500;y+=48){road([[-320,y-20],[180,y+18],[390,y-8],[630,y+6]],5,'#d4ddd8');road([[-320,y-20],[180,y+18],[390,y-8],[630,y+6]],3,'#fff')}const avenues=[[[100,-180],[191,20],[255,95],[334,155],[436,205],[563,380]],[[ -95,235],[135,183],[305,139],[474,84],[658,35]],[[365,-200],[383,15],[380,110],[438,195],[420,375]],[[610,-100],[577,45],[594,123],[572,260],[618,390]]];avenues.forEach(p=>{road(p,13,'#d1d9d6');road(p,9,'#fffdf7')});road([[-140,75],[95,103],[255,95],[380,110],[594,123]],13,'#d4c9a8');road([[-140,75],[95,103],[255,95],[380,110],[594,123]],9,'#f7e6b5');road([[365,-200],[383,15],[380,110],[438,195],[420,375]],5,'#f5df9d');ctx.font='10px system-ui';ctx.fillStyle='#788b7c';ctx.fillText('Área verde',82,52);ctx.fillText('Parque',507,215);ctx.fillStyle='#8aa5af';ctx.fillText('Rio',729,100);ctx.fillStyle='#89949b';ctx.save();ctx.translate(215,86);ctx.rotate(.05);ctx.fillText('Av. principal',0,0);ctx.restore();ctx.beginPath();ctx.arc(425,150,off?70:63,0,Math.PI*2);ctx.fillStyle=off?'#7585971c':'#1b5d9730';ctx.fill();ctx.strokeStyle=off?'#8695a3':'#5889b8';ctx.lineWidth=1.5;if(off)ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);if(off){ctx.fillStyle='#f7f8fa55';ctx.fillRect(-900,-900,2600,2200)}ctx.restore()})}
+  drawReferenceMaps();
+
 }
 
           $("visual").onchange = () => render();
