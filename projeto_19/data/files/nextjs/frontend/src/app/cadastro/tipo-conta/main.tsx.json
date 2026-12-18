@@ -1,0 +1,14 @@
+{
+  "id": "f00140",
+  "name": "main.tsx",
+  "path": "nextjs/frontend/src/app/cadastro/tipo-conta/main.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';\nimport {useRouter} from 'next/navigation';\nimport styled from 'styled-components';\nimport PublicPage, {EntryActions, EntryIntro} from '@/app/components/PublicPage';\nimport {Button, Card, Form, Secondary} from '@/app/styles/forms';\nimport {useRegistrationDraft} from '@/app/store/RegistrationDraft';\n\nconst options = [\n  ['Cliente', 'Quero encontrar e entrar em contato com profissionais.'],\n  ['Advogado', 'Quero criar meu perfil profissional e receber solicitações.'],\n] as const;\n\nconst Choices = styled.fieldset`\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; }\n`;\nconst Option = styled.label`\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 10px;\n  align-items: center;\n  border: 1px solid #dbe2eb;\n  border-radius: 12px;\n  padding: 14px;\n  cursor: pointer;\n  & + & { margin-top: 8px; }\n  &:has(input:checked) { border-color: #10233f; background: #eef2f6; }\n  input { accent-color: #10233f; }\n  small { display: block; margin-top: 4px; color: #667085; line-height: 1.45; }\n`;\n\nexport default function Main() {\n  const router = useRouter();\n  const {draft, save} = useRegistrationDraft();\n  return (\n    <PublicPage layoutB compactHeader title=\"Criar conta\">\n      <EntryIntro><h2>Como você vai usar o AdvogadoJá?</h2></EntryIntro>\n      <Card>\n        <Form onSubmit={event => {\n          event.preventDefault();\n          router.push(draft.editing === 'true' ? '/cadastro/revisao' : '/cadastro/dados-pessoais/identificacao');\n        }}>\n          <Choices>\n            <legend>Tipo de conta</legend>\n            {options.map(([type, description]) => (\n              <Option key={type}>\n                <input type=\"radio\" name=\"accountType\" required checked={draft.accountType === type} onChange={() => save({accountType: type})} />\n                <span><strong>{type}</strong><small>{description}</small></span>\n              </Option>\n            ))}\n          </Choices>\n          <EntryActions>\n            <Secondary type=\"button\" onClick={() => router.push('/entrar')}>Voltar</Secondary>\n            <Button disabled={!draft.accountType}>Continuar</Button>\n          </EntryActions>\n        </Form>\n      </Card>\n    </PublicPage>\n  );\n}\n",
+  "assetRef": null,
+  "size": 2279,
+  "sha256": "c89157131b33f164625f6ec9d4d7156e65ad63fb213aa1aaf8dbb35ceba54d77",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

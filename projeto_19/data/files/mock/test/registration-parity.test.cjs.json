@@ -1,0 +1,14 @@
+{
+  "id": "f00056",
+  "name": "registration-parity.test.cjs",
+  "path": "mock/test/registration-parity.test.cjs",
+  "extension": ".cjs",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "const test = require('node:test');\nconst assert = require('node:assert/strict');\nconst mock = require('../src/registration.cjs');\nconst fs = require('node:fs');\nconst path = require('node:path');\nconst backendPath = path.join(__dirname, '../../nextjs/backend/src/utils/registration.js');\nconst backend = fs.existsSync(backendPath) ? require(backendPath) : null;\nconst versions = {terms:'v1', privacy:'v1'};\nconst data = {name:'Pessoa',surname:'Teste',country:' Brasil ',zipCode:'49000000',address:'Rua',addressNumber:'1',city:'Aracaju',uf:'SE',neighborhood:'Centro',cpf:'52998224725',birthday:'1990-01-01',email:'pessoa@example.test',phoneE164:'+5579999999999',accountType:'Cliente',termsAccepted:'v1',privacyAccepted:'v1'};\nfor (const [name, api] of Object.entries(backend ? {mock, backend} : {mock})) {\n test(name + ': país normalizado aplica as regras brasileiras', () => {\n  assert.equal(api.validate({data,password:'Senha123'}, {versions}).details.country, 'Brasil');\n  assert.throws(() => api.validate({data:{...data,zipCode:'123'},password:'Senha123'}, {versions}), /Endereço brasileiro inválido/);\n  assert.throws(() => api.validate({data:{...data,neighborhood:''},password:'Senha123'}, {versions}), /Endereço brasileiro inválido/);\n });\n test(name + ': cadastro normaliza e-mail antes de validar', () => {\n  const result = api.validate({data:{...data,email:' Pessoa@Example.Test '},password:'Senha123'}, {versions,mock:name === 'mock'});\n  assert.equal(result.email, 'pessoa@example.test');\n });\n test(name + ': endereço estrangeiro aceita código postal alfanumérico', () => {\n  const result = api.validate({data:{...data,country:'Portugal',zipCode:'1000-001',uf:'Lisboa',neighborhood:''},password:'Senha123'}, {versions});\n  assert.equal(result.details.zipCode, '1000-001');\n });\n}\n",
+  "assetRef": null,
+  "size": 1800,
+  "sha256": "28e6084639990a565445a59fe6bc31e3dd04f34b2eb628ca21e0aa319b5330cf",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

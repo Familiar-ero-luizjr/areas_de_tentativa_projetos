@@ -1,0 +1,14 @@
+{
+  "id": "f00156",
+  "name": "ChannelSelection.tsx",
+  "path": "nextjs/frontend/src/app/components/ChannelSelection.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';import type {Channel} from '../auth/conta';import {Button,Secondary,Row} from '../styles/forms';\nexport const channels:Channel[]=['WhatsApp','Ligação','E-mail'];\nexport default function ChannelSelection({value,onChange,allowed=channels}:{value:Channel[];onChange:(v:Channel[])=>void;allowed?:Channel[]}){return <Row>{allowed.map(channel=>{const active=value.includes(channel);const Choice=active?Button:Secondary;return <Choice key={channel} type=\"button\" aria-pressed={active} onClick={()=>onChange(active?value.filter(c=>c!==channel):[...value,channel])}>{channel}</Choice>;})}</Row>;}\n",
+  "assetRef": null,
+  "size": 603,
+  "sha256": "9aa0bb83f1459daad113f539017239bf9b779b03e375329394f5018b1f85b268",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "f00196",
+  "name": "main.tsx",
+  "path": "nextjs/frontend/src/app/estudante/dados-academicos/main.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';\nimport {useState,useCallback} from 'react';import CommercialPage from '@/app/components/CommercialPage';import RemoteStatus from '@/app/components/RemoteStatus';import {extendedCommercial as service} from '@/app/auth/comercial/extended';import {useRemoteData} from '@/app/hooks/useRemoteData';import {useAsyncAction} from '@/app/hooks/useAsyncAction';import {Card,Field,Input,Button,Form,Notice} from '@/app/styles/forms';\nexport default function Main(){const [draft,setDraft]=useState({institution:'',course:'',period:'',enrollment:''});const remote=useRemoteData(useCallback(()=>service.verification('academic'),[]));const action=useAsyncAction();return <CommercialPage area=\"Estudante\" title=\"Dados acadêmicos\"><RemoteStatus {...remote}/>{remote.data&&<Card><p>{remote.data.pending?'Em análise':remote.data.validated?'Cadastro validado':'Validação necessária'}</p><Form onSubmit={e=>{e.preventDefault();void action.run(async()=>{await service.submitAcademic(draft.institution,draft.course,draft.period,draft.enrollment);remote.setData({validated:remote.data?.validated??false,pending:true});});}}>{([['institution','Instituição'],['course','Curso'],['period','Período'],['enrollment','Matrícula']] as const).map(([key,label])=><Field key={key}>{label}<Input required maxLength={key==='period'?40:key==='enrollment'?80:200} value={draft[key]} onChange={e=>setDraft({...draft,[key]:e.target.value})}/></Field>)}<Button disabled={remote.data.pending||action.busy}>Enviar para análise</Button></Form>{action.error&&<Notice>{action.error}</Notice>}</Card>}</CommercialPage>;}\n",
+  "assetRef": null,
+  "size": 1598,
+  "sha256": "8a04b3e4bd59c542d8756ff4bcf10af444f7afad45893766f3735abcc120ed4f",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

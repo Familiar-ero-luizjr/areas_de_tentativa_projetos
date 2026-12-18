@@ -1,0 +1,14 @@
+{
+  "id": "f00211",
+  "name": "main.tsx",
+  "path": "nextjs/frontend/src/app/main.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';\nimport {useRouter} from 'next/navigation';import {useEffect} from 'react';import styled from 'styled-components';\nconst Splash=styled.main`min-height:100dvh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 50% 20%,#284e7d 0%,#10233f 48%,#08172d 100%);color:white;`;\nconst Start=styled.button`border:0;background:none;color:inherit;text-align:center;padding:0;`;\nconst SymbolBox=styled.span`display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:#10233f;box-shadow:0 10px 22px #0000002e;margin:auto;`;\nconst Symbol=styled.img`width:41.03px;height:41.03px;object-fit:contain;`;\nconst Wordmark=styled.h1`margin-top:22px;font-size:31.04px;letter-spacing:-1.24px;line-height:31.04px;font-weight:700;`;\nconst Plus=styled.i`color:#d6ac60;`;\nexport default function Main(){const router=useRouter();useEffect(()=>{const timer=setTimeout(()=>router.replace('/boas-vindas'),1200);return()=>clearTimeout(timer);},[router]);return <Splash><Start aria-label=\"Toque para continuar\" onClick={()=>router.replace('/boas-vindas')}><SymbolBox><Symbol src=\"/assets/asset_00.svg\" alt=\"\"/></SymbolBox><Wordmark>AdvogadoJá<Plus>Plus</Plus></Wordmark></Start></Splash>;}\n",
+  "assetRef": null,
+  "size": 1224,
+  "sha256": "d6277bb26a9a5fda51c050ac4cd00f2455cc3565290b1fb3faac91f221be696c",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "f00021",
+  "name": "enderecos.js",
+  "path": "enderecos.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "application/javascript",
+  "encoding": "utf-8",
+  "content": "(() => {\n  const script = document.currentScript;\n  const configUrl = new URL('enderecos.json', script.src);\n  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);\n  fetch(configUrl).then(r => { if (!r.ok) throw Error(); return r.json(); }).then(config => {\n    document.querySelectorAll('[data-endereco]').forEach(link => {\n      const value = config[local ? 'local' : 'publicado']?.[link.dataset.endereco];\n      try {\n        const url = new URL(value);\n        if (!['http:', 'https:'].includes(url.protocol) || (!local && url.protocol !== 'https:')) throw Error();\n        link.href = url.href;\n      } catch { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); link.querySelector('span').textContent = 'Endereço ainda não configurado'; }\n    });\n  }).catch(() => document.querySelectorAll('[data-endereco]').forEach(link => { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); link.querySelector('span').textContent = 'Configuração indisponível'; }));\n})();\n",
+  "assetRef": null,
+  "size": 1041,
+  "sha256": "62e0aa9cc28fedcaace33980fa3ae12606cd38669635c248b3361098d095aca8",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

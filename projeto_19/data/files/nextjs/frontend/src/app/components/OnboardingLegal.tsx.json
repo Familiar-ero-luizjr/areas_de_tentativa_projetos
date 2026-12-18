@@ -1,0 +1,14 @@
+{
+  "id": "f00245",
+  "name": "OnboardingLegal.tsx",
+  "path": "nextjs/frontend/src/app/components/OnboardingLegal.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "assetRef": null,
+  "content": "'use client';\nimport {useEffect,useState} from 'react';\nimport api from '../services/api';import {Card,Button,Notice} from '../styles/forms';\ntype Doc={version:string;text:string};type Status={role:string;accepted:boolean;documents:{terms:Doc;privacy:Doc}};\nexport default function OnboardingLegal({children}:{children:React.ReactNode}){const [status,setStatus]=useState<Status>(),[error,setError]=useState(''),[terms,T]=useState(false),[privacy,P]=useState(false),[busy,B]=useState(false);\nuseEffect(()=>{let active=true;api.get<Status>('/v1/onboarding/legal').then(r=>{if(active)setStatus(r.data)},()=>{if(active)setError('Documentos indisponíveis.')});return()=>{active=false}},[]);\nif(status?.accepted)return <>{children}</>;\nreturn <Card><h2>Termos e privacidade</h2>{status&&(['terms','privacy'] as const).map(k=><section key={k}><details><summary>{k==='terms'?'Termos de uso':'Política de privacidade'} — {status.role}</summary><p style={{whiteSpace:'pre-wrap'}}>{status.documents[k].text}</p></details><label><input type=\"checkbox\" checked={k==='terms'?terms:privacy} onChange={e=>(k==='terms'?T:P)(e.target.checked)}/>{k==='terms'?'Aceito os termos':'Estou ciente da política de privacidade'}</label></section>)}{error&&<Notice role=\"alert\">{error}</Notice>}<Button disabled={busy||!terms||!privacy||!status?.documents.terms.version||!status?.documents.privacy.version} onClick={async()=>{if(!status)return;B(true);try{await api.post('/v1/onboarding/legal',{terms:status.documents.terms.version,privacy:status.documents.privacy.version});setStatus({...status,accepted:true});}catch{setError('Não foi possível registrar os aceites.');}finally{B(false)}}}>Continuar</Button></Card>}\n",
+  "size": 1697,
+  "sha256": "139b22bf808b60f7ed4c9b85a0a1a3294b4643d2f5a147dfab81c95223597096",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

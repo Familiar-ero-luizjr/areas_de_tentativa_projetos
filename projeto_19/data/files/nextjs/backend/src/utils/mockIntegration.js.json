@@ -1,0 +1,14 @@
+{
+  "id": "f00247",
+  "name": "mockIntegration.js",
+  "path": "nextjs/backend/src/utils/mockIntegration.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "text/javascript",
+  "encoding": "utf-8",
+  "assetRef": null,
+  "content": "async function call(path,body){const base=process.env.MOCK_INTEGRATION_URL||'http://localhost:3003',key=process.env.MOCK_INTEGRATION_KEY;if(!key||key.length<24)throw Object.assign(new Error('Mock não configurado'),{status:503});const response=await fetch(new URL('/integrations/'+path,base),{method:'POST',headers:{'content-type':'application/json','x-integration-key':key},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Object.assign(new Error('Integração simulada indisponível'),{status:503});return response.json();}\nmodule.exports={call};\n",
+  "size": 584,
+  "sha256": "6c45f2ddf47f5c09f020cd63314e7a8fe01a7e7b51cdb1f98c9d141a59e17cca",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

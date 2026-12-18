@@ -1,0 +1,14 @@
+{
+  "id": "f00082",
+  "name": "identity-indexes.test.cjs",
+  "path": "nextjs/backend/test/identity-indexes.test.cjs",
+  "extension": ".cjs",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "const test = require('node:test');\nconst assert = require('node:assert/strict');\nconst {ensureIdentityIndexes} = require('../src/utils/identity-indexes');\ntest('aguarda a criação dos índices antes de continuar', async () => {\n  let release;\n  const indexing = new Promise(resolve => { release = resolve; });\n  let finished = false;\n  const ready = ensureIdentityIndexes({createIndexes: () => indexing}).then(() => { finished = true; });\n  await Promise.resolve();\n  assert.equal(finished, false);\n  release();\n  await ready;\n  assert.equal(finished, true);\n});\ntest('não ignora erro de índice ou duplicidade', async () => {\n  const error = Object.assign(new Error('duplicate'), {code:11000});\n  await assert.rejects(ensureIdentityIndexes({createIndexes: async () => { throw error; }}), {code:11000});\n});\n",
+  "assetRef": null,
+  "size": 810,
+  "sha256": "7660dbd7825440a7e72e73b07e215e41cd76280dbf6dab8b1a3dee09a57382ab",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

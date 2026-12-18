@@ -1,0 +1,14 @@
+{
+  "id": "f00158",
+  "name": "CourseList.tsx",
+  "path": "nextjs/frontend/src/app/components/CourseList.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';import {useCallback,useState} from 'react';import Link from 'next/link';import {commercialGateway} from '../auth/comercial';import {useRemoteData} from '../hooks/useRemoteData';import RemoteStatus from './RemoteStatus';import {Card,Field,Input} from '../styles/forms';\nexport default function CourseList({startedOnly=false}:{startedOnly?:boolean}){const remote=useRemoteData(useCallback(()=>commercialGateway().courses(),[]));const [query,setQuery]=useState('');const list=remote.data?.filter(c=>(!startedOnly||c.progress>0)&&c.name.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')));return <><Field>Buscar curso<Input value={query} onChange={e=>setQuery(e.target.value)}/></Field><RemoteStatus {...remote}/>{list?.map(c=><Card key={c.id}><h2>{c.name}</h2><p>{c.description}</p>{startedOnly&&<progress max={100} value={c.progress}/>}<Link href={'/estudante/curso?id='+encodeURIComponent(c.id)}>Ver curso ›</Link></Card>)}{list?.length===0&&<p>Nenhum curso encontrado.</p>}</>;}\n",
+  "assetRef": null,
+  "size": 1013,
+  "sha256": "c7ffb37a22d3325658d11ffa21dddfbb091c0c6d157cd6f4205b5c117c87786a",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

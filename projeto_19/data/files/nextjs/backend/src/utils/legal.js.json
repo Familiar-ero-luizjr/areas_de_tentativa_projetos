@@ -1,0 +1,14 @@
+{
+  "id": "f00078",
+  "name": "legal.js",
+  "path": "nextjs/backend/src/utils/legal.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "application/javascript",
+  "encoding": "utf-8",
+  "content": "function documents(role){const prefix=role==='Advogado'?'LAWYER_':'CLIENT_';return Object.fromEntries(['terms','privacy'].map(k=>[k,{version:process.env[prefix+k.toUpperCase()+'_VERSION']||'',text:process.env[prefix+k.toUpperCase()+'_TEXT']||''}]));}\nfunction versions(role){const d=documents(role);return {terms:d.terms.text?d.terms.version:'',privacy:d.privacy.text?d.privacy.version:''};}\nmodule.exports={documents,versions};\n",
+  "assetRef": null,
+  "size": 429,
+  "sha256": "669bed3e00fa897729ca3305f18426f88cb54181a1bf342ea80fec6380e10f83",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

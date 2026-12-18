@@ -1,0 +1,14 @@
+{
+  "id": "f00025",
+  "name": "api_service.dart",
+  "path": "flutter/lib/core/services/api_service.dart",
+  "extension": ".dart",
+  "type": "text",
+  "mimeType": "application/octet-stream",
+  "encoding": "utf-8",
+  "content": "import 'dart:convert';\nimport 'package:http/http.dart' as http;\nclass ApiService {\n  Future<bool> health() async {\n    const url=String.fromEnvironment('API_URL');\n    if(url.isEmpty) throw StateError('API não configurada');\n    final response=await http.get(Uri.parse('$url/health')).timeout(const Duration(seconds:5));\n    if(response.statusCode!=200) throw StateError('API indisponível');\n    final data=jsonDecode(response.body);\n    return data is Map<String,dynamic> && data['status']=='ok' && data['service']=='mock-central' && data['mode']=='technical-proof';\n  }\n}\n",
+  "assetRef": null,
+  "size": 576,
+  "sha256": "13e7598e390ae7317fab3bd639e256463b228bdda0c68d269d685d263d41e383",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

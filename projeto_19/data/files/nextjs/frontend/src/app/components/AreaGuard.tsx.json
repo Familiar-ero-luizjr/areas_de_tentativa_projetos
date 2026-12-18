@@ -1,0 +1,14 @@
+{
+  "id": "f00155",
+  "name": "AreaGuard.tsx",
+  "path": "nextjs/frontend/src/app/components/AreaGuard.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';import {useContext,type ReactNode} from 'react';import Link from 'next/link';import Context from '../store/Context';\nexport default function AreaGuard({children,role}:{children:ReactNode;role?:string}){const session=useContext(Context);if(session.status==='loading')return <p role=\"status\">Carregando...</p>;if(session.status!=='authenticated')return <p>{session.status==='unavailable'?'Serviço indisponível.':'Entre para continuar.'} <Link href=\"/entrar\">Login</Link></p>;if(role&&!session.user?.roles.includes(role))return <p role=\"alert\">Área não autorizada. <Link href=\"/conta/perfil\">Minha conta</Link></p>;return <>{children}</>;}\n",
+  "assetRef": null,
+  "size": 654,
+  "sha256": "f0cabe63b95b75e7a5f39bd17fb370445a18250bff81ff296b05e05c1df522e6",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

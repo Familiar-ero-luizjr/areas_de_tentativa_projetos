@@ -1,0 +1,14 @@
+{
+  "id": "f00074",
+  "name": "index.js",
+  "path": "nextjs/backend/src/model/usuarios/index.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "application/javascript",
+  "encoding": "utf-8",
+  "content": "const { Schema, model } = require(\"mongoose\");\nconst schema = new Schema(\n  {\n    name: { type: String, required: true },\n    email: { type: String, required: true, unique: true },\n    cpf: { type: String, required: true, unique: true, select: false },\n    passwordHash: { type: String, required: true, select: false },\n    roles: {\n      type: [String],\n      enum: [\"Cliente\", \"Advogado\", \"Estudante\"],\n      required: true,\n    },\n    details: { type: Schema.Types.Mixed, select: false },\n    photo: { type: String, select: false },\n    consents: { type: Schema.Types.Mixed, select: false },\n    confirmation: { type: Schema.Types.Mixed, select: false },\n    recovery: { type: Schema.Types.Mixed, select: false },\n    confirmed: { type: Boolean, default: false },\n    phone: { type: String, default: \"\" },\n    preferences: {\n      channels: { type: [String], default: [] },\n      time: { type: String, default: \"\" },\n      notifications: { type: Boolean, default: true },\n      location: { type: Boolean, default: false },\n      marketing: { type: Boolean, default: false },\n    },\n    agenda: {\n      type: [\n        new Schema(\n          { active: Boolean, start: String, end: String },\n          { _id: false },\n        ),\n      ],\n      default: () =>\n        Array.from({ length: 7 }, () => ({\n          active: false,\n          start: \"09:00\",\n          end: \"18:00\",\n        })),\n    },\n    availability: {\n      online: { type: Boolean, default: false },\n      priority: { type: Boolean, default: true },\n      consultation: { type: Boolean, default: true },\n    },\n    oab: String,\n    oabValidated: { type: Boolean, default: false },\n    academicValidated: { type: Boolean, default: false },\n    areas: [String],\n    location: { lat: Number, lon: Number },\n    clientOnboarding: { completedAt: Date },\n  },\n  { timestamps: true },\n);\nconst sessionSchema = new Schema({\n  user: { type: Schema.Types.ObjectId, ref: \"User\", required: true },\n  expiresAt: { type: Date, required: true, index: { expires: 0 } },\n});\nmodule.exports = {\n  User: model(\"User\", schema),\n  Session: model(\"Session\", sessionSchema),\n};\n",
+  "assetRef": null,
+  "size": 2121,
+  "sha256": "b53e416deaffd39392f6ea3d938f4c847e4c86bf6a207e23c4dcbb2b0a739636",
+  "modified": "2026-12-18T17:05:00-03:00"
+}

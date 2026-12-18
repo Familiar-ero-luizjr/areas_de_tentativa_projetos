@@ -1,0 +1,14 @@
+{
+  "id": "f00220",
+  "name": "api.tsx",
+  "path": "nextjs/frontend/src/app/services/api.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "import axios from 'axios';\n\nconst mockUrl = process.env.NEXT_PUBLIC_MOCK_API_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:3003' : undefined);\nconst mode = process.env.NEXT_PUBLIC_API_MODE || 'mock';\nexport const api = axios.create({ timeout: 90000, withCredentials: true });\napi.interceptors.request.use(config => {\n  if (!['mock','backend'].includes(mode)) throw new Error('Modo de API inválido.');\n  if (mode === 'backend') { config.baseURL = process.env.NEXT_PUBLIC_BACKEND_API_URL || 'http://localhost:3002'; return config; }\n  if (!mockUrl) throw new Error('Configure NEXT_PUBLIC_MOCK_API_URL para acessar o Mock.');\n  config.baseURL = mockUrl;\n  return config;\n});\nexport default api;\n",
+  "assetRef": null,
+  "size": 714,
+  "sha256": "601104c51706a8bc3784384d70020b545035e3061dec3b9bc0aa920e82563fd8",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "f00073",
+  "name": "index.js",
+  "path": "nextjs/backend/src/model/comercial/index.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "application/javascript",
+  "encoding": "utf-8",
+  "content": "const { Schema, model } = require(\"mongoose\");\nconst oid = Schema.Types.ObjectId;\nconst notification = new Schema(\n  {\n    user: { type: oid, required: true, index: true },\n    title: String,\n    message: String,\n    destination: String,\n    read: { type: Boolean, default: false },\n  },\n  { timestamps: true },\n);\nconst subscription = new Schema(\n  {\n    user: { type: oid, required: true, index: true },\n    plan: String,\n    status: String,\n    until: Date,\n    renew: {type:Boolean,default:true},\n  },\n  { timestamps: true },\n);\nconst course = new Schema({\n  name: String,\n  description: String,\n  modules: [String],\n});\nconst office = new Schema({\n  name: String,\n  modality: String,\n  members: [{ user: oid, name: String, role: String }],\n  distribution: String,\n});\nconst request = new Schema(\n  {\n    client: { type: oid, required: true, index: true },\n    lawyer: { type: oid, required: true, index: true },\n    area: String,\n    type: String,\n    status: String,\n    deadline: Date,\n    description: String,\n    channels: [String],\n    released: [String],\n    reason: { type: String, select: false },\n    active: { type: Boolean, default: true },\n    rating: {score:Number,comment:String},\n  },\n  { timestamps: true },\n);\nrequest.index(\n  { client: 1, lawyer: 1 },\n  { unique: true, partialFilterExpression: { active: true } },\n);\noffice.index({\"members.user\":1},{unique:true});\nmodule.exports = {\n  Notification: model(\"Notification\", notification),\n  Subscription: model(\"Subscription\", subscription),\n  Course: model(\"Course\", course),\n  Office: model(\"Office\", office),\n  Request: model(\"Request\", request),\n};\nconst operation = new Schema({user:{type:oid,required:true,index:true},type:{type:String,required:true},data:{type:Schema.Types.Mixed,required:true},status:{type:String,default:'pendente'}},{timestamps:true});\noperation.index({user:1,type:1,status:1});\nmodule.exports.Operation=model('Operation',operation);\n",
+  "assetRef": null,
+  "size": 1933,
+  "sha256": "d2f424aeeee0741447f5e6f7871d28362e14efb200186f1b3632af600fe6ba8a",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

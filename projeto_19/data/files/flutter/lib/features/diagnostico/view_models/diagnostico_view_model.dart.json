@@ -1,0 +1,14 @@
+{
+  "id": "f00028",
+  "name": "diagnostico_view_model.dart",
+  "path": "flutter/lib/features/diagnostico/view_models/diagnostico_view_model.dart",
+  "extension": ".dart",
+  "type": "text",
+  "mimeType": "application/octet-stream",
+  "encoding": "utf-8",
+  "content": "import 'package:flutter/foundation.dart';\nimport '../data/diagnostico_repository.dart';\nclass DiagnosticoViewModel extends ChangeNotifier {\n final DiagnosticoRepository repository; DiagnosticoViewModel(this.repository);\n String status='Não consultado'; bool busy=false; bool _disposed=false;\n Future<void> consultar() async { if(busy||_disposed)return;busy=true;notifyListeners();try{status=await repository.consultar()?'Mock acessível':'Resposta incompatível';}catch(_){status='API indisponível';}finally{busy=false;if(!_disposed)notifyListeners();}}\n @override void dispose(){_disposed=true;super.dispose();}\n}\n",
+  "assetRef": null,
+  "size": 617,
+  "sha256": "7df19c1b57c011be62b1ca555a1c7516a99f5349d8fb80867deedd2b532c5768",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

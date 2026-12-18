@@ -1,0 +1,14 @@
+{
+  "id": "f00077",
+  "name": "identity-indexes.js",
+  "path": "nextjs/backend/src/utils/identity-indexes.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "application/javascript",
+  "encoding": "utf-8",
+  "content": "// Os índices únicos impedem cadastros concorrentes duplicados.\n// Falhas (incluindo duplicatas existentes) impedem o início da API.\nasync function ensureIdentityIndexes(User) {\n  await User.createIndexes();\n}\nmodule.exports = { ensureIdentityIndexes };\n",
+  "assetRef": null,
+  "size": 257,
+  "sha256": "a7854e27411633099805ae08f220f7c7cf71d6ad7bf6cd38a5c5e65ccd9f781d",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

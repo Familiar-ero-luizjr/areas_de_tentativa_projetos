@@ -1,0 +1,14 @@
+{
+  "id": "f00066",
+  "name": "database.js",
+  "path": "nextjs/backend/src/config/database.js",
+  "extension": ".js",
+  "type": "text",
+  "mimeType": "application/javascript",
+  "encoding": "utf-8",
+  "content": "const mongoose = require('mongoose');\nmodule.exports = async function connect() {\n  if (!process.env.MONGODB_URI) throw new Error('Defina MONGODB_URI');\n  await mongoose.connect(process.env.MONGODB_URI, {serverSelectionTimeoutMS: 5000});\n};\n",
+  "assetRef": null,
+  "size": 241,
+  "sha256": "3c095ea80a15ee050bef13fbb9a05549f8ea48709acfb8886a2b65fdbe082374",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

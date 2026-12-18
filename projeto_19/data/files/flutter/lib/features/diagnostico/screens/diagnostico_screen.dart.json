@@ -1,0 +1,14 @@
+{
+  "id": "f00027",
+  "name": "diagnostico_screen.dart",
+  "path": "flutter/lib/features/diagnostico/screens/diagnostico_screen.dart",
+  "extension": ".dart",
+  "type": "text",
+  "mimeType": "application/octet-stream",
+  "encoding": "utf-8",
+  "content": "import 'package:flutter/material.dart';\nimport '../../../core/services/api_service.dart';\nimport '../data/diagnostico_repository.dart';\nimport '../view_models/diagnostico_view_model.dart';\nclass DiagnosticoScreen extends StatefulWidget {const DiagnosticoScreen({super.key}); @override State<DiagnosticoScreen> createState()=>_DiagnosticoScreenState();}\nclass _DiagnosticoScreenState extends State<DiagnosticoScreen>{\n final vm=DiagnosticoViewModel(DiagnosticoRepository(ApiService()));\n @override void dispose(){vm.dispose();super.dispose();}\n @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Prova técnica Flutter')),body:Padding(padding:const EdgeInsets.all(24),child:ListenableBuilder(listenable:vm,builder:(context,child)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Não é uma tela comercial.'),ElevatedButton(onPressed:vm.busy?null:vm.consultar,child:const Text('Verificar conexão')),Text(vm.busy?'Consultando…':vm.status)]))));\n}\n",
+  "assetRef": null,
+  "size": 1009,
+  "sha256": "abad4e1cacf50d54978b8ae15e2544f1539083b4c8c7f6513a65900c9fb6045d",
+  "modified": "2026-12-18T16:00:00-03:00"
+}

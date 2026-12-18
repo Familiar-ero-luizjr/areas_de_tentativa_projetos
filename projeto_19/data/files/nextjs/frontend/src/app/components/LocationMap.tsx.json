@@ -1,0 +1,14 @@
+{
+  "id": "f00250",
+  "name": "LocationMap.tsx",
+  "path": "nextjs/frontend/src/app/components/LocationMap.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "assetRef": null,
+  "content": "'use client';\nimport {useEffect,useRef,useState} from 'react';\ntype Point={lat:number;lon:number};\ntype Leaflet={map:(el:HTMLElement)=>any;tileLayer:(url:string,options:object)=>any;marker:(point:number[])=>any};\nlet loading:Promise<Leaflet>|undefined;\nfunction load(){if(!loading)loading=new Promise((resolve,reject)=>{const w=window as unknown as {L?:Leaflet};if(w.L){resolve(w.L);return;}const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);const js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.onload=()=>w.L?resolve(w.L):reject(new Error('Leaflet indisponível'));js.onerror=()=>reject(new Error('Mapa indisponível'));document.head.append(js);});return loading;}\nexport default function LocationMap({point}:{point?:Point|null}){const ref=useRef<HTMLDivElement>(null),[error,E]=useState(false);useEffect(()=>{let active=true,map:any;load().then(L=>{if(!active||!ref.current)return;const center=point?[point.lat,point.lon]:[-10.9472,-37.0731];map=L.map(ref.current).setView(center,point?14:11);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);if(point)L.marker(center).addTo(map);map.invalidateSize();}).catch(()=>{if(active)E(true)});return()=>{active=false;map?.remove()}},[point?.lat,point?.lon]);return <><div ref={ref} aria-label=\"Mapa de localização\" style={{height:240,width:'100%',borderRadius:12,overflow:'hidden'}}/>{error&&<p>Mapa indisponível. Você pode continuar sem a visualização.</p>}{!point&&<small>Mapa de referência, não representa sua localização.</small>}</>;}\n",
+  "size": 1774,
+  "sha256": "e2c7155d6382c8124c56089ecc461426d8d83571880bee3bdc8cd0719c7b96f6",
+  "modified": "2026-12-18T17:05:00-03:00"
+}

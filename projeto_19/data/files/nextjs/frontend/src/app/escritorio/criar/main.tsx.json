@@ -1,0 +1,14 @@
+{
+  "id": "f00185",
+  "name": "main.tsx",
+  "path": "nextjs/frontend/src/app/escritorio/criar/main.tsx",
+  "extension": ".tsx",
+  "type": "text",
+  "mimeType": "text/plain",
+  "encoding": "utf-8",
+  "content": "'use client';import {useState} from 'react';import {useRouter} from 'next/navigation';import CommercialPage from '@/app/components/CommercialPage';import {extendedCommercial as service} from '@/app/auth/comercial/extended';import {useAsyncAction} from '@/app/hooks/useAsyncAction';import {Card,Field,Input,Select,Form,Button,Notice} from '@/app/styles/forms';\nexport default function Main(){const [name,setName]=useState(''),[modality,setModality]=useState('Físico');const action=useAsyncAction(),router=useRouter();return <CommercialPage area=\"Advogado\" title=\"Criar escritório\"><Card><Form onSubmit={e=>{e.preventDefault();void action.run(async()=>{await service.createOffice(name,modality);router.push('/escritorio');});}}><Field>Nome<Input required maxLength={200} value={name} onChange={e=>setName(e.target.value)}/></Field><Field>Modalidade<Select value={modality} onChange={e=>setModality(e.target.value)}><option>Físico</option><option>Digital</option></Select></Field><Button disabled={action.busy}>Criar escritório</Button></Form>{action.error&&<Notice>{action.error}</Notice>}</Card></CommercialPage>;}\n",
+  "assetRef": null,
+  "size": 1118,
+  "sha256": "509c2d2a0ef7204effb5fb4347a2e425a55de151cd8c202fafa708dad48fae19",
+  "modified": "2026-12-18T16:00:00-03:00"
+}
