@@ -1,4 +1,4 @@
-const {Subscription,need,active}=require('./shared');
+const {User,Subscription,need,active}=require('./shared');
 exports.availability = (req, res) => res.json(req.user.availability);
 exports.saveAvailability = async (req, res) => {
   need(
@@ -25,7 +25,7 @@ exports.subscriptions = async (req, res) =>
       id: s.id,
       plan: s.plan,
       status:
-        s.status === "ativo" && s.until <= new Date() ? "vencido" : s.status,
+        s.status === "ativo" && (!s.until || s.until <= new Date()) ? "vencido" : s.status,
       until: s.until,
       renew: s.renew,
     })),

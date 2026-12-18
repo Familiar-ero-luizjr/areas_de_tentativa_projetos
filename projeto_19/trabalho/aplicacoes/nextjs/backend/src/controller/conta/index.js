@@ -1,7 +1,16 @@
 const {User}=require('../../model/usuarios');const {Notification,Operation}=require('../../model/comercial');const {support:sendSupport}=require('../../integrations/mail');const {need,text,validChannels,unavailable}=require('../../utils/http');
 const profile=u=>({name:u.name,email:u.email,phone:u.phone});
 exports.profile=(req,res)=>res.json(profile(req.user));
-exports.saveProfile=unavailable; // Q044: reautenticação e validação de divergência ainda não integradas.
+exports.saveProfile=async(req,res)=>{
+ const {name,password}=req.body||{};
+ need(Object.keys(req.body||{}).every(k=>['name','password'].includes(k))&&text(name,200),'Dados inválidos');
+ need(typeof password==='string'&&Buffer.byteLength(password)<=72,'Confirme sua senha',403);
+ const u=await User.findById(req.user.id).select('+passwordHash');
+ need(u&&u.passwordHash&&await require('bcryptjs').compare(password,u.passwordHash),'Reautenticação necessária. Contas sociais sem senha podem criá-la pela recuperação.',403);
+ const updated=await User.findOneAndUpdate({_id:u.id,passwordHash:u.passwordHash},{$set:{name:name.trim()}},{new:true,runValidators:true});
+ need(updated,'Credenciais alteradas; tente novamente',409);
+ res.json(profile(updated));
+};
 exports.preferences=(req,res)=>res.json(req.user.preferences);
 exports.savePreferences=async(req,res)=>{const b=req.body||{};const patch={};for(const [k,v] of Object.entries(b)){need(['channels','time','notifications','location','marketing'].includes(k),'Preferência inválida');need(k==='channels'?Array.isArray(v)&&(v.length===0||validChannels(v)):k==='time'?typeof v==='string'&&v.length<=100:typeof v==='boolean','Valor inválido');patch['preferences.'+k]=v;}const u=Object.keys(patch).length?await User.findByIdAndUpdate(req.user.id,{$set:patch},{new:true,runValidators:true}):req.user;res.json(u.preferences);};
 exports.agenda=(req,res)=>res.json(req.user.agenda);

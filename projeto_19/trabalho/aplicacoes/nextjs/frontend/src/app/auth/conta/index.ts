@@ -6,7 +6,7 @@ export type Notification={id:string;title:string;message:string;read:boolean;cre
 export interface AccountGateway{
  preferences():Promise<Preferences>; savePreferences(patch:Partial<Preferences>):Promise<Preferences>;
  agenda():Promise<Day[]>; saveAgenda(days:Day[]):Promise<Day[]>;
- profile():Promise<Profile>; saveProfile(patch:Partial<Profile>):Promise<Profile>;
+ profile():Promise<Profile>; saveProfile(patch:{name:string;password:string}):Promise<Profile>;
  notifications():Promise<Notification[]>; markRead(ids:string[]):Promise<void>;
  support(subject:string,message:string):Promise<{protocol:string}>;
 }

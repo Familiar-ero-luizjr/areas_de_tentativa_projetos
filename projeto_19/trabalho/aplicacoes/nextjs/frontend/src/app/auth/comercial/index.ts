@@ -14,7 +14,7 @@ export interface CommercialGateway{
  createRequest(input:{lawyerId:string;area:string;type:'Prioritário'|'Consultoria';description:string;channels:Channel[]}):Promise<Request>;
  changeRequest(id:string,action:'accept'|'refuse'|'cancel'|'close',input:{channels?:Channel[];reason?:string}):Promise<Request>;
  availability():Promise<{online:boolean;priority:boolean;consultation:boolean}>; saveAvailability(patch:Partial<{online:boolean;priority:boolean;consultation:boolean}>):Promise<void>;
- subscriptions():Promise<Subscription[]>; checkout(plan:PlanId,method:'cartao'|'pix'):Promise<{id:string;url?:string}>;
+ subscriptions():Promise<Subscription[]>; checkout(plan:PlanId,method:'cartao'|'pix',consent:boolean):Promise<{id:string;status:string}>; confirmCheckout(id:string):Promise<{id:string;status:string;simulated:boolean}>;
  courses():Promise<Course[]>; course(id:string):Promise<Course>; accessCourse(id:string):Promise<{url:string}>;
  office():Promise<Office|null>; invite(input:{email:string;oab:string;uf:string}):Promise<void>;
 }
