@@ -1,14 +1,1 @@
-{
-  "id": "f00206",
-  "name": "useResendCountdown.ts",
-  "path": "nextjs/frontend/src/app/hooks/useResendCountdown.ts",
-  "extension": ".ts",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport {useEffect,useState} from 'react';\nexport function useResendCountdown(){const [deadline,setDeadline]=useState(0);const [now,setNow]=useState(0);useEffect(()=>{if(!deadline)return;const tick=()=>setNow(Date.now());tick();const timer=setInterval(tick,1000);return()=>clearInterval(timer);},[deadline]);return {seconds:Math.max(0,Math.ceil((deadline-now)/1000)),start:()=>{const t=Date.now();setNow(t);setDeadline(t+60000);}};}\n",
-  "assetRef": null,
-  "size": 446,
-  "sha256": "7a3ce0e79d58f14cd96a6d80d34774a78e0c24606ef51daa8db62c6a2cce4413",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00206","name":"useResendCountdown.ts","path":"nextjs/frontend/src/app/hooks/useResendCountdown.ts","extension":".ts","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport {useEffect,useState} from 'react';\nexport function useResendCountdown(){const [deadline,setDeadline]=useState(0);const [now,setNow]=useState(0);useEffect(()=>{if(!deadline)return;const tick=()=>setNow(Date.now());tick();const timer=setInterval(tick,1000);return()=>clearInterval(timer);},[deadline]);return {seconds:Math.max(0,Math.ceil((deadline-now)/1000)),start:()=>{const t=Date.now();setNow(t);setDeadline(t+60000);}};}\n","assetRef":null,"size":446,"sha256":"7a3ce0e79d58f14cd96a6d80d34774a78e0c24606ef51daa8db62c6a2cce4413","modified":"2026-12-18T16:00:00-03:00"}

@@ -1,0 +1,2 @@
+import Link from 'next/link';import MainContainer from '@/app/components/layouts/MainContainer';import {Card} from '@/app/styles/forms';
+export default function Main(){return <MainContainer title="Área Estudante" variant="dashboard"><Card><h2>Seu ambiente de estudos</h2><Link href="/estudante/catalogo">Catálogo de cursos ›</Link><Link href="/estudante/meus-cursos">Meus cursos ›</Link><Link href="/planos">Minha assinatura ›</Link><p>O conteúdo dos cursos é acessado na plataforma The Members.</p></Card></MainContainer>;}

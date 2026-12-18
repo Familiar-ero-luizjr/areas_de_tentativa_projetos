@@ -1,14 +1,1 @@
-{
-  "id": "f00168",
-  "name": "StyleRegistry.tsx",
-  "path": "nextjs/frontend/src/app/components/StyleRegistry.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport {useState,type ReactNode} from 'react';import {useServerInsertedHTML} from 'next/navigation';import {ServerStyleSheet,StyleSheetManager} from 'styled-components';\nexport default function StyleRegistry({children}:{children:ReactNode}){const [sheet]=useState(()=>new ServerStyleSheet());useServerInsertedHTML(()=>{const elements=sheet.getStyleElement();sheet.instance.clearTag();return <>{elements}</>;});if(typeof window!=='undefined')return <>{children}</>;return <StyleSheetManager sheet={sheet.instance}>{children}</StyleSheetManager>;}\n",
-  "assetRef": null,
-  "size": 560,
-  "sha256": "e0457531c30c4d067a1dfbdea2af47de3394bc8599b824423df01fa37039447f",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00168","name":"StyleRegistry.tsx","path":"nextjs/frontend/src/app/components/StyleRegistry.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport {useState,type ReactNode} from 'react';import {useServerInsertedHTML} from 'next/navigation';import {ServerStyleSheet,StyleSheetManager} from 'styled-components';\nexport default function StyleRegistry({children}:{children:ReactNode}){const [sheet]=useState(()=>new ServerStyleSheet());useServerInsertedHTML(()=>{const elements=sheet.getStyleElement();sheet.instance.clearTag();return <>{elements}</>;});if(typeof window!=='undefined')return <>{children}</>;return <StyleSheetManager sheet={sheet.instance}>{children}</StyleSheetManager>;}\n","assetRef":null,"size":560,"sha256":"e0457531c30c4d067a1dfbdea2af47de3394bc8599b824423df01fa37039447f","modified":"2026-12-18T16:00:00-03:00"}

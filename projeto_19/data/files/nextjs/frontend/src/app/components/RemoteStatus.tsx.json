@@ -1,14 +1,1 @@
-{
-  "id": "f00165",
-  "name": "RemoteStatus.tsx",
-  "path": "nextjs/frontend/src/app/components/RemoteStatus.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';import {Notice,Secondary} from '../styles/forms';\nexport default function RemoteStatus({loading,error,reload}:{loading:boolean;error:string;reload:()=>void}){return loading?<p role=\"status\">Carregando...</p>:error?<><Notice role=\"alert\">{error}</Notice><Secondary onClick={reload}>Tentar novamente</Secondary></>:null;}\n",
-  "assetRef": null,
-  "size": 333,
-  "sha256": "576f830cca5461ca166a735baf7d6cbb57ed0bebc57ea5098975fe9331e5b12f",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00165","name":"RemoteStatus.tsx","path":"nextjs/frontend/src/app/components/RemoteStatus.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';import {Notice,Secondary} from '../styles/forms';import Loading from './Loading';\nexport default function RemoteStatus({loading,error,reload}:{loading:boolean;error:string;reload:()=>void}){return loading?<Loading/>:error?<><Notice role=\"alert\">{error}</Notice><Secondary onClick={reload}>Tentar novamente</Secondary></>:null;}\n","assetRef":null,"size":341,"sha256":"4caf9d10a7aa8ccb70f24a1023cb78a9fe274bd834f5e64dfa578c538decd1f5","modified":"2026-12-18T23:01:06+00:00"}

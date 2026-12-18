@@ -1,14 +1,1 @@
-{
-  "id": "f00224",
-  "name": "RegistrationDraft.tsx",
-  "path": "nextjs/frontend/src/app/store/RegistrationDraft.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport {createContext,useContext,useState,type ReactNode} from 'react';\ntype Draft=Record<string,string>;\nconst Context=createContext<{draft:Draft;save:(patch:Draft)=>void;clear:()=>void;password:string;setPassword:(s:string)=>void;completed:boolean;setCompleted:(v:boolean)=>void;photo:File|null;setPhoto:(f:File|null)=>void}|null>(null);\nexport function useRegistrationDraft(){const value=useContext(Context);if(!value)throw new Error('RegistrationDraftProvider ausente');return value;}\nexport default function RegistrationDraftProvider({children}:{children:ReactNode}){const [draft,setDraft]=useState<Draft>({country:'Brasil'});const [password,setPassword]=useState('');const [completed,setCompleted]=useState(false);const [photo,setPhoto]=useState<File|null>(null);return <Context.Provider value={{draft,save:patch=>setDraft(old=>({...old,...patch})),password,setPassword,photo,setPhoto,completed,setCompleted,clear:()=>{setDraft({country:'Brasil'});setPassword('');setPhoto(null);setCompleted(false);}}}>{children}</Context.Provider>;}\n",
-  "assetRef": null,
-  "size": 1055,
-  "sha256": "6b0fce21db88657fd7e74607febd1371eb1440c1c34e2702792685f933d979db",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00224","name":"RegistrationDraft.tsx","path":"nextjs/frontend/src/app/store/RegistrationDraft.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport {createContext,useContext,useState,type ReactNode} from 'react';\ntype Draft=Record<string,string>;\nconst Context=createContext<{draft:Draft;save:(patch:Draft)=>void;clear:()=>void;password:string;setPassword:(s:string)=>void;completed:boolean;setCompleted:(v:boolean)=>void;photo:File|null;setPhoto:(f:File|null)=>void}|null>(null);\nexport function useRegistrationDraft(){const value=useContext(Context);if(!value)throw new Error('RegistrationDraftProvider ausente');return value;}\nexport default function RegistrationDraftProvider({children}:{children:ReactNode}){const [draft,setDraft]=useState<Draft>({country:'Brasil'});const [password,setPassword]=useState('');const [completed,setCompleted]=useState(false);const [photo,setPhoto]=useState<File|null>(null);return <Context.Provider value={{draft,save:patch=>setDraft(old=>({...old,...patch})),password,setPassword,photo,setPhoto,completed,setCompleted,clear:()=>{setDraft({country:'Brasil'});setPassword('');setPhoto(null);setCompleted(false);}}}>{children}</Context.Provider>;}\n","assetRef":null,"size":1055,"sha256":"6b0fce21db88657fd7e74607febd1371eb1440c1c34e2702792685f933d979db","modified":"2026-12-18T16:00:00-03:00"}

@@ -1,14 +1,1 @@
-{
-  "id": "f00126",
-  "name": "index.ts",
-  "path": "nextjs/frontend/src/app/auth/conta/index.ts",
-  "extension": ".ts",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "export type Channel='WhatsApp'|'Ligação'|'E-mail';\nexport type Preferences={channels:Channel[];time:string;notifications:boolean;location:boolean;marketing:boolean};\nexport type Day={active:boolean;start:string;end:string};\nexport type Profile={name:string;email:string;phone:string};\nexport type Notification={id:string;title:string;message:string;read:boolean;createdAt:string;destination?:string};\nexport interface AccountGateway{\n preferences():Promise<Preferences>; savePreferences(patch:Partial<Preferences>):Promise<Preferences>;\n agenda():Promise<Day[]>; saveAgenda(days:Day[]):Promise<Day[]>;\n profile():Promise<Profile>; saveProfile(patch:Partial<Profile>):Promise<Profile>;\n notifications():Promise<Notification[]>; markRead(ids:string[]):Promise<void>;\n support(subject:string,message:string):Promise<{protocol:string}>;\n}\nlet gateway:AccountGateway|undefined;\nexport function configureAccountGateway(value:AccountGateway){gateway=value;}\nexport function accountGateway(){if(!gateway)throw new Error('Serviço indisponível. Tente novamente.');return gateway;}\n",
-  "assetRef": null,
-  "size": 1075,
-  "sha256": "25f8403e7fd4915a48e6a1f036e24d48e6851aad7a89240cc1ba7f8ef2f47d5b",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00126","name":"index.ts","path":"nextjs/frontend/src/app/auth/conta/index.ts","extension":".ts","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"export type Channel='WhatsApp'|'Ligação'|'E-mail';\nexport type Preferences={channels:Channel[];time:string;notifications:boolean;location:boolean;marketing:boolean};\nexport type Day={active:boolean;start:string;end:string};\nexport type Profile={name:string;email:string;phone:string};\nexport type Notification={id:string;title:string;message:string;read:boolean;createdAt:string;destination?:string};\nexport interface AccountGateway{\n preferences():Promise<Preferences>; savePreferences(patch:Partial<Preferences>):Promise<Preferences>;\n agenda():Promise<Day[]>; saveAgenda(days:Day[]):Promise<Day[]>;\n profile():Promise<Profile>; saveProfile(patch:Partial<Profile>):Promise<Profile>;\n notifications():Promise<Notification[]>; markRead(ids:string[]):Promise<void>;\n support(subject:string,message:string):Promise<{protocol:string}>;\n}\nlet gateway:AccountGateway|undefined;\nexport function configureAccountGateway(value:AccountGateway){gateway=value;}\nexport function accountGateway(){if(!gateway)throw new Error('Serviço indisponível. Tente novamente.');return gateway;}\n","assetRef":null,"size":1075,"sha256":"25f8403e7fd4915a48e6a1f036e24d48e6851aad7a89240cc1ba7f8ef2f47d5b","modified":"2026-12-18T16:00:00-03:00"}

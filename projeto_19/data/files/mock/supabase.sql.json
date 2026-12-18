@@ -1,14 +1,1 @@
-{
-  "id": "f00050",
-  "name": "supabase.sql",
-  "path": "mock/supabase.sql",
-  "extension": ".sql",
-  "type": "text",
-  "mimeType": "application/octet-stream",
-  "encoding": "utf-8",
-  "content": "-- Execute uma vez no SQL Editor do projeto Supabase dedicado a dados fictícios.\ncreate table if not exists public.mock_estado (\n  id text primary key,\n  dados jsonb not null\n);\nalter table public.mock_estado enable row level security;\nrevoke all on table public.mock_estado from public, anon, authenticated;\ngrant select, insert, update on table public.mock_estado to service_role;\n",
-  "assetRef": null,
-  "size": 384,
-  "sha256": "ed635fdc7264b7243485716e5af356f017c36e0369cadc05174f1ef2a01aa844",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00050","name":"supabase.sql","path":"mock/supabase.sql","extension":".sql","type":"text","mimeType":"application/octet-stream","encoding":"utf-8","content":"-- Execute uma vez no SQL Editor do projeto Supabase dedicado a dados fictícios.\ncreate table if not exists public.mock_estado (\n  id text primary key,\n  dados jsonb not null\n);\nalter table public.mock_estado enable row level security;\nrevoke all on table public.mock_estado from public, anon, authenticated;\ngrant select, insert, update on table public.mock_estado to service_role;\n","assetRef":null,"size":384,"sha256":"ed635fdc7264b7243485716e5af356f017c36e0369cadc05174f1ef2a01aa844","modified":"2026-12-18T16:00:00-03:00"}

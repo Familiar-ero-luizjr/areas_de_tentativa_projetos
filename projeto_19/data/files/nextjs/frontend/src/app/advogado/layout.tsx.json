@@ -1,14 +1,1 @@
-{
-  "id": "f00121",
-  "name": "layout.tsx",
-  "path": "nextjs/frontend/src/app/advogado/layout.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "import type {ReactNode} from 'react';import AreaGuard from '../components/AreaGuard';export default function Layout({children}:{children:ReactNode}){return <AreaGuard role=\"Advogado\">{children}</AreaGuard>;}\n",
-  "assetRef": null,
-  "size": 208,
-  "sha256": "a74a041fc77f5b8894ef7a20b1639cd93f286a9f3d02e9d928a1439b4529254d",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00121","name":"layout.tsx","path":"nextjs/frontend/src/app/advogado/layout.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"import LawyerOnboarding from '../components/LawyerOnboarding';import CommercialShell from '../components/layouts/CommercialShell';import AreaGuard from '../components/AreaGuard';import type {ReactNode} from 'react';export default function Layout({children}:{children:ReactNode}){return <AreaGuard role=\"Advogado\"><LawyerOnboarding><CommercialShell area=\"Advogado\">{children}</CommercialShell></LawyerOnboarding></AreaGuard>;}\n","assetRef":null,"size":426,"sha256":"343c8f723d5953bd28560ba9f882e18911a96c76a53a33b23e0b71d0d87ea265","modified":"2026-12-18T22:43:18+00:00"}

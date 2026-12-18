@@ -1,0 +1,15 @@
+'use client';
+import styled from 'styled-components';
+export const Frame=styled.div`min-height:100dvh;display:flex;flex-direction:column;`;
+export const Title=styled.h1`font-size:var(--title-size);padding:16px;text-align:center;background:var(--surface);border-bottom:1px solid var(--border);`;
+export const Content=styled.main`width:100%;max-width:var(--main-width,640px);margin:0 auto;padding:var(--main-y) var(--main-x);display:grid;gap:var(--section-gap);min-width:0;`;
+export const Card=styled.section`background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--card-padding);display:grid;gap:var(--element-gap);`;
+export const Form=styled.form`display:grid;gap:14px;`;
+export const Field=styled.label`display:grid;gap:6px;font-size:14px;`;
+export const Input=styled.input`width:100%;min-height:var(--control-height);border:1px solid var(--input-border);border-radius:var(--radius-control);padding:10px 12px;background:var(--surface);color:var(--navy);`;
+export const Select=styled.select`width:100%;min-height:var(--control-height);border:1px solid var(--input-border);border-radius:var(--radius-control);padding:10px;background:var(--surface);`;
+export const Button=styled.button`min-height:var(--control-height);padding:12px 16px;border-radius:var(--radius-control);border:1px solid var(--navy);background:var(--navy);color:var(--surface);font-weight:700;`;
+export const Secondary=styled(Button)`background:var(--surface);color:var(--navy);`;
+export const Notice=styled.p`color:var(--danger);font-size:14px;line-height:1.5;`;
+export const LinkButton=styled.button`background:none;border:0;color:var(--navy);text-decoration:underline;padding:8px;`;
+export const Row=styled.div`display:flex;gap:8px;align-items:center;flex-wrap:wrap;`;

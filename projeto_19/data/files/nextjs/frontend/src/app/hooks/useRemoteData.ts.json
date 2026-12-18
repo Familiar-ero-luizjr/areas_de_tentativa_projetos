@@ -1,14 +1,1 @@
-{
-  "id": "f00205",
-  "name": "useRemoteData.ts",
-  "path": "nextjs/frontend/src/app/hooks/useRemoteData.ts",
-  "extension": ".ts",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport {useEffect,useState,useCallback} from 'react';\nexport function useRemoteData<T>(load:()=>Promise<T>){\n const [data,setData]=useState<T>();const [error,setError]=useState('');const [loading,setLoading]=useState(true);const [revision,setRevision]=useState(0);\n const reload=useCallback(()=>setRevision(n=>n+1),[]);\n useEffect(()=>{let active=true;setLoading(true);setError('');setData(undefined);Promise.resolve().then(load).then(v=>{if(active)setData(v);},()=>{if(active)setError('Não foi possível carregar os dados.');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[load,revision]);\n return {data,setData,error,loading,reload};\n}\n",
-  "assetRef": null,
-  "size": 681,
-  "sha256": "257614e4e467b97cd1d1f7145858b55e8ed8b11392ec1a7803ed6352b3e22a30",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00205","name":"useRemoteData.ts","path":"nextjs/frontend/src/app/hooks/useRemoteData.ts","extension":".ts","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport {useEffect,useState,useCallback} from 'react';\nexport function useRemoteData<T>(load:()=>Promise<T>){\n const [data,setData]=useState<T>();const [error,setError]=useState('');const [loading,setLoading]=useState(true);const [revision,setRevision]=useState(0);\n const reload=useCallback(()=>setRevision(n=>n+1),[]);\n useEffect(()=>{let active=true;setLoading(true);setError('');setData(undefined);Promise.resolve().then(load).then(v=>{if(active)setData(v);},()=>{if(active)setError('Não foi possível carregar os dados.');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[load,revision]);\n return {data,setData,error,loading,reload};\n}\n","assetRef":null,"size":681,"sha256":"257614e4e467b97cd1d1f7145858b55e8ed8b11392ec1a7803ed6352b3e22a30","modified":"2026-12-18T16:00:00-03:00"}

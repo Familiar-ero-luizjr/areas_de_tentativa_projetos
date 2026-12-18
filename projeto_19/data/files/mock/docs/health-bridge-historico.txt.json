@@ -1,14 +1,1 @@
-{
-  "id": "f00034",
-  "name": "health-bridge-historico.txt",
-  "path": "mock/docs/health-bridge-historico.txt",
-  "extension": ".txt",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "const { test } = require('node:test');\nconst assert = require('node:assert/strict');\nconst { health } = require('../src/health.cjs');\nconst { normalizeHealth } = require('../../../nextjs/backend/src/integrations/mockHealth.cjs');\ntest('contrato diagnóstico não contém dados privados', () => assert.deepEqual(health(), {status:'ok',service:'mock-central',mode:'technical-proof'}));\ntest('backend aceita resposta da prova', () => assert.deepEqual(normalizeHealth(health()), {status:'ok',service:'mock-central',mode:'technical-proof'}));\ntest('backend rejeita resposta incompatível', () => assert.throws(() => normalizeHealth({status:'ok',mode:'production'})));\n",
-  "assetRef": null,
-  "size": 663,
-  "sha256": "447bc0ceff5297b2beb042e38af3b026cd8df03c986249dbb323557895c76f4c",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00034","name":"health-bridge-historico.txt","path":"mock/docs/health-bridge-historico.txt","extension":".txt","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"const { test } = require('node:test');\nconst assert = require('node:assert/strict');\nconst { health } = require('../src/health.cjs');\nconst { normalizeHealth } = require('../../../nextjs/backend/src/integrations/mockHealth.cjs');\ntest('contrato diagnóstico não contém dados privados', () => assert.deepEqual(health(), {status:'ok',service:'mock-central',mode:'technical-proof'}));\ntest('backend aceita resposta da prova', () => assert.deepEqual(normalizeHealth(health()), {status:'ok',service:'mock-central',mode:'technical-proof'}));\ntest('backend rejeita resposta incompatível', () => assert.throws(() => normalizeHealth({status:'ok',mode:'production'})));\n","assetRef":null,"size":663,"sha256":"447bc0ceff5297b2beb042e38af3b026cd8df03c986249dbb323557895c76f4c","modified":"2026-12-18T16:00:00-03:00"}

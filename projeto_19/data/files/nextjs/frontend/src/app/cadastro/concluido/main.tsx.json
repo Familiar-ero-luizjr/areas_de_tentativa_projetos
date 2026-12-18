@@ -1,14 +1,1 @@
-{
-  "id": "f00130",
-  "name": "main.tsx",
-  "path": "nextjs/frontend/src/app/cadastro/concluido/main.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card} from '@/app/styles/forms';import {useRegistrationDraft} from '@/app/store/RegistrationDraft';\nexport default function Main(){const {completed,draft}=useRegistrationDraft();return <PublicPage layoutB compactHeader title=\"Cadastro\"><Card>{completed?<><h2>Cadastro concluído</h2><p>{draft.confirmationQueued==='false'?'Conta criada. O envio não foi aceito; entre para solicitar novo link.':'Confira seu e-mail e spam para confirmar a conta.'}</p></>:<p>Nenhum cadastro confirmado nesta sessão.</p>}<Link href=\"/entrar\">Ir para login</Link></Card></PublicPage>;}\n",
-  "assetRef": null,
-  "size": 672,
-  "sha256": "1bdf4adb795846c9c73bdac663736c2440947b98bb26d2e0f95b74c16df1c0be",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00130","name":"main.tsx","path":"nextjs/frontend/src/app/cadastro/concluido/main.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport Link from 'next/link';import {useContext} from 'react';import Context from '@/app/store/Context';import PublicPage from '@/app/components/PublicPage';import {Card} from '@/app/styles/forms';import {useRegistrationDraft} from '@/app/store/RegistrationDraft';\nexport default function Main(){const {completed,draft}=useRegistrationDraft();const session=useContext(Context);return <PublicPage layoutB compactHeader title=\"Cadastro\"><Card>{completed?<><h2>Cadastro concluído</h2><p>{draft.emailVerified==='true'?'Conta criada com e-mail verificado. Continue para o onboarding.':draft.confirmationQueued==='false'?'Conta criada. O envio não foi aceito; entre para solicitar novo link.':'Confira seu e-mail e spam para confirmar a conta.'}</p></>:<p>Nenhum cadastro confirmado nesta sessão.</p>}<Link href={session.status==='authenticated'?'/':'/entrar'}>{session.status==='authenticated'?'Continuar':'Ir para login'}</Link></Card></PublicPage>;}\n","assetRef":null,"size":964,"sha256":"79bc4feb25ef1d3607f057998e8a0f0ee4f34841a3288dc09aa133e7b248dbd2","modified":"2026-12-18T21:47:56+00:00"}

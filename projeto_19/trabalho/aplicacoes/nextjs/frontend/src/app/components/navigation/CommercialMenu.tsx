@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+import styled from 'styled-components';
+import {logout,logoutAll} from '../../services/gateways';
+export type Area='Cliente'|'Advogado'|'Estudante';
+export const areaHome:Record<Area,string>={Cliente:'/cliente',Advogado:'/advogado',Estudante:'/estudante'};
+const links:Record<Area,[string,string][]>={Cliente:[['Início','/cliente'],['Localização','/cliente/localizacao'],['Minhas solicitações','/cliente/solicitacoes'],['Contatos liberados','/cliente/contatos'],['Meu perfil','/conta/perfil'],['Planos','/planos']],Advogado:[['Início','/advogado'],['Atendimentos','/advogado/atendimentos'],['Meu perfil','/conta/perfil'],['Dados profissionais','/advogado/dados-profissionais'],['Disponibilidade','/advogado/disponibilidade'],['Planos','/planos'],['Escritório','/escritorio']],Estudante:[['Início Estudante','/estudante'],['Catálogo','/estudante/catalogo'],['Meus cursos','/estudante/meus-cursos'],['Minha assinatura','/planos'],['Dados acadêmicos','/estudante/dados-academicos']]};
+const Drawer=styled.nav`background:var(--drawer);color:var(--surface);padding:12px;display:grid;gap:0; & a{padding:13px;text-decoration:none;border-bottom:1px solid var(--drawer-divider);}`;
+export default function CommercialMenu({area,roles}:{area:Area;roles:readonly string[]}){const [error,setError]=useState('');async function leave(all:boolean){if(!confirm(all?'Sair de todas as sessões?':'Sair da conta?'))return;try{await(all?logoutAll():logout());window.dispatchEvent(new Event('aj-session-changed'));window.location.assign('/entrar')}catch{setError('Não foi possível sair.')}}return <><Drawer aria-label="Menu principal">{roles.filter((r):r is Area=>r!==area&&r in areaHome).map(r=><Link key={r} href={areaHome[r]}>Área {r}</Link>)}{[...links[area],['Configurações','/conta/configuracoes'],['Suporte','/conta/suporte']].map(([label,href])=><Link key={href} href={href}>{label}</Link>)}<button onClick={()=>void leave(false)}>Sair</button><button onClick={()=>void leave(true)}>Sair de todos os dispositivos</button></Drawer>{error&&<p role="alert">{error}</p>}</>}

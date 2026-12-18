@@ -1,0 +1,1 @@
+'use client';import {useEffect} from 'react';import {useRouter} from 'next/navigation';export default function Main(){const router=useRouter();useEffect(()=>{router.replace('/cadastro/revisao')},[router]);return <p>Redirecionando para revisão do cadastro.</p>;}

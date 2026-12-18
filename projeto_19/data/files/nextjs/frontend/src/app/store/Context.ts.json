@@ -1,14 +1,1 @@
-{
-  "id": "f00222",
-  "name": "Context.ts",
-  "path": "nextjs/frontend/src/app/store/Context.ts",
-  "extension": ".ts",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport {createContext} from 'react';\nexport type SessionStatus='unavailable'|'anonymous'|'authenticated'|'loading';\nexport type Session={status:SessionStatus;user:null|{id:string;name:string;roles:readonly string[]}};\nexport default createContext<Session>({status:'unavailable',user:null});\n",
-  "assetRef": null,
-  "size": 305,
-  "sha256": "0773106fbedee106f7f75faac2235e796f67058294d33b7d91709d6fd2d3c1d3",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00222","name":"Context.ts","path":"nextjs/frontend/src/app/store/Context.ts","extension":".ts","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport {createContext} from 'react';\nexport type SessionStatus='unavailable'|'anonymous'|'authenticated'|'registration_pending'|'unconfirmed'|'loading';\nexport type Session={status:SessionStatus;user:null|{id:string;name:string;roles:readonly string[];email?:string}};\nexport default createContext<Session>({status:'unavailable',user:null});\n","assetRef":null,"size":356,"sha256":"5fcc7d67ccca6f19e08029146cb92839cf02c7fe36eda150a0b7ce3d74fb707c","modified":"2026-12-18T21:47:56+00:00"}

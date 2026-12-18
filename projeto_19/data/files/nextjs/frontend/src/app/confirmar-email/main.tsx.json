@@ -1,14 +1,1 @@
-{
-  "id": "f00169",
-  "name": "main.tsx",
-  "path": "nextjs/frontend/src/app/confirmar-email/main.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';import {uniqueQueryValue} from '@/app/lib/navigation';import {useEffect,useRef,useState} from 'react';import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card,Button} from '@/app/styles/forms';import {confirmEmail} from '@/app/services/gateways';import {useAsyncAction} from '@/app/hooks/useAsyncAction';\nexport default function Main(){const [token,setToken]=useState('');const [done,setDone]=useState(false);const action=useAsyncAction();const linkRead=useRef(false);useEffect(()=>{if(linkRead.current)return;linkRead.current=true;setToken(uniqueQueryValue(new URLSearchParams(window.location.search),'token')||'');window.history.replaceState(null,'','/confirmar-email');},[]);return <PublicPage title=\"Confirmação de e-mail\"><Card>{done?<p>Conta confirmada. Entre para continuar.</p>:<Button disabled={!token||action.busy} onClick={()=>void action.run(async()=>{await confirmEmail(token);setToken('');setDone(true);})}>Confirmar e-mail</Button>}{action.error&&<p role=\"alert\">{action.error} Entre para solicitar novo link.</p>}<Link href=\"/entrar\">Ir para login</Link></Card></PublicPage>;}\n",
-  "assetRef": null,
-  "size": 1146,
-  "sha256": "c38afac72674346c8377ca766a1a6f9b8800b3f161952ef48e35901d78d4b256",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00169","name":"main.tsx","path":"nextjs/frontend/src/app/confirmar-email/main.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';import {uniqueQueryValue} from '@/app/lib/navigation';import {useEffect,useRef,useState} from 'react';import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card,Button} from '@/app/styles/forms';import {confirmEmail} from '@/app/services/gateways';import {useAsyncAction} from '@/app/hooks/useAsyncAction';\nexport default function Main(){const [token,setToken]=useState('');const [done,setDone]=useState(false);const action=useAsyncAction();const linkRead=useRef(false);useEffect(()=>{if(linkRead.current)return;linkRead.current=true;setToken(uniqueQueryValue(new URLSearchParams(window.location.search),'token')||'');window.history.replaceState(null,'','/confirmar-email');},[]);return <PublicPage title=\"Confirmação de e-mail\"><Card>{done?<p>Conta confirmada. Entre para continuar.</p>:<Button disabled={!token||action.busy} onClick={()=>void action.run(async()=>{await confirmEmail(token);setToken('');setDone(true);})}>Confirmar e-mail</Button>}{action.error&&<p role=\"alert\">{action.error} Entre para solicitar novo link.</p>}<Link href=\"/entrar\">Ir para login</Link></Card></PublicPage>;}\n","assetRef":null,"size":1146,"sha256":"c38afac72674346c8377ca766a1a6f9b8800b3f161952ef48e35901d78d4b256","modified":"2026-12-18T16:00:00-03:00"}

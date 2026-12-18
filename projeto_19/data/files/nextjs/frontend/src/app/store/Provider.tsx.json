@@ -1,14 +1,1 @@
-{
-  "id": "f00223",
-  "name": "Provider.tsx",
-  "path": "nextjs/frontend/src/app/store/Provider.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';import {useEffect,useState,type ReactNode} from 'react';import Context,{type Session} from './Context';import {connectGateways,session} from '../services/gateways';\n// Instalar adaptadores antes de renderizar os consumidores, sem inventar sessão.\nconnectGateways();\nexport default function Provider({children}:{children:ReactNode}){const [value,setValue]=useState<Session>({status:'loading',user:null});useEffect(()=>{let active=true;let revision=0;const update=()=>{const current=++revision;setValue({status:'loading',user:null});void session().then(v=>{if(active&&current===revision)setValue(v);}).catch(()=>{if(active&&current===revision)setValue({status:'unavailable',user:null});});};update();window.addEventListener('aj-session-changed',update);return()=>{active=false;window.removeEventListener('aj-session-changed',update);};},[]);return <Context.Provider value={value}>{children}</Context.Provider>;}\n",
-  "assetRef": null,
-  "size": 924,
-  "sha256": "d5ced284e51dd629b9b9bc56454b3f47342f15a0cc9bb84df96a53294513e746",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00223","name":"Provider.tsx","path":"nextjs/frontend/src/app/store/Provider.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';import {useEffect,useState,type ReactNode} from 'react';import Context,{type Session} from './Context';import {connectGateways,session} from '../services/gateways';\n// Instalar adaptadores antes de renderizar os consumidores, sem inventar sessão.\nconnectGateways();\nexport default function Provider({children}:{children:ReactNode}){const [value,setValue]=useState<Session>({status:'loading',user:null});useEffect(()=>{let active=true;let revision=0;const update=()=>{const current=++revision;setValue({status:'loading',user:null});void session().then(v=>{if(active&&current===revision)setValue(v);}).catch(()=>{if(active&&current===revision)setValue({status:'unavailable',user:null});});};update();window.addEventListener('aj-session-changed',update);return()=>{active=false;window.removeEventListener('aj-session-changed',update);};},[]);return <Context.Provider value={value}>{children}</Context.Provider>;}\n","assetRef":null,"size":924,"sha256":"d5ced284e51dd629b9b9bc56454b3f47342f15a0cc9bb84df96a53294513e746","modified":"2026-12-18T16:00:00-03:00"}

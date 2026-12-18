@@ -1,14 +1,1 @@
-{
-  "id": "f00127",
-  "name": "index.ts",
-  "path": "nextjs/frontend/src/app/auth/usuarios/index.ts",
-  "extension": ".ts",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "// Contrato cliente proposto; conectar ao transporte comercial na integração.\nexport type LoginResult = {kind:'authenticated';destination:string}|{kind:'unconfirmed';email:string}|{kind:'invalid'};\nexport interface IdentityGateway {\n login(email:string,password:string):Promise<LoginResult>;\n resendConfirmation(email:string,password:string):Promise<void>;\n recoverPassword(email:string):Promise<void>;\n resetPassword(token:string,password:string):Promise<void>;\n register(data:Readonly<Record<string,string>>,password:string,photo:File|null):Promise<{confirmationQueued:boolean}>;\n}\nlet gateway:IdentityGateway|undefined;\nexport function configureIdentityGateway(value:IdentityGateway){gateway=value;}\nexport class IdentityUnavailable extends Error {constructor(){super('Serviço de identidade ainda não conectado.');}}\nexport function identityGateway():IdentityGateway {if(!gateway)throw new IdentityUnavailable();return gateway;}\n",
-  "assetRef": null,
-  "size": 936,
-  "sha256": "ce0255caedafcde2b75997f8838176ec670d5049095ab08eca6b6103724f02a2",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00127","name":"index.ts","path":"nextjs/frontend/src/app/auth/usuarios/index.ts","extension":".ts","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"// Contrato cliente proposto; conectar ao transporte comercial na integração.\nexport type SocialResult = {kind:'authenticated';destination:string}|{kind:'registration_required';email:string}|{kind:'link_required';email:string}|{kind:'unconfirmed';email:string}|{kind:'cancelled'};\nexport type LoginResult = {kind:'authenticated';destination:string}|{kind:'unconfirmed';email:string}|{kind:'invalid'};\nexport interface IdentityGateway {\n login(email:string,password:string):Promise<LoginResult>;\n social(provider:'google'|'apple'):Promise<SocialResult>;\n linkSocial():Promise<void>;\n completeSocial(data:Readonly<Record<string,string>>,password:string,photo:File|null):Promise<{confirmationQueued:boolean;emailVerified:boolean}>;\n resendConfirmation(email:string,password:string):Promise<void>;\n recoverPassword(email:string):Promise<void>;\n resetPassword(token:string,password:string):Promise<void>;\n register(data:Readonly<Record<string,string>>,password:string,photo:File|null):Promise<{confirmationQueued:boolean}>;\n}\nlet gateway:IdentityGateway|undefined;\nexport function configureIdentityGateway(value:IdentityGateway){gateway=value;}\nexport class IdentityUnavailable extends Error {constructor(){super('Serviço de identidade ainda não conectado.');}}\nexport function identityGateway():IdentityGateway {if(!gateway)throw new IdentityUnavailable();return gateway;}\n","assetRef":null,"size":1373,"sha256":"56fa56d1078c9bcc080f6c71d70a42c40311b88575b46c148f7ec995ac1ebe0c","modified":"2026-12-18T21:47:56+00:00"}

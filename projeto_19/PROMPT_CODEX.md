@@ -1,0 +1,1 @@
+Leia AGENTS.md da raiz do Projeto 19 e execute B00, J01–J11, H01 e BF conforme planejamento. Consulte acompanhamento somente para lacunas concretas. Não repita auditoria global, não exporte ZIP, não execute testes/builds/servidores. Atualize diretamente Projeto 19 e sincronize a árvore JSON. Registre impedimentos reais e avance nos blocos independentes.

@@ -1,14 +1,1 @@
-{
-  "id": "f00246",
-  "name": "integrations.cjs",
-  "path": "mock/src/integrations.cjs",
-  "extension": ".cjs",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "assetRef": null,
-  "content": "const router=require('express').Router();const crypto=require('node:crypto');\nconst outbox=[];\nrouter.use((req,res,next)=>{const key=process.env.MOCK_INTEGRATION_KEY||'';const got=req.headers['x-integration-key']||'';if(key.length<24||typeof got!=='string'||Buffer.byteLength(key)!==Buffer.byteLength(got)||!crypto.timingSafeEqual(Buffer.from(key),Buffer.from(got)))return res.sendStatus(403);next();});\nrouter.post('/mail',(req,res)=>{const {email,purpose,link}=req.body||{};if(typeof email!=='string'||typeof link!=='string'||!['confirmation','recovery','support'].includes(purpose))return res.sendStatus(400);const id=crypto.randomUUID();outbox.push({id,email,purpose,link,createdAt:new Date().toISOString()});res.json({id,simulated:true});});\nrouter.get('/mail',(_req,res)=>res.json(outbox));\nrouter.post('/google/geocode',(req,res)=>{if(typeof req.body?.address!=='string'||!req.body.address.trim())return res.sendStatus(400);res.json({lat:-10.9472,lon:-37.0731,simulated:true});});\nrouter.post('/google/distance',(req,res)=>{const {origin,destination}=req.body||{};if(![origin,destination].every(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180))return res.sendStatus(400);const r=Math.PI/180,a=Math.sin((destination.lat-origin.lat)*r/2)**2+Math.cos(origin.lat*r)*Math.cos(destination.lat*r)*Math.sin((destination.lon-origin.lon)*r/2)**2;res.json({distanceKm:6371*2*Math.asin(Math.sqrt(Math.min(1,a))),simulated:true});});\nmodule.exports=router;\n",
-  "size": 1499,
-  "sha256": "46c7fa12ef623bf880a6e4304f60def8c632470c02dccdea063639c2fb5fb2a1",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00246","name":"integrations.cjs","path":"mock/src/integrations.cjs","extension":".cjs","type":"text","mimeType":"text/plain","encoding":"utf-8","assetRef":null,"content":"const router=require('express').Router();const crypto=require('node:crypto');\nrouter.use((req,res,next)=>{const key=process.env.MOCK_INTEGRATION_KEY||'';const got=req.headers['x-integration-key']||'';if(key.length<24||typeof got!=='string'||Buffer.byteLength(key)!==Buffer.byteLength(got)||!crypto.timingSafeEqual(Buffer.from(key),Buffer.from(got)))return res.sendStatus(403);next();});\nrouter.use(require('./integrations/mail.cjs').router);\nrouter.use(require('./integrations/maps.cjs'));\nrouter.use(require('./integrations/identity.cjs'));\nrouter.use(require('./integrations/verification.cjs'));\nmodule.exports=router;\n","size":621,"sha256":"4a7deae38d3369f74d04efc636615ae83af3474e6a37242549540d8f36a83591","modified":"2026-12-18T22:56:15+00:00"}

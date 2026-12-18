@@ -1,14 +1,1 @@
-{
-  "id": "f00079",
-  "name": "mail.js",
-  "path": "nextjs/backend/src/utils/mail.js",
-  "extension": ".js",
-  "type": "text",
-  "mimeType": "application/javascript",
-  "encoding": "utf-8",
-  "content": "const {call}=require('./mockIntegration');\nasync function send(email,purpose,token){const link=new URL(purpose==='confirmation'?'/confirmar-email':'/redefinir-senha',process.env.FRONTEND_ORIGIN||'http://localhost:3000');link.searchParams.set('token',token);return call('mail',{email,purpose,link:link.toString()});}\nmodule.exports={send};\n",
-  "assetRef": null,
-  "size": 339,
-  "sha256": "d903a38036c98e05e4761b7804f2b86391facc6dc4460b2b8464e6d1a1333980",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00079","name":"mail.js","path":"nextjs/backend/src/utils/mail.js","extension":".js","type":"text","mimeType":"application/javascript","encoding":"utf-8","content":"const {send:sendMail}=require('../integrations/mail');\nasync function send(email,purpose,token){const link=new URL(purpose==='confirmation'?'/confirmar-email':'/redefinir-senha',process.env.FRONTEND_ORIGIN||'http://localhost:3000');link.searchParams.set('token',token);return sendMail({email,purpose,link:link.toString()});}\nmodule.exports={send};\n","assetRef":null,"size":348,"sha256":"517cfa913d59aabfe309dd5ee39af49242b805fcfda0a26c040f4efcc8aed840","modified":"2026-12-18T23:01:06+00:00"}

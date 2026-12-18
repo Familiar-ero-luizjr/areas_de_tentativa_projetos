@@ -1,0 +1,1 @@
+import CommercialShell from '../components/layouts/CommercialShell';import AreaGuard from '../components/AreaGuard';import type {ReactNode} from 'react';export default function Layout({children}:{children:ReactNode}){return <AreaGuard role="Advogado"><CommercialShell area="Advogado">{children}</CommercialShell></AreaGuard>;}

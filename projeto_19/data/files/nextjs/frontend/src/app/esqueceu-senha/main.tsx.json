@@ -1,14 +1,1 @@
-{
-  "id": "f00190",
-  "name": "main.tsx",
-  "path": "nextjs/frontend/src/app/esqueceu-senha/main.tsx",
-  "extension": ".tsx",
-  "type": "text",
-  "mimeType": "text/plain",
-  "encoding": "utf-8",
-  "content": "'use client';\nimport {useState} from 'react';import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card,Form,Field,Input,Button,Notice} from '@/app/styles/forms';import {identityGateway} from '@/app/auth/usuarios';import {useAsyncAction} from '@/app/hooks/useAsyncAction';\nexport default function Main(){const [email,setEmail]=useState('');const [sent,setSent]=useState(false);const action=useAsyncAction();return <PublicPage title=\"Recuperação de senha\"><Card><Form onSubmit={e=>{e.preventDefault();void action.run(async()=>{await identityGateway().recoverPassword(email.trim());setSent(true);});}}><Field>E-mail cadastrado<Input type=\"email\" required value={email} onChange={e=>{setEmail(e.target.value);setSent(false);}}/></Field><Button disabled={action.busy}>Enviar instruções</Button></Form>{sent&&<p role=\"status\">Se a conta existir, as instruções serão enviadas ao e-mail informado.</p>}{action.error&&<Notice role=\"alert\">{action.error}</Notice>}<Link href=\"/entrar\">Voltar</Link></Card></PublicPage>;}\n",
-  "assetRef": null,
-  "size": 1055,
-  "sha256": "342a9806ec1c553591862d921fcf8d95a48dc1ae147f2535e22d4bab51366937",
-  "modified": "2026-12-18T16:00:00-03:00"
-}
+{"id":"f00190","name":"main.tsx","path":"nextjs/frontend/src/app/esqueceu-senha/main.tsx","extension":".tsx","type":"text","mimeType":"text/plain","encoding":"utf-8","content":"'use client';\nimport {useState} from 'react';import Link from 'next/link';import PublicPage from '@/app/components/PublicPage';import {Card,Form,Field,Input,Button,Notice} from '@/app/styles/forms';import {identityGateway} from '@/app/auth/usuarios';import {useAsyncAction} from '@/app/hooks/useAsyncAction';\nexport default function Main(){const [email,setEmail]=useState('');const [sent,setSent]=useState(false);const action=useAsyncAction();return <PublicPage title=\"Recuperação de senha\"><Card><Form onSubmit={e=>{e.preventDefault();void action.run(async()=>{await identityGateway().recoverPassword(email.trim());setSent(true);});}}><Field>E-mail cadastrado<Input type=\"email\" required value={email} onChange={e=>{setEmail(e.target.value);setSent(false);}}/></Field><Button disabled={action.busy}>Enviar instruções</Button></Form>{sent&&<p role=\"status\">Se a conta existir, as instruções serão enviadas ao e-mail informado.</p>}{action.error&&<Notice role=\"alert\">{action.error}</Notice>}<Link href=\"/entrar\">Voltar</Link></Card></PublicPage>;}\n","assetRef":null,"size":1055,"sha256":"342a9806ec1c553591862d921fcf8d95a48dc1ae147f2535e22d4bab51366937","modified":"2026-12-18T16:00:00-03:00"}
