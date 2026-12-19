@@ -92,7 +92,15 @@ function assemble(source = root, compiled = out, target = dist) {
       recursive: true,
       filter,
     });
-  execFileSync(process.execPath, [path.join(root, 'projeto_20', 'gerar_catalogo.cjs'), path.join(target, 'projeto_20')], { stdio: 'inherit' });
+  const viewer = path.join(target, 'projeto_20');
+  const catalog = Object.fromEntries(Object.entries({ mds: /\.md$/i, htmls: /\.html?$/i }).map(([dir, pattern]) => [
+    dir,
+    fs.readdirSync(path.join(viewer, dir), { withFileTypes: true })
+      .filter(entry => entry.isFile() && pattern.test(entry.name))
+      .map(entry => entry.name)
+      .sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })),
+  ]));
+  fs.writeFileSync(path.join(viewer, 'arquivos.json'), JSON.stringify(catalog, null, 2) + '\n');
   exportViewer16(source, target);
   const destination = path.join(target, "projeto_13", "aplicacoes", "front");
   fs.cpSync(compiled, destination, {
