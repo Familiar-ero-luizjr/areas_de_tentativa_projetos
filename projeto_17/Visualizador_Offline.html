@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualizador de projetos MD</title>
+<style>
+:root{color-scheme:light;--ink:#17283e;--navy:#10233f;--muted:#607187;--line:#d9e2ec;--panel:#fff;--wash:#eef2f7;--accent:#1f5b9b;--gold:#bf9343;--r:8px;font-family:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{color:var(--ink);background:var(--wash);display:flex;flex-direction:column;font-size:14px}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button:disabled,select:disabled{cursor:not-allowed;opacity:.48}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #5b9bd7;outline-offset:2px}
+h1,h2,p{margin:0}
+h1{font-size:17px;line-height:1.3;letter-spacing:-.02em}
+h2{font-size:17px;line-height:1.35}
+label{font-size:12px;color:var(--muted);font-weight:650}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+.app-header{min-height:70px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center}
+.brand-mark{background:var(--navy);color:white;width:43px;height:43px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.05em;border-bottom:3px solid var(--gold)}
+.small-text{display:block;font-size:12px;line-height:1.45;color:var(--muted)}
+.document-controls{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.project-choice{display:flex;flex-direction:column;gap:4px;max-width:400px;min-width:240px;flex:1}
+select,input[type=search],input[type=number]{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:white;color:var(--ink);height:36px;padding:7px 9px}
+.primary-button,.neutral-button,.icon-button{min-height:36px;padding:7px 12px;border-radius:var(--r);font-size:13px;font-weight:650;white-space:nowrap;line-height:1.4}
+.primary-button{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+.primary-button:hover:not(:disabled){background:#244666}
+.neutral-button,.icon-button{background:white;color:var(--ink);border:1px solid var(--line)}
+.neutral-button:hover:not(:disabled),.icon-button:hover:not(:disabled){background:#eff4fa}
+.icon-button{font-size:18px;min-width:36px;padding:4px 9px}
+.workspace{display:flex;flex:1;min-height:0;min-width:0}
+.sidebar{display:flex;flex-direction:column;background:#fff;width:280px;min-width:235px;max-width:310px;border-right:1px solid var(--line)}
+.sidebar-head{padding:17px 14px 12px;display:grid;gap:7px;border-bottom:1px solid var(--line)}
+.inline-between{display:flex;align-items:center;justify-content:space-between}
+.count{font-size:12px;background:#e9eef5;color:#50647b;padding:3px 9px;border-radius:9px;font-weight:650}
+.search-field input{width:100%;margin:3px 0 4px}
+.screen-list{overflow:auto;flex:1;min-height:0;padding:8px 9px}
+.screen-group{padding:12px 9px 4px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.045em}
+.screen-item{margin:2px 0;display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:9px 9px;color:var(--ink);line-height:1.4}
+.screen-item:hover{background:#f1f5f9}
+.screen-item[aria-current=true]{box-shadow:inset 3px 0 var(--accent);background:#e7eff8;color:#183b61;font-weight:700}
+.screen-item small{display:block;color:var(--muted);font-size:11px;font-weight:400;overflow-wrap:anywhere}
+.sidebar-foot{padding:10px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.5}
+.work{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.screen-toolbar{background:white;border-bottom:1px solid var(--line);padding:12px 17px;display:grid;gap:10px}
+.screen-title-line{display:flex;align-items:center;gap:10px}
+.screen-heading{flex:1;min-width:0;overflow-wrap:anywhere}
+.pager{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;white-space:nowrap}
+.pager .neutral-button{padding:5px 10px;font-size:17px}
+.state-line,.viewport-line{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}
+.control{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.control select{width:100%}
+.control.compact{min-width:125px;max-width:185px;flex:0 1 180px}
+.control.narrow{min-width:75px;max-width:100px;flex:0 1 100px}
+.control.narrow input{width:100%}
+.map-toggle{display:flex;align-items:center;gap:4px;min-height:36px;white-space:nowrap}
+.map-toggle input{accent-color:var(--navy)}
+.fullscreen-button{margin-left:auto}
+.stage{flex:1;min-height:0;overflow:auto;text-align:center;background:#e8edf3;position:relative;padding:14px;overscroll-behavior:contain}
+.viewport{margin:0 auto;position:relative;background:white;box-shadow:0 4px 25px #192f4c20;overflow:hidden;flex:none}
+#preview{position:absolute;top:0;left:0;border:0;display:block;transform-origin:top left;background:#fff}
+.empty-state{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:25px;line-height:1.55}
+.empty-icon{display:grid;place-items:center;width:65px;height:76px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:26px;font-weight:800;box-shadow:0 4px 20px #1e3c5c0d}
+.empty-state p{max-width:470px;color:var(--muted)}
+.empty-state h2{font-size:20px;letter-spacing:-.025em}
+.status-bar{min-height:30px;background:white;border-top:1px solid var(--line);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+#status{overflow-wrap:anywhere}
+#viewport-size{white-space:nowrap}
+body.sidebar-closed .sidebar{display:none}
+body.fullscreen-mode .app-header,body.fullscreen-mode .sidebar{display:none}
+body.fullscreen-mode .screen-toolbar .state-line,body.fullscreen-mode .screen-toolbar .viewport-line{display:none}
+body.fullscreen-mode .screen-toolbar{padding:6px 12px}
+body.fullscreen-mode .stage{padding:0}
+body.fullscreen-mode .screen-toolbar #toggle-sidebar{display:none}
+body.fullscreen-mode .status-bar{display:none}
+body.fullscreen-mode #fullscreen{display:none}
+@media(max-width:900px){
+ .app-header{padding:10px 12px;gap:10px}
+ .document-controls{width:100%}
+ .project-choice{min-width:170px;max-width:none}
+ .sidebar{width:235px;min-width:215px}
+ .screen-toolbar{padding:10px}
+}
+@media(max-width:640px){
+ .brand-mark{width:35px;height:35px;font-size:13px}
+ .app-header{padding:8px 10px;gap:8px}
+ .project-choice{flex-basis:100%}
+ .document-controls{gap:6px}
+ .sidebar{position:absolute;top:0;bottom:0;left:0;width:min(85vw,285px);z-index:10;box-shadow:10px 0 28px #14243a25}
+ .workspace{position:relative;min-height:0}
+ .screen-toolbar{padding:8px;gap:7px}
+ .screen-heading h2{font-size:15px}
+ .state-line,.viewport-line{gap:6px}
+ .state-line .control{min-width:100px;flex:1 1 110px}
+ .viewport-line .control.compact{min-width:102px;flex:1 1 105px}
+ .viewport-line .control.narrow{min-width:67px;flex:1 1 67px}
+ .map-toggle,.fullscreen-button{min-height:30px}
+ .stage{padding:6px}
+ .status-bar{padding:5px 8px;font-size:11px}
+ .primary-button,.neutral-button{font-size:12px;padding:7px 9px}
+ select,input[type=search],input[type=number]{height:33px;padding:5px 6px;font-size:12px}
+}
+
+</style>
+
+
+
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">MD</div>
+    <div><h1>Visualizador de projetos</h1><span class="small-text">Contrato Universal V5</span></div>
+  </div>
+  <div class="document-controls">
+    <div class="project-choice"><label for="document-select">Documento</label><select id="document-select"><option value="">Selecione um MD</option></select></div>
+    <button id="choose-files" class="primary-button" type="button"><span aria-hidden="true">＋</span> Adicionar MDs</button>
+    <button id="choose-folder" class="neutral-button" type="button" title="Selecionar pasta com documentos Markdown">Abrir pasta</button>
+    <button id="refresh-docs" class="neutral-button" type="button" title="Atualizar a lista e reler o documento">Atualizar</button>
+    <input id="files" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple hidden>
+    <input id="folder" type="file" webkitdirectory multiple hidden>
+  </div>
+</header>
+<section class="workspace">
+  <aside id="sidebar" class="sidebar" aria-label="Catálogo de telas">
+    <div class="sidebar-head">
+      <div class="inline-between"><h2>Telas</h2><span id="screen-count" class="count">0</span></div>
+      <div class="search-field"><label for="screen-search" class="sr-only">Buscar tela</label><input id="screen-search" type="search" placeholder="Buscar tela..." autocomplete="off"></div>
+      <label for="journey-select">Jornada</label>
+      <select id="journey-select"><option value="">Todas as jornadas</option></select>
+      <label id="path-label" for="path-select" hidden>Roteiro</label>
+      <select id="path-select" hidden><option value="">Todos os roteiros</option></select>
+    </div>
+    <nav id="screen-list" class="screen-list" aria-label="Telas do documento"></nav>
+    <div class="sidebar-foot"><span id="doc-info">Nenhum documento aberto</span></div>
+  </aside>
+  <main class="work">
+    <div class="screen-toolbar">
+      <div class="screen-title-line">
+        <button id="toggle-sidebar" type="button" class="icon-button" aria-label="Alternar catálogo" title="Alternar catálogo" aria-expanded="true">☰</button>
+        <div class="screen-heading"><h2 id="screen-title">Selecione um documento</h2><span id="screen-id" class="small-text"></span></div>
+        <button id="exit-fullscreen" class="neutral-button" type="button" hidden>Sair da tela cheia</button><div class="pager"><button id="previous" class="neutral-button" type="button" aria-label="Tela anterior" title="Tela anterior">←</button><span id="screen-position">—</span><button id="next" class="neutral-button" type="button" aria-label="Próxima tela" title="Próxima tela">→</button></div>
+      </div>
+      <div class="state-line">
+        <div class="control"><label for="screen-select">Tela</label><select id="screen-select" disabled></select></div>
+        <div class="control"><label for="state-select">Estado</label><select id="state-select" disabled></select></div>
+        <div class="control"><label for="context-select">Contexto do roteiro</label><select id="context-select" disabled><option value="">Referência</option></select></div>
+      </div>
+      <div class="viewport-line">
+        <div class="control compact"><label for="format">Formato</label><select id="format"><option value="360,800">Celular 360</option><option value="390,844" selected>Celular 390</option><option value="430,932">Celular 430</option><option value="768,1024">Tablet 768</option><option value="1024,768">Desktop 1024</option><option value="1440,900">Desktop 1440</option><option value="custom">Personalizado</option></select></div>
+        <div class="control narrow"><label for="width">Largura (px)</label><input id="width" type="number" min="240" max="3840" value="390"></div>
+        <div class="control narrow"><label for="height">Altura (px)</label><input id="height" type="number" min="240" max="2160" value="844"></div>
+        <div class="control compact"><label for="fit">Ajuste</label><select id="fit"><option value="width">Largura disponível</option><option value="contain">Tela inteira</option><option value="actual">100% real</option></select></div>
+        <label class="map-toggle"><input id="online-map" type="checkbox" disabled> Mapa online</label>
+        <button id="fullscreen" class="neutral-button fullscreen-button" type="button">Tela cheia</button>
+      </div>
+    </div>
+    <div id="stage" class="stage">
+      <div id="empty" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">MD</div>
+        <h2>Abra um documento Markdown</h2>
+        <p id="empty-text">Coloque seus projetos na pasta <strong>markdown</strong> ou selecione os arquivos pelo botão Adicionar MDs.</p>
+        <button id="empty-open" class="primary-button" type="button">Selecionar arquivos MD</button>
+      </div>
+      <div id="viewport" class="viewport" hidden>
+        <iframe id="preview" title="Tela renderizada do documento Markdown" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+    <div class="status-bar"><span id="status" role="status" aria-live="polite">Aguardando documento.</span><span id="viewport-size"></span></div>
+  </main>
+</section>
+<script type="text/plain" id="preview-css-inline">
+/* Reset do novo motor. Toda composição, cor e dimensão de tela vêm dos registros declarativos. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+html{color-scheme:light}
+body{font-family:Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,h5,h6,p,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;box-sizing:border-box;min-width:0}
+button{border:0;padding:0;background:transparent;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #397ec8;outline-offset:2px}
+button,a,label{overflow-wrap:anywhere}
+img{max-width:100%;vertical-align:middle}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{max-width:100%}
+a{color:inherit}
+[data-node-ref]{min-width:0}
+[data-node-ref="main_region"]{scrollbar-width:thin}
+[data-node-ref="overlay_region"]{pointer-events:none}
+[data-node-ref="overlay_region"]>*{pointer-events:auto}
+.md-empty-slot{display:none!important}
+.md-map-preview{position:absolute;inset:0;z-index:0;isolation:isolate;min-height:120px}
+.md-map-block{position:relative;height:160px;width:100%;min-width:0;overflow:hidden;border-radius:8px}
+.md-map-note{font:11px/1.3 Arial,sans-serif;background:#ffffffe0;color:#10233f;padding:2px 5px;position:absolute;bottom:3px;left:3px;z-index:600;pointer-events:none;border-radius:3px}
+.md-map-tile{position:absolute;inset:0}
+
+[hidden]{display:none!important}
+
+</script>
+<script>
+/* Projeção visual V5. O Markdown é dado, nunca código executável. */
+(function(root, factory) {
+  const api=factory(); if(typeof module==='object' && module.exports)module.exports=api; else root.LeitorMDV5=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const visualKinds=new Set(['manifest','screen','layout','component','style','token','resource','scenario','journey','asset_source']);
+  const visualSources=new Set(['catalogo_telas','metadados','jornadas','interacoes']);
+  const allowed=(kind,id)=>visualKinds.has(kind)||(kind==='source'&&visualSources.has(id));
+  const dict=()=>Object.create(null);
+  const list=value=>Array.isArray(value)?value:[];
+  const has=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+  const fail=message=>{throw Error(message)};
+  function parse(text){
+    if(typeof text!=='string')fail('O conteúdo deve ser um Markdown.');
+    const table=dict(),records=[];
+    // O conteúdo dos registros excluídos jamais passa pelo JSON.parse.
+    const source=text.replace(/\r\n?/g,'\n');
+    const rx=/^###\s+([a-z_]+)\s+\/\s+([^\n]+)\n[ \t]*\n?```json[ \t]*\n([\s\S]*?)\n```[ \t]*(?=\n|$)/gm;
+    for(const m of source.matchAll(rx)){
+      const kind=m[1],id=m[2].trim(); if(!allowed(kind,id))continue;
+      const key=kind+'/'+id; if(has(table,key))fail('Registro duplicado: '+key);
+      let x;try{x=JSON.parse(m[3]);}catch(e){fail('JSON inválido em '+key+': '+e.message)}
+      if(x.kind!==kind||String(x.id)!==id||x.payload===undefined)fail('Envelope divergente em '+key);
+      table[key]=x;
+      if(!['superseded','rejected'].includes(x.status))records.push(x);
+    }
+    const manifest=records.find(x=>x.kind==='manifest')?.payload||{};
+    const screens=dict(),components=dict(),layouts=dict(),styles=dict(),tokens=dict(),resources=dict(),scenarios=dict(),journeys=[],sourceData=dict(),assets=[];
+    function put(reg,id,p,label){
+      if(typeof id!=='string'||!id||has(reg,id))fail('ID duplicado ou inválido: '+label+'/'+id);
+      reg[id]=p;
+    }
+    for(const x of records){
+      const p=x.payload;
+      switch(x.kind){
+        case 'screen':if(!p||p.identity?.id!==x.id)fail('Identidade de tela inválida: '+x.id);put(screens,x.id,p,'screen');break;
+        case 'component':
+          if(p?.identity?.type==='layout'){put(layouts,p.identity.id,p,'layout');break;}
+          if(!p||p.identity?.id!==x.id)fail('Identidade de componente inválida: '+x.id);put(components,x.id,p,'component');break;
+        case 'layout':if(!p?.identity?.id)fail('Layout sem identidade: '+x.id);put(layouts,p.identity.id,p,'layout');break;
+        case 'style':put(styles,x.id,p.rule??p,'style');break;
+        case 'token':put(tokens,x.id,has(p,'value')?p.value:p,'token');break;
+        case 'resource':put(resources,x.id,p,'resource');break;
+        case 'scenario':put(scenarios,x.id,p,'scenario');break;
+        case 'journey':journeys.push(p);break;
+        case 'source':sourceData[x.id]=x.id==='interacoes'?{session:{initial:p.session?.initial||{},notifications:list(p.session?.notifications)}}:p;break;
+        case 'asset_source':
+          if(x.id==='inline.generated'&&Array.isArray(p))for(const [i,v] of p.entries())assets[i]=v;
+          break;
+      }
+    }
+    const order=[...new Set([...list(sourceData.catalogo_telas?.pages).map(p=>p.id),...Object.keys(screens)])].filter(id=>has(screens,id));
+    const title=firstTitle(source,manifest);
+    const model={title,manifest,screens,components,layouts,styles,tokens,resources,scenarios,journeys:journeys.length?journeys:list(sourceData.jornadas),meta:sourceData.metadados||dict(),catalog:sourceData.catalogo_telas||{},fixtures:sourceData.interacoes?.session||{},assets,screenIds:order};
+    validate(model);
+    return model;
+  }
+  function firstTitle(source,manifest){
+    const heading=source.match(/^#\s+([^\n]+)/m)?.[1]?.trim();
+    return heading||manifest.projectId||'Projeto Markdown';
+  }
+  function scopeRule(model,scope,id){return has(scope?.styles?.rules,id)?scope.styles.rules[id]:model.styles[id]}
+  function validate(model){
+    const usedComponents=new Set(),errors=[];
+    function tree(n,scope,owner,seen){
+      if(!n||typeof n!=='object'){errors.push(owner+': árvore ausente');return;}
+      if(!n.id||Boolean(n.type)===Boolean(n.componentRef))errors.push(owner+': nó inválido '+n.id);
+      if(seen.has(n.id))errors.push(owner+': ID local duplicado '+n.id);seen.add(n.id);
+      if(n.componentRef){
+        if(!has(model.components,n.componentRef))errors.push(owner+': componente não encontrado '+n.componentRef);
+        else usedComponents.add(n.componentRef);
+      }
+      for(const ref of list(n.styleRefs))if(!scopeRule(model,scope,ref))errors.push(owner+': regra não encontrada '+ref);
+      for(const ch of list(n.children))tree(ch,scope,owner,seen);
+      for(const chs of Object.values(n.slots||{}))for(const ch of list(chs))tree(ch,scope,owner,seen);
+    }
+    for(const [id,p] of Object.entries(model.screens)){
+      const states=list(p.states),structs=list(p.structure);
+      if(!states.length||!structs.length){errors.push('Tela sem estado/estrutura: '+id);continue}
+      const ids=new Set(structs.map(s=>String(s.id)));
+      if(ids.size!==structs.length||new Set(states.map(s=>String(s.id))).size!==states.length)errors.push('IDs repetidos em '+id);
+      for(const s of structs){tree(s.elements,s,id+'/'+s.id,new Set());if(s.layoutRef&&!has(model.layouts,s.layoutRef))errors.push(id+': layout não encontrado '+s.layoutRef)}
+      for(const state of states)if(!ids.has(String(state.structureRef)))errors.push(id+': estado sem estrutura '+state.id);
+    }
+    for(const [id,l] of Object.entries(model.layouts))tree(l.structure?.elements,l.structure,id,new Set());
+    // Valida as dependências de componentes alcançáveis e variantes estruturais.
+    const visited=new Set(),active=new Set();
+    function component(id){
+      if(active.has(id)){errors.push('Ciclo de componentes: '+id);return}
+      if(visited.has(id)||!has(model.components,id))return;
+      active.add(id);const c=model.components[id];
+      if(!c.structure?.elements){errors.push('Componente utilizado sem estrutura: '+id);active.delete(id);return;}
+      function scan(n){
+        if(n.componentRef)component(n.componentRef);
+        for(const ch of list(n.children))scan(ch);for(const a of Object.values(n.slots||{}))for(const ch of list(a))scan(ch);
+      }
+      tree(c.structure.elements,c.structure,id,new Set());scan(c.structure.elements);
+      for(const v of list(c.variants))if(v.structure?.elements){tree(v.structure.elements,v.structure,id+'/'+v.id,new Set());scan(v.structure.elements);}
+      active.delete(id);visited.add(id);
+    }
+    for(const id of usedComponents)component(id);
+    // Journeys may contain historical references; don't invent missing screens. They are filtered in the UI.
+    if(errors.length)fail(errors.slice(0,12).join(' · ')+(errors.length>12?' · +'+(errors.length-12)+' erros':''));
+  }
+  return Object.freeze({parse,validate,scopeRule});
+});
+
+</script>
+<script>
+/* Motor declarativo V5 — implementação independente do protótipo anterior.
+   DOM é produzido exclusivamente a partir dos registros selecionados do Markdown. */
+(function(root,factory){
+ const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.MotorVisualV5=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ const list=v=>Array.isArray(v)?v:[];
+ const has=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ const copy=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+ const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const attr=(k,v)=>v===undefined||v===null||v===false?'':v===true?' '+k:' '+k+'="'+escape(v)+'"';
+ function dig(root,path){
+  if(typeof path!=='string')return undefined;
+  return path.split('.').reduce((v,k)=>has(v,k)&&!['__proto__','constructor','prototype'].includes(k)?v[k]:undefined,root);
+ }
+ function evaluate(value,env){
+  if(Array.isArray(value))return value.map(v=>evaluate(v,env));
+  if(!obj(value))return value;
+  if(has(value,'tokenRef')){const v=has(env.scope?.styles?.tokens,value.tokenRef)?env.scope.styles.tokens[value.tokenRef]:env.model.tokens[value.tokenRef];return v===undefined?undefined:evaluate(v,env);}
+  if(Array.isArray(value.eq))return evaluate(value.eq[0],env)===evaluate(value.eq[1],env);
+  if(Array.isArray(value.all))return value.all.every(v=>Boolean(evaluate(v,env)));
+  if(Array.isArray(value.any))return value.any.some(v=>Boolean(evaluate(v,env)));
+  if(has(value,'ref')){
+   let v=dig(env,value.ref);
+   if((v===undefined||v===null||v==='')&&has(value,'default'))v=evaluate(value.default,env);
+   if(Array.isArray(value.in))return value.in.some(item=>evaluate(item,env)===v);
+   return v;
+  }
+  const output=Object.create(null);
+  for(const [k,v] of Object.entries(value)){const res=evaluate(v,env);if(res!==undefined)output[k]=res;}
+  return output;
+ }
+ const cssProperties=new Set('width height minWidth minHeight maxWidth maxHeight paddingTop paddingRight paddingBottom paddingLeft marginTop marginRight marginBottom marginLeft padding margin gap rowGap columnGap borderTopWidth borderRightWidth borderBottomWidth borderLeftWidth borderTopColor borderRightColor borderBottomColor borderLeftColor borderTopStyle borderRightStyle borderBottomStyle borderLeftStyle borderTopLeftRadius borderTopRightRadius borderBottomRightRadius borderBottomLeftRadius borderRadius borderWidth borderColor borderStyle backgroundColor color fontFamily fontSize fontWeight fontStyle lineHeight letterSpacing textAlign textTransform textDecorationLine whiteSpace overflowWrap overflowX overflowY opacity position top right bottom left zIndex objectFit objectPosition verticalAlign textOverflow flexGrow flexShrink flexBasis flexWrap alignItems justifyItems justifyContent alignSelf listStyleType boxSizing boxShadow order'.split(' '));
+ const unitless=new Set(['fontWeight','opacity','flexGrow','flexShrink','zIndex','order']);
+ const sem={start:'flex-start',end:'flex-end',spaceBetween:'space-between',spaceAround:'space-around',spaceEvenly:'space-evenly'};
+ const safeCss=v=>typeof v==='string'&&!/[<>{};\u0000-\u001f]/.test(v)&&!/url\s*\(|expression\s*\(|javascript:/i.test(v);
+ const cssName=k=>k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+ const cssValue=(v,k)=> typeof v==='number'&&Number.isFinite(v)?(unitless.has(k)?String(v):v+'px'):typeof v==='string'&&safeCss(v)?(sem[v]&&['justifyContent','alignItems','alignSelf','justifyItems'].includes(k)?sem[v]:v):null;
+ function track(v){
+  if(typeof v==='number'&&Number.isFinite(v))return Math.max(0,v)+'px';
+  if(typeof v==='string'&&safeCss(v))return v;
+  if(obj(v)&&Number.isFinite(v.value)){
+   if(v.size==='flex')return 'minmax(0,'+Math.max(0,v.value)+'fr)';
+   if(v.size==='fixed')return Math.max(0,v.value)+'px';
+  }
+  return 'auto';
+ }
+ function shadow(values){
+  return list(values).filter(v=>obj(v)&&safeCss(v.color||'transparent')).map(v=>[v.inset?'inset':'',Number(v.offsetX||0)+'px',Number(v.offsetY||0)+'px',Math.max(0,Number(v.blur||0))+'px',Number(v.spread||0)+'px',v.color||'transparent'].filter(Boolean).join(' ')).join(',')||'none';
+ }
+ function gradient(g){
+  if(!g||!Array.isArray(g.stops))return null;
+  const stops=g.stops.filter(s=>safeCss(s.color)&&s.color!=='linear'&&s.color!=='radial').map(s=>{
+   let p=Number.isFinite(s.position)?(s.unit==='fraction'?s.position*100+'%':s.position+'px'):'';
+   return s.color+(p?' '+p:'');
+  });
+  if(stops.length<2)return null;
+  if(g.type==='radial'){
+   const c=Array.isArray(g.center)&&g.center.length===2&&g.center.every(Number.isFinite)?g.center.map(v=>v*100+'%').join(' '):'center';
+   return 'radial-gradient('+(g.shape==='circle'?'circle':'ellipse')+' at '+c+','+stops.join(',')+')';
+  }
+  return 'linear-gradient('+(Number.isFinite(g.angle)?g.angle:180)+'deg,'+stops.join(',')+')';
+ }
+ function cssRule(rule,env,decl){
+  if(!obj(rule))return;
+  // Preserve insertion order (shorthand/longhand and subsequent rules).
+  for(const [key,raw] of Object.entries(rule)){
+   if(key==='responsive'||key==='variants')continue;
+   const v=evaluate(raw,env);
+   if(v===undefined||v===null)continue;
+   if(cssProperties.has(key)){
+    const val=cssValue(v,key);if(val!==null)decl.push(cssName(key)+':'+val);
+    // Width/color alone describe solid border in the source style contract.
+    if(key==='borderWidth'&&typeof v==='number')decl.push('border-style:solid');
+    continue;
+   }
+   if(key==='direction'&&(v==='column'||v==='row'))decl.push('display:flex','flex-direction:'+v);
+   if(key==='layout'&&v==='grid')decl.push('display:grid');
+   if(key==='block'&&v)decl.push('display:block');
+   if(key==='inline'&&v)decl.push('display:inline-block');
+   if(key==='contents'&&v)decl.push('display:contents');
+   if(key==='columns'&&Array.isArray(v))decl.push('display:grid','grid-template-columns:'+v.map(track).join(' '));
+   if(key==='rows'&&Array.isArray(v))decl.push('display:grid','grid-template-rows:'+v.map(track).join(' '));
+   if(key==='shadow'&&Array.isArray(v))decl.push('box-shadow:'+shadow(v));
+   if(key==='gradient'){const g=gradient(v);if(g)decl.push('background-image:'+g)}
+   if(key==='transform'&&Array.isArray(v?.matrix)&&v.matrix.length===6&&v.matrix.every(Number.isFinite))decl.push('transform:matrix('+v.matrix.join(',')+')');
+  }
+  for(const v of list(rule.variants))if(evaluate(v.when,env))cssRule(v.style||v.rules,env,decl);
+  for(const r of list(rule.responsive))if((r.minWidth===undefined||env.width>=r.minWidth)&&(r.maxWidth===undefined||env.width<=r.maxWidth))cssRule(r.style||r.rules,env,decl);
+ }
+ function declarations(type,children,n,env,extra){
+  const a=[];
+  switch(type){
+   case 'column':a.push('display:flex','flex-direction:column');break;
+   case 'row':a.push('display:flex','flex-direction:row');break;
+   case 'grid':a.push('display:grid');break;
+   case 'stack':a.push('position:relative');break;
+   case 'scroll':a.push('overflow:auto');break;
+   case 'button':if(children)a.push('display:flex','align-items:center','justify-content:center');break;
+   case 'image':a.push('display:block');break;
+  }
+  const resolve=(refs,e)=>{
+   for(const id of list(refs)){
+    const rule=e.scope?.styles?.rules?.[id]||e.model.styles[id];
+    if(!rule){e.warnings.add('Estilo não encontrado: '+id);continue}
+    cssRule(rule,e,a);
+   }
+  };
+  resolve(n.styleRefs,env);
+  if(extra)resolve(extra.refs,extra.env);
+  // Overlay container itself never blocks its underlying Main when empty.
+  return a.join(';');
+ }
+ function safeAsset(value,model){
+  if(typeof value!=='string')return '';
+  const m=/^@AJ_ASSET:(\d+)$/.exec(value);if(m)value=model.assets[Number(m[1])];
+  if(typeof value==='string'&&/^data:image\/(?:png|jpeg|webp|gif|svg\+xml|avif);base64,[A-Za-z0-9+/=]+$/i.test(value))return value;
+  return '';
+ }
+ const regions=new Set(['header','title','main','footer','overlay']);
+ function slotsFor(node,env){
+  const slots=Object.create(null);
+  slots.default=list(node.children).map(n=>({node:n,env}));
+  for(const [key,xs] of Object.entries(node.slots||{}))slots[key]=list(xs).map(n=>({node:n,env}));
+  return slots;
+ }
+ function slotContent(name,env){
+  const items=env.slots?.[name==='default'||!name?'default':name]||[];
+  return items.map(x=>renderNode(x.node,x.env)).join('');
+ }
+ function component(node,env){
+  const id=node.componentRef,c=env.model.components[id];
+  if(!c?.structure?.elements){env.warnings.add('Componente sem estrutura: '+id);return ''}
+  if(env.stack.includes(id)){env.warnings.add('Ciclo: '+id);return ''}
+  const props=Object.create(null);
+  for(const p of list(c.properties))if(has(p,'default'))props[p.id]=evaluate(p.default,env);
+  Object.assign(props,evaluate(node.properties||{},env));
+  const variant=list(c.variants).find(v=>v.id===props.variant);
+  const structure=variant?.structure?.elements?variant.structure:c.structure;
+  const childEnv={...env,scope:structure,props,componentData:c.data?.values||{},
+   slots:slotsFor(node,env),stack:[...env.stack,id]};
+  const binding=c.catalog?.instanceIdentity;
+  if(binding==='transparent')return renderNode(structure.elements,childEnv);
+  // Proposed V5 root binding: instance ID exposed by the new renderer, global style refs applied last.
+  const extra={refs:node.styleRefs,env,rootId:binding==='root_uses_instance_id'?node.id:undefined,componentId:id};
+  return renderNode(structure.elements,childEnv,extra);
+ }
+ function readable(value){
+  if(value===undefined||value===null)return '';
+  if(Array.isArray(value))return value.map(readable).join(', ');
+  if(typeof value==='object')return '';
+  return String(value);
+ }
+ const inputTypes=new Set(['text','password','email','tel','number','date','time','file','search','url','checkbox','radio','range','color','datetime-local','month','week','hidden']);
+ function renderNode(n,env,extra){
+  if(!n||typeof n!=='object')return '';
+  if(n.repeat){
+   const sequence=evaluate(n.repeat.source,env);
+   if(!Array.isArray(sequence))return '';
+   const alias=n.repeat.as||'item';
+   const node={...n};delete node.repeat;
+   return sequence.slice(0,1000).map((item,index)=>renderNode(node,{...env,[alias]:item,index,repeatIndex:index},extra)).join('');
+  }
+  if(n.visibleWhen!==undefined&&!evaluate(n.visibleWhen,env))return '';
+  if(n.componentRef)return component(n,env);
+  const p=evaluate(n.properties||{},env),type=n.type;
+  if(type==='slot')return slotContent(p.name||'default',env);
+  const children=list(n.children).map(ch=>renderNode(ch,env)).join('');
+  const label=readable(evaluate(n.text,env)),value=evaluate(n.value,env);
+  const id=extra?.rootId||n.id,ref=readable(p.nodeRef)||String(id);
+  const style=declarations(type,Boolean(children),n,env,extra);
+  const role=typeof p.role==='string'?p.role:undefined;
+  let a=attr('data-node-ref',ref)+attr('data-node-id',id)+attr('data-component-ref',extra?.componentId)+attr('data-kind',type)+attr('style',style||undefined);
+  if(p.accessibleName!==undefined)a+=attr('aria-label',readable(p.accessibleName));
+  if(p.layoutRegion)a+=attr('data-region',p.layoutRegion);
+  if(p.pressed!==undefined)a+=attr('aria-pressed',String(Boolean(p.pressed)));
+  if(p.disabled!==undefined)a+=attr('aria-disabled',String(Boolean(p.disabled)));
+  if(p.sectionTarget)a+=attr('data-section-target',p.sectionTarget)+attr('aria-expanded',String(p.defaultExpanded!==false))+attr('aria-controls',p.sectionTarget);
+  if(p.action&&obj(p.action))a+=attr('data-action',JSON.stringify(p.action));
+  if(type==='image'){
+   const src=safeAsset(p.source,env.model);
+   if(!src&&p.source)env.warnings.add('Recurso de imagem não incorporado: '+String(p.source).slice(0,80));
+   return '<img'+a+(src?attr('src',src):'')+attr('alt',p.alt??'')+' draggable="false">';
+  }
+  if(type==='input'){
+   const inputType=p.type||'text';const field=readable(p.name||p.fieldName||id);
+   const args=a+attr('id',field)+attr('name',field)+attr('data-binding',typeof n.value?.ref==='string'?n.value.ref:undefined)+attr('placeholder',p.placeholder)+attr('required',!!p.required)+attr('disabled',!!p.disabled);
+   if(inputType==='select'){
+    const options=list(p.options).map(o=>typeof o==='string'?{label:o,value:o}:o);
+    return '<select'+args+'>'+options.map(o=>'<option'+attr('value',readable(o.value))+attr('selected',String(o.value??'')===String(value??''))+attr('disabled',!!o.disabled)+'>'+escape(readable(o.label??o.value))+'</option>').join('')+'</select>';
+   }
+   if(inputType==='multiline'||inputType==='textarea')return '<textarea'+args+'>'+escape(readable(value))+'</textarea>';
+   const t=inputTypes.has(inputType)?inputType:'text';
+   let tail=attr('type',t);
+   if(t==='checkbox'||t==='radio')tail+=attr('checked',p.checked!==undefined?!!p.checked:!!value);
+   else if(t!=='file')tail+=attr('value',readable(value));
+   return '<input'+args+tail+'>';
+  }
+  let tag='div';
+  if(type==='button'){tag='button';a+=attr('type','button')+attr('disabled',!!p.disabled)}
+  else if(type==='link'){tag='a';a+=attr('href','#')+attr('data-preview-link','true')}
+  else if(type==='form'){tag='form';a+=attr('autocomplete','off')}
+  else if(type==='text'){
+   if(role==='heading'){tag='h'+Math.max(1,Math.min(6,Number(p.level)||2));}
+   else if(role==='label'){tag='label';a+=attr('for',p.labelFor)}
+   else tag='span';
+  }else if(role==='heading')tag='h'+Math.max(1,Math.min(6,Number(p.level)||2));
+  else if(role==='main')tag='main';
+  else if(role==='banner')tag='header';
+  else if(role==='navigation')tag='nav';
+  else if(role==='article')tag='article';
+  if(role&&role!=='heading'&&role!=='label'&&/^[a-z-]+$/.test(role))a+=attr('role',role);
+  const map=env.mapConfig;
+  let mapHtml='';
+  if(map&&env.onlineMaps&&map.kind!=='off'&&map.hostRef===ref)mapHtml=mapTiles(map,env);
+  return '<'+tag+a+'>'+mapHtml+escape(label)+children+'</'+tag+'>';
+ }
+ // Optional static OSM preview using only declared demonstration coordinates.
+ // The source's own placeholder stays in the default offline mode. No location requests or invented markers.
+ function mapTiles(cfg,env){
+  if(!Array.isArray(cfg.center)||cfg.center.length!==2||!cfg.center.every(Number.isFinite))return '';
+  const z=Math.min(18,Math.max(1,Math.round(Number(cfg.zoom)||13)));
+  const lat=Math.min(85,Math.max(-85,cfg.center[0])),lon=Math.min(180,Math.max(-180,cfg.center[1]));
+  const n=2**z,latR=lat*Math.PI/180,x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(latR))/Math.PI)/2*n;
+  const tilex=Math.floor(x),tiley=Math.floor(y);let tiles='';
+  for(let dy=-1;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){
+   const tx=((tilex+dx)%n+n)%n,ty=tiley+dy;if(ty<0||ty>=n)continue;
+   const left=256*(tilex+dx-x),top=256*(tiley+dy-y);
+   tiles+='<img alt="" draggable="false" src="https://tile.openstreetmap.org/'+z+'/'+tx+'/'+ty+'.png" style="position:absolute;width:256px;height:256px;max-width:none;left:calc(50% + '+left+'px);top:calc(50% + '+top+'px)">';
+  }
+  return '<div class="'+(cfg.overlay?'md-map-preview':'md-map-block')+'" aria-label="Mapa demonstrativo, OpenStreetMap"><div class="md-map-tile">'+tiles+'</div><span class="md-map-note">© OpenStreetMap · demonstração</span></div>';
+ }
+ function profile(v){return ({cliente:'client',advogado:'lawyer',estudante:'student',escritorio:'office'})[v]||v}
+ function contextFor(model,page,state,step,opts){
+  const seed=copy(model.fixtures?.initial)||{},menu=copy(page.data?.values?.menuContext)||{};
+  const ctx={...seed,...menu,...(step?.context||{}),...(state.sourceContext||{}),...(opts.context||{})};
+  if(!step?.context?.profile&&!state.sourceContext?.profile&&!opts.context?.profile){
+   const ref=page.classification?.profileRef;
+   if(ref&&ref!=='common')ctx.profile=ref;
+  }
+  for(const c of list(state.conditions)){
+   if(typeof c.ref==='string'&&c.ref.startsWith('context.')&&c.ref.split('.').length===2&&Array.isArray(c.in)&&c.in.length){
+    const k=c.ref.slice(8);if(!c.in.includes(ctx[k]))ctx[k]=c.in[0];
+   }
+  }
+  ctx.profile=profile(ctx.profile||page.classification?.profileRef);
+  // These flags are demonstration context for visibility only, never authorization.
+  const enabled=list(ctx.enabledProfiles).map(profile);
+  if(ctx.clientEnabled===undefined)ctx.clientEnabled=ctx.hasClient??(enabled.includes('client')||ctx.profile==='client');
+  if(ctx.lawyerEnabled===undefined)ctx.lawyerEnabled=ctx.hasLawyer??(enabled.includes('lawyer')||ctx.profile==='lawyer'||ctx.profile==='office');
+  if(ctx.profileLabel===undefined||(!step?.context?.profileLabel&&!state.sourceContext?.profileLabel&&ctx.profile!==menu.profile))ctx.profileLabel=({client:'Cliente',lawyer:'Advogado',student:'Estudante',office:'Escritório'})[ctx.profile]||'';
+  ctx.pageRef=page.identity.id;
+  if(ctx.online!==undefined){ctx.availabilityLabel=ctx.online?'Online':'Offline';ctx.availabilityDescription=ctx.online?'Recebendo novas solicitações':'Não recebendo novas solicitações';}
+  ctx.oabPending=ctx.oab==='pending';
+  const notifications=list(model.fixtures?.notifications);
+  if(notifications.length){
+   const statuses={},unread={},visible={};
+   for(const x of notifications){statuses[x.id]=ctx.entities?.[x.entityRef||x.id]?.status;unread[x.id]=!!x.unread;visible[x.id]=true;}
+   ctx.notificationStatus=ctx.notificationStatus||statuses;ctx.notificationUnread=ctx.notificationUnread||unread;ctx.notificationVisible=ctx.notificationVisible||visible;
+   ctx.notificationCount=ctx.notificationCount??notifications.filter(x=>x.unread).length;ctx.hasNotifications=ctx.hasNotifications??true;ctx.hasUnread=ctx.hasUnread??notifications.some(x=>x.unread);
+   ctx.notificationFilterAll=ctx.notificationFilterAll??true;ctx.notificationFilterUnread=ctx.notificationFilterUnread??false;ctx.notificationFilterEmpty=ctx.notificationFilterEmpty??false;
+  }
+  return ctx;
+ }
+ function layoutContent(model,structure,env){
+  const l=model.layouts[structure.layoutRef]||model.layouts.base||Object.values(model.layouts)[0];
+  if(!l?.structure?.elements)return renderNode(structure.elements,env);
+  const slots=Object.create(null);for(const name of regions)slots[name]=[];
+  const root=structure.elements, p=evaluate(root.properties||{},env);
+  const direct=list(root.children);
+  function add(n){const region=evaluate(n.properties?.layoutRegion,env)||'main';(slots[regions.has(region)?region:'main']).push({node:n,env});}
+  if(p.layoutRegion&&regions.has(p.layoutRegion))add(root);
+  else if(direct.some(ch=>regions.has(evaluate(ch.properties?.layoutRegion,env))))for(const n of direct)add(n);
+  else add(root);
+  return renderNode(l.structure.elements,{...env,scope:l.structure,slots});
+ }
+ function renderScreen(model,screenId,stateId,options={}){
+  const page=model.screens[screenId];if(!page)throw Error('Tela inexistente: '+screenId);
+  const state=page.states.find(s=>String(s.id)===String(stateId))||page.states[0];
+  const structure=page.structure.find(s=>String(s.id)===String(state.structureRef));if(!structure)throw Error('Estrutura inexistente: '+state.structureRef);
+  const warnings=new Set(),step=options.step||null,width=Math.max(240,Math.min(3840,Number(options.width)||390));
+  const data={...(page.data?.values||{}),...(state.previewValues||{}),...(step?.data||{}),...(options.data||{})};
+  const env={model,scope:structure,context:contextFor(model,page,state,step,options),data,local:{...(page.data?.local||{}),...(options.local||{})},state,props:{},componentData:{},
+   layout:{fullBleed:structure.layoutVariant==='full_bleed'},width,slots:{},stack:[],warnings,onlineMaps:Boolean(options.onlineMaps),mapConfig:data.locationMap};
+  const html=layoutContent(model,structure,env);
+  return {html,warnings:[...warnings],title:page.identity.name,screenId,stateId:state.id,context:env.context,data,local:env.local,map:Boolean(data.locationMap&&data.locationMap.kind!=='off')};
+ }
+ function documentHtml(result,styleURL,onlineMaps,inlineCSS){
+  const css=typeof styleURL==='string'?styleURL:'';
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\' file: http: https:; img-src data:'+ (onlineMaps?' https://tile.openstreetmap.org':'')+'; font-src data:; form-action \'none\'; base-uri \'none\'">'+
+   '<title>'+escape(result.title)+'</title>'+(typeof inlineCSS==='string'&&inlineCSS.length?'<style>'+inlineCSS.replace(/<\/style/gi,'<\\/style')+'</style>':css?'<link rel="stylesheet" href="'+escape(css)+'">':'')+'</head><body>'+result.html+'</body></html>';
+ }
+ return Object.freeze({renderScreen,documentHtml,evaluate,contextFor});
+});
+
+</script>
+<script>
+/* Interface do catálogo — nenhuma definição de tela é codificada neste arquivo. */
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const root=new URL('./',location.href);
+ const documents=new Map();
+ const state={documentKey:'',model:null,screen:'',stateId:'',journey:'',path:'',search:'',occurrence:'',width:390,height:844,fit:'width',local:{},data:{},context:{},onlineMaps:false,loading:false,result:null};
+ let loadSerial=0,renderSerial=0,currentOccurrences=[],frameControls=null;
+ const option=(value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o};
+ const setOptions=(id,items,selected)=>{const e=$(id);e.replaceChildren(...items.map(x=>option(x[0],x[1])));if(selected!==undefined)e.value=String(selected);return e};
+ const status=text=>$('status').textContent=text;
+ const title=id=>state.model?.meta?.[id]?.title||state.model?.screens[id]?.identity?.name||id;
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const mobile=()=>window.innerWidth<=640;
+ if(mobile())document.body.classList.add('sidebar-closed');
+ function sidebar(open){document.body.classList.toggle('sidebar-closed',!open);$('toggle-sidebar').setAttribute('aria-expanded',String(open))}
+ $('toggle-sidebar').onclick=()=>sidebar(document.body.classList.contains('sidebar-closed'));
+ $('choose-files').onclick=()=> $('files').click();
+ $('empty-open').onclick=()=> $('files').click();
+ $('choose-folder').onclick=()=> $('folder').click();
+ function empty(message){
+  $('empty').hidden=false;$('viewport').hidden=true;$('preview').srcdoc='';
+  $('empty-text').textContent=message;
+ }
+ function docOptions(){
+  const opts=[['','Selecione um MD'],...Array.from(documents,([key,d])=>[key,d.label])];
+  setOptions('document-select',opts,state.documentKey);
+ }
+ function fileAdd(files){
+  let first='';
+  for(const f of Array.from(files||[])){
+   if(!/\.(?:md|markdown)$/i.test(f.name))continue;
+   const name=f.webkitRelativePath||f.name,key='file:'+name;
+   documents.set(key,{label:name,file:f,type:'file'});
+   if(!first)first=key;
+  }
+  docOptions();
+  if(first)loadDocument(documents.has(state.documentKey)&&state.documentKey.startsWith('file:')?state.documentKey:first);
+  else status('Nenhum arquivo Markdown encontrado na seleção.');
+ }
+ $('files').onchange=e=>{fileAdd(e.target.files);e.target.value=''};
+ $('folder').onchange=e=>{fileAdd(e.target.files);e.target.value=''};
+ $('document-select').onchange=e=>loadDocument(e.target.value);
+ async function listFolder(){
+  if(!['http:','https:'].includes(location.protocol))return [];
+  // Optional local server supports explicit recursive enumeration.
+  try{
+   const r=await fetch(new URL('api/markdown',root),{cache:'no-store'});
+   if(r.ok&&r.headers.get('content-type')?.includes('application/json')){
+    const data=await r.json();
+    if(Array.isArray(data.files))return data.files.map(f=>({label:f.name,url:new URL(f.path,root).href}));
+   }
+  }catch(_){}
+  // Python http.server and static hosts with directory listings.
+  try{
+   const r=await fetch(new URL('markdown/',root),{cache:'no-store'});
+   if(r.ok){
+    const html=new DOMParser().parseFromString(await r.text(),'text/html');
+    const matches=[];
+    for(const a of html.querySelectorAll('a[href]')){
+     const url=new URL(a.getAttribute('href'),r.url);
+     if(url.origin!==root.origin||!url.pathname.startsWith(new URL('markdown/',root).pathname)||!/\.(?:md|markdown)$/i.test(url.pathname))continue;
+     matches.push({label:decodeURIComponent(url.pathname.split('/').pop()),url:url.href});
+    }
+    if(matches.length)return matches;
+   }
+  }catch(_){}
+  // Static hosts without directory listing can use a plain list of filenames.
+  try{
+   const r=await fetch(new URL('markdown/catalogo.json',root),{cache:'no-store'});
+   if(r.ok){const j=await r.json();return (Array.isArray(j)?j:j.files||[]).filter(f=>typeof f==='string'&&/\.(?:md|markdown)$/i.test(f)&&!f.includes('..')&&!/[:\\]/.test(f)).map(f=>({label:f,url:new URL('markdown/'+f.split('/').map(encodeURIComponent).join('/'),root).href}));}
+  }catch(_){}
+  return [];
+ }
+ async function refreshDocuments(initial=false){
+  status('Procurando documentos Markdown…');
+  if(!['http:','https:'].includes(location.protocol)){
+   docOptions();
+   if(state.documentKey&&documents.has(state.documentKey)){await loadDocument(state.documentKey);status('Documento relido. Para carregar uma edição do arquivo, selecione-o novamente.')}
+   else {empty('No modo arquivo, o navegador exige que você escolha os MDs. Clique em Adicionar MDs ou Abrir pasta.');status('Abra os MDs diretamente ou execute o servidor local.')}
+   return;
+  }
+  const files=await listFolder();
+  for(const [k,d] of documents)if(d.type==='folder')documents.delete(k);
+  for(const d of files)documents.set('url:'+d.url,{...d,type:'folder'});
+  docOptions();
+  let key=documents.has(state.documentKey)?state.documentKey:'';
+  if(!key&&files.length)key='url:'+files[0].url;
+  if(key)await loadDocument(key);
+  else {empty('Não encontrei MDs na pasta markdown. Adicione arquivos à pasta e clique em Atualizar, ou use Adicionar MDs.');status('Nenhum documento na pasta.')}
+ }
+ $('refresh-docs').onclick=()=>refreshDocuments();
+ async function loadDocument(key){
+  const serial=++loadSerial;state.documentKey=key;
+  state.model=null;state.screen='';state.stateId='';state.journey='';state.path='';state.search='';state.occurrence='';state.local={};state.data={};state.context={};
+  $('screen-search').value='';docOptions();syncAll();
+  if(!key||!documents.has(key)){empty('Escolha um arquivo MD para visualizar suas telas.');status('Nenhum documento aberto.');return;}
+  const d=documents.get(key);
+  empty('Lendo '+d.label+'…');status('Carregando documento…');
+  try{
+   let contents;
+   if(d.type==='file')contents=await d.file.text();
+   else {const response=await fetch(d.url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);contents=await response.text();}
+   if(serial!==loadSerial)return;
+   const model=LeitorMDV5.parse(contents);
+   if(serial!==loadSerial)return;
+   state.model=model;state.screen=model.screenIds[0]||'';
+   if(!state.screen){syncAll();empty('Este Markdown não possui registros de tela compatíveis com o Contrato V5.');status('Documento aberto · 0 telas.');return;}
+   state.stateId=String(model.screens[state.screen].states[0].id);
+   syncAll();render();
+  }catch(e){if(serial!==loadSerial)return;syncAll();empty('Não foi possível abrir este MD. '+e.message);status('Falha ao interpretar '+d.label+'.');}
+ }
+ function activeJourney(){return state.model?.journeys.find(j=>String(j.id)===state.journey)}
+ function activePaths(){const j=activeJourney();return j?(j.paths||[]).filter(p=>!state.path||String(p.id)===state.path):[]}
+ function pageIds(){
+  if(!state.model)return [];
+  let ids=state.model.screenIds;
+  const j=activeJourney();
+  if(j)ids=[...new Set(activePaths().flatMap(p=>(p.steps||[]).map(s=>s.pageRef)))].filter(id=>state.model.screens[id]);
+  if(state.search)ids=ids.filter(id=>norm(title(id)+' '+id).includes(norm(state.search)));
+  return ids;
+ }
+ function groupName(id){
+  const p=state.model.screens[id];const cat=state.model.catalog.pages?.find(x=>x.id===id);
+  return cat?.grupo||({common:'Compartilhadas',client:'Cliente',lawyer:'Advogado',office:'Escritório',student:'Estudante'})[p.classification?.profileRef]||p.classification?.profileRef||'Telas';
+ }
+ function syncAll(){
+  const model=state.model;
+  setOptions('journey-select',[['','Todas as jornadas'],...(model?.journeys||[]).map(j=>[j.id,j.id+' · '+(j.title||'')])],state.journey);
+  const j=activeJourney();
+  $('path-select').hidden=$('path-label').hidden=!j;
+  setOptions('path-select',[['','Todos os roteiros'],...(j?.paths||[]).map(p=>[p.id,p.title||p.id])],state.path);
+  $('doc-info').textContent=model?model.screenIds.length+' telas · '+Object.values(model.screens).reduce((n,p)=>n+p.states.length,0)+' estados · '+Object.keys(model.components).length+' componentes':'Nenhum documento aberto';
+  syncScreens();
+ }
+ function syncScreens(){
+  const ids=pageIds(),m=state.model;
+  $('screen-count').textContent=ids.length;
+  const list=document.createDocumentFragment();let last=null;
+  for(const id of ids){
+   const group=state.journey?'':groupName(id);
+   if(group&&group!==last){const h=document.createElement('div');h.className='screen-group';h.textContent=group;list.append(h);last=group;}
+   const b=document.createElement('button');b.type='button';b.className='screen-item';b.setAttribute('aria-current',String(id===state.screen));b.textContent=title(id);
+   const sub=document.createElement('small');sub.textContent=id+' · '+m.screens[id].states.length+(m.screens[id].states.length===1?' estado':' estados');b.append(sub);
+   b.onclick=()=>{selectScreen(id);if(mobile())sidebar(false)};list.append(b);
+  }
+  $('screen-list').replaceChildren(list);
+  const e=setOptions('screen-select',ids.map(id=>[id,title(id)]),state.screen);e.disabled=!ids.length;
+  const p=ids.indexOf(state.screen);
+  $('previous').disabled=p<=0;$('next').disabled=p<0||p>=ids.length-1;
+  $('screen-position').textContent=p<0?'—':(p+1)+' / '+ids.length;
+  const screen=state.model?.screens[state.screen];
+  $('screen-title').textContent=screen?title(state.screen):'Selecione um documento';
+  $('screen-id').textContent=screen?state.screen:'';
+  const states=setOptions('state-select',(screen?.states||[]).map(s=>[s.id,s.name||String(s.id)]),state.stateId);states.disabled=!screen;
+  syncContexts();
+ }
+ function syncContexts(){
+  const current=state.screen&&state.model?.screens[state.screen];currentOccurrences=[];
+  if(current){
+   const available=activeJourney()?[activeJourney()]:state.model.journeys;
+   for(const j of available)for(const p of j.paths||[]){
+    if(state.path&&activeJourney()&&String(p.id)!==state.path)continue;
+    for(const step of p.steps||[])if(step.pageRef===state.screen&&String(step.stateRef)===String(state.stateId))currentOccurrences.push({j,p,step});
+   }
+  }
+  if(state.occurrence!==''&&!currentOccurrences[Number(state.occurrence)])state.occurrence='';
+  const e=setOptions('context-select',[['','Contexto de referência'],...currentOccurrences.map((o,i)=>[String(i),o.j.id+' · '+o.p.title+' · '+(o.step.title||o.step.id)])],state.occurrence);e.disabled=!currentOccurrences.length;
+ }
+ function selectScreen(id){
+  if(!state.model?.screens[id])return;
+  if(!pageIds().includes(id)){state.journey='';state.path='';state.search='';$('screen-search').value='';}
+  state.screen=id;const valid=state.model.screens[id].states;const preferred=activePaths().flatMap(p=>p.steps||[]).find(s=>s.pageRef===id&&valid.some(x=>String(x.id)===String(s.stateRef)));state.stateId=String(preferred?preferred.stateRef:valid[0].id);state.occurrence='';state.local={};state.data={};state.context={};syncAll();render();
+ }
+ function changeFilter(){
+  const ids=pageIds();
+  if(ids.length&&!ids.includes(state.screen))selectScreen(ids[0]);
+  else if(!ids.length){state.screen='';syncAll();empty('Nenhuma tela corresponde aos filtros.');status('0 telas no filtro atual.')}
+  else{syncAll();render();}
+ }
+ $('screen-search').oninput=e=>{state.search=e.target.value;changeFilter()};
+ $('journey-select').onchange=e=>{state.journey=e.target.value;state.path='';state.occurrence='';changeFilter()};
+ $('path-select').onchange=e=>{state.path=e.target.value;state.occurrence='';changeFilter()};
+ $('screen-select').onchange=e=>selectScreen(e.target.value);
+ $('state-select').onchange=e=>{state.stateId=e.target.value;state.occurrence='';state.local={};state.data={};state.context={};syncContexts();render()};
+ $('context-select').onchange=e=>{state.occurrence=e.target.value;state.local={};state.data={};state.context={};render()};
+ $('previous').onclick=()=>{const a=pageIds(),i=a.indexOf(state.screen);if(i>0)selectScreen(a[i-1])};
+ $('next').onclick=()=>{const a=pageIds(),i=a.indexOf(state.screen);if(i>=0&&i+1<a.length)selectScreen(a[i+1])};
+ function viewportSize(){
+  const stage=$('stage'),frame=$('preview'),viewport=$('viewport');
+  const availableW=Math.max(1,stage.clientWidth-(mobile()?12:28)),availableH=Math.max(1,stage.clientHeight-(mobile()?12:28));
+  let scale=state.fit==='actual'?1:state.fit==='contain'?Math.min(1,availableW/state.width,availableH/state.height):Math.min(1,availableW/state.width);
+  frame.style.width=state.width+'px';frame.style.height=state.height+'px';frame.style.transform='scale('+scale+')';
+  viewport.style.width=Math.ceil(state.width*scale)+'px';viewport.style.height=Math.ceil(state.height*scale)+'px';
+  $('viewport-size').textContent=state.width+' × '+state.height+' px · '+Math.round(scale*100)+'%';
+ }
+ $('format').onchange=e=>{if(e.target.value!=='custom'){[state.width,state.height]=e.target.value.split(',').map(Number);$('width').value=state.width;$('height').value=state.height;render()}};
+ for(const [id,min,max] of [['width',240,3840],['height',240,2160]])$(id).onchange=e=>{const n=Number(e.target.value);if(Number.isFinite(n))state[id]=Math.min(max,Math.max(min,Math.round(n)));e.target.value=state[id];$('format').value='custom';render()};
+ $('fit').onchange=e=>{state.fit=e.target.value;viewportSize()};
+ $('online-map').onchange=e=>{state.onlineMaps=e.target.checked;render()};
+ if(typeof ResizeObserver==='function')new ResizeObserver(viewportSize).observe($('stage'));else window.addEventListener('resize',viewportSize);
+ $('fullscreen').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('Tela cheia indisponível');}
+  catch(_){status('Tela cheia não disponível neste navegador.')}
+ };
+ $('exit-fullscreen').onclick=async()=>{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()};
+ document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fullscreen-mode',!!document.fullscreenElement);$('exit-fullscreen').hidden=!document.fullscreenElement;viewportSize()});
+ function render(){
+  if(!state.model||!state.screen)return;
+  const serial=++renderSerial,screen=state.model.screens[state.screen];
+  const step=currentOccurrences[state.occurrence===''?0:Number(state.occurrence)]?.step;
+  try{
+   state.result=MotorVisualV5.renderScreen(state.model,state.screen,state.stateId,{width:state.width,step,local:state.local,data:state.data,context:state.context,onlineMaps:state.onlineMaps});
+   $('empty').hidden=true;$('viewport').hidden=false;
+   $('online-map').disabled=!state.result.map;
+   viewportSize();
+   const frame=$('preview');
+   frame.onload=()=>{if(serial===renderSerial)wireFrame(frame)};
+   frame.srcdoc=MotorVisualV5.documentHtml(state.result,new URL('css/tela.css',root).href,state.onlineMaps,$('preview-css-inline')?.textContent);
+   status(title(state.screen)+' · '+(screen.states.find(s=>String(s.id)===state.stateId)?.name||'Estado')+(state.result.warnings.length?' · '+state.result.warnings.length+' aviso(s) de referência':''));
+  }catch(e){empty('Não foi possível compor a tela: '+e.message);status('Erro de renderização.');}
+ }
+ function wireFrame(frame){
+  const doc=frame.contentDocument;if(!doc)return;
+  doc.addEventListener('submit',e=>e.preventDefault());
+  // Only presentation-local transitions, no API calls, business mutations or external actions.
+  doc.querySelectorAll('[data-section-target]').forEach(button=>{
+   const id=button.getAttribute('data-section-target');
+   const target=[...doc.querySelectorAll('[data-node-ref]')].find(n=>n.dataset.nodeRef===id);
+   if(target)target.hidden=button.getAttribute('aria-expanded')==='false';
+  });
+  doc.addEventListener('click',e=>{
+   const node=e.target.closest('[data-action],[data-section-target],button,a');
+   if(!node)return;
+   if(node.matches('a'))e.preventDefault();
+   if(node.disabled||node.getAttribute('aria-disabled')==='true')return;
+   const targetId=node.getAttribute('data-section-target');
+   if(targetId){
+    const target=[...doc.querySelectorAll('[data-node-ref]')].find(n=>n.dataset.nodeRef===targetId);
+    if(target){const open=node.getAttribute('aria-expanded')!=='true';node.setAttribute('aria-expanded',String(open));target.hidden=!open;return;}
+   }
+   let action=null;try{action=JSON.parse(node.dataset.action||'null')}catch(_){}
+   if(action?.kind==='menu'){state.local.menuOpen=Boolean(action.open);render();return;}
+   if(action?.kind==='navigate'&&state.model?.screens[action.pageRef]){selectScreen(action.pageRef);return;}
+   if(action&&action.kind!=='menu')status('Prévia visual: operação de negócio não executada.');
+   // Existing declarative local set of UI state only (never run supplied scripts).
+   const p=state.model.screens[state.screen],ref=node.dataset.nodeRef;
+   const actions=(p.interactions||[]).filter(x=>x.origin?.nodeRef===ref&&x.origin?.event==='click'&&!(x.conditions||[]).length);
+   let changed=false;
+   for(const it of actions)for(const a of it.actions||[])if(a.type==='set'&&typeof a.targetRef==='string'&&/^local\.[a-zA-Z0-9_]+$/.test(a.targetRef)){
+    const key=a.targetRef.slice(6);
+    if(['__proto__','constructor','prototype'].includes(key))continue;
+    if(typeof a.value==='boolean'||typeof a.value==='string'||typeof a.value==='number'||a.value===null){state.local[key]=a.value;changed=true;}
+   }
+   if(changed)render();
+  });
+ }
+ // All execution starts from the selected file; there is no built-in project snapshot.
+ syncAll();refreshDocuments(true);
+})();
+
+</script>
+</body>
+</html>

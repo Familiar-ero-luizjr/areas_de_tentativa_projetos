@@ -1,9 +1,76 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projeto 17 · Markdown</title><style>*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#243044;background:#f5f6f8}header{position:sticky;top:0;z-index:2;background:white;display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #ddd;flex-wrap:wrap}button,label,select{font:inherit;padding:8px;border:1px solid #aab4c0;border-radius:6px;background:white;cursor:pointer}select{max-width:100%;min-width:0}input{display:none}main{padding:12px;display:grid;gap:12px}article,details{background:white;border:1px solid #ddd;border-radius:8px;padding:12px}article{white-space:pre-wrap;overflow-wrap:anywhere}article h1,article h2,article h3{margin:4px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}iframe{width:100%;height:85dvh;border:0;background:white}summary{cursor:pointer;font-weight:600}.warning{color:#a54b00}#status{font-size:12px}</style></head><body><header><strong>Projeto 17 · MD</strong><select id="docs" aria-label="Documento"></select><label for="file">Abrir MD</label><input id="file" type="file" accept=".md"><label for="folder">Abrir pasta</label><input id="folder" type="file" webkitdirectory multiple><button id="refresh">Atualizar lista</button><button id="reload">Recarregar</button><span id="status" role="status"></span></header><main id="view"></main><script src="motor.js"></script><script>
-const docs=document.querySelector('#docs'),view=document.querySelector('#view'),status=document.querySelector('#status');let local=new Map(),current='',generation=0;
-function render(md){const parts=parseMarkdown(md);view.replaceChildren();let warnings=0;for(const p of parts){if(p.type==='text'){if(!p.content.trim())continue;const a=document.createElement('article');for(const line of p.content.split('\n')){const h=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(h?'h'+h[1].length:'div');el.textContent=h?h[2]:line||' ';a.append(el);}view.append(a);continue;}const d=document.createElement('details');d.open=true;const s=document.createElement('summary');s.textContent='Bloco '+(p.language||'texto')+' · linha '+p.line;d.append(s);if(!p.closed){warnings++;const w=document.createElement('p');w.className='warning';w.textContent='Bloco sem fechamento: conteúdo preservado, execução desativada.';d.append(w);}if(p.language==='html'&&p.closed){const f=document.createElement('iframe');f.title='Visualização HTML';f.setAttribute('sandbox','allow-scripts allow-downloads allow-modals');f.srcdoc=p.content;d.append(f);const source=document.createElement('details');const label=document.createElement('summary');label.textContent='Ver código original';source.append(label);const pre=document.createElement('pre');pre.textContent=p.content;source.append(pre);d.append(source);}else{const pre=document.createElement('pre');pre.textContent=p.content;d.append(pre);}view.append(d);}return warnings;}
-async function load(name){if(!name)return;const id=++generation;try{const md=local.has(name)?await local.get(name).text():await fetch('markdown/'+encodeURIComponent(name),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Arquivo indisponível');return r.text()});if(id!==generation)return;const w=render(md);current=name;docs.value=name;status.textContent=name+(w?' · '+w+' aviso(s)':'');}catch(e){if(id===generation)status.textContent=e.message;}}
-function options(names){docs.replaceChildren(new Option('Escolha um MD',''));for(const n of names)docs.add(new Option(n,n));if(names.includes(current))docs.value=current;else if(names.length)load(names.find(n=>/_V9\.md$/i.test(n))||names.at(-1));else{current='';view.replaceChildren();}}
-async function directoryNames(){const base=new URL('markdown/',location.href);const r=await fetch(base,{cache:'no-store'});if(!r.ok)throw Error('Diretório indisponível');const doc=new DOMParser().parseFromString(await r.text(),'text/html');const names=[];for(const link of doc.querySelectorAll('a[href]')){try{const u=new URL(link.getAttribute('href'),base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))continue;const name=decodeURIComponent(u.pathname.slice(base.pathname.length));if(!name.includes('/')&&/\.md$/i.test(name))names.push(name);}catch{}}if(!names.length&&!doc.querySelector('a[href="../"],a[href=".."]')&&!/directory|index of|listing/i.test(doc.title+' '+(doc.querySelector('h1')?.textContent||'')))throw Error('Listagem não reconhecida');return names;}
-async function refresh(){try{let names,source;try{names=await directoryNames();source='Pasta detectada automaticamente';}catch{const r=await fetch('catalogo.json',{cache:'no-store'});if(!r.ok)throw Error();names=await r.json();if(!Array.isArray(names))throw Error();source='Catálogo disponível; se não estiver atualizado, use Abrir pasta';}options([...new Set([...names,...local.keys()])].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})));status.textContent=source;}catch{status.textContent='Listagem indisponível. Use Abrir pasta ou Abrir MD.';}}
-docs.onchange=()=>load(docs.value);document.querySelector('#refresh').onclick=refresh;document.querySelector('#reload').onclick=()=>load(current);for(const id of ['file','folder'])document.querySelector('#'+id).onchange=e=>{for(const f of e.target.files)if(/\.md$/i.test(f.name))local.set(f.name,f);options([...new Set([...Array.from(docs.options).map(o=>o.value).filter(Boolean),...local.keys()])]);if(id==='file'&&e.target.files[0])load(e.target.files[0].name);e.target.value='';};refresh();
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualizador de projetos MD</title>
+<link rel="stylesheet" href="css/visualizador.css">
+<script defer src="js/leitor-md.js"></script>
+<script defer src="js/motor-visual.js"></script>
+<script defer src="js/visualizador.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">MD</div>
+    <div><h1>Visualizador de projetos</h1><span class="small-text">Contrato Universal V5</span></div>
+  </div>
+  <div class="document-controls">
+    <div class="project-choice"><label for="document-select">Documento</label><select id="document-select"><option value="">Selecione um MD</option></select></div>
+    <button id="choose-files" class="primary-button" type="button"><span aria-hidden="true">＋</span> Adicionar MDs</button>
+    <button id="choose-folder" class="neutral-button" type="button" title="Selecionar pasta com documentos Markdown">Abrir pasta</button>
+    <button id="refresh-docs" class="neutral-button" type="button" title="Atualizar a lista e reler o documento">Atualizar</button>
+    <input id="files" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple hidden>
+    <input id="folder" type="file" webkitdirectory multiple hidden>
+  </div>
+</header>
+<section class="workspace">
+  <aside id="sidebar" class="sidebar" aria-label="Catálogo de telas">
+    <div class="sidebar-head">
+      <div class="inline-between"><h2>Telas</h2><span id="screen-count" class="count">0</span></div>
+      <div class="search-field"><label for="screen-search" class="sr-only">Buscar tela</label><input id="screen-search" type="search" placeholder="Buscar tela..." autocomplete="off"></div>
+      <label for="journey-select">Jornada</label>
+      <select id="journey-select"><option value="">Todas as jornadas</option></select>
+      <label id="path-label" for="path-select" hidden>Roteiro</label>
+      <select id="path-select" hidden><option value="">Todos os roteiros</option></select>
+    </div>
+    <nav id="screen-list" class="screen-list" aria-label="Telas do documento"></nav>
+    <div class="sidebar-foot"><span id="doc-info">Nenhum documento aberto</span></div>
+  </aside>
+  <main class="work">
+    <div class="screen-toolbar">
+      <div class="screen-title-line">
+        <button id="toggle-sidebar" type="button" class="icon-button" aria-label="Alternar catálogo" title="Alternar catálogo" aria-expanded="true">☰</button>
+        <div class="screen-heading"><h2 id="screen-title">Selecione um documento</h2><span id="screen-id" class="small-text"></span></div>
+        <button id="exit-fullscreen" class="neutral-button" type="button" hidden>Sair da tela cheia</button><div class="pager"><button id="previous" class="neutral-button" type="button" aria-label="Tela anterior" title="Tela anterior">←</button><span id="screen-position">—</span><button id="next" class="neutral-button" type="button" aria-label="Próxima tela" title="Próxima tela">→</button></div>
+      </div>
+      <div class="state-line">
+        <div class="control"><label for="screen-select">Tela</label><select id="screen-select" disabled></select></div>
+        <div class="control"><label for="state-select">Estado</label><select id="state-select" disabled></select></div>
+        <div class="control"><label for="context-select">Contexto do roteiro</label><select id="context-select" disabled><option value="">Referência</option></select></div>
+      </div>
+      <div class="viewport-line">
+        <div class="control compact"><label for="format">Formato</label><select id="format"><option value="360,800">Celular 360</option><option value="390,844" selected>Celular 390</option><option value="430,932">Celular 430</option><option value="768,1024">Tablet 768</option><option value="1024,768">Desktop 1024</option><option value="1440,900">Desktop 1440</option><option value="custom">Personalizado</option></select></div>
+        <div class="control narrow"><label for="width">Largura (px)</label><input id="width" type="number" min="240" max="3840" value="390"></div>
+        <div class="control narrow"><label for="height">Altura (px)</label><input id="height" type="number" min="240" max="2160" value="844"></div>
+        <div class="control compact"><label for="fit">Ajuste</label><select id="fit"><option value="width">Largura disponível</option><option value="contain">Tela inteira</option><option value="actual">100% real</option></select></div>
+        <label class="map-toggle"><input id="online-map" type="checkbox" disabled> Mapa online</label>
+        <button id="fullscreen" class="neutral-button fullscreen-button" type="button">Tela cheia</button>
+      </div>
+    </div>
+    <div id="stage" class="stage">
+      <div id="empty" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">MD</div>
+        <h2>Abra um documento Markdown</h2>
+        <p id="empty-text">Coloque seus projetos na pasta <strong>markdown</strong> ou selecione os arquivos pelo botão Adicionar MDs.</p>
+        <button id="empty-open" class="primary-button" type="button">Selecionar arquivos MD</button>
+      </div>
+      <div id="viewport" class="viewport" hidden>
+        <iframe id="preview" title="Tela renderizada do documento Markdown" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+    <div class="status-bar"><span id="status" role="status" aria-live="polite">Aguardando documento.</span><span id="viewport-size"></span></div>
+  </main>
+</section>
+</body>
+</html>
