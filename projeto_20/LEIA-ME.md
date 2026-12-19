@@ -1,2 +1,7 @@
 # Central de Visualização
-Abra a pasta inteira no VS Code, clique com o botão direito em index.html e escolha Open with Live Server. Não abra via file://. O servidor precisa disponibilizar listagem de diretórios em /mds/ e /htmls/ (sem index.html nessas pastas). A central consulta as duas pastas a cada 3 segundos; não há manifesto. Arquivos diretamente nas pastas, sem recursão. Se o Live Server não listar diretórios, use `python -m http.server 8000` na raiz e acesse http://localhost:8000/. O botão Atualizar recarrega também o arquivo selecionado. Markdown: títulos ATX, listas simples, tabelas, texto, negrito, código inline e blocos fenced; não é um renderizador CommonMark completo. HTML é executado em iframe da mesma origem, portanto use apenas arquivos confiáveis. Não coloque arquivos chamados index.html nas pastas de conteúdo, pois podem substituir a listagem. Não há dependências externas.
+
+Abra o projeto por HTTP, usando Live Server, outro servidor local ou o GitHub Pages. A central mostra arquivos das pastas `mds` e `htmls`.
+
+Quando o servidor oferece listagem de diretórios, a lista acompanha os arquivos locais. No GitHub Pages, a central usa `arquivos.json`, gerado automaticamente durante a publicação. Para atualizar o catálogo versionado após adicionar ou remover arquivos, execute `node projeto_20/gerar_catalogo.cjs` a partir da raiz do repositório. O botão Atualizar consulta a lista novamente e recarrega o arquivo selecionado.
+
+O visualizador Markdown suporta títulos ATX, listas simples, tabelas, negrito e blocos de código. HTML é executado em um iframe da mesma origem, então abra apenas arquivos confiáveis.

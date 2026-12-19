@@ -1,11 +1,26 @@
 'use strict';
 const $=id=>document.getElementById(id);let mode=null,selected=null,lists={mds:[],htmls:[]},generation=0,signature='',busy=false;
 const base=new URL('./',location.href);
+let manifestPromise;
+async function manifestFiles(dir) {
+  if (!manifestPromise) manifestPromise=fetch(new URL('arquivos.json',base),{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()})
+    .catch(e=>{manifestPromise=null;throw e});
+  const entries=(await manifestPromise)[dir];
+  if(!Array.isArray(entries))throw Error('Catálogo inválido: '+dir);
+  const valid=dir==='mds'?/\.md$/i:/\.html?$/i;
+  const found=new Map();
+  for(const name of entries){
+    if(typeof name!=='string'||!valid.test(name)||name==='.'||name==='..'||name.includes('/')||name.includes('\\'))continue;
+    found.set(name,{name,url:new URL(dir+'/'+encodeURIComponent(name),base).href});
+  }
+  return [...found.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true}));
+}
 async function discover(dir){const root=new URL(dir+'/',base);const res=await fetch(root,{cache:'no-store'});if(!res.ok)throw Error('Pasta indisponível: '+dir);const doc=new DOMParser().parseFromString(await res.text(),'text/html');const found=new Map();for(const a of doc.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),root)}catch{continue}if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))continue;let name;try{name=decodeURIComponent(u.pathname.slice(root.pathname.length))}catch{continue}if(name.includes('/')||! (dir==='mds'?/\.md$/i:/\.html?$/i).test(name))continue;u.search='';u.hash='';found.set(name,{name,url:u.href});}return [...found.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true}));}
-async function refresh(){if(busy)return;busy=true;try{const results=await Promise.allSettled(['mds','htmls'].map(discover));let errors=[];['mds','htmls'].forEach((d,i)=>{if(results[i].status==='fulfilled'){lists[d]=results[i].value;$(d+'Count').textContent=lists[d].length+' arquivo(s)'}else{errors.push(d);$(d+'Count').textContent='Listagem indisponível'}});$('status').textContent=errors.length?'Use Live Server com listagem de pastas: '+errors.join(', '):'Pastas sincronizadas';if(mode){const next=JSON.stringify(lists[mode]);if(next!==signature){signature=next;renderList();if(selected&&!lists[mode].some(f=>f.url===selected.url)){clearViewer();}if(!selected&&lists[mode].length)openFile(lists[mode][0]);}}}finally{busy=false}}
+async function refresh(){if(busy)return;busy=true;manifestPromise=null;try{const results=await Promise.allSettled(['mds','htmls'].map(async d=>{try{const found=await discover(d);if(found.length)return found}catch{}return manifestFiles(d)}));let errors=[];['mds','htmls'].forEach((d,i)=>{if(results[i].status==='fulfilled'){lists[d]=results[i].value;$(d+'Count').textContent=lists[d].length+' arquivo(s)'}else{errors.push(d);$(d+'Count').textContent='Listagem indisponível'}});$('status').textContent=errors.length?'Não foi possível carregar o catálogo: '+errors.join(', '):'Arquivos carregados';if(mode){const next=JSON.stringify(lists[mode]);if(next!==signature){signature=next;renderList();if(selected&&!lists[mode].some(f=>f.url===selected.url)){clearViewer();}}}}finally{busy=false}}
 function renderList(){const q=$('search').value.toLowerCase();$('files').replaceChildren();for(const f of lists[mode].filter(f=>f.name.toLowerCase().includes(q))){const b=document.createElement('button');b.textContent=f.name;b.classList.toggle('active',selected?.url===f.url);b.onclick=()=>openFile(f);$('files').append(b)}if(!$('files').children.length)$('files').textContent='Nenhum arquivo encontrado.';}
 function clearViewer(){generation++;selected=null;$('filename').textContent='';$('original').hidden=true;$('frame').hidden=true;$('frame').removeAttribute('src');$('document').hidden=false;$('document').textContent='Selecione um arquivo no menu.';}
-function switchMode(m){mode=m;signature='';clearViewer();$('landing').hidden=true;$('workspace').hidden=false;$('search').value='';renderList();if(lists[m].length)openFile(lists[m][0]);refresh()}
+function switchMode(m){mode=m;signature='';clearViewer();$('landing').hidden=true;$('workspace').hidden=false;$('search').value='';renderList();refresh()}
 async function openFile(f){const token=++generation;selected=f;renderList();$('filename').textContent=f.name;$('original').href=f.url;$('original').hidden=false;const doc=$('document'),frame=$('frame');if(mode==='htmls'){doc.hidden=true;doc.replaceChildren();frame.hidden=false;frame.src=f.url;return}frame.hidden=true;frame.removeAttribute('src');doc.hidden=false;doc.textContent='Carregando documento…';try{const r=await fetch(f.url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(token!==generation)return;renderMarkdown(raw,doc)}catch(e){if(token===generation)doc.textContent='Não foi possível carregar: '+e.message}}
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function inline(el,s){const re=/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;let last=0;for(const m of s.matchAll(re)){el.append(s.slice(last,m.index));const v=m[0];if(v[0]==='`')el.append(node('code',v.slice(1,-1)));else if(v.startsWith('**'))el.append(node('strong',v.slice(2,-2)));else el.append(v);last=m.index+v.length}el.append(s.slice(last))}

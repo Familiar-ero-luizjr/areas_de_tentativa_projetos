@@ -12,6 +12,7 @@ const projects = [
   "projeto_16",
   "projeto_17",
   "projeto_18",
+  "projeto_20",
 ];
 const prototype16 = path.join("projeto_16", "prototipo");
 
@@ -91,6 +92,7 @@ function assemble(source = root, compiled = out, target = dist) {
       recursive: true,
       filter,
     });
+  execFileSync(process.execPath, [path.join(root, 'projeto_20', 'gerar_catalogo.cjs'), path.join(target, 'projeto_20')], { stdio: 'inherit' });
   exportViewer16(source, target);
   const destination = path.join(target, "projeto_13", "aplicacoes", "front");
   fs.cpSync(compiled, destination, {
