@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id);
  const root=new URL('./',location.href);
  const documents=new Map();
- const state={documentKey:'',model:null,screen:'',stateId:'',journey:'',path:'',search:'',occurrence:'',width:390,height:844,fit:'width',local:{},data:{},context:{},onlineMaps:false,loading:false,result:null};
+ const state={documentKey:'',model:null,screen:'',stateId:'',journey:'',path:'',search:'',occurrence:'',width:390,height:844,fit:'width',local:{},data:{},context:{},onlineMaps:true,loading:false,result:null};
  let loadSerial=0,renderSerial=0,currentOccurrences=[],frameControls=null;
  const option=(value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o};
  const setOptions=(id,items,selected)=>{const e=$(id);e.replaceChildren(...items.map(x=>option(x[0],x[1])));if(selected!==undefined)e.value=String(selected);return e};
@@ -215,7 +215,9 @@
    $('online-map').disabled=!state.result.map;
    viewportSize();
    const frame=$('preview');
-   frame.onload=()=>{if(serial===renderSerial)wireFrame(frame)};
+   frame.setAttribute('sandbox',state.onlineMaps&&state.result.map?'allow-same-origin allow-scripts':'allow-same-origin');
+   const mapEntries=state.result.maps;
+   frame.onload=()=>{if(serial===renderSerial){wireFrame(frame);if(state.onlineMaps&&mapEntries.length)MapaVisualV5.mount(frame.contentDocument,mapEntries)}};
    frame.srcdoc=MotorVisualV5.documentHtml(state.result,new URL('css/tela.css',root).href,state.onlineMaps,$('preview-css-inline')?.textContent);
    status(title(state.screen)+' · '+(screen.states.find(s=>String(s.id)===state.stateId)?.name||'Estado')+(state.result.warnings.length?' · '+state.result.warnings.length+' aviso(s) de referência':''));
   }catch(e){empty('Não foi possível compor a tela: '+e.message);status('Erro de renderização.');}
@@ -232,7 +234,7 @@
   doc.addEventListener('click',e=>{
    const node=e.target.closest('[data-action],[data-section-target],button,a');
    if(!node)return;
-   if(node.matches('a'))e.preventDefault();
+   if(node.matches('a')){e.preventDefault();if(node.closest('.leaflet-control-attribution')&&/^https:\/\/(www\.)?(openstreetmap\.org\/copyright|leafletjs\.com\/?)$/.test(node.href))window.open(node.href,'_blank','noopener,noreferrer');}
    if(node.disabled||node.getAttribute('aria-disabled')==='true')return;
    const targetId=node.getAttribute('data-section-target');
    if(targetId){

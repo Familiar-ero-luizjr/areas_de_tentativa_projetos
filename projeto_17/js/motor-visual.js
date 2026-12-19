@@ -211,25 +211,17 @@
   else if(role==='navigation')tag='nav';
   else if(role==='article')tag='article';
   if(role&&role!=='heading'&&role!=='label'&&/^[a-z-]+$/.test(role))a+=attr('role',role);
-  const map=env.mapConfig;
-  let mapHtml='';
-  if(map&&env.onlineMaps&&map.kind!=='off'&&map.hostRef===ref)mapHtml=mapTiles(map,env);
-  return '<'+tag+a+'>'+mapHtml+escape(label)+children+'</'+tag+'>';
- }
- // Optional static OSM preview using only declared demonstration coordinates.
- // The source's own placeholder stays in the default offline mode. No location requests or invented markers.
- function mapTiles(cfg,env){
-  if(!Array.isArray(cfg.center)||cfg.center.length!==2||!cfg.center.every(Number.isFinite))return '';
-  const z=Math.min(18,Math.max(1,Math.round(Number(cfg.zoom)||13)));
-  const lat=Math.min(85,Math.max(-85,cfg.center[0])),lon=Math.min(180,Math.max(-180,cfg.center[1]));
-  const n=2**z,latR=lat*Math.PI/180,x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(latR))/Math.PI)/2*n;
-  const tilex=Math.floor(x),tiley=Math.floor(y);let tiles='';
-  for(let dy=-1;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){
-   const tx=((tilex+dx)%n+n)%n,ty=tiley+dy;if(ty<0||ty>=n)continue;
-   const left=256*(tilex+dx-x),top=256*(tiley+dy-y);
-   tiles+='<img alt="" draggable="false" src="https://tile.openstreetmap.org/'+z+'/'+tx+'/'+ty+'.png" style="position:absolute;width:256px;height:256px;max-width:none;left:calc(50% + '+left+'px);top:calc(50% + '+top+'px)">';
+  const map=p.mapConfig;
+  if(obj(map)&&map.provider==='leaflet'){
+   const mode=p.mapMode==='inline'?'inline':'overlay';
+   const appearance=obj(p.mapAppearance)?p.mapAppearance:{};
+   const key=String(env.maps.length);
+   env.maps.push({key,ref,mode,configuration:map,appearance,markers:list(p.mapMarkers),controls:obj(p.mapControls)?p.mapControls:{}});
+   const size=(v,d)=>Number.isFinite(v)?Math.max(0,Math.min(1000,v)):d;
+   const css=['--map-height:'+size(appearance.height,220)+'px','--map-min-height:'+size(appearance.minHeight,180)+'px','--map-radius:'+size(appearance.borderRadius,12)+'px','--map-margin:'+size(appearance.blockMarginBottom,20)+'px','--map-background:'+(safeCss(appearance.background)?appearance.background:'#e9eef3')].join(';');
+   return '<'+tag+a+attr('data-map-key',key)+attr('data-map-mode',mode)+'><div class="md-map-content"'+attr('style',css)+'><div class="md-map-live" hidden></div><div class="md-map-status" role="status">'+(env.onlineMaps?'Carregando mapa…':'Mapa ilustrativo · modo offline')+'</div></div>'+escape(label)+children+'</'+tag+'>';
   }
-  return '<div class="'+(cfg.overlay?'md-map-preview':'md-map-block')+'" aria-label="Mapa demonstrativo, OpenStreetMap"><div class="md-map-tile">'+tiles+'</div><span class="md-map-note">© OpenStreetMap · demonstração</span></div>';
+  return '<'+tag+a+'>'+escape(label)+children+'</'+tag+'>';
  }
  function profile(v){return ({cliente:'client',advogado:'lawyer',estudante:'student',escritorio:'office'})[v]||v}
  function contextFor(model,page,state,step,opts){
@@ -282,14 +274,15 @@
   const warnings=new Set(),step=options.step||null,width=Math.max(240,Math.min(3840,Number(options.width)||390));
   const data={...(page.data?.values||{}),...(state.previewValues||{}),...(step?.data||{}),...(options.data||{})};
   const env={model,scope:structure,context:contextFor(model,page,state,step,options),data,local:{...(page.data?.local||{}),...(options.local||{})},state,props:{},componentData:{},
-   layout:{fullBleed:structure.layoutVariant==='full_bleed'},width,slots:{},stack:[],warnings,onlineMaps:Boolean(options.onlineMaps),mapConfig:data.locationMap};
+   layout:{fullBleed:structure.layoutVariant==='full_bleed'},width,slots:{},stack:[],warnings,onlineMaps:options.onlineMaps!==false,maps:[]};
   const html=layoutContent(model,structure,env);
-  return {html,warnings:[...warnings],title:page.identity.name,screenId,stateId:state.id,context:env.context,data,local:env.local,map:Boolean(data.locationMap&&data.locationMap.kind!=='off')};
+  return {html,warnings:[...warnings],title:page.identity.name,screenId,stateId:state.id,context:env.context,data,local:env.local,map:env.maps.length>0,maps:env.maps};
  }
  function documentHtml(result,styleURL,onlineMaps,inlineCSS){
   const css=typeof styleURL==='string'?styleURL:'';
+  const maps=onlineMaps&&result.map;
   return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
-   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\' file: http: https:; img-src data:'+ (onlineMaps?' https://tile.openstreetmap.org':'')+'; font-src data:; form-action \'none\'; base-uri \'none\'">'+
+   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\' file: http: https:; img-src data:'+ (maps?' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/images/':'')+(maps?'; script-src https://unpkg.com/leaflet@1.9.4/dist/leaflet.js':'')+'; font-src data:; form-action \'none\'; base-uri \'none\'">'+
    '<title>'+escape(result.title)+'</title>'+(typeof inlineCSS==='string'&&inlineCSS.length?'<style>'+inlineCSS.replace(/<\/style/gi,'<\\/style')+'</style>':css?'<link rel="stylesheet" href="'+escape(css)+'">':'')+'</head><body>'+result.html+'</body></html>';
  }
  return Object.freeze({renderScreen,documentHtml,evaluate,contextFor});

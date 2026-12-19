@@ -1,6 +1,6 @@
 # AdvogadoJá Plus — Projeto Mestre Universal V5
 
-**Revisão 2 · reestruturação preliminar do catálogo e das telas**
+**Revisão 4 · manutenção visual incremental**
 
 Fonte única editável neste documento. Contrato: `Contrato_Universal_V5.md`.
 
@@ -11,10 +11,10 @@ Este documento reestrutura a composição com base nos layouts e componentes com
 ## Visão geral da reestruturação
 
 - **130 telas**, 332 estados e 318 estruturas preservados; 39 rotas Next.js inventariadas.
-- **7 componentes originais** e 7 componentes estruturais propostos, com 1824 instâncias reorganizadas; layout base preservado.
+- **7 componentes originais** e 8 componentes estruturais propostos, com 1828 instâncias reorganizadas; layout base preservado.
 - **13750 ocorrências de regras** consolidadas em 1287 regras distintas (igualdade exata, inclusive ordenação); 181 tokens de cor/tipografia observados.
 - **123 decisões** importadas integralmente; 8 aprovações provisórias permanecem provisórias.
-- 11 jornadas oficiais e H01; 17 assets preservados. Nenhum motor foi copiado ou implementado.
+- 11 jornadas oficiais e H01; 17 assets preservados. Nenhum motor legado foi copiado. O adaptador HTML de mapa foi implementado separadamente; homologação visual pendente.
 
 **Conciliação:** o Frontend é referência estrutural; suas medidas e variações visuais não são adotadas automaticamente. As definições DEC-V9-01/12/13/14 e DEC-VIS-J01-001 governam a escolha. Header, título, menu e marca são preservados. Splash e Boas-vindas mantêm o layout integral de origem.
 
@@ -32,7 +32,7 @@ Este documento reestrutura a composição com base nos layouts e componentes com
   "source": "ZIP (10)",
   "payload": {
     "projectId": "advogadoja",
-    "revision": 2,
+    "revision": 4,
     "contractVersion": "5.0.0",
     "sourceSchema": "2.0.0-visual-draft",
     "screenCount": 130,
@@ -44,7 +44,9 @@ Este documento reestrutura a composição com base nos layouts e componentes com
     "sourceArchiveSha256": "5fd51fc07f0efd2fd6b651bc940f8fac66ed2c8dd2739a11501bb6ff28b50d83",
     "visualBaseline": "data/telas + data/componentes (entrada prototipo/index.html)",
     "structureBaseline": "Frontend Next.js atual: componentes compartilhados, composição e variantes semânticas",
-    "routeCount": 39
+    "routeCount": 39,
+    "revisionReason": "Manutenção visual incremental, instruções explícitas, catálogo de tags observadas e análise de impacto; sem mudança visual.",
+    "nextVisualDecision": 1
   }
 }
 ```
@@ -90,6 +92,325 @@ Este documento reestrutura a composição com base nos layouts e componentes com
   }
 }
 ```
+
+## 02A. Instruções de agentes
+
+### agent_instructions / visual_maintenance
+
+```json
+{
+  "kind": "agent_instructions",
+  "id": "visual_maintenance",
+  "status": "active",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "text": "# AGENTS — manutenção visual incremental\n\nObjetivo: chegar ao visual aprovado pelo cliente e reproduzi-lo no frontend real. O MD é a fonte de referência visual, não substitui APIs nem código funcional.\n\n1. Leia o contrato V5, seu adendo de manutenção e as decisões vigentes do MD antes de editar.\n2. Identifique tela/estado e origem (foto, HTML, JSON, código ou descrição). Preserve IDs existentes. Uma foto não comprova comportamento, permissões ou API.\n3. Consulte componentes, layouts, estilos e implementações existentes. Compare finalidade, propriedades, variantes e consumidores, não apenas nomes ou aparência.\n4. Reutilize equivalentes. Se houver conflito visual relevante, apresente opções: padrão existente, novo padrão global, variante ou componente distinto. Aguarde aprovação quando afetar padrão aprovado ou regra de negócio.\n5. Edite a definição compartilhada para mudanças globais; variante para mudanças de família; nó local para mudanças exclusivas. Não copie a definição do componente para a tela.\n6. Execute `python ferramentas/visual.py impacto component/header` (ou outro kind/id) antes de alterar um compartilhado. Informe consumidores diretos e transitivos. O índice é derivado, nunca fonte.\n7. Para nova tela, use envelope screen com os oito blocos do contrato, IDs locais únicos, estrutura e estados referenciados. Para nova situação, acrescente estado e cenário, reutilizando estrutura quando possível. Não invente estado de negócio.\n8. Recursos como modal e notificação: registre contrato visual/comportamental e candidatos de biblioteca por tecnologia; só marque implementação confirmada mediante evidência. Encapsule biblioteca em adaptador compartilhado, não na página. Preserve visual HTML como preferência, organização Next como referência.\n9. Registre decisões com ID único, escopo, evidência, status e impacto. Preserve histórico e decisões anteriores; não promova propostas a aprovadas. Use sequência DEC-VIS-INC-0001 em diante, verificando colisões.\n10. Valide referências, execute testes do pacote e compare visualmente os estados afetados. Não declare equivalência de navegador sem evidência. Não altere backend, permissões, rotas ou dados reais por ajuste visual.\n11. Entregue MD atualizado e resumo de impacto, decisões e pendências. Preserve todos os registros não afetados. Não mantenha cópias editáveis concorrentes.\n"
+  }
+}
+```
+
+## 04A. Tags observadas e permitidas nesta revisão
+
+### tag / box
+
+```json
+{
+  "kind": "tag",
+  "id": "box",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Agrupamento legado",
+    "observedOccurrences": 1,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / button
+
+```json
+{
+  "kind": "tag",
+  "id": "button",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Controle de ação",
+    "observedOccurrences": 228,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / column
+
+```json
+{
+  "kind": "tag",
+  "id": "column",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Composição vertical",
+    "observedOccurrences": 931,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / container
+
+```json
+{
+  "kind": "tag",
+  "id": "container",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Agrupamento genérico",
+    "observedOccurrences": 1589,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / form
+
+```json
+{
+  "kind": "tag",
+  "id": "form",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Formulário",
+    "observedOccurrences": 1,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / grid
+
+```json
+{
+  "kind": "tag",
+  "id": "grid",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Grade",
+    "observedOccurrences": 284,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / image
+
+```json
+{
+  "kind": "tag",
+  "id": "image",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Imagem",
+    "observedOccurrences": 16,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / input
+
+```json
+{
+  "kind": "tag",
+  "id": "input",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Campo de entrada",
+    "observedOccurrences": 84,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / link
+
+```json
+{
+  "kind": "tag",
+  "id": "link",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Navegação",
+    "observedOccurrences": 7,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / row
+
+```json
+{
+  "kind": "tag",
+  "id": "row",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Composição horizontal",
+    "observedOccurrences": 572,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / scroll
+
+```json
+{
+  "kind": "tag",
+  "id": "scroll",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Região rolável",
+    "observedOccurrences": 197,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / slot
+
+```json
+{
+  "kind": "tag",
+  "id": "slot",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Ponto de composição",
+    "observedOccurrences": 14,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / stack
+
+```json
+{
+  "kind": "tag",
+  "id": "stack",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Sobreposição",
+    "observedOccurrences": 97,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+### tag / text
+
+```json
+{
+  "kind": "tag",
+  "id": "text",
+  "status": "imported",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "responsibility": "Texto e semântica de título/rótulo",
+    "observedOccurrences": 3052,
+    "implementation": "motor HTML existente",
+    "policy": "Reutilizar; nova tag exige suporte do motor e validação."
+  }
+}
+```
+
+## 07A. Recursos candidatos (não implementados)
+
+### resource_candidate / notification
+
+```json
+{
+  "kind": "resource_candidate",
+  "id": "notification",
+  "status": "proposed",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "libraries": {
+      "HTML": "Toastify.js",
+      "Next.js": "Sonner",
+      "Flutter": "SnackBar"
+    },
+    "status": "pending_comparison",
+    "policy": "Não utilizar como referência renderizável até aprovar contrato e implementar adaptador; comparar aparência, acessibilidade e comportamento."
+  }
+}
+```
+
+### resource_candidate / confirmation_dialog
+
+```json
+{
+  "kind": "resource_candidate",
+  "id": "confirmation_dialog",
+  "status": "proposed",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "libraries": {
+      "HTML": "SweetAlert2",
+      "Next.js": "Radix Alert Dialog",
+      "Flutter": "AlertDialog"
+    },
+    "status": "pending_comparison",
+    "policy": "Não utilizar como referência renderizável até aprovar contrato e implementar adaptador; comparar aparência, acessibilidade e comportamento."
+  }
+}
+```
+
+### resource_candidate / dialog
+
+```json
+{
+  "kind": "resource_candidate",
+  "id": "dialog",
+  "status": "proposed",
+  "source": "Revisão 4 — manutenção visual",
+  "payload": {
+    "libraries": {
+      "HTML": "dialog nativo",
+      "Next.js": "Radix Dialog",
+      "Flutter": "Dialog"
+    },
+    "status": "pending_comparison",
+    "policy": "Não utilizar como referência renderizável até aprovar contrato e implementar adaptador; comparar aparência, acessibilidade e comportamento."
+  }
+}
+```
+
 
 ## 03. Decisões
 
@@ -67072,6 +67393,252 @@ Componentes originais permanecem importados. Os novos componentes são propostas
 }
 ```
 
+### component / location_map
+
+```json
+{
+  "kind": "component",
+  "id": "location_map",
+  "status": "draft",
+  "source": [
+    "data/telas/cliente/* (configuração e ilustração)",
+    "shared/renderer/motor_tela.js (evidência visual e comportamento; código não reutilizado)",
+    "aplicacoes/nextjs/frontend/src/app/components/LocationMap.tsx"
+  ],
+  "payload": {
+    "identity": {
+      "id": "location_map",
+      "type": "component",
+      "name": "Mapa de localização e resultados"
+    },
+    "classification": {
+      "namespace": [
+        "components",
+        "map"
+      ]
+    },
+    "properties": [
+      {
+        "id": "variant",
+        "type": "enum",
+        "required": true,
+        "default": "overlay",
+        "values": [
+          "overlay",
+          "inline"
+        ]
+      },
+      {
+        "id": "configuration",
+        "type": "object",
+        "required": true
+      },
+      {
+        "id": "markers",
+        "type": "array",
+        "required": false,
+        "default": []
+      },
+      {
+        "id": "controls",
+        "type": "object",
+        "required": false,
+        "default": {}
+      },
+      {
+        "id": "appearance",
+        "type": "object",
+        "required": false,
+        "default": {
+          "height": 220,
+          "minHeight": 180,
+          "overlayMinHeight": 220,
+          "borderRadius": 12,
+          "blockMarginBottom": 20,
+          "background": "#e9eef3",
+          "clientColor": "#4285f4",
+          "clientBorderColor": "#ffffff",
+          "clientRadius": 7,
+          "clientBorderWidth": 3,
+          "locationRadiusMeters": 500,
+          "locationFillOpacity": 0.13,
+          "searchFillOpacity": 0.05,
+          "markerColor": "#b58b3b",
+          "markerTextColor": "#ffffff",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 32,
+          "markerBorderWidth": 2,
+          "markerFontSize": 11,
+          "markerShadow": "0 2px 5px #0005",
+          "selectionColor": "#b58b3b",
+          "boundsPadding": 24,
+          "maxFitZoom": 15,
+          "selectionZoom": 15,
+          "maxZoom": 19,
+          "legendFontSize": 11,
+          "legendColor": "#526174",
+          "legendPaddingY": 6
+        }
+      },
+      {
+        "id": "accessibleName",
+        "type": "string",
+        "required": false,
+        "default": "Mapa de localização"
+      }
+    ],
+    "structure": {
+      "elements": {
+        "id": "component_root",
+        "type": "stack",
+        "properties": {
+          "mapConfig": {
+            "ref": "props.configuration"
+          },
+          "mapMarkers": {
+            "ref": "props.markers"
+          },
+          "mapControls": {
+            "ref": "props.controls"
+          },
+          "mapAppearance": {
+            "ref": "props.appearance"
+          },
+          "mapMode": "overlay",
+          "accessibleName": {
+            "ref": "props.accessibleName"
+          }
+        },
+        "children": [
+          {
+            "id": "fallback_slot",
+            "type": "slot",
+            "properties": {
+              "name": "default"
+            }
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {},
+      "fields": [],
+      "sources": [],
+      "operations": []
+    },
+    "mocks": [],
+    "slots": [
+      {
+        "id": "default",
+        "required": false,
+        "context": "caller",
+        "purpose": "Ilustração preservada para fallback sem rede"
+      }
+    ],
+    "variants": [
+      {
+        "id": "overlay",
+        "structure": {
+          "elements": {
+            "id": "component_root",
+            "type": "stack",
+            "properties": {
+              "mapConfig": {
+                "ref": "props.configuration"
+              },
+              "mapMarkers": {
+                "ref": "props.markers"
+              },
+              "mapControls": {
+                "ref": "props.controls"
+              },
+              "mapAppearance": {
+                "ref": "props.appearance"
+              },
+              "mapMode": "overlay",
+              "accessibleName": {
+                "ref": "props.accessibleName"
+              }
+            },
+            "children": [
+              {
+                "id": "fallback_slot",
+                "type": "slot",
+                "properties": {
+                  "name": "default"
+                }
+              }
+            ]
+          },
+          "styles": {
+            "tokens": {},
+            "rules": {}
+          }
+        }
+      },
+      {
+        "id": "inline",
+        "structure": {
+          "elements": {
+            "id": "component_root",
+            "type": "container",
+            "properties": {
+              "mapConfig": {
+                "ref": "props.configuration"
+              },
+              "mapMarkers": {
+                "ref": "props.markers"
+              },
+              "mapControls": {
+                "ref": "props.controls"
+              },
+              "mapAppearance": {
+                "ref": "props.appearance"
+              },
+              "mapMode": "inline",
+              "accessibleName": {
+                "ref": "props.accessibleName"
+              }
+            },
+            "children": [
+              {
+                "id": "fallback_slot",
+                "type": "slot",
+                "properties": {
+                  "name": "default"
+                }
+              }
+            ]
+          },
+          "styles": {
+            "tokens": {},
+            "rules": {}
+          }
+        }
+      }
+    ],
+    "catalog": {
+      "category": "map",
+      "resourceRef": "location_map",
+      "responsibility": "Mapa visual compartilhado; registros demonstrativos, seleção local e filtros de apresentação. Não executa geolocalização, busca real ou regra de negócio.",
+      "frontendRef": "aplicacoes/nextjs/frontend/src/app/components/LocationMap.tsx",
+      "semanticStatus": "proposed_consolidation",
+      "visualStatus": "restore_leaflet_osm_reference_pending_browser_comparison",
+      "instanceIdentity": "root_uses_instance_id",
+      "instanceStyles": "preserve_and_apply_ordered_instance_styleRefs",
+      "propertyResolution": "caller bindings; explicit marker positions and card/filter references; use fallback slot if online map cannot load"
+    }
+  }
+}
+```
+
 ## 07. Recursos
 
 ### resource / location_map
@@ -67101,40 +67668,60 @@ Componentes originais permanecem importados. Os novos componentes são propostas
         "lawyers"
       ],
       "center": "source demonstration coordinates",
-      "zoom": "source provided"
+      "zoom": "source provided",
+      "componentRef": "component/location_map",
+      "markers": "explicit simulated fixture positions and links to card nodes (optional)",
+      "controls": "explicit node refs, legend, default radius and all-areas value (optional)"
     },
     "consumers": [
       {
         "screenRef": "client_onboarding_location",
         "hostRef": "stack_s0_1_0_1",
         "binding": "data.locationMap",
-        "kind": "initial"
+        "kind": "initial",
+        "componentRef": "location_map",
+        "instanceRef": "stack_s0_1_0_1"
       },
       {
         "screenRef": "client_location_unavailable",
         "hostRef": "onboard_body",
         "binding": "data.locationMap",
-        "kind": "off"
+        "kind": "off",
+        "componentRef": "location_map",
+        "instanceRef": "onboard_body_location_map"
       },
       {
         "screenRef": "client_location_confirm",
         "hostRef": "location_card",
         "binding": "data.locationMap",
-        "kind": "confirm"
+        "kind": "confirm",
+        "componentRef": "location_map",
+        "instanceRef": "location_card_location_map"
       },
       {
         "screenRef": "client_home",
         "hostRef": "main_0_0_0_0_1_2_1",
         "binding": "data.locationMap",
-        "kind": "lawyers"
+        "kind": "lawyers",
+        "componentRef": "location_map",
+        "instanceRef": "main_0_0_0_0_1_2_1"
       }
     ],
-    "externalDependency": "Leaflet/OSM observed in source, version/licence/availability audit pending",
+    "externalDependency": "Leaflet 1.9.4 (versão da referência), CSS/JS via CDN com SRI; tiles OpenStreetMap, dependem de rede.",
     "states": [
-      "map displayed according to source",
-      "network unavailable: explicit fallback required"
+      "loading",
+      "ready",
+      "offline_fallback",
+      "tile_error",
+      "disabled"
     ],
-    "implementationStatus": "not_built; no library approved by this record"
+    "implementationStatus": "HTML: adaptador declarativo independente implementado; testes de lógica; comparação visual e rede pendentes; não implica homologação de produção.",
+    "outputs": [
+      "mapa com zoom/pan",
+      "seleção local de marcador/cartão",
+      "filtro local por área e raio quando declarado",
+      "estado/fallback explícito de rede"
+    ]
   }
 }
 ```
@@ -69579,7 +70166,7 @@ Componentes originais permanecem importados. Os novos componentes são propostas
   "source": "Contrato_Universal_V5.md + instrução atual do responsável",
   "payload": {
     "technology": "HTML",
-    "implementationStatus": "not_built",
+    "implementationStatus": "built_draft_with_location_map_adapter; browser_comparison_pending",
     "engine": "new independent renderer; do not reuse legacy runtime or V9 visual patches",
     "readKinds": [
       "manifest",
@@ -69617,7 +70204,8 @@ Componentes originais permanecem importados. Os novos componentes são propostas
       "form_field": "choose structure by exact observed variant (stack/column/row/container); labelFor and control name remain same",
       "surface_card": "choose the exact source primitive by instance variant; preserve ordered instance rules and slot content",
       "conditions": "ref, default, eq, all, in; split states and data; no evaluating imported JS",
-      "assets": "resolve @AJ_ASSET:n through original asset list"
+      "assets": "resolve @AJ_ASSET:n through original asset list",
+      "location_map": "Component props carry configuration, explicit simulated markers, links to card and filter nodes, appearance and fallback slot. Leaflet 1.9.4/OSM interactive by default; no geolocation or business operation."
     },
     "acceptance": "Build new schema/reader/renderer, verify representative families and all states with original prototype and Next rendered evidence; no parity claimed before testing.",
     "nextRendererNoLegacyCode": true
@@ -107702,7 +108290,6 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                             },
                             {
                               "id": "stack_s0_1_0_1",
-                              "type": "stack",
                               "styleRefs": [
                                 "typography_3ba016202c76",
                                 "geometry_557a528123da"
@@ -107724,8 +108311,19 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                 }
                               ],
                               "properties": {
-                                "accessibleName": "Mapa ilustrativo"
-                              }
+                                "accessibleName": "Mapa de localização demonstrativa",
+                                "variant": "overlay",
+                                "configuration": {
+                                  "ref": "data.locationMap"
+                                },
+                                "markers": {
+                                  "ref": "data.locationMapMarkers"
+                                },
+                                "controls": {
+                                  "ref": "data.locationMapControls"
+                                }
+                              },
+                              "componentRef": "location_map"
                             },
                             {
                               "id": "form_s0_1_0_2",
@@ -107832,6 +108430,10 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           ],
           "zoom": 14,
           "demonstration": true
+        },
+        "locationMapControls": {
+          "locationLabel": "Localização demonstrativa — Aracaju",
+          "markerLabel": "Localização simulada"
         }
       },
       "local": {},
@@ -107908,6 +108510,23 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                     "typography_f76e72f432d2"
                   ],
                   "children": [
+                    {
+                      "id": "onboard_body_location_map",
+                      "componentRef": "location_map",
+                      "properties": {
+                        "variant": "inline",
+                        "configuration": {
+                          "ref": "data.locationMap"
+                        },
+                        "markers": {
+                          "ref": "data.locationMapMarkers"
+                        },
+                        "controls": {
+                          "ref": "data.locationMapControls"
+                        },
+                        "accessibleName": "Mapa de localização demonstrativa"
+                      }
+                    },
                     {
                       "id": "pin",
                       "type": "text",
@@ -108007,6 +108626,10 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           ],
           "zoom": 14,
           "demonstration": true
+        },
+        "locationMapControls": {
+          "locationLabel": "Localização demonstrativa — Aracaju",
+          "markerLabel": "Localização simulada"
         }
       },
       "local": {}
@@ -108447,6 +109070,23 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                       ],
                       "children": [
                         {
+                          "id": "location_card_location_map",
+                          "componentRef": "location_map",
+                          "properties": {
+                            "variant": "inline",
+                            "configuration": {
+                              "ref": "data.locationMap"
+                            },
+                            "markers": {
+                              "ref": "data.locationMapMarkers"
+                            },
+                            "controls": {
+                              "ref": "data.locationMapControls"
+                            },
+                            "accessibleName": "Mapa de localização demonstrativa"
+                          }
+                        },
+                        {
                           "id": "pin",
                           "type": "text",
                           "text": "⌖",
@@ -108554,6 +109194,10 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           ],
           "zoom": 14,
           "demonstration": true
+        },
+        "locationMapControls": {
+          "locationLabel": "Localização demonstrativa — Aracaju",
+          "markerLabel": "Localização simulada"
         }
       },
       "local": {}
@@ -109725,7 +110369,6 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                             },
                                             {
                                               "id": "main_0_0_0_0_1_2_1",
-                                              "type": "stack",
                                               "styleRefs": [
                                                 "surface_719d605b8b8b",
                                                 "geometry_557a528123da",
@@ -109977,8 +110620,19 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                                 }
                                               ],
                                               "properties": {
-                                                "accessibleName": "Mapa ilustrativo com profissionais próximos"
-                                              }
+                                                "accessibleName": "Mapa de profissionais próximos",
+                                                "variant": "overlay",
+                                                "configuration": {
+                                                  "ref": "data.locationMap"
+                                                },
+                                                "markers": {
+                                                  "ref": "data.locationMapMarkers"
+                                                },
+                                                "controls": {
+                                                  "ref": "data.locationMapControls"
+                                                }
+                                              },
+                                              "componentRef": "location_map"
                                             },
                                             {
                                               "id": "main_0_0_0_0_1_2_2",
@@ -111122,6 +111776,190 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           ],
           "zoom": 14,
           "demonstration": true
+        },
+        "locationMapMarkers": [
+          {
+            "id": "demo_01",
+            "cardRef": "main_0_0_0_0_1_2_4_0",
+            "nameRef": "main_0_0_0_0_1_2_4_0_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_0_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_0_0",
+            "position": [
+              -10.94307355081762,
+              -37.079102408379626
+            ],
+            "distanceKm": 0.8,
+            "areas": [
+              "Criminal",
+              "Cível"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_02",
+            "cardRef": "main_0_0_0_0_1_2_4_1",
+            "nameRef": "main_0_0_0_0_1_2_4_1_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_1_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_1_0",
+            "position": [
+              -10.946384501655869,
+              -37.084978324227336
+            ],
+            "distanceKm": 1.3,
+            "areas": [
+              "Criminal",
+              "Trabalhista"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_03",
+            "cardRef": "main_0_0_0_0_1_2_4_2",
+            "nameRef": "main_0_0_0_0_1_2_4_2_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_2_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_2_0",
+            "position": [
+              -10.955773561595802,
+              -37.09023843698979
+            ],
+            "distanceKm": 2.1,
+            "areas": [
+              "Família",
+              "Cível"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_04",
+            "cardRef": "main_0_0_0_0_1_2_4_3",
+            "nameRef": "main_0_0_0_0_1_2_4_3_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_3_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_3_0",
+            "position": [
+              -10.980755859919858,
+              -37.094456664124614
+            ],
+            "distanceKm": 4.4,
+            "areas": [
+              "Trabalhista",
+              "Empresarial"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_05",
+            "cardRef": "main_0_0_0_0_1_2_4_4",
+            "nameRef": "main_0_0_0_0_1_2_4_4_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_4_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_4_0",
+            "position": [
+              -10.993955467759113,
+              -37.0739312462429
+            ],
+            "distanceKm": 5.2,
+            "areas": [
+              "Criminal",
+              "Consumidor"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_06",
+            "cardRef": "main_0_0_0_0_1_2_4_5",
+            "nameRef": "main_0_0_0_0_1_2_4_5_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_5_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_5_0",
+            "position": [
+              -10.994706789236377,
+              -37.10103642780588
+            ],
+            "distanceKm": 6.1,
+            "areas": [
+              "Bancário",
+              "Tributário"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_07",
+            "cardRef": "main_0_0_0_0_1_2_4_6",
+            "nameRef": "main_0_0_0_0_1_2_4_6_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_6_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_6_0",
+            "position": [
+              -10.977718591202558,
+              -37.129177459718925
+            ],
+            "distanceKm": 7.0,
+            "areas": [
+              "Direito Intelectual",
+              "Empresarial"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_08",
+            "cardRef": "main_0_0_0_0_1_2_4_7",
+            "nameRef": "main_0_0_0_0_1_2_4_7_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_7_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_7_0",
+            "position": [
+              -10.944752013720509,
+              -37.14450045756501
+            ],
+            "distanceKm": 7.8,
+            "areas": [
+              "Trânsito",
+              "Cível"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_09",
+            "cardRef": "main_0_0_0_0_1_2_4_8",
+            "nameRef": "main_0_0_0_0_1_2_4_8_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_8_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_8_0",
+            "position": [
+              -10.900670586037386,
+              -37.146077005854465
+            ],
+            "distanceKm": 9.5,
+            "areas": [
+              "Trabalhista",
+              "Previdenciário"
+            ],
+            "demonstration": true
+          },
+          {
+            "id": "demo_10",
+            "cardRef": "main_0_0_0_0_1_2_4_9",
+            "nameRef": "main_0_0_0_0_1_2_4_9_1_0",
+            "detailRef": "main_0_0_0_0_1_2_4_9_1_1",
+            "initialsRef": "main_0_0_0_0_1_2_4_9_0",
+            "position": [
+              -10.86798973332975,
+              -37.112449486611695
+            ],
+            "distanceKm": 9.8,
+            "areas": [
+              "Imobiliário",
+              "Cível"
+            ],
+            "demonstration": true
+          }
+        ],
+        "locationMapControls": {
+          "radiusRef": "main_0_0_0_0_1_1_2_1_1",
+          "areaRef": "main_0_0_0_0_1_1_2_0_1_0",
+          "applyRef": "main_0_0_0_0_1_1_3_0",
+          "clearRef": "main_0_0_0_0_1_1_3_1",
+          "countRef": "main_0_0_0_0_1_2_0_1",
+          "defaultRadiusKm": 10,
+          "allAreasValue": "todas",
+          "legend": "● Cliente (azul) · Advogados (dourado) · Posições simuladas",
+          "locationLabel": "Localização demonstrativa — Aracaju",
+          "markerLabel": "Localização simulada"
         }
       },
       "local": {
@@ -258542,7 +259380,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           "title_header": 1,
           "main_container": 1,
           "form_container": 1,
-          "action_button": 2
+          "action_button": 2,
+          "location_map": 1
         },
         "status": "restructured_draft; visually_unverified",
         "notes": "No inferred per-state route parity; preserve original styles and IDs."
@@ -258575,7 +259414,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           "header": 1,
           "title_header": 1,
           "main_container": 1,
-          "action_button": 3
+          "action_button": 3,
+          "location_map": 1
         },
         "status": "restructured_draft; visually_unverified",
         "notes": "No inferred per-state route parity; preserve original styles and IDs."
@@ -258644,7 +259484,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           "title_header": 1,
           "main_container": 1,
           "surface_card": 1,
-          "action_button": 3
+          "action_button": 3,
+          "location_map": 1
         },
         "status": "restructured_draft; visually_unverified",
         "notes": "No inferred per-state route parity; preserve original styles and IDs."
@@ -258771,7 +259612,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           "main_container": 1,
           "action_button": 6,
           "form_select": 2,
-          "menu_drawer": 2
+          "menu_drawer": 2,
+          "location_map": 1
         },
         "status": "restructured_draft; visually_unverified",
         "notes": "No inferred per-state route parity; preserve original styles and IDs."
@@ -263659,6 +264501,17 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
         ],
         "consumerCount": 128,
         "instanceCount": 316
+      },
+      {
+        "componentRef": "location_map",
+        "consumers": [
+          "client_home",
+          "client_location_confirm",
+          "client_location_unavailable",
+          "client_onboarding_location"
+        ],
+        "consumerCount": 4,
+        "instanceCount": 4
       }
     ],
     "newSemanticInstanceCount": {
@@ -263668,7 +264521,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
       "form_container": 29,
       "main_container": 316,
       "form_select": 30,
-      "surface_card": 18
+      "surface_card": 18,
+      "location_map": 4
     },
     "mainClassification": {
       "form": 69,
@@ -263726,6 +264580,10 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
       {
         "id": "backend",
         "reason": "Rules and API authority unchanged; field/entity/event normalization requires independent backend audit if pursued. Flutter remains suspended."
+      },
+      {
+        "id": "location_map_visual_comparison",
+        "reason": "Adaptador HTML e quatro consumidores implementados; testar tiles, zoom, filtros e aparência real do protótipo em navegador com internet. Sem equivalência de pixels declarada."
       }
     ]
   }
@@ -263733,6 +264591,30 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
 ```
 
 ## 17. Importações e histórico
+
+### history / location_map_revision_3
+
+```json
+{
+  "kind": "history",
+  "id": "location_map_revision_3",
+  "status": "draft",
+  "source": "Solicitação: Ajustar",
+  "payload": {
+    "revision": 3,
+    "affectedScreens": [
+      "client_home",
+      "client_onboarding_location",
+      "client_location_confirm",
+      "client_location_unavailable"
+    ],
+    "componentRef": "location_map",
+    "markerCount": 10,
+    "note": "Coordenadas demonstrativas calculadas uma única vez a partir da distribuição fictícia da referência e gravadas no MD; adaptador genérico não contém IDs do projeto; regras de negócio, estados, jornadas e decisões inalterados.",
+    "validation": "testes estruturais e adaptador em Node.js; comparação visual e rede pendentes."
+  }
+}
+```
 
 ### import / import_0001
 

@@ -8,7 +8,7 @@ css=(root/"css"/"visualizador.css").read_text(encoding="utf-8")
 frame_css=(root/"css"/"tela.css").read_text(encoding="utf-8")
 html=html.replace('<link rel="stylesheet" href="css/visualizador.css">','<style>\n'+css+'\n</style>')
 scripts=[]
-for name in ("leitor-md.js","motor-visual.js","visualizador.js"):
+for name in ("leitor-md.js","motor-visual.js","mapa-visual.js","visualizador.js"):
     tag='<script defer src="js/'+name+'"></script>'
     assert tag in html,tag
     html=html.replace(tag,"")

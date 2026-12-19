@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
 const L=require('../js/leitor-md.js'),M=require('../js/motor-visual.js');
 const root=path.resolve(__dirname,'..'),dir=path.join(root,'markdown'),files=fs.readdirSync(dir).filter(f=>/\.(md|markdown)$/i.test(f));
-for(const f of ['leitor-md.js','motor-visual.js','visualizador.js'])new vm.Script(fs.readFileSync(path.join(root,'js',f),'utf8'),{filename:f});
+for(const f of ['leitor-md.js','motor-visual.js','mapa-visual.js','visualizador.js'])new vm.Script(fs.readFileSync(path.join(root,'js',f),'utf8'),{filename:f});
 let renderCount=0, warnings=new Set(), models=0;
 for(const file of files){
  const model=L.parse(fs.readFileSync(path.join(dir,file),'utf8'));models++;

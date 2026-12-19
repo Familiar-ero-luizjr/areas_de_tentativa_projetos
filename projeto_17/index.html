@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/visualizador.css">
 <script defer src="js/leitor-md.js"></script>
 <script defer src="js/motor-visual.js"></script>
+<script defer src="js/mapa-visual.js"></script>
 <script defer src="js/visualizador.js"></script>
 </head>
 <body>
@@ -54,7 +55,7 @@
         <div class="control narrow"><label for="width">Largura (px)</label><input id="width" type="number" min="240" max="3840" value="390"></div>
         <div class="control narrow"><label for="height">Altura (px)</label><input id="height" type="number" min="240" max="2160" value="844"></div>
         <div class="control compact"><label for="fit">Ajuste</label><select id="fit"><option value="width">Largura disponível</option><option value="contain">Tela inteira</option><option value="actual">100% real</option></select></div>
-        <label class="map-toggle"><input id="online-map" type="checkbox" disabled> Mapa online</label>
+        <label class="map-toggle"><input id="online-map" type="checkbox" checked disabled> Mapa interativo (internet)</label>
         <button id="fullscreen" class="neutral-button fullscreen-button" type="button">Tela cheia</button>
       </div>
     </div>
@@ -66,7 +67,7 @@
         <button id="empty-open" class="primary-button" type="button">Selecionar arquivos MD</button>
       </div>
       <div id="viewport" class="viewport" hidden>
-        <iframe id="preview" title="Tela renderizada do documento Markdown" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+        <iframe id="preview" title="Tela renderizada do documento Markdown" sandbox="allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </div>
     <div class="status-bar"><span id="status" role="status" aria-live="polite">Aguardando documento.</span><span id="viewport-size"></span></div>
