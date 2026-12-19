@@ -60,3 +60,8 @@ Contratos a reutilizar/estender: requests/:id/:action, agenda, availability, che
 4. Preservar rotas existentes por alias quando necessário; não duplicar tela compartilhada.
 5. Registrar cobertura por estado e ação; não declarar testes executados.
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
+## Estado de escrita V1
+F03/F04/F05/F06/F10: aceite, recusa, encerramento, contato externo e planos escritos; sem execução.
+
+## Fechamento da escrita
+A tela existente de disponibilidade inclui modalidade, raio presencial, cidade e UF, persistidos no Backend e Mock. Código não executado.

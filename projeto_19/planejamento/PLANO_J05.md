@@ -32,3 +32,6 @@ Usar o conteúdo atual aprovado do componente legal_draft, versão v0.1, com cl�
 
 ### Código escrito nesta execução
 `advogado/layout.tsx` conduz dados profissionais, escolha opcional de escritório, revisão, aceites do perfil Advogado e conclusão. Backend expõe `/v1/onboarding/lawyer` e `/complete`; Home restrita é permitida com OAB pendente. Criação efetiva do escritório e estados V9 restantes pendentes; não testado.
+
+## Estado de escrita V1
+F02: onboarding Advogado e aceites v0.1 escritos; sem execução.

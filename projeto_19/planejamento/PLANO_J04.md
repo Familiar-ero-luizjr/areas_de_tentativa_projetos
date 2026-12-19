@@ -49,3 +49,9 @@ Contratos a reutilizar/estender: professionals, requests, ratings, location, pre
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### Código escrito nesta execução
 Suporte (`conta/suporte`) usa `POST /v1/support`, protocolo persistido em `Operation` Mongo e entrega simulada em `POST /integrations/support` no Mock. Sintaxe JS conferida; fluxo não executado. Demais telas/ações J04 pendentes.
+
+## Estado de escrita V1
+F03/F04/F05/F10: pedidos, contato, perfil, planos, suporte e conta escritos; exclusão automática após sete dias e anonimização escritas, sem execução.
+
+## Fechamento da escrita
+Exclusão: pedido com reautenticação, prazo de sete dias, cancelamento antes do prazo e reconciliação automática. Dados pessoais são anonimizados; registros financeiros e de terceiros permanecem. Proprietário resolve a titularidade do escritório antes da conclusão. Código não executado.

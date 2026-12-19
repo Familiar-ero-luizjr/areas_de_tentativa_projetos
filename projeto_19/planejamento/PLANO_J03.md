@@ -27,3 +27,6 @@ Após completar a J01 social de Cliente, exigir onboarding de Cliente e aceites 
 
 ### DEC-V1-LEGAL-001
 Usar o conteúdo atual aprovado do componente legal_draft, versão v0.1, com cláusulas específicas do perfil. Registrar Termos e Privacidade separadamente em user_consents e publicar por legal_documents no Backend. Não exigir novo envio de texto.
+
+## Estado de escrita V1
+F02: onboarding Cliente, localização e aceites v0.1 escritos; sem execução.

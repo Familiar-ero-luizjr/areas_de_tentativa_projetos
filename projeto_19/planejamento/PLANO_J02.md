@@ -17,3 +17,6 @@ Contratos a reutilizar/estender: recover/reset; token único expirável; respost
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### DEC-V1-AUT-SOC-001
 Conta social sem senha pode criar/redefinir senha pelo fluxo de token de uso único enviado ao e-mail cadastrado e verificado. A troca de senha revoga sessões e preserva `externalIds`.
+
+## Estado de escrita V1
+F01: recuperação e redefinição com token de uso único escritas; sem execução.

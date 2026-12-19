@@ -48,3 +48,9 @@ Contratos a reutilizar/estender: verification, agenda, availability, subscriptio
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### Código escrito nesta execução
 `POST /v1/verification/oab` usa resposta privada simulada do Mock (`pending`, `approved`, `rejected`, `failure`) e persiste estado no MongoDB; frontend mostra correção necessária. Conferência de sintaxe JS apenas; demais estados/telas pendentes.
+
+## Estado de escrita V1
+F04/F05/F06/F10: perfil, OAB, disponibilidade, agenda e planos escritos; sem execução.
+
+## Fechamento da escrita
+A tela existente de disponibilidade inclui modalidade, raio presencial, cidade e UF, persistidos no Backend e Mock. Código não executado.

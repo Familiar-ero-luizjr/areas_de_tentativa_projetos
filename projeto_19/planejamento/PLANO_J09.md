@@ -28,3 +28,9 @@ Contratos a reutilizar/estender: office, members, distribution, invites.
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### Código escrito nesta execução
 Tela de escritório existente apresenta convites recebidos e equipe; Backend mantém propriedade/autorização para edição e convite. Estados de distribuição, equipe e gestão completa ainda pendentes; sem testes ou homologação.
+
+## Estado de escrita V1
+F07: equipe, convites e distribuição escritos; critérios e desempate definidos expressamente pelo responsável, sem execução.
+
+## Fechamento da escrita
+Atribuição aplica Especialidade por área, Disponibilidade por presença online e tipo, Rodízio por integrantes elegíveis, sempre com OAB validada. Menor carga ativa decide, depois ingresso mais antigo. Manual mantém fila para designação. Dados institucionais, contato, titularidade e encerramento foram escritos. Código não executado.

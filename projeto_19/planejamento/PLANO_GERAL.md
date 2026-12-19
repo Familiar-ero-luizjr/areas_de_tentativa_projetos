@@ -20,3 +20,6 @@ Implementar Frontend, Backend e Mock em todas as jornadas previstas. Frontend �
 
 ## B00-R · estrutura aplicada
 Layouts comerciais compartilham header/menu/guarda; Main declara largura por tela. Onboarding Cliente e Advogado, legal e transporte estão separados. Backend e Mock foram modularizados preservando rotas e persistência. Retomar as jornadas pela cobertura localizada, sem inventário geral. A validação funcional e H01 permanecem pendentes; nesta tarefa não executar testes, builds, servidores, homologação ou ZIP.
+
+## Estado da escrita funcional V1
+F01–F06 e F08–F10 têm código de fluxo escrito, sem execução. F07 tem gestão de equipe e convites escrita; distribuição efetiva depende de algoritmo/desempate aprovado. A exclusão definitiva aguarda critérios jurídicos. H01 recebeu código de integração e permanece sem homologação por instrução expressa. Detalhes por bloco: REGISTRO_FINAL_IMPLEMENTACAO_V1.md.

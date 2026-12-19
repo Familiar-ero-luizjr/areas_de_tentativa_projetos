@@ -12,14 +12,9 @@ Próximo: retomar a implementação funcional das jornadas J01–J11 e H01 por t
 - Determinação expressa de 18/12/2026 e DEC-V1-AUT-SOC-001 registradas em AGENTS.md, decisões consolidadas, matrizes/planos J01, J02, J03 e J05, contratos e READMEs locais encapsulados.
 - Acompanhamento permaneceu somente leitura.
 
-## Pendências reais
-- DEC-V1-LEGAL-001 resolveu a pendência de conteúdo; os textos atuais v0.1 foram aprovados expressamente. A publicação e o fluxo continuam sem execução ou homologação.
-- J05: onboarding profissional, escolha opcional de escritório, aceites por perfil e Home restrita foram escritos; fluxo de criação do escritório ainda depende das etapas de plano e vínculo.
-- J06: OAB usa cenários privados do Mock (pendente, aprovada, reprovada, falha) e persiste estado no MongoDB.
-- J04: suporte recebeu protocolo Mongo e entrega simulada no Mock. J08/J09: convites, aceite/recusa e entrega simulada escritos; gestão completa permanece pendente. J11: verificação acadêmica simulada e persistida escrita; cursos/assinatura pendentes. J04–J11 e H01 ainda exigem as demais telas, ações e conferência localizada.
-- Conferência feita: sintaxe estática dos JS/CJS alterados; nenhuma execução de testes, builds, servidores, integração HTTP/MongoDB ou homologação. TSX e fluxos completos não validados.
-- Não há restrição efetiva da plataforma pendente nesta execução.
-
+## Estado operacional vigente
+F01–F10 e J01–J11/H01 foram percorridos em escrita incremental no Frontend, Backend e Mock. A matriz de 393 estados em planejamento/MATRIZ_COBERTURA_J01_J11_H01.csv registra o estado individual do código. Não houve testes, builds, servidores ou homologação.
+As regras de atribuição, campos institucionais, titularidade e exclusão foram complementadas por decisões expressas e escritas nesta etapa. Jurisprudência real depende de provedor e homologação; fluxos e visual aguardam comprovação em execução. Nenhuma restrição efetiva da plataforma foi observada. O manifesto de arquivos pendentes citado na missão não estava disponível no material localizado.
 
 ## B00-R · correção arquitetural aplicada
 - Frontend: header e menu comerciais em módulos próprios; casca nos layouts das seis áreas; 26 consumidores migrados para MainContainer com variante explícita. PublicPage usa styles/layouts.ts. Área compartilhada seleciona perfil autorizado ativo; AreaGuard cuida apenas da sessão e do perfil.
@@ -39,3 +34,6 @@ Alterados: layouts das seis áreas, 26 mains comerciais, PublicPage, AreaGuard, 
 
 ## B00-R2 · correções incrementais
 R01–R08 escritos individualmente, sem execução ou homologação. Registro de arquivos, consumidores, exceções e impedimentos em planejamento/B00_R2_REGISTRO.md. A matriz CSV foi usada apenas para reconciliar candidatos com implementações existentes; nenhuma rota foi criada por ausência de caminho candidato.
+
+## Fechamento da escrita funcional V1
+Os pontos de código de F04, F06 e F07 foram completados: atendimento presencial, campos e contatos de escritório, distribuição com fila/designação, transferência/encerramento e exclusão automática após sete dias. A matriz registra 393 estados com código escrito não testado. Critérios de distribuição e retenção foram definidos expressamente pelo responsável nesta sessão e registrados em AGENTS.md. Acompanhamento e Flutter não foram alterados. Não foram executados testes, builds, servidores, instalações ou homologação; fluxos e visual seguem sem comprovação em execução.

@@ -34,3 +34,5 @@ Contratos a reutilizar/estender: profile, preferences, notifications, support, l
 4. Preservar rotas existentes por alias quando necessário; não duplicar tela compartilhada.
 5. Registrar cobertura por estado e ação; não declarar testes executados.
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
+## Estado de escrita V1
+F03/F05/F10: código de integração e estados cruzados escrito; nenhuma homologação executada.

@@ -21,3 +21,6 @@ Contratos a reutilizar/estender: login/register/confirm/resend/session; social G
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### DEC-V1-AUT-SOC-001
 Login social Google/Apple: sucesso, retorno, cancelamento, falha, primeiro acesso, e-mail coincidente com vínculo após login, atributos ausentes, relay e e-mail não verificado. `provider + subject` único no usuário; cadastro comum pendente e senha inicial opcional. Backend valida resposta privada do Mock e emite sessão. Sem aceites legais em J01.
+
+## Estado de escrita V1
+F01: cadastro, login, confirmação, reenvio e Google/Apple simulados escritos; sem execução.

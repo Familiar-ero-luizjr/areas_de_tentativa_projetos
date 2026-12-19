@@ -9,3 +9,9 @@ NEXT_PUBLIC_API_MODE=backend é o padrão, com NEXT_PUBLIC_BACKEND_API_URL. Modo
 
 ## B00-R2
 MainContainer é a origem única de Title e main; PublicPage conserva apenas header e Frame. As variantes semânticas de Main são independentes da aparência de entrada. O fluxo jurídico compartilha leitura em tela própria, seleção e estados de carregamento; a rota existente cadastro/documento-legal reutiliza o leitor. O domínio auth/onboarding concentra as operações HTTP. O mapa mantém a instância ao atualizar seleção e camadas. EntryIntro/EntryActions permanecem exportados por PublicPage a partir dos estilos compartilhados. Splash e boas-vindas preservam composição integral própria.
+
+## Fluxos funcionais escritos nesta etapa
+A navegação usa MainContainer, CommercialShell, AreaGuard, ConfirmAction e Axios compartilhados. Perfil agora contém nome, nascimento, troca confirmada de e-mail/telefone e pedido de exclusão. Planos apresentam checkout, operações e assinaturas; IA Jurídica em /advogado/ia informa que todos os julgados do Mock são fictícios. Cursos usam acesso e progresso simulados pelo Backend/Mock. Nenhuma tela foi executada ou homologada.
+
+## Telas concluídas em escrita
+A tela existente de escritório reutiliza OfficeAddressFields, OfficeDataForm, OfficeContactForm, OfficeOwnership e OfficeRequests para cadastro, contato, equipe, distribuição e titularidade. Disponibilidade inclui atendimento presencial. Perfil apresenta prazo de exclusão e exigência de resolver titularidade. Todos consomem Backend por padrão. Código não executado nesta etapa.

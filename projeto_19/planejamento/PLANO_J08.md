@@ -21,3 +21,9 @@ Contratos a reutilizar/estender: office/create, office/invite, office/link.
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### Código escrito nesta execução
 Convite de escritório usa `POST /v1/office/invite`, expiração de 72 horas persistida em `Operation` e entrega simulada no Mock. Destinatário consulta `/v1/office/invites` e aceita/recusa por ID com verificação de e-mail, OAB e vínculo. Interface reutiliza `escritorio/main.tsx`. Fluxos não executados; estados restantes pendentes.
+
+## Estado de escrita V1
+F07: criação, convite e ingresso elegível escritos; transferência e encerramento do proprietário aprovados em DEC-ESC-005, ainda não implementados.
+
+## Fechamento da escrita
+Cadastro institucional e contato confirmado, equipe, transferência/encerramento e distribuição de solicitações escritos nos componentes compartilhados de escritório. Código não executado.

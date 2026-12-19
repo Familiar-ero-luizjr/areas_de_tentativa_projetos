@@ -70,3 +70,9 @@ A orientação posterior do responsável estabelece acesso direto do Next.js à 
 
 ## DEC-V1-LEGAL-001
 DEC-V1-LEGAL-001 — O responsável aprovou em 18/12/2026 o conteúdo atual de Termos de Uso e Política de Privacidade do componente legal_draft para Cliente e Advogado, sem novo envio. A redação das cláusulas foi preservada como versão v0.1; a indicação anterior de minuta não vigente fica superada no Projeto 19. Os aceites continuam separados em J03/J05 e persistidos em user_consents; os textos versionados ficam em legal_documents.
+
+## Contrato V1 vigente nesta etapa
+A aplicação comercial usa Frontend Next.js → Backend Node/MongoDB por padrão; o Mock fornece somente integrações externas simuladas por chave privada. Pagamento envia evento HMAC para /v1/payment-events e somente esse evento pode ativar assinatura. Cursos, IA, identidade, correio, mapas e validações são simulações identificadas. O painel permanece sem alteração. Não usar estes cenários em produção real.
+
+## Escritório, atendimento presencial e exclusão
+Backend usa Mock privado para link de confirmação de e-mail institucional, código SMS de telefone/WhatsApp e aviso de exclusão concluída. Disponibilidade em modo Mock direto aceita modalidade Online/Presencial/Híbrido, raio inteiro positivo, cidade e UF; Presencial/Híbrido requerem raio, cidade e UF. Distribuição, titularidade e anonimização são regras do Backend, persistidas no MongoDB. Código não executado nesta etapa.

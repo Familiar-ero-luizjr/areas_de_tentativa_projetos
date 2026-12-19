@@ -13,13 +13,19 @@
 - [ ] J11: código escrito, cobertura estrutural registrada, wrappers sincronizados
 - [ ] H01: código escrito, cobertura estrutural registrada, wrappers sincronizados
 - [ ] BF: código escrito, cobertura estrutural registrada, wrappers sincronizados
-## Estado parcial desta execução
-B00: código de configuração e modelos escrito; revisão estrutural parcial; não concluído.
-J01: fluxos sociais e Splash escritos; estados e contratos completos ainda sem conferência; não concluído.
-J02: ajustes de token e resposta neutra escritos; não concluído.
-J03: persistência legal e textos v0.1 aprovados escritos; fluxo completo não executado nem homologado.
-J04: suporte escrito parcialmente. J05: onboarding e aceites escritos parcialmente. J06: OAB simulada escrita parcialmente. J07 pendente; J08/J09 convites escritos parcialmente; J10 pendente; J11 verificação acadêmica escrita parcialmente; H01 e BF pendentes. Nenhum teste, build, servidor ou homologação executado.
-
+## Estado vigente da escrita V1
+- [x] F01 identidade social, e-mail e recuperação: código escrito, não testado.
+- [x] F02 onboarding Cliente/Advogado e legal v0.1: código escrito, não testado.
+- [x] F03 solicitações, canais em comum e saída para contato externo: código escrito, não testado.
+- [x] F04 edição de identidade e contatos, solicitação de exclusão: código escrito, não testado.
+- [x] F05 checkout simulado, webhook autenticado, histórico e renovação: código escrito, não testado.
+- [x] F06 OAB e dados acadêmicos, análise pendente e consulta manual: código escrito, não testado.
+- [x] F07 escritório: distribuição, cadastro institucional, contatos, transferência e encerramento escritos; não testados.
+- [x] F08 IA simulada, créditos, histórico e salvos: código escrito, não testado.
+- [x] F09 cursos, acesso e progresso simulados: código escrito, não testado.
+- [x] F10 configurações, ajuda, suporte e saída: código escrito, não testado.
+- [x] Exclusão após sete dias: anonimização e preservação de registros de terceiros e financeiros escritas; não testadas.
+- [ ] Execução de testes, build, servidores e homologação: não autorizada nesta etapa.
 
 ## Correção B00-R
 - [x] Instruções e READMEs operacionais alinhados à V1 aprovada.

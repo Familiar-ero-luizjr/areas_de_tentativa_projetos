@@ -21,3 +21,10 @@ Não executar testes, builds, instalações, servidores, homologação, deploy o
 
 ## B00-R2
 MainContainer compõe título e uma única main, inclusive em PublicPage. A leitura legal do onboarding é uma tela própria dentro do gate; não criar rota candidata duplicada. O domínio auth/onboarding concentra HTTP, Leaflet preserva a instância ao atualizar seleção, e CommercialPage fica apenas como adaptador legado. Registrar R01–R08 individualmente no planejamento. Preservar exceções visuais de splash e boas-vindas.
+
+## Escrita funcional V1
+A matriz de estados atual fica em planejamento/MATRIZ_COBERTURA_J01_J11_H01.csv e o registro por bloco F01–F10 em planejamento/REGISTRO_FINAL_IMPLEMENTACAO_V1.md. Código escrito não equivale a teste nem homologação. As regras de distribuição e exclusão estão definidas na seção vigente abaixo; preservar seus contratos e estados. Acompanhamento e Flutter seguem intocados.
+
+## Regras operacionais vigentes — escritório e exclusão
+Distribuição Manual mantém solicitação na fila do proprietário até designação. Especialidade considera integrantes com a área jurídica do pedido; Disponibilidade considera integrantes online que atendem o tipo solicitado; Rodízio considera todos os integrantes elegíveis. Todas exigem OAB validada. Entre elegíveis, escolher menos solicitações ativas; empate pela entrada mais antiga na equipe. Registrar atribuição e permitir designação manual por proprietário/administrador.
+Após sete dias do pedido de exclusão, anonimizar dados pessoais, preservando registros de terceiros e financeiros. Proprietário deve transferir titularidade ou encerrar o escritório antes da finalização. Pedido pode ser cancelado dentro do prazo. Estas regras foram aprovadas expressamente pelo responsável e integram a V1.

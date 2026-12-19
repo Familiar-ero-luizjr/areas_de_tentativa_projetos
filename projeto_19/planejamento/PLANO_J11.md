@@ -25,3 +25,6 @@ Contratos a reutilizar/estender: courses, verification, checkout, subscriptions;
 Limite: existência de arquivo não comprova cobertura funcional; contratos API e nomes de campos ainda requerem conciliação localizada.
 ### Código escrito nesta execução
 Verificação acadêmica existente usa adaptador privado do Mock (`pending`, `approved`, `rejected`, `failure`) e estado persistido no MongoDB; a tela nativa mostra o resultado. Catálogo, acesso The Members, assinatura e demais estados permanecem pendentes; sem execução de testes ou homologação.
+
+## Estado de escrita V1
+F05/F09: validação acadêmica, assinatura, acesso e progresso de curso simulados escritos; sem execução.

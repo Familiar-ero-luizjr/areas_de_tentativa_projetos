@@ -13,16 +13,19 @@ const professionalView = (p, distanceKm) => ({
   ].filter(Boolean),
 });
 exports.professionals = async (req, res) => {
-  const filter = { roles: "Advogado", oabValidated: true };
+  const filter = { roles: "Advogado", oabValidated: true,deletionRequestedAt:{$exists:false} };
   if (req.params.id) filter._id = req.params.id;
   const ids = await Subscription.distinct("user", {
     status: "ativo",
     until: { $gt: new Date() },
     plan: { $ne: "estudante" },
   });
+  const owners=await Subscription.distinct('user',{status:'ativo',until:{$gt:new Date()},plan:{$in:['sociedade','sociedade-plus']}});
+  const offices=await require('../../model/comercial').Office.find({members:{$elemMatch:{user:{$in:owners},role:'Proprietário'}},closedAt:null}).select('members');
+  const eligibleIds=[...ids,...offices.flatMap(o=>o.members.map(m=>m.user))];
   filter._id = req.params.id
-    ? { $eq: req.params.id, $in: ids }
-    : { $in: ids, $ne: req.user.id };
+    ? { $eq: req.params.id, $in: eligibleIds }
+    : { $in: eligibleIds, $ne: req.user.id };
   const rad = Number(req.query.radius || 10);
   need([5, 10, 20].includes(rad), "Raio inválido");
   const areas = String(req.query.areas || "")
