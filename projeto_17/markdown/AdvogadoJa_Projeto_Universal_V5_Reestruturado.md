@@ -4826,9 +4826,130 @@ Este documento reestrutura a composição com base nos layouts e componentes com
 }
 ```
 
+### decision / DEC-EDU-006
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-EDU-006",
+  "status": "approved",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-EDU-006",
+    "category": "produto",
+    "title": "Área Estudante concedida pelo plano",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Esclarecimento expresso do responsável nesta conversa em 2026-12-21"
+    ],
+    "scopes": [
+      "J11",
+      "navegação",
+      "frontend",
+      "backend",
+      "mock"
+    ],
+    "decision": "Estudante não é um perfil isolado. A conta mantém perfil Cliente ou Advogado; o plano Estudante ativo concede acesso à Área Estudante em qualquer dos dois casos.",
+    "rules": [
+      "Mostrar a seção Estudante no menu somente enquanto o plano Estudante estiver ativo; manter as seções dos perfis próprios da conta e a ordem visual aprovada.",
+      "Antes da ativação, permitir a consulta e o envio dos dados acadêmicos a partir de Planos, sem expor a Área Estudante no menu.",
+      "Preservar a validação acadêmica exigida para contratação e acesso aos cursos; verificar a vigência do plano na API e na sessão."
+    ],
+    "acceptance": [
+      "Cliente e Advogado com plano ativo alcançam a Área Estudante sem adquirir perfil Estudante; contas sem plano ativo não recebem a seção nem acesso aos cursos; dados acadêmicos continuam acessíveis pelos Planos."
+    ],
+    "notes": "Revisa a interpretação de perfil Estudante em DEC-ID-001 e complementa DEC-EDU-005. A prévia estática de estados do protótipo continua disponível para inspeção, sem conceder autorização comercial.",
+    "relatedDecisions": [
+      "DEC-ID-001",
+      "DEC-NAV-003",
+      "DEC-EDU-005"
+    ]
+  }
+}
+```
+
+### decision / DEC-VIS-INC-0001
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-VIS-INC-0001",
+  "status": "approved",
+  "source": "Definição expressa do responsável em 2026-12-21",
+  "payload": {
+    "id": "DEC-VIS-INC-0001",
+    "category": "design",
+    "title": "Alinhamento das linhas do menu V5",
+    "status": "approved",
+    "date": "2026-12-21",
+    "scopes": ["menu_drawer", "visualizador V5"],
+    "decision": "Preservar a sequência e os itens existentes do menu. Alinhar à esquerda os ícones e rótulos de cada linha do menu lateral.",
+    "evidence": "Home Estudante, Plano ativo: desalinhamento observado no Chrome; estilo menu_drawer:base/item corrigido na definição compartilhada.",
+    "impact": "O estilo compartilhado possui cinco referências de nó no componente menu_drawer e alcança as telas consumidoras do menu. Abertura e fechamento verificados em 390, 768 e 1440 px."
+  }
+}
+```
+
+### decision / DEC-VIS-INC-0002
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-VIS-INC-0002",
+  "status": "approved",
+  "source": "DEC-VIS-J03-001 · aprovação expressa do responsável em 2026-12-21",
+  "payload": {
+    "id": "DEC-VIS-INC-0002",
+    "category": "design",
+    "title": "Home Cliente com introdução única e raio sincronizado",
+    "status": "approved",
+    "date": "2026-12-21",
+    "scopes": ["client_home", "visualizador V5"],
+    "decision": "Preservar Início, reduzir textos repetidos e separar introdução, filtros, mapa e resultados. A mudança do raio reflete imediatamente nos pontos, na lista, na contagem e no indicador aplicado.",
+    "evidence": "Aprovação expressa do responsável; DEC-VIS-J03-001 na Central de Decisões.",
+    "impact": "Nós locais de client_home e controle demonstrativo do mapa. IDs e ordem existentes preservados."
+  }
+}
+```
+
 ## 04. Tokens e estilos
 
 Estilos globais referenciados pelos nós; os tokens representam valores observados, não escolhas visuais novas. A ordem dos styleRefs e a ordem interna das propriedades são relevantes.
+
+### style / home_client_spacing_20261221
+
+```json
+{
+  "kind": "style",
+  "id": "home_client_spacing_20261221",
+  "status": "approved",
+  "source": "DEC-VIS-J03-001 · client_home",
+  "payload": {
+    "rule": {"gap": 20, "rowGap": 20, "rows": ["auto", "auto", "auto"]},
+    "category": "geometry",
+    "sourceOccurrences": 1,
+    "nodeReferences": 1
+  }
+}
+```
+
+### style / home_client_results_20261221
+
+```json
+{
+  "kind": "style",
+  "id": "home_client_results_20261221",
+  "status": "approved",
+  "source": "DEC-VIS-J03-001 · client_home",
+  "payload": {
+    "rule": {"gap": 16, "rowGap": 16},
+    "category": "geometry",
+    "sourceOccurrences": 1,
+    "nodeReferences": 1
+  }
+}
+```
 
 ### token / color_app_background
 
@@ -8167,6 +8288,7 @@ Estilos globais referenciados pelos nós; os tokens representam valores observad
       "width": "100%",
       "minHeight": 48,
       "direction": "row",
+      "justifyContent": "start",
       "gap": 13,
       "alignItems": "center",
       "paddingTop": 10,
@@ -109911,7 +110033,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                       "styleRefs": [
                                         "typography_f4754ab33679",
                                         "layout_ece2fcd67518",
-                                        "geometry_9237a38c47a9"
+                                        "geometry_9237a38c47a9",
+                                        "home_client_spacing_20261221"
                                       ],
                                       "children": [
                                         {
@@ -109930,7 +110053,7 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                                 "geometry_557a528123da",
                                                 "typography_4bc2de008d1b"
                                               ],
-                                              "text": "Encontre um profissional",
+                                              "text": "Encontre profissionais perto de você",
                                               "properties": {
                                                 "role": "heading",
                                                 "level": 1
@@ -109943,7 +110066,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                                 "typography_f72c8c29493d",
                                                 "geometry_557a528123da"
                                               ],
-                                              "text": "Veja profissionais próximos no raio padrão ou refine o resultado pelos filtros."
+                                              "text": "Veja profissionais próximos no raio padrão ou refine o resultado pelos filtros.",
+                                              "visibleWhen": false
                                             }
                                           ],
                                           "properties": {
@@ -109987,7 +110111,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                                     "typography_fc28adb5619c",
                                                     "geometry_557a528123da"
                                                   ],
-                                                  "text": "O Início já mostra todos os profissionais dentro do raio padrão. Use os\n      filtros apenas quando quiser refinar."
+                                                  "text": "O Início já mostra todos os profissionais dentro do raio padrão. Use os\n      filtros apenas quando quiser refinar.",
+                                                  "visibleWhen": false
                                                 }
                                               ]
                                             },
@@ -110312,7 +110437,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                           "type": "grid",
                                           "styleRefs": [
                                             "typography_b1b2c9a47055",
-                                            "layout_23125290e6da"
+                                            "layout_23125290e6da",
+                                            "home_client_results_20261221"
                                           ],
                                           "children": [
                                             {
@@ -111281,7 +111407,7 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                                             "typography_b179098c6869",
                                                             "geometry_557a528123da"
                                                           ],
-                                                          "text": "OAB/SP 667788 · Trabalhista · Previdenciário · 9,5 km"
+                                                          "text": "OAB/SP 667788 · Trabalhista · Previdenciário · 12,1 km"
                                                         }
                                                       ]
                                                     },
@@ -111346,7 +111472,7 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
                                                             "typography_b179098c6869",
                                                             "geometry_557a528123da"
                                                           ],
-                                                          "text": "OAB/SP 990144 · Imobiliário · Cível · 9,8 km"
+                                                          "text": "OAB/SP 990144 · Imobiliário · Cível · 18,7 km"
                                                         }
                                                       ]
                                                     },
@@ -111921,10 +112047,10 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
             "detailRef": "main_0_0_0_0_1_2_4_8_1_1",
             "initialsRef": "main_0_0_0_0_1_2_4_8_0",
             "position": [
-              -10.900670586037386,
-              -37.146077005854465
+              -10.887936785192494,
+              -37.166048773810836
             ],
-            "distanceKm": 9.5,
+            "distanceKm": 12.1,
             "areas": [
               "Trabalhista",
               "Previdenciário"
@@ -111938,10 +112064,10 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
             "detailRef": "main_0_0_0_0_1_2_4_9_1_1",
             "initialsRef": "main_0_0_0_0_1_2_4_9_0",
             "position": [
-              -10.86798973332975,
-              -37.112449486611695
+              -10.79605085697411,
+              -37.14818674607329
             ],
-            "distanceKm": 9.8,
+            "distanceKm": 18.7,
             "areas": [
               "Imobiliário",
               "Cível"
@@ -111955,6 +112081,8 @@ Composição reescrita com componentes e regras compartilhadas. Os oito blocos i
           "applyRef": "main_0_0_0_0_1_1_3_0",
           "clearRef": "main_0_0_0_0_1_1_3_1",
           "countRef": "main_0_0_0_0_1_2_0_1",
+          "appliedRadiusRef": "main_0_0_0_0_1_2_2_0",
+          "summaryRef": "main_0_0_0_0_1_2_3_1_1",
           "defaultRadiusKm": 10,
           "allAreasValue": "todas",
           "legend": "● Cliente (azul) · Advogados (dourado) · Posições simuladas",

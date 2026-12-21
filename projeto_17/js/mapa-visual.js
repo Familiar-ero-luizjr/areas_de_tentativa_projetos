@@ -13,7 +13,7 @@
  const num=(v,d,min=0,max=10000)=>Number.isFinite(v)?Math.max(min,Math.min(max,v)):d;
  const color=(v,d)=>typeof v==='string'&&/^#[0-9a-f]{3,8}$/i.test(v)?v:d;
  const position=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=85&&Math.abs(p[1])<=180;
- const visible=el=>el&&!el.hidden&&el.getClientRects().length>0;
+ const visible=el=>el&&((!el.hidden&&el.getClientRects().length>0)||el.dataset.previewFilterHidden==='true');
  const lookup=(doc,ref)=>typeof ref==='string'&&ref?[...doc.querySelectorAll('[data-node-ref]')].find(el=>el.dataset.nodeRef===ref):null;
  const nodeText=(doc,ref)=>lookup(doc,ref)?.textContent.trim()||'';
  const el=(doc,tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
@@ -45,14 +45,13 @@
   function fallbackTo(message){
    if(failed)return;failed=true;clearTimeout(timer);observer?.disconnect();
    for(const [n,type,h] of listeners)n.removeEventListener(type,h);
-   for(const r of records){if(r.card){r.card.hidden=r.wasHidden;r.card.style.outline=r.wasOutline}}
-   if(counter)counter.textContent=oldCount;
+   for(const r of records){if(r.card)r.card.style.outline=r.wasOutline}
    try{map?.remove()}catch(_){}
    holder.hidden=true;content.classList.remove('md-map-ready');host.style.minHeight=oldMin;host.style.overflow=oldOverflow;
    fallback.forEach((n,i)=>n.hidden=previousHidden[i]);legend?.remove();
    status.textContent=message;status.hidden=false;
   }
-  const records=[],counter=lookup(doc,c.countRef),oldCount=counter?.textContent;
+  const records=[];
   try{
    if(overlay){host.style.minHeight=Math.max(num(a.overlayMinHeight,220,0,1200),parseFloat(doc.defaultView.getComputedStyle(host).minHeight)||0)+'px';host.style.overflow='hidden'}
    holder.hidden=false;content.classList.add('md-map-ready');if(overlay)fallback.forEach(n=>n.hidden=true);
@@ -92,10 +91,10 @@
      if(reset){if(radius)radius.value=String(defaultKm);if(area)area.value=all}
      const km=reset?defaultKm:(Number(radius?.value)>0?Number(radius.value):defaultKm),wanted=reset?all:area?.value||all;
      search.setRadius(km*1000);let count=0;const b=L.latLngBounds([center]);
-     for(const r of records){const show=matches(r.point,km,wanted,all);if(r.card)r.card.hidden=r.wasHidden||!show;if(show){r.marker.addTo(map);b.extend(r.point.position);count++}else r.marker.remove()}
-     if(counter)counter.textContent=String(count);fit(b);
+     for(const r of records){const show=matches(r.point,km,wanted,all);if(show){r.marker.addTo(map);b.extend(r.point.position);count++}else r.marker.remove()}
+     fit(b);
     }
-    on(apply,'click',()=>filter(false));on(clear,'click',()=>filter(true));
+    on(radius,'change',()=>filter(false));on(apply,'click',()=>filter(false));on(clear,'click',()=>filter(true));filter(false);
    }
    const win=doc.defaultView;win.requestAnimationFrame(()=>{if(!failed&&holder.isConnected)map.invalidateSize()});
    if(win.ResizeObserver){observer=new win.ResizeObserver(()=>{if(!failed&&holder.isConnected)map.invalidateSize()});observer.observe(holder)}

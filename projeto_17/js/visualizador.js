@@ -225,6 +225,31 @@
  function wireFrame(frame){
   const doc=frame.contentDocument;if(!doc)return;
   doc.addEventListener('submit',e=>e.preventDefault());
+  // Os controles do mapa demonstrativo usam os mesmos registros dos cartões.
+  const lookup=ref=>typeof ref==='string'?[...doc.querySelectorAll('[data-node-ref]')].find(n=>n.dataset.nodeRef===ref):null;
+  for(const entry of state.result?.maps||[]){
+   const c=entry.controls||{},radius=lookup(c.radiusRef),area=lookup(c.areaRef),apply=lookup(c.applyRef),clear=lookup(c.clearRef);
+   if(!radius||!Array.isArray(entry.markers))continue;
+   const defaultKm=Number(c.defaultRadiusKm)||10,all=String(c.allAreasValue||'todas');
+   const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/-/g,' ').trim();
+   function update(reset=false){
+    if(reset){radius.value=String(defaultKm);if(area)area.value=all;}
+    const km=Number(radius.value)>0?Number(radius.value):defaultKm,wanted=area?.value||all;
+    state.data[c.radiusRef]=String(km);if(c.areaRef&&area)state.data[c.areaRef]=wanted;
+    let count=0;
+    for(const point of entry.markers){
+     const card=lookup(point.cardRef);if(!card)continue;
+     const matches=Number.isFinite(point.distanceKm)&&point.distanceKm<=km&&(normalize(wanted)===normalize(all)||point.areas?.some(value=>normalize(value)===normalize(wanted)));
+     card.hidden=!matches;card.dataset.previewFilterHidden=matches?'false':'true';if(matches)count++;
+    }
+    const counter=lookup(c.countRef),applied=lookup(c.appliedRadiusRef),summary=lookup(c.summaryRef);
+    if(counter)counter.textContent=String(count);
+    if(applied)applied.textContent=`Raio: ${km} km`;
+    if(summary)summary.textContent=`Profissionais dentro de ${km} km, por proximidade.`;
+   }
+   radius.addEventListener('change',()=>update());apply?.addEventListener('click',()=>update());clear?.addEventListener('click',()=>update(true));
+   update();
+  }
   // Only presentation-local transitions, no API calls, business mutations or external actions.
   doc.querySelectorAll('[data-section-target]').forEach(button=>{
    const id=button.getAttribute('data-section-target');
