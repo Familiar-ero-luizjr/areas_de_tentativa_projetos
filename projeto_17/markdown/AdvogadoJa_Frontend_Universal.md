@@ -1,12 +1,21 @@
 # AdvogadoJá Plus — Frontend Universal V5
 
-Representação derivada estaticamente do código Next.js. Não aprovada visualmente nem homologada contra o frontend em execução. O protótipo permanece independente.
+Representação derivada estaticamente do código Next.js. Uma amostra de telas foi comparada no navegador; as demais não estão homologadas visualmente. O protótipo permanece independente.
 
 ## Resultados da conversão
 
-- 39 rotas examinadas; 37 componentes compartilhados; 103 regras de estilo extraídas.
+- 39 rotas examinadas; 47 componentes compartilhados; 187 regras de estilo extraídas.
 - IDs canônicos reutilizados apenas quando o catálogo do protótipo já registra a correspondência da rota. `prototypeScreenRefs` preserva as demais relações sem afirmar equivalência de estado.
 - Estilos `sourceCss` preservam declarações, seletores, variáveis e media queries que o motor ainda não interpreta integralmente.
+
+## Verificação visual amostral
+
+- Telas confrontadas com Next.js e Mock no navegador: `/entrar`, `/cadastro/tipo-conta`, `/cliente/localizacao`, `/cliente`, `/advogado`, `/estudante`, `/estudante/catalogo`, `/estudante/meus-cursos`, `/estudante/curso` e `/planos`. A inspeção cobriu conteúdo e composição inicial; não comprova identidade pixel a pixel nem todos os estados.
+- O rótulo do header em `/conta` e `/planos` depende do perfil da sessão. A prévia estática representa Cliente.
+
+## Decisão educacional aplicada
+
+- DEC-EDU-005 mantém a contratação de planos no aplicativo e deixa vídeos, materiais, módulos e progresso na The Members. O catálogo e a ponte de acesso aparecem nas telas Estudante. A URL externa segue configurável e ausente no ambiente local; a prévia V5 representa o estado sem elegibilidade.
 
 ## Limitações
 
@@ -31,33 +40,22 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "source": "Next.js static TSX/CSS",
     "screenCount": 39,
     "sourceCommit": null,
-    "conversionStatus": "derived_from_source_not_visually_validated",
+    "conversionStatus": "derived_from_source_partially_visually_checked",
     "prototypeVisualsReused": false,
     "unresolvedJsxTags": [
       "Suspense",
-      "Detail",
-      "Contact",
-      "Rating",
-      "ExternalContact",
-      "progress",
-      "Choice",
-      "List",
-      "RequestRow",
       "ClientLegalStep",
       "ClientLocationStep",
       "ClientPreferencesStep",
-      "PresenceForm",
-      "Entry",
-      "legend",
-      "ProfessionalProfile",
+      "Main",
+      "ErrorBoundary",
+      "ThemeProvider",
+      "Store",
+      "GlobalStyle",
+      "RegistrationDraftProvider",
+      "StyleSheetManager",
       "details",
-      "summary",
-      "MemberRow",
-      "SentInvitations",
-      "IncomingInvitations",
-      "Course",
-      "Checkout",
-      "Subscriptions"
+      "summary"
     ],
     "libraryMapping": [
       "next",
@@ -713,6 +711,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
+      "flex": "none",
       "width": 40,
       "height": 40,
       "borderRadius": 10,
@@ -762,6 +762,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
+      "flex": "none",
       "width": 40,
       "height": 40,
       "marginLeft": "auto",
@@ -812,7 +814,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "position": "fixed",
       "zIndex": "100",
-      "direction": "row"
+      "direction": "row",
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
     },
     "sourceCss": "position:fixed;inset:0;z-index:100;display:flex;",
     "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
@@ -834,7 +840,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "position": "absolute",
       "width": "100%",
       "height": "100%",
-      "backgroundColor": "#07101e99"
+      "backgroundColor": "#07101e99",
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
     },
     "sourceCss": "position:absolute;inset:0;width:100%;height:100%;border:0;background:#07101e99;cursor:default;",
     "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
@@ -904,6 +914,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
+      "flex": "none",
       "width": 52,
       "height": 52,
       "borderRadius": "50%",
@@ -915,6 +927,49 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-size:18px;font-weight:800;",
     "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
     "sourceSymbol": "Initials"
+  }
+}
+```
+
+### style / next_components_navigation_commercialmenu_accounttext_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_navigation_commercialmenu_accounttext_nested_0",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "overflowY": "hidden",
+      "fontSize": 15,
+      "fontWeight": 700
+    },
+    "sourceCss": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px",
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
+    "sourceSymbol": "AccountText strong"
+  }
+}
+```
+
+### style / next_components_navigation_commercialmenu_accounttext_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_navigation_commercialmenu_accounttext_nested_1",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "color": "#bfd4f4",
+      "fontSize": 10,
+      "fontWeight": "700",
+      "textTransform": "uppercase"
+    },
+    "sourceCss": "color:#bfd4f4;font-size:10px;font-weight:700;text-transform:uppercase",
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
+    "sourceSymbol": "AccountText small"
   }
 }
 ```
@@ -931,9 +986,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "layout": "grid",
       "gap": 4,
-      "minWidth": "0",
-      "fontSize": 10,
-      "fontWeight": "700"
+      "minWidth": "0"
     },
     "sourceCss": "display:grid;gap:4px;min-width:0;strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}small{color:#bfd4f4;font-size:10px;font-weight:700;text-transform:uppercase}",
     "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
@@ -952,6 +1005,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "source": "src/app/components/navigation/CommercialMenu.tsx",
   "payload": {
     "rule": {
+      "flex": "1",
       "minHeight": "0",
       "overflowY": "auto",
       "padding": 12
@@ -976,7 +1030,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "padding": "12px 8px 7px",
       "color": "#b8c8e8",
       "fontSize": 10,
-      "fontWeight": "800"
+      "fontWeight": "800",
+      "textTransform": "uppercase",
+      "letterSpacing": ".03em"
     },
     "sourceCss": "padding:12px 8px 7px;color:#b8c8e8;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;",
     "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
@@ -1001,6 +1057,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "padding": 10,
       "borderRadius": 9,
       "color": "#fff",
+      "textDecoration": "none",
       "fontSize": 13,
       "fontWeight": "600"
     },
@@ -1023,6 +1080,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "layout": "grid",
       "gap": 10,
+      "flex": "none",
       "padding": 12,
       "backgroundColor": "#00000019"
     },
@@ -1078,6 +1136,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "min-height:38px;padding:8px;border:0;border-radius:30px;background:#ffffff19;color:#fff;font-size:13px;font-weight:800;",
     "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
     "sourceSymbol": "ExitAll"
+  }
+}
+```
+
+### style / next_components_navigation_commercialmenu_confirm_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_navigation_commercialmenu_confirm_nested_0",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "minHeight": 36,
+      "borderWidth": 1,
+      "borderColor": "#ffffff55",
+      "borderRadius": 8,
+      "backgroundColor": "#ffffff19",
+      "color": "#fff",
+      "fontWeight": "700"
+    },
+    "sourceCss": "min-height:36px;border:1px solid #ffffff55;border-radius:8px;background:#ffffff19;color:#fff;font-weight:700",
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx",
+    "sourceSymbol": "Confirm button"
   }
 }
 ```
@@ -1142,6 +1225,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
+      "flex": "none",
       "minWidth": 30,
       "height": 30,
       "padding": "0 7px",
@@ -1209,6 +1294,26 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;@media(max-width:600px){grid-template-columns:repeat(2,minmax(0,1fr))}",
     "sourceFile": "src/app/components/RequestList.tsx",
     "sourceSymbol": "Filters"
+  }
+}
+```
+
+### style / next_components_requestlist_filter_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_requestlist_filter_nested_0",
+  "status": "draft",
+  "source": "src/app/components/RequestList.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 10,
+      "opacity": ".8"
+    },
+    "sourceCss": "font-size:10px;opacity:.8",
+    "sourceFile": "src/app/components/RequestList.tsx",
+    "sourceSymbol": "Filter small"
   }
 }
 ```
@@ -1287,6 +1392,67 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
+### style / next_components_requestlist_requestlink_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_requestlist_requestlink_nested_0",
+  "status": "draft",
+  "source": "src/app/components/RequestList.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 15,
+      "lineHeight": "1.25"
+    },
+    "sourceCss": "font-size:15px;line-height:1.25",
+    "sourceFile": "src/app/components/RequestList.tsx",
+    "sourceSymbol": "RequestLink h2"
+  }
+}
+```
+
+### style / next_components_requestlist_requestlink_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_requestlist_requestlink_nested_1",
+  "status": "draft",
+  "source": "src/app/components/RequestList.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 12,
+      "lineHeight": "1.45"
+    },
+    "sourceCss": "color:var(--muted);font-size:12px;line-height:1.45;overflow-wrap:anywhere",
+    "sourceFile": "src/app/components/RequestList.tsx",
+    "sourceSymbol": "RequestLink p"
+  }
+}
+```
+
+### style / next_components_requestlist_requestlink_nested_2
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_requestlist_requestlink_nested_2",
+  "status": "draft",
+  "source": "src/app/components/RequestList.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 11
+    },
+    "sourceCss": "color:var(--muted);font-size:11px",
+    "sourceFile": "src/app/components/RequestList.tsx",
+    "sourceSymbol": "RequestLink small"
+  }
+}
+```
+
 ### style / next_components_requestlist_requestlink
 
 ```json
@@ -1301,7 +1467,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "alignItems": "center",
       "gap": 8,
       "padding": "14px 16px",
-      "color": "#10233f"
+      "color": "#10233f",
+      "textDecoration": "none"
     },
     "sourceCss": "display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:14px 16px;color:var(--navy);text-decoration:none;&:hover{background:#f8fafc}h2{font-size:15px;line-height:1.25}p{color:var(--muted);font-size:12px;line-height:1.45;overflow-wrap:anywhere}small{color:var(--muted);font-size:11px}",
     "sourceFile": "src/app/components/RequestList.tsx",
@@ -1366,11 +1533,52 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "padding": "6px 9px",
       "borderRadius": 999,
       "fontSize": 11,
-      "fontWeight": "800"
+      "fontWeight": "800",
+      "textTransform": "capitalize"
     },
     "sourceCss": "padding:6px 9px;border-radius:999px;background:${p=>p.$status==='aceita'?'#e8faf0':p.$status==='pendente'?'#fff7e4':p.$status==='recusada'?'#fcecec':'#eef2f6'};color:${p=>p.$status==='aceita'?'#15703d':p.$status==='pendente'?'#805b00':p.$status==='recusada'?'#a23a3a':'#475569'};font-size:11px;font-weight:800;text-transform:capitalize;",
     "sourceFile": "src/app/components/RequestList.tsx",
     "sourceSymbol": "Badge"
+  }
+}
+```
+
+### style / next_components_requestlist_empty_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_requestlist_empty_nested_0",
+  "status": "draft",
+  "source": "src/app/components/RequestList.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 16
+    },
+    "sourceCss": "font-size:16px",
+    "sourceFile": "src/app/components/RequestList.tsx",
+    "sourceSymbol": "Empty h2"
+  }
+}
+```
+
+### style / next_components_requestlist_empty_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_components_requestlist_empty_nested_1",
+  "status": "draft",
+  "source": "src/app/components/RequestList.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 13,
+      "lineHeight": "1.5"
+    },
+    "sourceCss": "color:var(--muted);font-size:13px;line-height:1.5",
+    "sourceFile": "src/app/components/RequestList.tsx",
+    "sourceSymbol": "Empty p"
   }
 }
 ```
@@ -1460,6 +1668,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "margin": "0 auto",
       "padding": "32px 32px",
       "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
       "gap": 24,
       "minWidth": "0"
     },
@@ -1486,6 +1700,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "borderRadius": 12,
       "padding": 24,
       "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
       "gap": 16,
       "minWidth": "0"
     },
@@ -1507,6 +1727,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
       "minWidth": "0",
       "gap": 14
     },
@@ -1528,6 +1754,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
       "minWidth": "0",
       "gap": 6,
       "fontSize": 14
@@ -1626,8 +1858,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "source": "src/app/styles/forms.ts",
   "payload": {
     "rule": {
+      "minHeight": 48,
+      "padding": "12px 16px",
+      "borderRadius": 8,
+      "borderWidth": 1,
+      "borderColor": "#10233f",
       "backgroundColor": "#ffffff",
-      "color": "#10233f"
+      "color": "#10233f",
+      "fontWeight": "700"
     },
     "sourceCss": "background:var(--surface);color:var(--navy);",
     "sourceFile": "src/app/styles/forms.ts",
@@ -1669,6 +1907,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "backgroundColor": "none",
       "color": "#10233f",
+      "textDecoration": "underline",
       "padding": 8
     },
     "sourceCss": "background:none;border:0;color:var(--navy);text-decoration:underline;padding:8px;",
@@ -1709,10 +1948,53 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "status": "draft",
   "source": "src/app/styles/layouts.ts",
   "payload": {
-    "rule": {},
+    "rule": {
+      "minHeight": "100dvh",
+      "direction": "column"
+    },
     "sourceCss": "\n  > header { justify-content: flex-start; padding: 10px var(--entry-gutter); }\n\n",
     "sourceFile": "src/app/styles/layouts.ts",
     "sourceSymbol": "EntryFrame"
+  }
+}
+```
+
+### style / next_styles_layouts_entrycontent_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_layouts_entrycontent_nested_0",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "minWidth": "0",
+      "maxWidth": "100%"
+    },
+    "sourceCss": " min-width: 0; max-width: 100%; ",
+    "sourceFile": "src/app/styles/layouts.ts",
+    "sourceSymbol": "EntryContent label, input, select"
+  }
+}
+```
+
+### style / next_styles_layouts_entrycontent_nested_3
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_layouts_entrycontent_nested_3",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 27,
+      "lineHeight": "1.2"
+    },
+    "sourceCss": " font-size: var(--entry-heading-size); line-height: 1.2; ",
+    "sourceFile": "src/app/styles/layouts.ts",
+    "sourceSymbol": "EntryContent h2"
   }
 }
 ```
@@ -1729,11 +2011,42 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "width": "100%",
       "maxWidth": 676,
-      "padding": "20px 18px 24px"
+      "margin": "0 auto",
+      "padding": "20px 18px 24px",
+      "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
+      "gap": 24,
+      "minWidth": "0"
     },
     "sourceCss": "\n  width: 100%;\n  max-width: var(--entry-width);\n  grid-template-columns: minmax(0, 1fr);\n  padding: var(--entry-top) var(--entry-gutter) var(--section-gap);\n  overflow-wrap: anywhere;\n\n  > ${Card} {\n    width: 100%;\n    min-width: 0;\n    grid-template-columns: minmax(0, 1fr);\n    padding: var(--entry-card-padding);\n    border-radius: var(--radius-entry-card);\n  }\n  form, label, input, select { min-width: 0; max-width: 100%; }\n  h2 { font-size: var(--entry-heading-size); line-height: 1.2; }\n  ${Button} { min-height: var(--entry-control-height); border-radius: var(--radius-entry-control); font-size: 14px; font-weight: 800; }\n\n  @media (min-width: 700px) {\n    padding-top: var(--entry-top-large);\n    > ${Card} { padding: var(--entry-card-padding-large); }\n  }\n",
     "sourceFile": "src/app/styles/layouts.ts",
     "sourceSymbol": "EntryContent"
+  }
+}
+```
+
+### style / next_styles_layouts_entryintro_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_layouts_entryintro_nested_0",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 14,
+      "lineHeight": 21
+    },
+    "sourceCss": " color: var(--muted);font-size:14px;line-height:21px; ",
+    "sourceFile": "src/app/styles/layouts.ts",
+    "sourceSymbol": "EntryIntro p"
   }
 }
 ```
@@ -1794,6 +2107,598 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "display:grid;gap:var(--entry-actions-gap);@media(min-width:480px){grid-template-columns:repeat(2,minmax(0,1fr));}",
     "sourceFile": "src/app/styles/layouts.ts",
     "sourceSymbol": "EntryActions"
+  }
+}
+```
+
+### style / next_styles_education_educationhero_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationhero_nested_0",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "fontSize": "clamp(25px,3.4vw,38px)",
+      "lineHeight": "1.14",
+      "letterSpacing": "-.035em",
+      "maxWidth": 650
+    },
+    "sourceCss": "font-size:clamp(25px,3.4vw,38px);line-height:1.14;letter-spacing:-.035em;max-width:650px",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationHero h2"
+  }
+}
+```
+
+### style / next_styles_education_educationhero_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationhero_nested_1",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "color": "#e2e9f3",
+      "lineHeight": "1.6",
+      "maxWidth": 640
+    },
+    "sourceCss": "color:#e2e9f3;line-height:1.6;max-width:640px",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationHero p"
+  }
+}
+```
+
+### style / next_styles_education_educationhero
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationhero",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "position": "relative",
+      "overflowY": "hidden",
+      "layout": "grid",
+      "gap": 18,
+      "padding": "clamp(24px,4vw,40px)",
+      "borderRadius": 20,
+      "backgroundColor": "linear-gradient(125deg,#10233f 0%,#243e69 100%)",
+      "color": "#fff",
+      "boxShadow": "0 14px 34px #10233f18"
+    },
+    "sourceCss": "\n  position:relative;overflow:hidden;display:grid;gap:18px;padding:clamp(24px,4vw,40px);\n  border-radius:20px;background:linear-gradient(125deg,#10233f 0%,#243e69 100%);color:#fff;\n  box-shadow:0 14px 34px #10233f18;\n  &::after{content:'';position:absolute;right:-75px;top:-125px;width:300px;height:300px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 55px #ffffff0a,0 0 0 110px #ffffff08;pointer-events:none}\n  >*{position:relative;z-index:1}\n  h2{font-size:clamp(25px,3.4vw,38px);line-height:1.14;letter-spacing:-.035em;max-width:650px}\n  p{color:#e2e9f3;line-height:1.6;max-width:640px}\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationHero"
+  }
+}
+```
+
+### style / next_styles_education_educationeyebrow
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationeyebrow",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "width": "max-content",
+      "maxWidth": "100%",
+      "padding": "7px 11px",
+      "borderRadius": 999,
+      "backgroundColor": "#d9b65b25",
+      "color": "#f2d892",
+      "fontSize": 11,
+      "fontWeight": "800",
+      "letterSpacing": ".11em",
+      "textTransform": "uppercase"
+    },
+    "sourceCss": "\n  width:max-content;max-width:100%;padding:7px 11px;border-radius:999px;background:#d9b65b25;\n  color:#f2d892;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationEyebrow"
+  }
+}
+```
+
+### style / next_styles_education_educationactions
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationactions",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "flexWrap": "wrap",
+      "gap": 10,
+      "alignItems": "center"
+    },
+    "sourceCss": "display:flex;flex-wrap:wrap;gap:10px;align-items:center;",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationActions"
+  }
+}
+```
+
+### style / next_styles_education_educationlink
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationlink",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "minHeight": 46,
+      "padding": "11px 17px",
+      "borderRadius": 10,
+      "backgroundColor": "#d9b65b",
+      "color": "#10233f",
+      "textDecoration": "none",
+      "fontSize": 14,
+      "fontWeight": "800"
+    },
+    "sourceCss": "\n  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 17px;\n  border-radius:10px;background:var(--gold);color:var(--navy);text-decoration:none;font-size:14px;font-weight:800;\n  &:hover{filter:brightness(1.05)}\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationLink"
+  }
+}
+```
+
+### style / next_styles_education_educationoutline
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationoutline",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "minHeight": 46,
+      "padding": "11px 17px",
+      "borderRadius": 10,
+      "backgroundColor": "transparent",
+      "color": "#fff",
+      "textDecoration": "none",
+      "fontSize": 14,
+      "fontWeight": "800",
+      "borderWidth": 1,
+      "borderColor": "#ffffff75"
+    },
+    "sourceCss": "background:transparent;color:#fff;border:1px solid #ffffff75;",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationOutline"
+  }
+}
+```
+
+### style / next_styles_education_educationsection
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationsection",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 16,
+      "minWidth": "0"
+    },
+    "sourceCss": "display:grid;gap:16px;min-width:0;",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationSection"
+  }
+}
+```
+
+### style / next_styles_education_educationsectionhead_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationsectionhead_nested_0",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 20,
+      "letterSpacing": "-.02em"
+    },
+    "sourceCss": "font-size:20px;letter-spacing:-.02em",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationSectionHead h2"
+  }
+}
+```
+
+### style / next_styles_education_educationsectionhead_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationsectionhead_nested_1",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 14,
+      "color": "#667085",
+      "lineHeight": "1.5"
+    },
+    "sourceCss": "font-size:14px;color:var(--muted);line-height:1.5",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationSectionHead p"
+  }
+}
+```
+
+### style / next_styles_education_educationsectionhead
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationsectionhead",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 5
+    },
+    "sourceCss": "\n  display:grid;gap:5px;\n  h2{font-size:20px;letter-spacing:-.02em}\n  p{font-size:14px;color:var(--muted);line-height:1.5}\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationSectionHead"
+  }
+}
+```
+
+### style / next_styles_education_coursegrid
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_coursegrid",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 16
+    },
+    "sourceCss": "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:16px;",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "CourseGrid"
+  }
+}
+```
+
+### style / next_styles_education_coursecard_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_coursecard_nested_0",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 18,
+      "lineHeight": "1.35",
+      "letterSpacing": "-.02em"
+    },
+    "sourceCss": "font-size:18px;line-height:1.35;letter-spacing:-.02em",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "CourseCard h3"
+  }
+}
+```
+
+### style / next_styles_education_coursecard_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_coursecard_nested_1",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 14,
+      "lineHeight": "1.55",
+      "flex": "1"
+    },
+    "sourceCss": "color:var(--muted);font-size:14px;line-height:1.55;flex:1",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "CourseCard p"
+  }
+}
+```
+
+### style / next_styles_education_coursecard
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_coursecard",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "direction": "column",
+      "gap": 14,
+      "minWidth": "0",
+      "padding": 22,
+      "borderRadius": 16,
+      "borderWidth": 1,
+      "borderColor": "#dbe2eb",
+      "backgroundColor": "#ffffff",
+      "boxShadow": "0 4px 16px #10233f09"
+    },
+    "sourceCss": "\n  display:flex;flex-direction:column;gap:14px;min-width:0;padding:22px;border-radius:16px;\n  border:1px solid var(--border);background:var(--surface);box-shadow:0 4px 16px #10233f09;\n  h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}\n  p{color:var(--muted);font-size:14px;line-height:1.55;flex:1}\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "CourseCard"
+  }
+}
+```
+
+### style / next_styles_education_coursetag
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_coursetag",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "width": "max-content",
+      "maxWidth": "100%",
+      "padding": "6px 9px",
+      "borderRadius": 7,
+      "backgroundColor": "#f8f1df",
+      "color": "#71551e",
+      "fontSize": 11,
+      "fontWeight": "800",
+      "letterSpacing": ".05em",
+      "textTransform": "uppercase"
+    },
+    "sourceCss": "\n  width:max-content;max-width:100%;padding:6px 9px;border-radius:7px;background:#f8f1df;\n  color:#71551e;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "CourseTag"
+  }
+}
+```
+
+### style / next_styles_education_coursecardlink
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_coursecardlink",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "alignItems": "center",
+      "gap": 6,
+      "color": "#10233f",
+      "fontSize": 14,
+      "fontWeight": "800",
+      "textDecoration": "none",
+      "paddingBottom": 3
+    },
+    "sourceCss": "\n  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:var(--navy);\n  font-size:14px;font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:3px;\n  &:hover{color:#284d80}\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "CourseCardLink"
+  }
+}
+```
+
+### style / next_styles_education_educationpanel_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationpanel_nested_0",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "fontSize": "clamp(22px,3vw,30px)",
+      "lineHeight": "1.25",
+      "letterSpacing": "-.03em"
+    },
+    "sourceCss": "font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.03em",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationPanel h2"
+  }
+}
+```
+
+### style / next_styles_education_educationpanel_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationpanel_nested_1",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 17
+    },
+    "sourceCss": "font-size:17px",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationPanel h3"
+  }
+}
+```
+
+### style / next_styles_education_educationpanel_nested_2
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationpanel_nested_2",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "lineHeight": "1.6"
+    },
+    "sourceCss": "color:var(--muted);line-height:1.6",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationPanel p"
+  }
+}
+```
+
+### style / next_styles_education_educationpanel
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationpanel",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 14,
+      "padding": "clamp(20px,3vw,30px)",
+      "borderRadius": 16,
+      "borderWidth": 1,
+      "borderColor": "#dbe2eb",
+      "backgroundColor": "#ffffff"
+    },
+    "sourceCss": "\n  display:grid;gap:14px;padding:clamp(20px,3vw,30px);border-radius:16px;\n  border:1px solid var(--border);background:var(--surface);\n  h2{font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.03em}\n  h3{font-size:17px}\n  p{color:var(--muted);line-height:1.6}\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationPanel"
+  }
+}
+```
+
+### style / next_styles_education_handoffpanel
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_handoffpanel",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 14,
+      "padding": "clamp(20px,3vw,30px)",
+      "borderRadius": 16,
+      "borderWidth": 1,
+      "borderColor": "#d8c791",
+      "backgroundColor": "linear-gradient(145deg,#fffdfa,#fff)"
+    },
+    "sourceCss": "border-color:#d8c791;background:linear-gradient(145deg,#fffdfa,#fff);",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "HandoffPanel"
+  }
+}
+```
+
+### style / next_styles_education_educationdivider
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationdivider",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "width": "100%",
+      "margin": "4px 0"
+    },
+    "sourceCss": "width:100%;border:0;border-top:1px solid var(--border);margin:4px 0;",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationDivider"
+  }
+}
+```
+
+### style / next_styles_education_educationbutton
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_educationbutton",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "width": "max-content",
+      "maxWidth": "100%",
+      "minHeight": 46,
+      "padding": "10px 18px",
+      "borderRadius": 10,
+      "backgroundColor": "#10233f",
+      "color": "#fff",
+      "fontWeight": "800"
+    },
+    "sourceCss": "\n  width:max-content;max-width:100%;min-height:46px;padding:10px 18px;border:0;border-radius:10px;\n  background:var(--navy);color:#fff;font-weight:800;\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "EducationButton"
+  }
+}
+```
+
+### style / next_styles_education_externallink
+
+```json
+{
+  "kind": "style",
+  "id": "next_styles_education_externallink",
+  "status": "draft",
+  "source": "src/app/styles/education.ts",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "width": "max-content",
+      "maxWidth": "100%",
+      "minHeight": 46,
+      "padding": "10px 18px",
+      "borderRadius": 10,
+      "backgroundColor": "#d9b65b",
+      "color": "#10233f",
+      "textDecoration": "none",
+      "fontWeight": "800"
+    },
+    "sourceCss": "\n  display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;\n  min-height:46px;padding:10px 18px;border-radius:10px;background:var(--gold);\n  color:var(--navy);text-decoration:none;font-weight:800;\n",
+    "sourceFile": "src/app/styles/education.ts",
+    "sourceSymbol": "ExternalLink"
   }
 }
 ```
@@ -1862,6 +2767,24 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif"
     },
     "sourceFile": "src/app/styles/forms.ts"
+  }
+}
+```
+
+### style / next_course_list
+
+```json
+{
+  "kind": "style",
+  "id": "next_course_list",
+  "status": "draft",
+  "source": "src/app/components/CourseList.tsx",
+  "payload": {
+    "rule": {
+      "direction": "column",
+      "gap": 24
+    },
+    "sourceFile": "src/app/components/CourseList.tsx"
   }
 }
 ```
@@ -1938,6 +2861,64 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "lineHeight": "1.35"
     },
     "sourceFile": "src/app/styles/global.ts"
+  }
+}
+```
+
+### style / next_text_strong
+
+```json
+{
+  "kind": "style",
+  "id": "next_text_strong",
+  "status": "draft",
+  "source": "src/app/styles/global.ts",
+  "payload": {
+    "rule": {
+      "fontWeight": 700
+    },
+    "sourceFile": "src/app/styles/global.ts"
+  }
+}
+```
+
+### style / next_text_small
+
+```json
+{
+  "kind": "style",
+  "id": "next_text_small",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 13,
+      "color": "#667085",
+      "marginTop": 4,
+      "lineHeight": "1.45",
+      "block": true
+    },
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### style / next_text_legend
+
+```json
+{
+  "kind": "style",
+  "id": "next_text_legend",
+  "status": "draft",
+  "source": "src/app/cadastro/tipo-conta/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 14,
+      "fontWeight": 700,
+      "marginBottom": 10,
+      "block": true
+    },
+    "sourceFile": "src/app/cadastro/tipo-conta/main.tsx"
   }
 }
 ```
@@ -2178,6 +3159,167 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       ]
     },
     "sourceFile": "src/app/components/layouts/MainContainer.tsx"
+  }
+}
+```
+
+### style / next_content_entry
+
+```json
+{
+  "kind": "style",
+  "id": "next_content_entry",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "width": "100%",
+      "maxWidth": 676,
+      "margin": "0 auto",
+      "padding": "20px 18px 24px",
+      "gap": 24,
+      "responsive": [
+        {
+          "minWidth": 700,
+          "style": {
+            "paddingTop": 40
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### style / next_entry_h2
+
+```json
+{
+  "kind": "style",
+  "id": "next_entry_h2",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "fontSize": 27,
+      "lineHeight": "1.2",
+      "margin": 0
+    },
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### style / next_entry_card
+
+```json
+{
+  "kind": "style",
+  "id": "next_entry_card",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "backgroundColor": "#ffffff",
+      "borderWidth": 1,
+      "borderColor": "#dbe2eb",
+      "borderRadius": 18,
+      "padding": 18,
+      "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
+      "gap": 16,
+      "minWidth": "0",
+      "responsive": [
+        {
+          "minWidth": 700,
+          "style": {
+            "padding": 24
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### style / next_secondary_button
+
+```json
+{
+  "kind": "style",
+  "id": "next_secondary_button",
+  "status": "draft",
+  "source": "src/app/styles/forms.ts",
+  "payload": {
+    "rule": {
+      "minHeight": 48,
+      "padding": "12px 16px",
+      "borderRadius": 8,
+      "borderWidth": 1,
+      "borderColor": "#10233f",
+      "backgroundColor": "#ffffff",
+      "color": "#10233f",
+      "fontWeight": "700"
+    },
+    "sourceFile": "src/app/styles/forms.ts"
+  }
+}
+```
+
+### style / next_entry_button
+
+```json
+{
+  "kind": "style",
+  "id": "next_entry_button",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "minHeight": 54,
+      "padding": "12px 16px",
+      "borderRadius": 12,
+      "borderWidth": 1,
+      "borderColor": "#10233f",
+      "backgroundColor": "#10233f",
+      "color": "#ffffff",
+      "fontWeight": 800,
+      "fontSize": 14
+    },
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### style / next_entry_secondary_button
+
+```json
+{
+  "kind": "style",
+  "id": "next_entry_secondary_button",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "rule": {
+      "minHeight": 54,
+      "padding": "12px 16px",
+      "borderRadius": 12,
+      "borderWidth": 1,
+      "borderColor": "#10233f",
+      "backgroundColor": "#ffffff",
+      "color": "#10233f",
+      "fontWeight": 800,
+      "fontSize": 14
+    },
+    "sourceFile": "src/app/styles/layouts.ts"
   }
 }
 ```
@@ -2553,6 +3695,71 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
+### component / main_container_entry
+
+```json
+{
+  "kind": "component",
+  "id": "main_container_entry",
+  "status": "draft",
+  "source": "src/app/components/layouts/MainContainer.tsx",
+  "payload": {
+    "identity": {
+      "id": "main_container_entry",
+      "type": "component",
+      "name": "main_container_entry"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "main_root",
+        "type": "column",
+        "children": [
+          {
+            "id": "title",
+            "type": "text",
+            "text": {
+              "ref": "props.title"
+            },
+            "styleRefs": [
+              "next_title"
+            ]
+          },
+          {
+            "id": "main",
+            "type": "container",
+            "styleRefs": [
+              "next_content_entry"
+            ],
+            "children": [
+              {
+                "id": "slot",
+                "type": "slot"
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/layouts/MainContainer.tsx"
+  }
+}
+```
+
 ### component / surface_card
 
 ```json
@@ -2767,7 +3974,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "type": "input",
         "styleRefs": [
           "next_styles_forms_select"
-        ]
+        ],
+        "properties": {
+          "type": "select",
+          "options": {
+            "ref": "props.options"
+          }
+        }
       },
       "styles": {
         "tokens": {},
@@ -2811,6 +4024,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "styleRefs": [
           "next_styles_forms_button"
         ],
+        "properties": {
+          "disabled": {
+            "ref": "props.disabled",
+            "default": false
+          }
+        },
         "children": [
           {
             "id": "slot",
@@ -2831,6 +4050,220 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     },
     "mocks": [],
     "sourceFile": "src/app/styles/forms.ts"
+  }
+}
+```
+
+### component / secondary_button
+
+```json
+{
+  "kind": "component",
+  "id": "secondary_button",
+  "status": "draft",
+  "source": "src/app/styles/forms.ts",
+  "payload": {
+    "identity": {
+      "id": "secondary_button",
+      "type": "component",
+      "name": "secondary_button"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "root",
+        "type": "button",
+        "styleRefs": [
+          "next_styles_forms_secondary"
+        ],
+        "properties": {
+          "disabled": {
+            "ref": "props.disabled",
+            "default": false
+          }
+        },
+        "children": [
+          {
+            "id": "slot",
+            "type": "slot"
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/styles/forms.ts"
+  }
+}
+```
+
+### component / entry_card
+
+```json
+{
+  "kind": "component",
+  "id": "entry_card",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "identity": {
+      "id": "entry_card",
+      "type": "component",
+      "name": "entry_card"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "root",
+        "type": "container",
+        "styleRefs": [
+          "next_entry_card"
+        ],
+        "children": [
+          {
+            "id": "slot",
+            "type": "slot"
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### component / entry_button
+
+```json
+{
+  "kind": "component",
+  "id": "entry_button",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "identity": {
+      "id": "entry_button",
+      "type": "component",
+      "name": "entry_button"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "root",
+        "type": "button",
+        "styleRefs": [
+          "next_entry_button"
+        ],
+        "properties": {
+          "disabled": {
+            "ref": "props.disabled",
+            "default": false
+          }
+        },
+        "children": [
+          {
+            "id": "slot",
+            "type": "slot"
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/styles/layouts.ts"
+  }
+}
+```
+
+### component / entry_secondary_button
+
+```json
+{
+  "kind": "component",
+  "id": "entry_secondary_button",
+  "status": "draft",
+  "source": "src/app/styles/layouts.ts",
+  "payload": {
+    "identity": {
+      "id": "entry_secondary_button",
+      "type": "component",
+      "name": "entry_secondary_button"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "root",
+        "type": "button",
+        "styleRefs": [
+          "next_entry_secondary_button"
+        ],
+        "properties": {
+          "disabled": {
+            "ref": "props.disabled",
+            "default": false
+          }
+        },
+        "children": [
+          {
+            "id": "slot",
+            "type": "slot"
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/styles/layouts.ts"
   }
 }
 ```
@@ -2856,6 +4289,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "Header",
         "type": "container",
         "styleRefs": [
           "next_components_headers_commercialheader_header"
@@ -2863,12 +4297,17 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "IconButton",
             "type": "button",
             "styleRefs": [
               "next_components_headers_commercialheader_iconbutton"
             ],
             "properties": {
-              "accessibleName": "Menu"
+              "accessibleName": "Menu",
+              "action": {
+                "kind": "menu",
+                "open": true
+              }
             },
             "sourceProps": {
               "aria-expanded": {
@@ -2888,6 +4327,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "Identity",
             "type": "container",
             "styleRefs": [
               "next_components_headers_commercialheader_identity"
@@ -2895,10 +4335,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "children": [
               {
                 "id": "node_5",
+                "sourceTag": "Brand",
                 "componentRef": "brand"
               },
               {
                 "id": "node_6",
+                "sourceTag": "span",
                 "type": "text",
                 "children": [
                   {
@@ -2915,7 +4357,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_8",
-            "type": "container",
+            "sourceTag": "Notification",
+            "type": "link",
             "styleRefs": [
               "next_components_headers_commercialheader_notification"
             ],
@@ -2926,6 +4369,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "children": [
               {
                 "id": "node_9",
+                "sourceTag": "img",
                 "type": "image",
                 "properties": {
                   "source": "@AJ_ASSET:0",
@@ -2974,6 +4418,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "Header",
         "type": "container",
         "styleRefs": [
           "next_components_headers_publicheader_header"
@@ -2981,6 +4426,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "Brand",
             "componentRef": "brand"
           }
         ]
@@ -2998,381 +4444,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     },
     "mocks": [],
     "sourceFile": "src/app/components/Headers/PublicHeader.tsx"
-  }
-}
-```
-
-### component / menu_drawer
-
-```json
-{
-  "kind": "component",
-  "id": "menu_drawer",
-  "status": "draft",
-  "source": "src/app/components/navigation/CommercialMenu.tsx",
-  "payload": {
-    "identity": {
-      "id": "menu_drawer",
-      "type": "component",
-      "name": "menu_drawer"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "node_1",
-        "type": "container",
-        "styleRefs": [
-          "next_components_navigation_commercialmenu_layer"
-        ],
-        "children": [
-          {
-            "id": "node_2",
-            "type": "button",
-            "styleRefs": [
-              "next_components_navigation_commercialmenu_backdrop"
-            ],
-            "properties": {
-              "accessibleName": "Fechar menu"
-            },
-            "sourceProps": {
-              "onClick": {
-                "expression": "onClose"
-              }
-            }
-          },
-          {
-            "id": "node_3",
-            "type": "container",
-            "styleRefs": [
-              "next_components_navigation_commercialmenu_panel"
-            ],
-            "properties": {
-              "accessibleName": "Menu lateral"
-            },
-            "children": [
-              {
-                "id": "node_4",
-                "type": "container",
-                "styleRefs": [
-                  "next_components_navigation_commercialmenu_account"
-                ],
-                "children": [
-                  {
-                    "id": "node_5",
-                    "type": "text",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_initials"
-                    ],
-                    "children": [
-                      {
-                        "id": "dynamic_6",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.initials"
-                        },
-                        "sourceExpression": "initials"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "node_7",
-                    "type": "container",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_accounttext"
-                    ],
-                    "children": [
-                      {
-                        "id": "node_8",
-                        "type": "text",
-                        "children": [
-                          {
-                            "id": "dynamic_9",
-                            "type": "text",
-                            "text": "Dado fictício",
-                            "sourceExpression": "userName||'Minha conta'"
-                          }
-                        ]
-                      },
-                      {
-                        "id": "node_10",
-                        "type": "text",
-                        "children": [
-                          {
-                            "id": "text_11",
-                            "type": "text",
-                            "text": "Área"
-                          },
-                          {
-                            "id": "dynamic_12",
-                            "type": "text",
-                            "text": {
-                              "ref": "props.area"
-                            },
-                            "sourceExpression": "area"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "id": "node_13",
-                "type": "container",
-                "styleRefs": [
-                  "next_components_navigation_commercialmenu_navigation"
-                ],
-                "properties": {
-                  "accessibleName": "Menu principal"
-                },
-                "children": [
-                  {
-                    "id": "node_14",
-                    "type": "text",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_group"
-                    ],
-                    "children": [
-                      {
-                        "id": "text_15",
-                        "type": "text",
-                        "text": "Área"
-                      },
-                      {
-                        "id": "dynamic_16",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.area"
-                        },
-                        "sourceExpression": "area"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "node_17",
-                    "type": "container",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_menulink"
-                    ],
-                    "sourceProps": {
-                      "key": {
-                        "expression": "href"
-                      },
-                      "href": {
-                        "expression": "href"
-                      },
-                      "aria-current": {
-                        "expression": "pathname===href?'page':undefined"
-                      },
-                      "onClick": {
-                        "expression": "onClose"
-                      }
-                    },
-                    "children": [
-                      {
-                        "id": "dynamic_18",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.label"
-                        },
-                        "sourceExpression": "label"
-                      }
-                    ],
-                    "sourceRepeat": "[...links[area],['Configurações','/conta/configuracoes'],['Suporte','/conta/suporte']]"
-                  },
-                  {
-                    "id": "node_19",
-                    "type": "text",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_group"
-                    ],
-                    "children": [
-                      {
-                        "id": "text_20",
-                        "type": "text",
-                        "text": "Outras áreas"
-                      }
-                    ],
-                    "sourceCondition": "roles.filter((r):r is Area=>r!==area&&r in areaHome).length>0"
-                  },
-                  {
-                    "id": "node_21",
-                    "type": "container",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_menulink"
-                    ],
-                    "sourceProps": {
-                      "key": {
-                        "expression": "r"
-                      },
-                      "href": {
-                        "expression": "areaHome[r]"
-                      },
-                      "onClick": {
-                        "expression": "onClose"
-                      }
-                    },
-                    "children": [
-                      {
-                        "id": "text_22",
-                        "type": "text",
-                        "text": "Área"
-                      },
-                      {
-                        "id": "dynamic_23",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.r"
-                        },
-                        "sourceExpression": "r"
-                      }
-                    ],
-                    "sourceRepeat": "roles.filter((r):r is Area=>r!==area&&r in areaHome)"
-                  }
-                ]
-              },
-              {
-                "id": "node_24",
-                "type": "container",
-                "styleRefs": [
-                  "next_components_navigation_commercialmenu_footer"
-                ],
-                "children": [
-                  {
-                    "id": "node_25",
-                    "type": "button",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_exit"
-                    ],
-                    "sourceProps": {
-                      "onClick": {
-                        "expression": "()=>setPending(false)"
-                      }
-                    },
-                    "children": [
-                      {
-                        "id": "text_26",
-                        "type": "text",
-                        "text": "Sair"
-                      }
-                    ],
-                    "sourceCondition": "pending===null",
-                    "visibleWhen": false
-                  },
-                  {
-                    "id": "node_27",
-                    "type": "button",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_exitall"
-                    ],
-                    "sourceProps": {
-                      "onClick": {
-                        "expression": "()=>setPending(true)"
-                      }
-                    },
-                    "children": [
-                      {
-                        "id": "text_28",
-                        "type": "text",
-                        "text": "Sair de todos os dispositivos"
-                      }
-                    ],
-                    "sourceCondition": "pending===null",
-                    "visibleWhen": false
-                  },
-                  {
-                    "id": "node_29",
-                    "type": "container",
-                    "styleRefs": [
-                      "next_components_navigation_commercialmenu_confirm"
-                    ],
-                    "properties": {
-                      "accessibleName": "Confirmar saída"
-                    },
-                    "children": [
-                      {
-                        "id": "node_30",
-                        "type": "text",
-                        "styleRefs": [
-                          "next_text_p"
-                        ]
-                      },
-                      {
-                        "id": "node_31",
-                        "type": "button",
-                        "sourceProps": {
-                          "onClick": {
-                            "expression": "()=>void leave(pending)"
-                          }
-                        },
-                        "children": [
-                          {
-                            "id": "text_32",
-                            "type": "text",
-                            "text": "Confirmar saída"
-                          }
-                        ]
-                      },
-                      {
-                        "id": "node_33",
-                        "type": "button",
-                        "sourceProps": {
-                          "onClick": {
-                            "expression": "()=>setPending(null)"
-                          }
-                        },
-                        "children": [
-                          {
-                            "id": "text_34",
-                            "type": "text",
-                            "text": "Voltar"
-                          }
-                        ]
-                      }
-                    ],
-                    "sourceCondition": "!(pending===null)"
-                  },
-                  {
-                    "id": "node_35",
-                    "type": "text",
-                    "styleRefs": [
-                      "next_text_p"
-                    ],
-                    "children": [
-                      {
-                        "id": "dynamic_36",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.error"
-                        },
-                        "sourceExpression": "error"
-                      }
-                    ],
-                    "sourceCondition": "error",
-                    "visibleWhen": false
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
   }
 }
 ```
@@ -3398,6 +4469,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "BrandRow",
         "type": "text",
         "styleRefs": [
           "next_components_headers_brand_brandrow"
@@ -3405,6 +4477,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "Symbol",
             "type": "image",
             "styleRefs": [
               "next_components_headers_brand_symbol"
@@ -3416,6 +4489,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_3",
+            "sourceTag": "Name",
             "type": "text",
             "styleRefs": [
               "next_components_headers_brand_name"
@@ -3428,6 +4502,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_5",
+                "sourceTag": "Plus",
                 "type": "text",
                 "styleRefs": [
                   "next_components_headers_brand_plus"
@@ -3486,9 +4561,27 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_1",
+            "sourceTag": "div",
             "type": "container",
             "properties": {
-              "accessibleName": "Mapa de localização"
+              "accessibleName": "Mapa de localização",
+              "mapConfig": {
+                "provider": "leaflet",
+                "center": [
+                  -10.9472,
+                  -37.0731
+                ],
+                "zoom": 11,
+                "kind": "initial",
+                "demonstration": true
+              },
+              "mapMode": "inline",
+              "mapAppearance": {
+                "height": 240,
+                "minHeight": 180,
+                "borderRadius": 12,
+                "background": "#e9eef3"
+              }
             },
             "sourceProps": {
               "ref": {
@@ -3501,6 +4594,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_2",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
@@ -3509,10 +4603,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               {
                 "id": "text_3",
                 "type": "text",
-                "text": "Mapa indisponível. Você pode continuar sem a visualização."
+                "text": "Mapa indisponível. Você pode continuar sem a visualização. "
               },
               {
                 "id": "node_4",
+                "sourceTag": "button",
                 "type": "button",
                 "sourceProps": {
                   "onClick": {
@@ -3529,11 +4624,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               }
             ],
             "sourceCondition": "error",
+            "sourceConditions": [
+              "error"
+            ],
             "visibleWhen": false
           },
           {
             "id": "node_6",
+            "sourceTag": "small",
             "type": "text",
+            "styleRefs": [
+              "next_text_small"
+            ],
             "children": [
               {
                 "id": "text_7",
@@ -3541,11 +4643,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 "text": "Coordenada simulada para homologação; não representa uma localização verificada."
               }
             ],
-            "sourceCondition": "point?.simulated"
+            "sourceCondition": "point?.simulated",
+            "sourceConditions": [
+              "point?.simulated"
+            ]
           },
           {
             "id": "node_8",
+            "sourceTag": "small",
             "type": "text",
+            "styleRefs": [
+              "next_text_small"
+            ],
             "children": [
               {
                 "id": "text_9",
@@ -3553,7 +4662,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 "text": "Mapa de referência, não representa sua localização."
               }
             ],
-            "sourceCondition": "!point&&!markers.length"
+            "sourceCondition": "!point&&!markers.length",
+            "sourceConditions": [
+              "!point&&!markers.length"
+            ]
           }
         ]
       },
@@ -3569,7 +4681,147 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "local": {}
     },
     "mocks": [],
-    "sourceFile": "src/app/components/LocationMap.tsx"
+    "sourceFile": "src/app/components/LocationMap.tsx",
+    "variants": [
+      {
+        "id": "home",
+        "structure": {
+          "elements": {
+            "id": "root",
+            "type": "column",
+            "children": [
+              {
+                "id": "node_1",
+                "sourceTag": "div",
+                "type": "container",
+                "properties": {
+                  "accessibleName": "Mapa de localização",
+                  "mapConfig": {
+                    "provider": "leaflet",
+                    "center": [
+                      -10.9472,
+                      -37.0731
+                    ],
+                    "zoom": 11,
+                    "kind": "initial",
+                    "demonstration": true
+                  },
+                  "mapMode": "inline",
+                  "mapAppearance": {
+                    "height": 260,
+                    "minHeight": 180,
+                    "borderRadius": 12,
+                    "background": "#e9eef3"
+                  },
+                  "mapMarkers": [
+                    {
+                      "id": "seed-lawyer",
+                      "label": "Carlos Almeida (simulado)",
+                      "lat": -10.95,
+                      "lon": -37.05,
+                      "simulated": true,
+                      "areas": [
+                        "Cível",
+                        "Trabalhista"
+                      ],
+                      "distanceKm": 2.5
+                    }
+                  ]
+                },
+                "sourceProps": {
+                  "ref": {
+                    "expression": "element"
+                  },
+                  "style": {
+                    "expression": "{height:'var(--map-height)',width:'100%',borderRadius:'var(--radius-card)',overflow:'hidden'}"
+                  }
+                }
+              },
+              {
+                "id": "node_2",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_3",
+                    "type": "text",
+                    "text": "Mapa indisponível. Você pode continuar sem a visualização. "
+                  },
+                  {
+                    "id": "node_4",
+                    "sourceTag": "button",
+                    "type": "button",
+                    "sourceProps": {
+                      "onClick": {
+                        "expression": "()=>setRetry(value=>value+1)"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "text_5",
+                        "type": "text",
+                        "text": "Tentar novamente"
+                      }
+                    ]
+                  }
+                ],
+                "sourceCondition": "error",
+                "sourceConditions": [
+                  "error"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_6",
+                "sourceTag": "small",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_small"
+                ],
+                "children": [
+                  {
+                    "id": "text_7",
+                    "type": "text",
+                    "text": "Coordenada simulada para homologação; não representa uma localização verificada."
+                  }
+                ],
+                "sourceCondition": "point?.simulated",
+                "sourceConditions": [
+                  "point?.simulated"
+                ]
+              },
+              {
+                "id": "node_8",
+                "sourceTag": "small",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_small"
+                ],
+                "children": [
+                  {
+                    "id": "text_9",
+                    "type": "text",
+                    "text": "Mapa de referência, não representa sua localização."
+                  }
+                ],
+                "sourceCondition": "!point&&!markers.length",
+                "sourceConditions": [
+                  "!point&&!markers.length"
+                ],
+                "visibleWhen": false
+              }
+            ]
+          },
+          "styles": {
+            "tokens": {},
+            "rules": {}
+          }
+        }
+      }
+    ]
   }
 }
 ```
@@ -3599,6 +4851,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_1",
+            "sourceTag": "Intro",
             "type": "container",
             "styleRefs": [
               "next_components_requestlist_intro"
@@ -3606,10 +4859,94 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "children": [
               {
                 "id": "node_2",
-                "type": "text"
+                "sourceTag": "span",
+                "type": "text",
+                "children": [
+                  {
+                    "id": "literal_3",
+                    "type": "text",
+                    "text": "Acompanhe os contatos aceitos e liberados.",
+                    "sourceCondition": "contactsOnly",
+                    "sourceConditions": [
+                      "contactsOnly"
+                    ],
+                    "visibleWhen": {
+                      "eq": [
+                        {
+                          "ref": "props.contactsOnly",
+                          "default": false
+                        },
+                        true
+                      ]
+                    }
+                  },
+                  {
+                    "id": "literal_4",
+                    "type": "text",
+                    "text": "Acompanhe os pedidos recebidos e seus atendimentos.",
+                    "sourceCondition": "!(contactsOnly)",
+                    "sourceConditions": [
+                      "role==='advogado'",
+                      "!(contactsOnly)"
+                    ],
+                    "visibleWhen": {
+                      "all": [
+                        {
+                          "eq": [
+                            {
+                              "ref": "props.role"
+                            },
+                            "advogado"
+                          ]
+                        },
+                        {
+                          "eq": [
+                            {
+                              "ref": "props.contactsOnly",
+                              "default": false
+                            },
+                            false
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "literal_5",
+                    "type": "text",
+                    "text": "Acompanhe solicitações pendentes, aceitas e recusadas.",
+                    "sourceCondition": "!(contactsOnly)",
+                    "sourceConditions": [
+                      "!(role==='advogado')",
+                      "!(contactsOnly)"
+                    ],
+                    "visibleWhen": {
+                      "all": [
+                        {
+                          "eq": [
+                            {
+                              "ref": "props.role"
+                            },
+                            "cliente"
+                          ]
+                        },
+                        {
+                          "eq": [
+                            {
+                              "ref": "props.contactsOnly",
+                              "default": false
+                            },
+                            false
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
               },
               {
-                "id": "node_3",
+                "id": "node_6",
+                "sourceTag": "Count",
                 "type": "text",
                 "styleRefs": [
                   "next_components_requestlist_count"
@@ -3626,9 +4963,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 "children": [
                   {
-                    "id": "dynamic_4",
+                    "id": "dynamic_7",
                     "type": "text",
-                    "text": "2",
+                    "text": "0",
                     "sourceExpression": "available?.length??'–'"
                   }
                 ]
@@ -3636,7 +4973,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             ]
           },
           {
-            "id": "node_5",
+            "id": "node_8",
+            "sourceTag": "Filters",
             "type": "container",
             "styleRefs": [
               "next_components_requestlist_filters"
@@ -3646,7 +4984,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             "children": [
               {
-                "id": "node_6",
+                "id": "node_9",
+                "sourceTag": "Filter",
                 "type": "button",
                 "styleRefs": [
                   "next_components_requestlist_filter"
@@ -3664,192 +5003,390 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 "children": [
                   {
-                    "id": "dynamic_7",
+                    "id": "dynamic_10",
                     "type": "text",
-                    "text": {
-                      "ref": "props.label"
-                    },
+                    "text": "Todas",
                     "sourceExpression": "label"
                   },
                   {
-                    "id": "node_8",
+                    "id": "node_11",
+                    "sourceTag": "small",
                     "type": "text",
+                    "styleRefs": [
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
+                    ],
                     "children": [
                       {
-                        "id": "dynamic_9",
+                        "id": "dynamic_12",
                         "type": "text",
-                        "text": "Dado fictício",
+                        "text": "0",
                         "sourceExpression": "count(status)"
                       }
                     ]
                   }
                 ],
-                "sourceRepeat": "statuses"
-              }
-            ],
-            "sourceCondition": "!contactsOnly"
-          },
-          {
-            "id": "node_10",
-            "componentRef": "remotestatus",
-            "properties": {}
-          },
-          {
-            "id": "node_11",
-            "type": "container",
-            "styleRefs": [
-              "next_components_requestlist_results"
-            ],
-            "children": [
+                "sourceRepeat": "statuses",
+                "sourceIndex": 0
+              },
               {
-                "id": "node_12",
-                "type": "container",
+                "id": "node_13",
+                "sourceTag": "Filter",
+                "type": "button",
                 "styleRefs": [
-                  "next_components_requestlist_requestcard"
+                  "next_components_requestlist_filter"
                 ],
                 "sourceProps": {
                   "key": {
-                    "expression": "request.id"
+                    "expression": "status"
+                  },
+                  "aria-pressed": {
+                    "expression": "filter===status"
+                  },
+                  "onClick": {
+                    "expression": "()=>setFilter(status)"
                   }
                 },
                 "children": [
                   {
-                    "id": "node_13",
-                    "type": "container",
+                    "id": "dynamic_14",
+                    "type": "text",
+                    "text": "Pendentes",
+                    "sourceExpression": "label"
+                  },
+                  {
+                    "id": "node_15",
+                    "sourceTag": "small",
+                    "type": "text",
                     "styleRefs": [
-                      "next_components_requestlist_requestlink"
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
                     ],
-                    "sourceProps": {
-                      "href": {
-                        "expression": "base+'/detalhe?id='+encodeURIComponent(request.id)"
-                      }
-                    },
                     "children": [
                       {
-                        "id": "node_14",
-                        "type": "container",
-                        "styleRefs": [
-                          "next_components_requestlist_requesttext"
-                        ],
-                        "children": [
-                          {
-                            "id": "node_15",
-                            "type": "text",
-                            "styleRefs": [
-                              "next_text_h2"
-                            ],
-                            "children": [
-                              {
-                                "id": "dynamic_16",
-                                "type": "text",
-                                "text": "Dado fictício",
-                                "sourceExpression": "request.area"
-                              }
-                            ],
-                            "properties": {
-                              "role": "heading",
-                              "level": 2
-                            }
-                          },
-                          {
-                            "id": "node_17",
-                            "type": "text",
-                            "styleRefs": [
-                              "next_text_p"
-                            ],
-                            "children": [
-                              {
-                                "id": "dynamic_18",
-                                "type": "text",
-                                "text": "Dado fictício",
-                                "sourceExpression": "request.type"
-                              },
-                              {
-                                "id": "text_19",
-                                "type": "text",
-                                "text": "·"
-                              },
-                              {
-                                "id": "dynamic_20",
-                                "type": "text",
-                                "text": "Exemplo",
-                                "sourceExpression": "request.name"
-                              }
-                            ]
-                          },
-                          {
-                            "id": "node_21",
-                            "type": "text",
-                            "children": [
-                              {
-                                "id": "dynamic_22",
-                                "type": "text",
-                                "text": "Dado fictício",
-                                "sourceExpression": "request.description"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "id": "node_23",
-                        "type": "container",
-                        "styleRefs": [
-                          "next_components_requestlist_requestmeta"
-                        ],
-                        "children": [
-                          {
-                            "id": "node_24",
-                            "type": "text",
-                            "styleRefs": [
-                              "next_components_requestlist_badge"
-                            ],
-                            "sourceProps": {
-                              "$status": {
-                                "expression": "request.status"
-                              }
-                            },
-                            "children": [
-                              {
-                                "id": "dynamic_25",
-                                "type": "text",
-                                "text": "Dado fictício",
-                                "sourceExpression": "request.status"
-                              }
-                            ]
-                          },
-                          {
-                            "id": "node_26",
-                            "type": "text",
-                            "children": [
-                              {
-                                "id": "text_27",
-                                "type": "text",
-                                "text": "›"
-                              }
-                            ]
-                          }
-                        ]
+                        "id": "dynamic_16",
+                        "type": "text",
+                        "text": "0",
+                        "sourceExpression": "count(status)"
                       }
                     ]
                   }
                 ],
-                "sourceRepeat": "list"
+                "sourceRepeat": "statuses",
+                "sourceIndex": 1
+              },
+              {
+                "id": "node_17",
+                "sourceTag": "Filter",
+                "type": "button",
+                "styleRefs": [
+                  "next_components_requestlist_filter"
+                ],
+                "sourceProps": {
+                  "key": {
+                    "expression": "status"
+                  },
+                  "aria-pressed": {
+                    "expression": "filter===status"
+                  },
+                  "onClick": {
+                    "expression": "()=>setFilter(status)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dynamic_18",
+                    "type": "text",
+                    "text": "Aceitas",
+                    "sourceExpression": "label"
+                  },
+                  {
+                    "id": "node_19",
+                    "sourceTag": "small",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_20",
+                        "type": "text",
+                        "text": "0",
+                        "sourceExpression": "count(status)"
+                      }
+                    ]
+                  }
+                ],
+                "sourceRepeat": "statuses",
+                "sourceIndex": 2
+              },
+              {
+                "id": "node_21",
+                "sourceTag": "Filter",
+                "type": "button",
+                "styleRefs": [
+                  "next_components_requestlist_filter"
+                ],
+                "sourceProps": {
+                  "key": {
+                    "expression": "status"
+                  },
+                  "aria-pressed": {
+                    "expression": "filter===status"
+                  },
+                  "onClick": {
+                    "expression": "()=>setFilter(status)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dynamic_22",
+                    "type": "text",
+                    "text": "Recusadas",
+                    "sourceExpression": "label"
+                  },
+                  {
+                    "id": "node_23",
+                    "sourceTag": "small",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_24",
+                        "type": "text",
+                        "text": "0",
+                        "sourceExpression": "count(status)"
+                      }
+                    ]
+                  }
+                ],
+                "sourceRepeat": "statuses",
+                "sourceIndex": 3
+              },
+              {
+                "id": "node_25",
+                "sourceTag": "Filter",
+                "type": "button",
+                "styleRefs": [
+                  "next_components_requestlist_filter"
+                ],
+                "sourceProps": {
+                  "key": {
+                    "expression": "status"
+                  },
+                  "aria-pressed": {
+                    "expression": "filter===status"
+                  },
+                  "onClick": {
+                    "expression": "()=>setFilter(status)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dynamic_26",
+                    "type": "text",
+                    "text": "Canceladas",
+                    "sourceExpression": "label"
+                  },
+                  {
+                    "id": "node_27",
+                    "sourceTag": "small",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_28",
+                        "type": "text",
+                        "text": "0",
+                        "sourceExpression": "count(status)"
+                      }
+                    ]
+                  }
+                ],
+                "sourceRepeat": "statuses",
+                "sourceIndex": 4
+              },
+              {
+                "id": "node_29",
+                "sourceTag": "Filter",
+                "type": "button",
+                "styleRefs": [
+                  "next_components_requestlist_filter"
+                ],
+                "sourceProps": {
+                  "key": {
+                    "expression": "status"
+                  },
+                  "aria-pressed": {
+                    "expression": "filter===status"
+                  },
+                  "onClick": {
+                    "expression": "()=>setFilter(status)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dynamic_30",
+                    "type": "text",
+                    "text": "Encerradas",
+                    "sourceExpression": "label"
+                  },
+                  {
+                    "id": "node_31",
+                    "sourceTag": "small",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_32",
+                        "type": "text",
+                        "text": "0",
+                        "sourceExpression": "count(status)"
+                      }
+                    ]
+                  }
+                ],
+                "sourceRepeat": "statuses",
+                "sourceIndex": 5
+              },
+              {
+                "id": "node_33",
+                "sourceTag": "Filter",
+                "type": "button",
+                "styleRefs": [
+                  "next_components_requestlist_filter"
+                ],
+                "sourceProps": {
+                  "key": {
+                    "expression": "status"
+                  },
+                  "aria-pressed": {
+                    "expression": "filter===status"
+                  },
+                  "onClick": {
+                    "expression": "()=>setFilter(status)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dynamic_34",
+                    "type": "text",
+                    "text": "Expiradas",
+                    "sourceExpression": "label"
+                  },
+                  {
+                    "id": "node_35",
+                    "sourceTag": "small",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_small",
+                      "next_components_requestlist_filter_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_36",
+                        "type": "text",
+                        "text": "0",
+                        "sourceExpression": "count(status)"
+                      }
+                    ]
+                  }
+                ],
+                "sourceRepeat": "statuses",
+                "sourceIndex": 6
               }
+            ],
+            "sourceCondition": "!contactsOnly",
+            "sourceConditions": [
+              "!contactsOnly"
+            ],
+            "visibleWhen": {
+              "eq": [
+                {
+                  "ref": "props.contactsOnly",
+                  "default": false
+                },
+                false
+              ]
+            }
+          },
+          {
+            "id": "node_37",
+            "sourceTag": "RemoteStatus",
+            "componentRef": "remotestatus",
+            "properties": {}
+          },
+          {
+            "id": "node_38",
+            "sourceTag": "Results",
+            "type": "container",
+            "styleRefs": [
+              "next_components_requestlist_results"
             ]
           },
           {
-            "id": "node_28",
+            "id": "node_39",
+            "sourceTag": "Empty",
             "type": "container",
             "styleRefs": [
               "next_components_requestlist_empty"
             ],
             "children": [
               {
-                "id": "node_29",
+                "id": "node_40",
+                "sourceTag": "h2",
                 "type": "text",
                 "styleRefs": [
-                  "next_text_h2"
+                  "next_text_h2",
+                  "next_components_requestlist_empty_nested_0"
+                ],
+                "children": [
+                  {
+                    "id": "literal_41",
+                    "type": "text",
+                    "text": "Nenhum contato liberado.",
+                    "sourceCondition": "contactsOnly",
+                    "sourceConditions": [
+                      "contactsOnly"
+                    ],
+                    "visibleWhen": {
+                      "eq": [
+                        {
+                          "ref": "props.contactsOnly",
+                          "default": false
+                        },
+                        true
+                      ]
+                    }
+                  },
+                  {
+                    "id": "literal_42",
+                    "type": "text",
+                    "text": "Nenhuma solicitação encontrada.",
+                    "sourceCondition": "!(contactsOnly)",
+                    "sourceConditions": [
+                      "!(contactsOnly)"
+                    ],
+                    "visibleWhen": {
+                      "eq": [
+                        {
+                          "ref": "props.contactsOnly",
+                          "default": false
+                        },
+                        false
+                      ]
+                    }
+                  }
                 ],
                 "properties": {
                   "role": "heading",
@@ -3857,14 +5394,40 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 }
               },
               {
-                "id": "node_30",
+                "id": "node_43",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
-                  "next_text_p"
+                  "next_text_p",
+                  "next_components_requestlist_empty_nested_1"
+                ],
+                "children": [
+                  {
+                    "id": "literal_44",
+                    "type": "text",
+                    "text": "As solicitações aparecerão aqui quando forem criadas.",
+                    "sourceCondition": "filter==='todos'",
+                    "sourceConditions": [
+                      "filter==='todos'"
+                    ]
+                  },
+                  {
+                    "id": "literal_45",
+                    "type": "text",
+                    "text": "Selecione outro filtro para ver as demais solicitações.",
+                    "sourceCondition": "!(filter==='todos')",
+                    "sourceConditions": [
+                      "!(filter==='todos')"
+                    ],
+                    "visibleWhen": false
+                  }
                 ]
               }
             ],
-            "sourceCondition": "list?.length===0"
+            "sourceCondition": "list?.length===0",
+            "sourceConditions": [
+              "list?.length===0"
+            ]
           }
         ]
       },
@@ -3910,15 +5473,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_3",
+            "sourceTag": "RemoteStatus",
             "componentRef": "remotestatus",
             "properties": {}
           },
           {
             "id": "node_4",
+            "sourceTag": "Card",
             "componentRef": "surface_card",
             "children": [
               {
                 "id": "node_5",
+                "sourceTag": "h2",
                 "type": "text",
                 "styleRefs": [
                   "next_text_h2"
@@ -3938,6 +5504,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_7",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
                   "next_text_p"
@@ -3952,7 +5519,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   {
                     "id": "text_9",
                     "type": "text",
-                    "text": "·"
+                    "text": " · "
                   },
                   {
                     "id": "dynamic_10",
@@ -3964,7 +5531,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_11",
+                "sourceTag": "strong",
                 "type": "text",
+                "styleRefs": [
+                  "next_text_strong"
+                ],
                 "children": [
                   {
                     "id": "dynamic_12",
@@ -3976,6 +5547,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_13",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
                   "next_text_p"
@@ -3991,6 +5563,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_15",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
                   "next_text_p"
@@ -3999,7 +5572,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   {
                     "id": "text_16",
                     "type": "text",
-                    "text": "Prazo restante:"
+                    "text": "Prazo restante: "
                   },
                   {
                     "id": "dynamic_17",
@@ -4010,7 +5583,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   {
                     "id": "text_18",
                     "type": "text",
-                    "text": "h"
+                    "text": "h "
                   },
                   {
                     "id": "dynamic_19",
@@ -4021,7 +5594,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   {
                     "id": "text_20",
                     "type": "text",
-                    "text": "min"
+                    "text": "min "
                   },
                   {
                     "id": "dynamic_21",
@@ -4035,10 +5608,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "text": "s"
                   }
                 ],
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "r.status==='pendente'"
+                ]
               },
               {
                 "id": "node_23",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
                   "next_text_p"
@@ -4047,10 +5624,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   {
                     "id": "text_24",
                     "type": "text",
-                    "text": "Solicitação na fila do responsável."
+                    "text": "Solicitação na fila do responsável. "
                   },
                   {
                     "id": "node_25",
+                    "sourceTag": "Link",
                     "type": "link",
                     "properties": {
                       "href": "/escritorio"
@@ -4066,13 +5644,19 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   {
                     "id": "text_27",
                     "type": "text",
-                    "text": "antes do aceite."
+                    "text": " antes do aceite."
                   }
                 ],
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "r.queued",
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ]
               },
               {
                 "id": "node_28",
+                "sourceTag": "h3",
                 "type": "text",
                 "styleRefs": [
                   "next_text_h3"
@@ -4088,10 +5672,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "role": "heading",
                   "level": 3
                 },
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ]
               },
               {
                 "id": "node_30",
+                "sourceTag": "ChannelSelection",
                 "componentRef": "channelselection",
                 "properties": {},
                 "sourceProps": {
@@ -4105,10 +5694,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "setChannels"
                   }
                 },
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ]
               },
               {
                 "id": "node_31",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
                   "next_text_p"
@@ -4120,10 +5714,17 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "text": "Sem canal em comum. Ajuste as preferências de contato antes de aceitar."
                   }
                 ],
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "r.channels.length===0",
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ],
+                "visibleWhen": false
               },
               {
                 "id": "node_33",
+                "sourceTag": "Button",
                 "componentRef": "action_button",
                 "sourceProps": {
                   "disabled": {
@@ -4140,10 +5741,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "text": "Aceitar contato"
                   }
                 ],
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ]
               },
               {
                 "id": "node_35",
+                "sourceTag": "Field",
                 "componentRef": "form_field",
                 "children": [
                   {
@@ -4153,6 +5759,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   {
                     "id": "node_37",
+                    "sourceTag": "Select",
                     "componentRef": "form_select",
                     "sourceProps": {
                       "value": {
@@ -4162,45 +5769,42 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         "expression": "e=>setReason(e.target.value)"
                       }
                     },
-                    "children": [
-                      {
-                        "id": "node_38",
-                        "type": "text",
-                        "children": [
-                          {
-                            "id": "text_39",
-                            "type": "text",
-                            "text": "Selecione"
-                          }
-                        ]
-                      },
-                      {
-                        "id": "node_40",
-                        "type": "text",
-                        "sourceProps": {
-                          "key": {
-                            "expression": "x"
-                          }
+                    "properties": {
+                      "type": "select",
+                      "options": [
+                        {
+                          "label": "Selecione",
+                          "value": ""
                         },
-                        "children": [
-                          {
-                            "id": "dynamic_41",
-                            "type": "text",
-                            "text": {
-                              "ref": "props.x"
-                            },
-                            "sourceExpression": "x"
-                          }
-                        ],
-                        "sourceRepeat": "['Não atuo nesta matéria','Indisponibilidade de agenda','Conflito de interesse','Outro motivo']"
-                      }
-                    ]
+                        {
+                          "label": "Não atuo nesta matéria",
+                          "value": "Não atuo nesta matéria"
+                        },
+                        {
+                          "label": "Indisponibilidade de agenda",
+                          "value": "Indisponibilidade de agenda"
+                        },
+                        {
+                          "label": "Conflito de interesse",
+                          "value": "Conflito de interesse"
+                        },
+                        {
+                          "label": "Outro motivo",
+                          "value": "Outro motivo"
+                        }
+                      ]
+                    }
                   }
                 ],
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ]
               },
               {
-                "id": "node_42",
+                "id": "node_48",
+                "sourceTag": "ConfirmAction",
                 "componentRef": "confirmaction",
                 "properties": {
                   "label": "Recusar solicitação",
@@ -4214,10 +5818,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "()=>void transition('refuse')"
                   }
                 },
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "role==='advogado'",
+                  "r.status==='pendente'"
+                ]
               },
               {
-                "id": "node_43",
+                "id": "node_49",
+                "sourceTag": "ConfirmAction",
                 "componentRef": "confirmaction",
                 "properties": {
                   "label": "Cancelar solicitação",
@@ -4231,17 +5840,23 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "()=>void transition('cancel')"
                   }
                 },
-                "sourceCondition": "r.status==='pendente'"
+                "sourceCondition": "r.status==='pendente'",
+                "sourceConditions": [
+                  "!(role==='advogado')",
+                  "r.status==='pendente'"
+                ],
+                "visibleWhen": false
               },
               {
-                "id": "node_44",
+                "id": "node_50",
+                "sourceTag": "h3",
                 "type": "text",
                 "styleRefs": [
                   "next_text_h3"
                 ],
                 "children": [
                   {
-                    "id": "text_45",
+                    "id": "text_51",
                     "type": "text",
                     "text": "Contatos liberados"
                   }
@@ -4250,12 +5865,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "role": "heading",
                   "level": 3
                 },
-                "sourceCondition": "r.status==='aceita'"
+                "sourceCondition": "r.status==='aceita'",
+                "sourceConditions": [
+                  "r.status==='aceita'"
+                ]
               },
               {
-                "id": "node_46",
-                "type": "container",
+                "id": "node_52",
                 "sourceTag": "Contact",
+                "componentRef": "next_components_requestdetail_contact",
+                "properties": {},
                 "sourceProps": {
                   "key": {
                     "expression": "channel"
@@ -4268,10 +5887,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   }
                 },
                 "sourceRepeat": "Object.entries(r.released||{})",
-                "sourceCondition": "r.status==='aceita'"
+                "sourceCondition": "r.status==='aceita'",
+                "sourceConditions": [
+                  "r.status==='aceita'"
+                ]
               },
               {
-                "id": "node_47",
+                "id": "node_53",
+                "sourceTag": "ConfirmAction",
                 "componentRef": "confirmaction",
                 "properties": {
                   "label": "Encerrar atendimento",
@@ -4285,12 +5908,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "()=>void transition('close')"
                   }
                 },
-                "sourceCondition": "r.status==='aceita'"
+                "sourceCondition": "r.status==='aceita'",
+                "sourceConditions": [
+                  "r.status==='aceita'"
+                ]
               },
               {
-                "id": "node_48",
-                "type": "container",
+                "id": "node_54",
                 "sourceTag": "Rating",
+                "componentRef": "next_components_requestdetail_rating",
+                "properties": {},
                 "sourceProps": {
                   "key": {
                     "expression": "r.id"
@@ -4302,27 +5929,37 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "r.rating"
                   }
                 },
-                "sourceCondition": "role==='cliente'&&r.status==='encerrada'"
+                "sourceCondition": "role==='cliente'&&r.status==='encerrada'",
+                "sourceConditions": [
+                  "role==='cliente'&&r.status==='encerrada'"
+                ]
               },
               {
-                "id": "node_49",
+                "id": "node_55",
+                "sourceTag": "Notice",
                 "type": "text",
                 "styleRefs": [
                   "next_styles_forms_notice"
                 ],
                 "children": [
                   {
-                    "id": "dynamic_50",
+                    "id": "dynamic_56",
                     "type": "text",
                     "text": "Dado fictício",
                     "sourceExpression": "action.error"
                   }
                 ],
                 "sourceCondition": "action.error",
+                "sourceConditions": [
+                  "action.error"
+                ],
                 "visibleWhen": false
               }
             ],
-            "sourceCondition": "r"
+            "sourceCondition": "r",
+            "sourceConditions": [
+              "r"
+            ]
           }
         ]
       },
@@ -4365,7 +6002,66 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "elements": {
         "id": "root",
         "type": "column",
-        "children": []
+        "children": [
+          {
+            "id": "node_1",
+            "sourceTag": "Loading",
+            "componentRef": "loading",
+            "properties": {},
+            "sourceCondition": "loading",
+            "sourceConditions": [
+              "loading"
+            ],
+            "visibleWhen": false
+          },
+          {
+            "id": "node_2",
+            "sourceTag": "Notice",
+            "type": "text",
+            "styleRefs": [
+              "next_styles_forms_notice"
+            ],
+            "children": [
+              {
+                "id": "dynamic_3",
+                "type": "text",
+                "text": {
+                  "ref": "props.error"
+                },
+                "sourceExpression": "error"
+              }
+            ],
+            "sourceCondition": "!(loading)",
+            "sourceConditions": [
+              "error",
+              "!(loading)"
+            ],
+            "visibleWhen": false
+          },
+          {
+            "id": "node_4",
+            "sourceTag": "Secondary",
+            "componentRef": "secondary_button",
+            "sourceProps": {
+              "onClick": {
+                "expression": "reload"
+              }
+            },
+            "children": [
+              {
+                "id": "text_5",
+                "type": "text",
+                "text": "Tentar novamente"
+              }
+            ],
+            "sourceCondition": "!(loading)",
+            "sourceConditions": [
+              "error",
+              "!(loading)"
+            ],
+            "visibleWhen": false
+          }
+        ]
       },
       "styles": {
         "tokens": {},
@@ -4405,6 +6101,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "PageFrame",
         "type": "column",
         "styleRefs": [
           "next_frame"
@@ -4412,10 +6109,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "PublicHeader",
             "componentRef": "public_header"
           },
           {
             "id": "node_3",
+            "sourceTag": "MainContainer",
             "componentRef": "main_container",
             "properties": {
               "title": {
@@ -4486,10 +6185,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "Field",
         "componentRef": "form_field",
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "span",
             "type": "text",
             "children": [
               {
@@ -4504,6 +6205,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "Input",
             "componentRef": "form_input",
             "sourceProps": {
               "type": {
@@ -4525,6 +6227,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_5",
+            "sourceTag": "Row",
             "type": "container",
             "styleRefs": [
               "next_styles_forms_row"
@@ -4532,6 +6235,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "children": [
               {
                 "id": "node_6",
+                "sourceTag": "LinkButton",
                 "type": "button",
                 "styleRefs": [
                   "next_styles_forms_linkbutton"
@@ -4543,7 +6247,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "onClick": {
                     "expression": "()=>setVisible(v=>!v)"
                   }
-                }
+                },
+                "children": [
+                  {
+                    "id": "literal_7",
+                    "type": "text",
+                    "text": "Ocultar senha",
+                    "sourceCondition": "visible",
+                    "sourceConditions": [
+                      "visible"
+                    ]
+                  },
+                  {
+                    "id": "literal_8",
+                    "type": "text",
+                    "text": "Mostrar senha",
+                    "sourceCondition": "!(visible)",
+                    "sourceConditions": [
+                      "!(visible)"
+                    ],
+                    "visibleWhen": false
+                  }
+                ]
               }
             ]
           }
@@ -4562,159 +6287,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     },
     "mocks": [],
     "sourceFile": "src/app/components/PasswordField.tsx"
-  }
-}
-```
-
-### component / onboardinglegal
-
-```json
-{
-  "kind": "component",
-  "id": "onboardinglegal",
-  "status": "draft",
-  "source": "src/app/components/OnboardingLegal.tsx",
-  "payload": {
-    "identity": {
-      "id": "onboardinglegal",
-      "type": "component",
-      "name": "onboardinglegal"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "node_1",
-        "componentRef": "publicpage",
-        "properties": {
-          "title": {
-            "expression": "kind==='terms'?'Termos de uso':'Política de privacidade'"
-          },
-          "variant": "reading",
-          "appearance": "standard"
-        },
-        "sourceProps": {
-          "title": {
-            "expression": "kind==='terms'?'Termos de uso':'Política de privacidade'"
-          }
-        },
-        "children": [
-          {
-            "id": "node_2",
-            "componentRef": "legaldocumentreading",
-            "properties": {},
-            "sourceProps": {
-              "label": {
-                "expression": "kind==='terms'?'Termos de uso':'Política de privacidade'"
-              },
-              "role": {
-                "expression": "status.role"
-              },
-              "document": {
-                "expression": "status.documents[kind]"
-              },
-              "onBack": {
-                "expression": "()=>setView('selection')"
-              }
-            }
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/OnboardingLegal.tsx"
-  }
-}
-```
-
-### component / clientonboarding
-
-```json
-{
-  "kind": "component",
-  "id": "clientonboarding",
-  "status": "draft",
-  "source": "src/app/components/ClientOnboarding.tsx",
-  "payload": {
-    "identity": {
-      "id": "clientonboarding",
-      "type": "component",
-      "name": "clientonboarding"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "slot_1",
-        "type": "slot"
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/ClientOnboarding.tsx"
-  }
-}
-```
-
-### component / lawyeronboarding
-
-```json
-{
-  "kind": "component",
-  "id": "lawyeronboarding",
-  "status": "draft",
-  "source": "src/app/components/LawyerOnboarding.tsx",
-  "payload": {
-    "identity": {
-      "id": "lawyeronboarding",
-      "type": "component",
-      "name": "lawyeronboarding"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "slot_1",
-        "type": "slot"
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/LawyerOnboarding.tsx"
   }
 }
 ```
@@ -4744,6 +6316,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_1",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -4753,7 +6326,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_3",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
+                "properties": {
+                  "placeholder": "Digite o nome do curso"
+                },
                 "sourceProps": {
                   "value": {
                     "expression": "query"
@@ -4767,30 +6344,166 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "RemoteStatus",
             "componentRef": "remotestatus",
             "properties": {}
           },
           {
             "id": "node_5",
-            "componentRef": "surface_card",
-            "sourceProps": {
-              "key": {
-                "expression": "c.id"
-              }
-            },
+            "sourceTag": "CourseGrid",
+            "type": "container",
+            "styleRefs": [
+              "next_styles_education_coursegrid"
+            ],
             "children": [
               {
                 "id": "node_6",
+                "sourceTag": "CourseCard",
+                "type": "container",
+                "styleRefs": [
+                  "next_styles_education_coursecard"
+                ],
+                "sourceProps": {
+                  "key": {
+                    "expression": "c.id"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "node_7",
+                    "sourceTag": "CourseTag",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_styles_education_coursetag"
+                    ],
+                    "children": [
+                      {
+                        "id": "literal_8",
+                        "type": "text",
+                        "text": "Acesso disponível",
+                        "sourceCondition": "c.accessible",
+                        "sourceConditions": [
+                          "c.accessible"
+                        ],
+                        "visibleWhen": false
+                      },
+                      {
+                        "id": "literal_9",
+                        "type": "text",
+                        "text": "Conheça o curso",
+                        "sourceCondition": "!(c.accessible)",
+                        "sourceConditions": [
+                          "!(c.accessible)"
+                        ],
+                        "visibleWhen": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_10",
+                    "sourceTag": "h3",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_h3",
+                      "next_styles_education_coursecard_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_11",
+                        "type": "text",
+                        "text": "Introdução à prática jurídica (fictício)",
+                        "sourceExpression": "c.name"
+                      }
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 3
+                    }
+                  },
+                  {
+                    "id": "node_12",
+                    "sourceTag": "p",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_p",
+                      "next_styles_education_coursecard_nested_1"
+                    ],
+                    "children": [
+                      {
+                        "id": "dynamic_13",
+                        "type": "text",
+                        "text": "Curso de teste",
+                        "sourceExpression": "c.description"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_14",
+                    "sourceTag": "CourseCardLink",
+                    "type": "link",
+                    "styleRefs": [
+                      "next_styles_education_coursecardlink"
+                    ],
+                    "sourceProps": {
+                      "href": {
+                        "expression": "'/estudante/curso?id='+encodeURIComponent(c.id)"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "text_15",
+                        "type": "text",
+                        "text": "Ver detalhes →"
+                      }
+                    ]
+                  }
+                ],
+                "sourceRepeat": "list",
+                "visibleWhen": true
+              }
+            ],
+            "sourceCondition": "list&&list.length>0",
+            "sourceConditions": [
+              "list&&list.length>0"
+            ],
+            "visibleWhen": true
+          },
+          {
+            "id": "node_16",
+            "sourceTag": "EducationPanel",
+            "type": "container",
+            "styleRefs": [
+              "next_styles_education_educationpanel"
+            ],
+            "children": [
+              {
+                "id": "node_17",
+                "sourceTag": "h2",
                 "type": "text",
                 "styleRefs": [
-                  "next_text_h2"
+                  "next_text_h2",
+                  "next_styles_education_educationpanel_nested_0"
                 ],
                 "children": [
                   {
-                    "id": "dynamic_7",
+                    "id": "literal_18",
                     "type": "text",
-                    "text": "Exemplo",
-                    "sourceExpression": "c.name"
+                    "text": "Nenhum curso disponível no momento",
+                    "sourceCondition": "accessEmpty",
+                    "sourceConditions": [
+                      "accessEmpty"
+                    ],
+                    "visibleWhen": false
+                  },
+                  {
+                    "id": "literal_19",
+                    "type": "text",
+                    "text": "Nenhum curso encontrado",
+                    "sourceCondition": "!(accessEmpty)",
+                    "sourceConditions": [
+                      "!(accessEmpty)"
+                    ],
+                    "visibleWhen": true
                   }
                 ],
                 "properties": {
@@ -4799,68 +6512,69 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 }
               },
               {
-                "id": "node_8",
+                "id": "node_20",
+                "sourceTag": "p",
                 "type": "text",
                 "styleRefs": [
-                  "next_text_p"
+                  "next_text_p",
+                  "next_styles_education_educationpanel_nested_2"
                 ],
                 "children": [
                   {
-                    "id": "dynamic_9",
+                    "id": "literal_21",
                     "type": "text",
-                    "text": "Dado fictício",
-                    "sourceExpression": "c.description"
+                    "text": "Seus cursos disponíveis aparecem aqui quando a validação acadêmica e o plano Estudante estiverem ativos.",
+                    "sourceCondition": "accessEmpty",
+                    "sourceConditions": [
+                      "accessEmpty"
+                    ],
+                    "visibleWhen": false
+                  },
+                  {
+                    "id": "literal_22",
+                    "type": "text",
+                    "text": "Experimente outro termo de busca.",
+                    "sourceCondition": "!(accessEmpty)",
+                    "sourceConditions": [
+                      "!(accessEmpty)"
+                    ],
+                    "visibleWhen": true
                   }
                 ]
               },
               {
-                "id": "node_10",
-                "type": "container",
-                "sourceTag": "progress",
-                "sourceProps": {
-                  "max": {
-                    "expression": "100"
-                  },
-                  "value": {
-                    "expression": "c.progress"
-                  }
-                },
-                "sourceCondition": "startedOnly"
-              },
-              {
-                "id": "node_11",
+                "id": "node_23",
+                "sourceTag": "EducationLink",
                 "type": "link",
-                "sourceProps": {
-                  "href": {
-                    "expression": "'/estudante/curso?id='+encodeURIComponent(c.id)"
-                  }
+                "styleRefs": [
+                  "next_styles_education_educationlink"
+                ],
+                "properties": {
+                  "href": "/planos"
                 },
                 "children": [
                   {
-                    "id": "text_12",
+                    "id": "text_24",
                     "type": "text",
-                    "text": "Ver curso ›"
+                    "text": "Ver plano Estudante →"
                   }
-                ]
+                ],
+                "sourceCondition": "accessEmpty",
+                "sourceConditions": [
+                  "accessEmpty"
+                ],
+                "visibleWhen": false
               }
             ],
-            "sourceRepeat": "list"
-          },
-          {
-            "id": "node_13",
-            "type": "text",
-            "styleRefs": [
-              "next_text_p"
+            "sourceCondition": "list?.length===0",
+            "sourceConditions": [
+              "list?.length===0"
             ],
-            "children": [
-              {
-                "id": "text_14",
-                "type": "text",
-                "text": "Nenhum curso encontrado."
-              }
-            ],
-            "sourceCondition": "list?.length===0"
+            "visibleWhen": false
           }
+        ],
+        "styleRefs": [
+          "next_course_list"
         ]
       },
       "styles": {
@@ -4875,7 +6589,285 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "local": {}
     },
     "mocks": [],
-    "sourceFile": "src/app/components/CourseList.tsx"
+    "sourceFile": "src/app/components/CourseList.tsx",
+    "variants": [
+      {
+        "id": "accessible",
+        "structure": {
+          "elements": {
+            "id": "root",
+            "type": "column",
+            "children": [
+              {
+                "id": "node_1",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "text_2",
+                    "type": "text",
+                    "text": "Buscar curso"
+                  },
+                  {
+                    "id": "node_3",
+                    "sourceTag": "Input",
+                    "componentRef": "form_input",
+                    "properties": {
+                      "placeholder": "Digite o nome do curso"
+                    },
+                    "sourceProps": {
+                      "value": {
+                        "expression": "query"
+                      },
+                      "onChange": {
+                        "expression": "e=>setQuery(e.target.value)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "node_4",
+                "sourceTag": "RemoteStatus",
+                "componentRef": "remotestatus",
+                "properties": {}
+              },
+              {
+                "id": "node_5",
+                "sourceTag": "CourseGrid",
+                "type": "container",
+                "styleRefs": [
+                  "next_styles_education_coursegrid"
+                ],
+                "children": [
+                  {
+                    "id": "node_6",
+                    "sourceTag": "CourseCard",
+                    "type": "container",
+                    "styleRefs": [
+                      "next_styles_education_coursecard"
+                    ],
+                    "sourceProps": {
+                      "key": {
+                        "expression": "c.id"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "node_7",
+                        "sourceTag": "CourseTag",
+                        "type": "text",
+                        "styleRefs": [
+                          "next_styles_education_coursetag"
+                        ],
+                        "children": [
+                          {
+                            "id": "literal_8",
+                            "type": "text",
+                            "text": "Acesso disponível",
+                            "sourceCondition": "c.accessible",
+                            "sourceConditions": [
+                              "c.accessible"
+                            ],
+                            "visibleWhen": true
+                          },
+                          {
+                            "id": "literal_9",
+                            "type": "text",
+                            "text": "Conheça o curso",
+                            "sourceCondition": "!(c.accessible)",
+                            "sourceConditions": [
+                              "!(c.accessible)"
+                            ],
+                            "visibleWhen": false
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node_10",
+                        "sourceTag": "h3",
+                        "type": "text",
+                        "styleRefs": [
+                          "next_text_h3",
+                          "next_styles_education_coursecard_nested_0"
+                        ],
+                        "children": [
+                          {
+                            "id": "dynamic_11",
+                            "type": "text",
+                            "text": "Introdução à prática jurídica (fictício)",
+                            "sourceExpression": "c.name"
+                          }
+                        ],
+                        "properties": {
+                          "role": "heading",
+                          "level": 3
+                        }
+                      },
+                      {
+                        "id": "node_12",
+                        "sourceTag": "p",
+                        "type": "text",
+                        "styleRefs": [
+                          "next_text_p",
+                          "next_styles_education_coursecard_nested_1"
+                        ],
+                        "children": [
+                          {
+                            "id": "dynamic_13",
+                            "type": "text",
+                            "text": "Curso de teste",
+                            "sourceExpression": "c.description"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "node_14",
+                        "sourceTag": "CourseCardLink",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_styles_education_coursecardlink"
+                        ],
+                        "sourceProps": {
+                          "href": {
+                            "expression": "'/estudante/curso?id='+encodeURIComponent(c.id)"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "text_15",
+                            "type": "text",
+                            "text": "Ver detalhes →"
+                          }
+                        ]
+                      }
+                    ],
+                    "sourceRepeat": "list",
+                    "visibleWhen": false
+                  }
+                ],
+                "sourceCondition": "list&&list.length>0",
+                "sourceConditions": [
+                  "list&&list.length>0"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_16",
+                "sourceTag": "EducationPanel",
+                "type": "container",
+                "styleRefs": [
+                  "next_styles_education_educationpanel"
+                ],
+                "children": [
+                  {
+                    "id": "node_17",
+                    "sourceTag": "h2",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_h2",
+                      "next_styles_education_educationpanel_nested_0"
+                    ],
+                    "children": [
+                      {
+                        "id": "literal_18",
+                        "type": "text",
+                        "text": "Nenhum curso disponível no momento",
+                        "sourceCondition": "accessEmpty",
+                        "sourceConditions": [
+                          "accessEmpty"
+                        ],
+                        "visibleWhen": true
+                      },
+                      {
+                        "id": "literal_19",
+                        "type": "text",
+                        "text": "Nenhum curso encontrado",
+                        "sourceCondition": "!(accessEmpty)",
+                        "sourceConditions": [
+                          "!(accessEmpty)"
+                        ],
+                        "visibleWhen": false
+                      }
+                    ],
+                    "properties": {
+                      "role": "heading",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "id": "node_20",
+                    "sourceTag": "p",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_p",
+                      "next_styles_education_educationpanel_nested_2"
+                    ],
+                    "children": [
+                      {
+                        "id": "literal_21",
+                        "type": "text",
+                        "text": "Seus cursos disponíveis aparecem aqui quando a validação acadêmica e o plano Estudante estiverem ativos.",
+                        "sourceCondition": "accessEmpty",
+                        "sourceConditions": [
+                          "accessEmpty"
+                        ],
+                        "visibleWhen": true
+                      },
+                      {
+                        "id": "literal_22",
+                        "type": "text",
+                        "text": "Experimente outro termo de busca.",
+                        "sourceCondition": "!(accessEmpty)",
+                        "sourceConditions": [
+                          "!(accessEmpty)"
+                        ],
+                        "visibleWhen": false
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_23",
+                    "sourceTag": "EducationLink",
+                    "type": "link",
+                    "styleRefs": [
+                      "next_styles_education_educationlink"
+                    ],
+                    "properties": {
+                      "href": "/planos"
+                    },
+                    "children": [
+                      {
+                        "id": "text_24",
+                        "type": "text",
+                        "text": "Ver plano Estudante →"
+                      }
+                    ],
+                    "sourceCondition": "accessEmpty",
+                    "sourceConditions": [
+                      "accessEmpty"
+                    ],
+                    "visibleWhen": true
+                  }
+                ],
+                "sourceCondition": "list?.length===0",
+                "sourceConditions": [
+                  "list?.length===0"
+                ],
+                "visibleWhen": true
+              }
+            ],
+            "styleRefs": [
+              "next_course_list"
+            ]
+          },
+          "styles": {
+            "tokens": {},
+            "rules": {}
+          }
+        }
+      }
+    ]
   }
 }
 ```
@@ -4901,10 +6893,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "div",
         "type": "container",
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
@@ -4920,10 +6914,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               }
             ],
             "sourceCondition": "open",
+            "sourceConditions": [
+              "open"
+            ],
             "visibleWhen": false
           },
           {
             "id": "node_4",
+            "sourceTag": "Row",
             "type": "container",
             "styleRefs": [
               "next_styles_forms_row"
@@ -4931,6 +6929,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "children": [
               {
                 "id": "node_5",
+                "sourceTag": "Button",
                 "componentRef": "action_button",
                 "sourceProps": {
                   "disabled": {
@@ -4950,10 +6949,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_7",
-                "componentRef": "action_button",
-                "properties": {
-                  "variant": "secondary"
-                },
+                "sourceTag": "Secondary",
+                "componentRef": "secondary_button",
                 "sourceProps": {
                   "onClick": {
                     "expression": "()=>setOpen(false)"
@@ -4969,14 +6966,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               }
             ],
             "sourceCondition": "open",
+            "sourceConditions": [
+              "open"
+            ],
             "visibleWhen": false
           },
           {
             "id": "node_9",
-            "componentRef": "action_button",
-            "properties": {
-              "variant": "secondary"
-            },
+            "sourceTag": "Secondary",
+            "componentRef": "secondary_button",
             "sourceProps": {
               "disabled": {
                 "expression": "disabled"
@@ -4995,7 +6993,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 "sourceExpression": "label"
               }
             ],
-            "sourceCondition": "!(open)"
+            "sourceCondition": "!(open)",
+            "sourceConditions": [
+              "!(open)"
+            ]
           }
         ]
       },
@@ -5037,6 +7038,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "Row",
         "type": "container",
         "styleRefs": [
           "next_styles_forms_row"
@@ -5044,8 +7046,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_2",
-            "type": "container",
             "sourceTag": "Choice",
+            "componentRef": "secondary_button",
             "sourceProps": {
               "key": {
                 "expression": "channel"
@@ -5109,6 +7111,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "Form",
         "componentRef": "form_container",
         "sourceProps": {
           "onSubmit": {
@@ -5118,6 +7121,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "h3",
             "type": "text",
             "styleRefs": [
               "next_text_h3"
@@ -5136,6 +7140,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5145,6 +7150,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_6",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "maxLength": {
@@ -5159,10 +7165,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 }
               }
             ],
-            "sourceCondition": "actor.role==='Proprietário'"
+            "sourceCondition": "actor.role==='Proprietário'",
+            "sourceConditions": [
+              "actor.role==='Proprietário'"
+            ]
           },
           {
             "id": "node_7",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5172,6 +7182,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_9",
+                "sourceTag": "Select",
                 "componentRef": "form_select",
                 "sourceProps": {
                   "value": {
@@ -5181,36 +7192,29 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "e=>setModality(e.target.value)"
                   }
                 },
-                "children": [
-                  {
-                    "id": "node_10",
-                    "type": "text",
-                    "children": [
-                      {
-                        "id": "text_11",
-                        "type": "text",
-                        "text": "Digital"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "node_12",
-                    "type": "text",
-                    "children": [
-                      {
-                        "id": "text_13",
-                        "type": "text",
-                        "text": "Físico"
-                      }
-                    ]
-                  }
-                ]
+                "properties": {
+                  "type": "select",
+                  "options": [
+                    {
+                      "label": "Digital",
+                      "value": "Digital"
+                    },
+                    {
+                      "label": "Físico",
+                      "value": "Físico"
+                    }
+                  ]
+                }
               }
             ],
-            "sourceCondition": "actor.role==='Proprietário'"
+            "sourceCondition": "actor.role==='Proprietário'",
+            "sourceConditions": [
+              "actor.role==='Proprietário'"
+            ]
           },
           {
             "id": "node_14",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5220,6 +7224,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_16",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "value": {
@@ -5231,22 +7236,52 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 }
               }
             ],
-            "sourceCondition": "actor.role==='Proprietário'"
+            "sourceCondition": "actor.role==='Proprietário'",
+            "sourceConditions": [
+              "actor.role==='Proprietário'"
+            ]
           },
           {
             "id": "node_17",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
             ],
-            "sourceCondition": "actor.role==='Proprietário'"
+            "children": [
+              {
+                "id": "literal_18",
+                "type": "text",
+                "text": "CNPJ verificado.",
+                "sourceCondition": "office.cnpjVerified",
+                "sourceConditions": [
+                  "office.cnpjVerified"
+                ]
+              },
+              {
+                "id": "literal_19",
+                "type": "text",
+                "text": "Verificação cadastral do CNPJ pendente de homologação.",
+                "sourceCondition": "!(office.cnpjVerified)",
+                "sourceConditions": [
+                  "!(office.cnpjVerified)"
+                ],
+                "visibleWhen": false
+              }
+            ],
+            "sourceCondition": "actor.role==='Proprietário'",
+            "sourceConditions": [
+              "cnpj",
+              "actor.role==='Proprietário'"
+            ]
           },
           {
-            "id": "node_18",
+            "id": "node_20",
+            "sourceTag": "h4",
             "type": "text",
             "children": [
               {
-                "id": "text_19",
+                "id": "text_21",
                 "type": "text",
                 "text": "Endereço de atendimento"
               }
@@ -5257,7 +7292,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             }
           },
           {
-            "id": "node_20",
+            "id": "node_22",
+            "sourceTag": "OfficeAddressFields",
             "componentRef": "officeaddressfields",
             "properties": {},
             "sourceProps": {
@@ -5273,16 +7309,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             }
           },
           {
-            "id": "node_21",
+            "id": "node_23",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
-                "id": "text_22",
+                "id": "text_24",
                 "type": "text",
                 "text": "Distribuição"
               },
               {
-                "id": "node_23",
+                "id": "node_25",
+                "sourceTag": "Select",
                 "componentRef": "form_select",
                 "sourceProps": {
                   "value": {
@@ -5292,42 +7330,43 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "e=>setDistribution(e.target.value)"
                   }
                 },
-                "children": [
-                  {
-                    "id": "node_24",
-                    "type": "text",
-                    "sourceProps": {
-                      "key": {
-                        "expression": "x"
-                      }
+                "properties": {
+                  "type": "select",
+                  "options": [
+                    {
+                      "label": "Manual",
+                      "value": "Manual"
                     },
-                    "children": [
-                      {
-                        "id": "dynamic_25",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.x"
-                        },
-                        "sourceExpression": "x"
-                      }
-                    ],
-                    "sourceRepeat": "['Manual','Especialidade','Disponibilidade','Rodízio']"
-                  }
-                ]
+                    {
+                      "label": "Especialidade",
+                      "value": "Especialidade"
+                    },
+                    {
+                      "label": "Disponibilidade",
+                      "value": "Disponibilidade"
+                    },
+                    {
+                      "label": "Rodízio",
+                      "value": "Rodízio"
+                    }
+                  ]
+                }
               }
             ]
           },
           {
-            "id": "node_26",
+            "id": "node_34",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
-                "id": "text_27",
+                "id": "text_35",
                 "type": "text",
                 "text": "Senha atual"
               },
               {
-                "id": "node_28",
+                "id": "node_36",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "value": {
@@ -5339,10 +7378,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 }
               }
             ],
-            "sourceCondition": "identity"
+            "sourceCondition": "identity",
+            "sourceConditions": [
+              "identity"
+            ]
           },
           {
-            "id": "node_29",
+            "id": "node_37",
+            "sourceTag": "Button",
             "componentRef": "action_button",
             "sourceProps": {
               "disabled": {
@@ -5351,27 +7394,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             "children": [
               {
-                "id": "text_30",
+                "id": "text_38",
                 "type": "text",
                 "text": "Salvar alterações"
               }
             ]
           },
           {
-            "id": "node_31",
+            "id": "node_39",
+            "sourceTag": "Notice",
             "type": "text",
             "styleRefs": [
               "next_styles_forms_notice"
             ],
             "children": [
               {
-                "id": "dynamic_32",
+                "id": "dynamic_40",
                 "type": "text",
                 "text": "Dado fictício",
                 "sourceExpression": "action.error"
               }
             ],
             "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
             "visibleWhen": false
           }
         ]
@@ -5414,10 +7461,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "section",
         "type": "container",
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "h3",
             "type": "text",
             "styleRefs": [
               "next_text_h3"
@@ -5436,6 +7485,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
@@ -5444,40 +7494,23 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               {
                 "id": "text_5",
                 "type": "text",
-                "text": "E-mail:"
+                "text": "E-mail: "
               },
               {
-                "id": "dynamic_6",
+                "id": "text_6",
                 "type": "text",
-                "text": "alex@example.test",
-                "sourceExpression": "office.contact?.email||'Não confirmado'"
+                "text": " · Telefone: "
               },
               {
                 "id": "text_7",
                 "type": "text",
-                "text": "· Telefone:"
-              },
-              {
-                "id": "dynamic_8",
-                "type": "text",
-                "text": "Dado fictício",
-                "sourceExpression": "office.contact?.phone||'Não confirmado'"
-              },
-              {
-                "id": "text_9",
-                "type": "text",
-                "text": "· WhatsApp:"
-              },
-              {
-                "id": "dynamic_10",
-                "type": "text",
-                "text": "Dado fictício",
-                "sourceExpression": "office.contact?.whatsapp||'Não confirmado'"
+                "text": " · WhatsApp: "
               }
             ]
           },
           {
-            "id": "node_11",
+            "id": "node_8",
+            "sourceTag": "Form",
             "componentRef": "form_container",
             "sourceProps": {
               "onSubmit": {
@@ -5486,16 +7519,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             "children": [
               {
-                "id": "node_12",
+                "id": "node_9",
+                "sourceTag": "Field",
                 "componentRef": "form_field",
                 "children": [
                   {
-                    "id": "text_13",
+                    "id": "text_10",
                     "type": "text",
                     "text": "Contato"
                   },
                   {
-                    "id": "node_14",
+                    "id": "node_11",
+                    "sourceTag": "Select",
                     "componentRef": "form_select",
                     "sourceProps": {
                       "value": {
@@ -5505,55 +7540,39 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         "expression": "e=>{setField(e.target.value as ContactField);setToken('');}"
                       }
                     },
-                    "children": [
-                      {
-                        "id": "node_15",
-                        "type": "text",
-                        "children": [
-                          {
-                            "id": "text_16",
-                            "type": "text",
-                            "text": "E-mail"
-                          }
-                        ]
-                      },
-                      {
-                        "id": "node_17",
-                        "type": "text",
-                        "children": [
-                          {
-                            "id": "text_18",
-                            "type": "text",
-                            "text": "Telefone"
-                          }
-                        ]
-                      },
-                      {
-                        "id": "node_19",
-                        "type": "text",
-                        "children": [
-                          {
-                            "id": "text_20",
-                            "type": "text",
-                            "text": "WhatsApp"
-                          }
-                        ]
-                      }
-                    ]
+                    "properties": {
+                      "type": "select",
+                      "options": [
+                        {
+                          "label": "E-mail",
+                          "value": "email"
+                        },
+                        {
+                          "label": "Telefone",
+                          "value": "phone"
+                        },
+                        {
+                          "label": "WhatsApp",
+                          "value": "whatsapp"
+                        }
+                      ]
+                    }
                   }
                 ]
               },
               {
-                "id": "node_21",
+                "id": "node_18",
+                "sourceTag": "Field",
                 "componentRef": "form_field",
                 "children": [
                   {
-                    "id": "text_22",
+                    "id": "text_19",
                     "type": "text",
                     "text": "Novo valor"
                   },
                   {
-                    "id": "node_23",
+                    "id": "node_20",
+                    "sourceTag": "Input",
                     "componentRef": "form_input",
                     "sourceProps": {
                       "type": {
@@ -5570,16 +7589,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 ]
               },
               {
-                "id": "node_24",
+                "id": "node_21",
+                "sourceTag": "Field",
                 "componentRef": "form_field",
                 "children": [
                   {
-                    "id": "text_25",
+                    "id": "text_22",
                     "type": "text",
                     "text": "Senha atual"
                   },
                   {
-                    "id": "node_26",
+                    "id": "node_23",
+                    "sourceTag": "Input",
                     "componentRef": "form_input",
                     "sourceProps": {
                       "value": {
@@ -5593,7 +7614,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 ]
               },
               {
-                "id": "node_27",
+                "id": "node_24",
+                "sourceTag": "Button",
                 "componentRef": "action_button",
                 "sourceProps": {
                   "disabled": {
@@ -5602,7 +7624,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 "children": [
                   {
-                    "id": "text_28",
+                    "id": "text_25",
                     "type": "text",
                     "text": "Enviar confirmação"
                   }
@@ -5611,7 +7633,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             ]
           },
           {
-            "id": "node_29",
+            "id": "node_26",
+            "sourceTag": "Form",
             "componentRef": "form_container",
             "sourceProps": {
               "onSubmit": {
@@ -5620,11 +7643,32 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             "children": [
               {
-                "id": "node_30",
+                "id": "node_27",
+                "sourceTag": "Field",
                 "componentRef": "form_field",
                 "children": [
                   {
-                    "id": "node_31",
+                    "id": "literal_28",
+                    "type": "text",
+                    "text": "Token do link",
+                    "sourceCondition": "field==='email'",
+                    "sourceConditions": [
+                      "field==='email'"
+                    ]
+                  },
+                  {
+                    "id": "literal_29",
+                    "type": "text",
+                    "text": "Código de seis dígitos",
+                    "sourceCondition": "!(field==='email')",
+                    "sourceConditions": [
+                      "!(field==='email')"
+                    ],
+                    "visibleWhen": false
+                  },
+                  {
+                    "id": "node_30",
+                    "sourceTag": "Input",
                     "componentRef": "form_input",
                     "sourceProps": {
                       "value": {
@@ -5638,7 +7682,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 ]
               },
               {
-                "id": "node_32",
+                "id": "node_31",
+                "sourceTag": "Button",
                 "componentRef": "action_button",
                 "sourceProps": {
                   "disabled": {
@@ -5647,24 +7692,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 "children": [
                   {
-                    "id": "text_33",
+                    "id": "text_32",
                     "type": "text",
                     "text": "Confirmar contato"
                   }
                 ]
               }
             ],
-            "sourceCondition": "(office.contactPending?.[field]||token)"
+            "sourceCondition": "(office.contactPending?.[field]||token)",
+            "sourceConditions": [
+              "(office.contactPending?.[field]||token)"
+            ]
           },
           {
-            "id": "node_34",
+            "id": "node_33",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
             ],
             "children": [
               {
-                "id": "dynamic_35",
+                "id": "dynamic_34",
                 "type": "text",
                 "text": {
                   "ref": "props.message"
@@ -5673,23 +7722,30 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               }
             ],
             "sourceCondition": "message",
+            "sourceConditions": [
+              "message"
+            ],
             "visibleWhen": false
           },
           {
-            "id": "node_36",
+            "id": "node_35",
+            "sourceTag": "Notice",
             "type": "text",
             "styleRefs": [
               "next_styles_forms_notice"
             ],
             "children": [
               {
-                "id": "dynamic_37",
+                "id": "dynamic_36",
                 "type": "text",
                 "text": "Dado fictício",
                 "sourceExpression": "action.error"
               }
             ],
             "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
             "visibleWhen": false
           }
         ]
@@ -5736,6 +7792,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "children": [
           {
             "id": "node_1",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5745,6 +7802,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_3",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "required": {
@@ -5762,6 +7820,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5771,6 +7830,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_6",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "required": {
@@ -5788,6 +7848,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_7",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5797,6 +7858,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_9",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "required": {
@@ -5817,6 +7879,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_10",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5826,6 +7889,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_12",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "required": {
@@ -5843,6 +7907,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_13",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5852,6 +7917,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_15",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "value": {
@@ -5866,6 +7932,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_16",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5875,6 +7942,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_18",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "required": {
@@ -5892,6 +7960,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_19",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -5901,6 +7970,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_21",
+                "sourceTag": "Select",
                 "componentRef": "form_select",
                 "sourceProps": {
                   "required": {
@@ -5913,39 +7983,19 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "e=>set('uf',e.target.value)"
                   }
                 },
-                "children": [
-                  {
-                    "id": "node_22",
-                    "type": "text",
-                    "children": [
-                      {
-                        "id": "text_23",
-                        "type": "text",
-                        "text": "Selecione"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "node_24",
-                    "type": "text",
-                    "sourceProps": {
-                      "key": {
-                        "expression": "x"
-                      }
+                "properties": {
+                  "type": "select",
+                  "options": [
+                    {
+                      "label": "Selecione",
+                      "value": ""
                     },
-                    "children": [
-                      {
-                        "id": "dynamic_25",
-                        "type": "text",
-                        "text": {
-                          "ref": "props.x"
-                        },
-                        "sourceExpression": "x"
-                      }
-                    ],
-                    "sourceRepeat": "states"
-                  }
-                ]
+                    {
+                      "label": "",
+                      "value": ""
+                    }
+                  ]
+                }
               }
             ]
           }
@@ -5989,10 +8039,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "section",
         "type": "container",
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "h3",
             "type": "text",
             "styleRefs": [
               "next_text_h3"
@@ -6011,6 +8063,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
@@ -6025,6 +8078,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_6",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -6034,6 +8088,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_8",
+                "sourceTag": "Select",
                 "componentRef": "form_select",
                 "sourceProps": {
                   "value": {
@@ -6043,45 +8098,25 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "expression": "e=>setMemberId(e.target.value)"
                   }
                 },
-                "children": [
-                  {
-                    "id": "node_9",
-                    "type": "text",
-                    "children": [
-                      {
-                        "id": "text_10",
-                        "type": "text",
-                        "text": "Selecione"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "node_11",
-                    "type": "text",
-                    "sourceProps": {
-                      "key": {
-                        "expression": "m.id"
-                      },
-                      "value": {
-                        "expression": "m.id"
-                      }
+                "properties": {
+                  "type": "select",
+                  "options": [
+                    {
+                      "label": "Selecione",
+                      "value": ""
                     },
-                    "children": [
-                      {
-                        "id": "dynamic_12",
-                        "type": "text",
-                        "text": "Exemplo",
-                        "sourceExpression": "m.name"
-                      }
-                    ],
-                    "sourceRepeat": "office.members.filter(m=>m.id!==actor.id)"
-                  }
-                ]
+                    {
+                      "label": "Exemplo",
+                      "value": "Exemplo"
+                    }
+                  ]
+                }
               }
             ]
           },
           {
             "id": "node_13",
+            "sourceTag": "Field",
             "componentRef": "form_field",
             "children": [
               {
@@ -6091,6 +8126,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               },
               {
                 "id": "node_15",
+                "sourceTag": "Input",
                 "componentRef": "form_input",
                 "sourceProps": {
                   "value": {
@@ -6105,6 +8141,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_16",
+            "sourceTag": "ConfirmAction",
             "componentRef": "confirmaction",
             "properties": {
               "label": "Transferir titularidade",
@@ -6121,6 +8158,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_17",
+            "sourceTag": "ConfirmAction",
             "componentRef": "confirmaction",
             "properties": {
               "label": "Encerrar escritório",
@@ -6137,6 +8175,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_18",
+            "sourceTag": "Notice",
             "type": "text",
             "styleRefs": [
               "next_styles_forms_notice"
@@ -6150,6 +8189,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               }
             ],
             "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
             "visibleWhen": false
           }
         ]
@@ -6192,8 +8234,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
-        "type": "container",
         "sourceTag": "List",
+        "componentRef": "next_components_officerequests_list",
+        "properties": {},
         "sourceProps": {
           "office": {
             "expression": "office"
@@ -6238,10 +8281,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "article",
         "type": "container",
         "children": [
           {
             "id": "node_2",
+            "sourceTag": "h2",
             "type": "text",
             "styleRefs": [
               "next_text_h2"
@@ -6263,6 +8308,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_4",
+            "sourceTag": "p",
             "type": "text",
             "styleRefs": [
               "next_text_p"
@@ -6279,7 +8325,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               {
                 "id": "text_6",
                 "type": "text",
-                "text": "· versão"
+                "text": " · versão "
               },
               {
                 "id": "dynamic_7",
@@ -6291,6 +8337,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_8",
+            "sourceTag": "div",
             "type": "container",
             "sourceProps": {
               "style": {
@@ -6308,10 +8355,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           },
           {
             "id": "node_10",
-            "componentRef": "action_button",
-            "properties": {
-              "variant": "secondary"
-            },
+            "sourceTag": "Secondary",
+            "componentRef": "secondary_button",
             "sourceProps": {
               "onClick": {
                 "expression": "onBack"
@@ -6344,670 +8389,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
-### component / legalconsentselection
-
-```json
-{
-  "kind": "component",
-  "id": "legalconsentselection",
-  "status": "draft",
-  "source": "src/app/components/legal/LegalConsentSelection.tsx",
-  "payload": {
-    "identity": {
-      "id": "legalconsentselection",
-      "type": "component",
-      "name": "legalconsentselection"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "node_1",
-        "type": "container",
-        "children": [
-          {
-            "id": "node_2",
-            "type": "button",
-            "styleRefs": [
-              "next_styles_forms_linkbutton"
-            ],
-            "sourceProps": {
-              "onClick": {
-                "expression": "onRead"
-              }
-            },
-            "children": [
-              {
-                "id": "text_3",
-                "type": "text",
-                "text": "Ler"
-              }
-            ]
-          },
-          {
-            "id": "node_4",
-            "type": "container",
-            "children": [
-              {
-                "id": "node_5",
-                "type": "input",
-                "properties": {
-                  "type": "checkbox"
-                },
-                "sourceProps": {
-                  "checked": {
-                    "expression": "checked"
-                  },
-                  "onChange": {
-                    "expression": "e=>onChange(e.target.checked)"
-                  }
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/legal/LegalConsentSelection.tsx"
-  }
-}
-```
-
-### component / commercialshell
-
-```json
-{
-  "kind": "component",
-  "id": "commercialshell",
-  "status": "draft",
-  "source": "src/app/components/layouts/CommercialShell.tsx",
-  "payload": {
-    "identity": {
-      "id": "commercialshell",
-      "type": "component",
-      "name": "commercialshell"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "node_1",
-        "type": "text",
-        "styleRefs": [
-          "next_text_p"
-        ],
-        "children": [
-          {
-            "id": "text_2",
-            "type": "text",
-            "text": "Nenhuma área autorizada para esta conta."
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/layouts/CommercialShell.tsx"
-  }
-}
-```
-
-### component / clientonboardingsteps
-
-```json
-{
-  "kind": "component",
-  "id": "clientonboardingsteps",
-  "status": "draft",
-  "source": "src/app/components/onboarding/ClientOnboardingSteps.tsx",
-  "payload": {
-    "identity": {
-      "id": "clientonboardingsteps",
-      "type": "component",
-      "name": "clientonboardingsteps"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "node_1",
-        "type": "container",
-        "sourceTag": "ClientLegalStep",
-        "sourceProps": {
-          "flow": {
-            "expression": "flow"
-          }
-        }
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/onboarding/ClientOnboardingSteps.tsx"
-  }
-}
-```
-
-### component / lawyerprofessionalstep
-
-```json
-{
-  "kind": "component",
-  "id": "lawyerprofessionalstep",
-  "status": "draft",
-  "source": "src/app/components/onboarding/LawyerProfessionalStep.tsx",
-  "payload": {
-    "identity": {
-      "id": "lawyerprofessionalstep",
-      "type": "component",
-      "name": "lawyerprofessionalstep"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "root",
-        "type": "column",
-        "children": [
-          {
-            "id": "node_1",
-            "type": "text",
-            "styleRefs": [
-              "next_text_h2"
-            ],
-            "children": [
-              {
-                "id": "text_2",
-                "type": "text",
-                "text": "Dados profissionais"
-              }
-            ],
-            "properties": {
-              "role": "heading",
-              "level": 2
-            }
-          },
-          {
-            "id": "node_3",
-            "componentRef": "form_container",
-            "sourceProps": {
-              "onSubmit": {
-                "expression": "e=>{e.preventDefault();flow.submitProfessional()}"
-              }
-            },
-            "children": [
-              {
-                "id": "node_4",
-                "componentRef": "form_field",
-                "children": [
-                  {
-                    "id": "text_5",
-                    "type": "text",
-                    "text": "Número da OAB"
-                  },
-                  {
-                    "id": "node_6",
-                    "componentRef": "form_input",
-                    "sourceProps": {
-                      "maxLength": {
-                        "expression": "20"
-                      },
-                      "value": {
-                        "expression": "flow.number"
-                      },
-                      "onChange": {
-                        "expression": "e=>flow.setNumber(e.target.value)"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "node_7",
-                "componentRef": "form_field",
-                "children": [
-                  {
-                    "id": "text_8",
-                    "type": "text",
-                    "text": "UF"
-                  },
-                  {
-                    "id": "node_9",
-                    "componentRef": "form_input",
-                    "sourceProps": {
-                      "maxLength": {
-                        "expression": "2"
-                      },
-                      "value": {
-                        "expression": "flow.uf"
-                      },
-                      "onChange": {
-                        "expression": "e=>flow.setUf(e.target.value.toUpperCase())"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "node_10",
-                "type": "container",
-                "sourceProps": {
-                  "key": {
-                    "expression": "area"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "node_11",
-                    "type": "input",
-                    "properties": {
-                      "type": "checkbox"
-                    },
-                    "sourceProps": {
-                      "checked": {
-                        "expression": "flow.selected.includes(area)"
-                      },
-                      "onChange": {
-                        "expression": "e=>flow.setSelected(old=>e.target.checked?[...old,area]:old.filter(v=>v!==area))"
-                      }
-                    }
-                  },
-                  {
-                    "id": "dynamic_12",
-                    "type": "text",
-                    "text": {
-                      "ref": "props.area"
-                    },
-                    "sourceExpression": "area"
-                  }
-                ],
-                "sourceRepeat": "legalAreas"
-              },
-              {
-                "id": "node_13",
-                "componentRef": "action_button",
-                "sourceProps": {
-                  "disabled": {
-                    "expression": "flow.busy||!flow.selected.length"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "text_14",
-                    "type": "text",
-                    "text": "Enviar para análise"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/onboarding/LawyerProfessionalStep.tsx"
-  }
-}
-```
-
-### component / lawyerofficestep
-
-```json
-{
-  "kind": "component",
-  "id": "lawyerofficestep",
-  "status": "draft",
-  "source": "src/app/components/onboarding/LawyerOfficeStep.tsx",
-  "payload": {
-    "identity": {
-      "id": "lawyerofficestep",
-      "type": "component",
-      "name": "lawyerofficestep"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "root",
-        "type": "column",
-        "children": [
-          {
-            "id": "node_1",
-            "type": "text",
-            "styleRefs": [
-              "next_text_h2"
-            ],
-            "children": [
-              {
-                "id": "text_2",
-                "type": "text",
-                "text": "Escritório (opcional)"
-              }
-            ],
-            "properties": {
-              "role": "heading",
-              "level": 2
-            }
-          },
-          {
-            "id": "node_3",
-            "type": "text",
-            "styleRefs": [
-              "next_text_p"
-            ]
-          },
-          {
-            "id": "node_4",
-            "componentRef": "action_button",
-            "sourceProps": {
-              "onClick": {
-                "expression": "()=>{flow.setCreateOffice(true);flow.setStep('review')}"
-              }
-            },
-            "children": [
-              {
-                "id": "text_5",
-                "type": "text",
-                "text": "Criar meu escritório"
-              }
-            ],
-            "sourceCondition": "flow.status?.validated"
-          },
-          {
-            "id": "node_6",
-            "componentRef": "action_button",
-            "properties": {
-              "variant": "secondary"
-            },
-            "sourceProps": {
-              "onClick": {
-                "expression": "()=>{flow.setCreateOffice(false);flow.setStep('review')}"
-              }
-            },
-            "children": [
-              {
-                "id": "text_7",
-                "type": "text",
-                "text": "Agora não"
-              }
-            ]
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/onboarding/LawyerOfficeStep.tsx"
-  }
-}
-```
-
-### component / lawyerreviewstep
-
-```json
-{
-  "kind": "component",
-  "id": "lawyerreviewstep",
-  "status": "draft",
-  "source": "src/app/components/onboarding/LawyerReviewStep.tsx",
-  "payload": {
-    "identity": {
-      "id": "lawyerreviewstep",
-      "type": "component",
-      "name": "lawyerreviewstep"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "root",
-        "type": "column",
-        "children": [
-          {
-            "id": "node_1",
-            "type": "text",
-            "styleRefs": [
-              "next_text_h2"
-            ],
-            "children": [
-              {
-                "id": "text_2",
-                "type": "text",
-                "text": "Revisão profissional"
-              }
-            ],
-            "properties": {
-              "role": "heading",
-              "level": 2
-            }
-          },
-          {
-            "id": "node_3",
-            "type": "text",
-            "styleRefs": [
-              "next_text_p"
-            ],
-            "children": [
-              {
-                "id": "text_4",
-                "type": "text",
-                "text": "Dados da OAB enviados para análise."
-              }
-            ]
-          },
-          {
-            "id": "node_5",
-            "type": "text",
-            "styleRefs": [
-              "next_text_p"
-            ],
-            "children": [
-              {
-                "id": "text_6",
-                "type": "text",
-                "text": "Escritório:"
-              }
-            ]
-          },
-          {
-            "id": "node_7",
-            "componentRef": "action_button",
-            "sourceProps": {
-              "onClick": {
-                "expression": "()=>flow.setStep('legal')"
-              }
-            },
-            "children": [
-              {
-                "id": "text_8",
-                "type": "text",
-                "text": "Continuar"
-              }
-            ]
-          },
-          {
-            "id": "node_9",
-            "componentRef": "action_button",
-            "properties": {
-              "variant": "secondary"
-            },
-            "sourceProps": {
-              "onClick": {
-                "expression": "()=>flow.setStep('office')"
-              }
-            },
-            "children": [
-              {
-                "id": "text_10",
-                "type": "text",
-                "text": "Voltar"
-              }
-            ]
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/onboarding/LawyerReviewStep.tsx"
-  }
-}
-```
-
-### component / lawyercompletestep
-
-```json
-{
-  "kind": "component",
-  "id": "lawyercompletestep",
-  "status": "draft",
-  "source": "src/app/components/onboarding/LawyerCompleteStep.tsx",
-  "payload": {
-    "identity": {
-      "id": "lawyercompletestep",
-      "type": "component",
-      "name": "lawyercompletestep"
-    },
-    "classification": {
-      "source": "frontend_nextjs"
-    },
-    "properties": [],
-    "structure": {
-      "elements": {
-        "id": "root",
-        "type": "column",
-        "children": [
-          {
-            "id": "node_1",
-            "type": "text",
-            "styleRefs": [
-              "next_text_h2"
-            ],
-            "children": [
-              {
-                "id": "text_2",
-                "type": "text",
-                "text": "Cadastro profissional concluído"
-              }
-            ],
-            "properties": {
-              "role": "heading",
-              "level": 2
-            }
-          },
-          {
-            "id": "node_3",
-            "type": "text",
-            "styleRefs": [
-              "next_text_p"
-            ]
-          },
-          {
-            "id": "node_4",
-            "componentRef": "action_button",
-            "sourceProps": {
-              "disabled": {
-                "expression": "flow.busy"
-              },
-              "onClick": {
-                "expression": "flow.enter"
-              }
-            },
-            "children": [
-              {
-                "id": "text_5",
-                "type": "text",
-                "text": "Continuar"
-              }
-            ]
-          }
-        ]
-      },
-      "styles": {
-        "tokens": {},
-        "rules": {}
-      }
-    },
-    "states": [],
-    "interactions": [],
-    "data": {
-      "values": {},
-      "local": {}
-    },
-    "mocks": [],
-    "sourceFile": "src/app/components/onboarding/LawyerCompleteStep.tsx"
-  }
-}
-```
-
 ### component / loading
 
 ```json
@@ -7029,6 +8410,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "structure": {
       "elements": {
         "id": "node_1",
+        "sourceTag": "p",
         "type": "text",
         "styleRefs": [
           "next_text_p"
@@ -7057,6 +8439,813 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     },
     "mocks": [],
     "sourceFile": "src/app/components/Loading.tsx"
+  }
+}
+```
+
+### component / publicpage_entry
+
+```json
+{
+  "kind": "component",
+  "id": "publicpage_entry",
+  "status": "draft",
+  "source": "src/app/components/PublicPage.tsx",
+  "payload": {
+    "identity": {
+      "id": "publicpage_entry",
+      "type": "component",
+      "name": "publicpage_entry"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "PageFrame",
+        "type": "column",
+        "styleRefs": [
+          "next_frame"
+        ],
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "PublicHeader",
+            "componentRef": "public_header"
+          },
+          {
+            "id": "node_3",
+            "sourceTag": "MainContainer",
+            "componentRef": "main_container_entry",
+            "properties": {
+              "title": {
+                "ref": "props.title"
+              },
+              "variant": {
+                "ref": "props.variant"
+              },
+              "appearance": {
+                "ref": "props.appearance"
+              }
+            },
+            "sourceProps": {
+              "title": {
+                "expression": "title"
+              },
+              "variant": {
+                "expression": "variant"
+              },
+              "appearance": {
+                "expression": "layoutB?'entry':'standard'"
+              }
+            },
+            "children": [
+              {
+                "id": "slot_4",
+                "type": "slot"
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/PublicPage.tsx"
+  }
+}
+```
+
+### component / next_components_officerequests_list
+
+```json
+{
+  "kind": "component",
+  "id": "next_components_officerequests_list",
+  "status": "draft",
+  "source": "src/app/components/OfficeRequests.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_components_officerequests_list",
+      "type": "component",
+      "name": "next_components_officerequests_list"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "section",
+        "type": "container",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "h3",
+            "type": "text",
+            "styleRefs": [
+              "next_text_h3"
+            ],
+            "children": [
+              {
+                "id": "text_3",
+                "type": "text",
+                "text": "Solicitações do escritório"
+              }
+            ],
+            "properties": {
+              "role": "heading",
+              "level": 3
+            }
+          },
+          {
+            "id": "node_4",
+            "sourceTag": "RemoteStatus",
+            "componentRef": "remotestatus",
+            "properties": {}
+          },
+          {
+            "id": "node_5",
+            "sourceTag": "RequestRow",
+            "componentRef": "next_components_officerequests_requestrow",
+            "properties": {},
+            "sourceProps": {
+              "key": {
+                "expression": "r.id"
+              },
+              "item": {
+                "expression": "r"
+              },
+              "office": {
+                "expression": "office"
+              },
+              "onChanged": {
+                "expression": "remote.reload"
+              }
+            },
+            "sourceRepeat": "remote.data"
+          },
+          {
+            "id": "node_6",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "text_7",
+                "type": "text",
+                "text": "Nenhuma solicitação do escritório."
+              }
+            ],
+            "sourceCondition": "remote.data?.length===0",
+            "sourceConditions": [
+              "remote.data?.length===0"
+            ],
+            "visibleWhen": false
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/OfficeRequests.tsx"
+  }
+}
+```
+
+### component / next_components_officerequests_requestrow
+
+```json
+{
+  "kind": "component",
+  "id": "next_components_officerequests_requestrow",
+  "status": "draft",
+  "source": "src/app/components/OfficeRequests.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_components_officerequests_requestrow",
+      "type": "component",
+      "name": "next_components_officerequests_requestrow"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "Card",
+        "componentRef": "surface_card",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "strong",
+            "type": "text",
+            "styleRefs": [
+              "next_text_strong"
+            ],
+            "children": [
+              {
+                "id": "dynamic_3",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "item.area"
+              },
+              {
+                "id": "text_4",
+                "type": "text",
+                "text": " · "
+              },
+              {
+                "id": "dynamic_5",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "item.type"
+              },
+              {
+                "id": "text_6",
+                "type": "text",
+                "text": " · "
+              },
+              {
+                "id": "dynamic_7",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "item.status"
+              }
+            ]
+          },
+          {
+            "id": "node_8",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "literal_9",
+                "type": "text",
+                "text": "Na fila do responsável",
+                "sourceCondition": "item.queued",
+                "sourceConditions": [
+                  "item.queued"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "node_10",
+            "sourceTag": "Field",
+            "componentRef": "form_field",
+            "children": [
+              {
+                "id": "text_11",
+                "type": "text",
+                "text": "Designar integrante"
+              },
+              {
+                "id": "node_12",
+                "sourceTag": "Select",
+                "componentRef": "form_select",
+                "sourceProps": {
+                  "value": {
+                    "expression": "memberId"
+                  },
+                  "onChange": {
+                    "expression": "e=>setMemberId(e.target.value)"
+                  }
+                },
+                "properties": {
+                  "type": "select",
+                  "options": [
+                    {
+                      "label": "Exemplo",
+                      "value": "Exemplo"
+                    }
+                  ]
+                }
+              }
+            ],
+            "sourceCondition": "item.status==='pendente'",
+            "sourceConditions": [
+              "item.status==='pendente'"
+            ]
+          },
+          {
+            "id": "node_15",
+            "sourceTag": "Button",
+            "componentRef": "action_button",
+            "sourceProps": {
+              "disabled": {
+                "expression": "action.busy||(!item.queued&&memberId===item.assignee)"
+              },
+              "onClick": {
+                "expression": "()=>void action.run(async()=>{await extendedCommercial.assignOfficeRequest(item.id,memberId);onChanged();})"
+              }
+            },
+            "children": [
+              {
+                "id": "text_16",
+                "type": "text",
+                "text": "Salvar designação"
+              }
+            ],
+            "sourceCondition": "item.status==='pendente'",
+            "sourceConditions": [
+              "item.status==='pendente'"
+            ]
+          },
+          {
+            "id": "node_17",
+            "sourceTag": "Notice",
+            "type": "text",
+            "styleRefs": [
+              "next_styles_forms_notice"
+            ],
+            "children": [
+              {
+                "id": "dynamic_18",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "action.error"
+              }
+            ],
+            "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
+            "visibleWhen": false
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/OfficeRequests.tsx"
+  }
+}
+```
+
+### component / next_components_requestdetail_rating
+
+```json
+{
+  "kind": "component",
+  "id": "next_components_requestdetail_rating",
+  "status": "draft",
+  "source": "src/app/components/RequestDetail.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_components_requestdetail_rating",
+      "type": "component",
+      "name": "next_components_requestdetail_rating"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "form",
+        "type": "form",
+        "sourceProps": {
+          "onSubmit": {
+            "expression": "e=>{e.preventDefault();void action.run(async()=>{await extendedCommercial.rate(id,score,comment);setSaved(true);});}"
+          }
+        },
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "h3",
+            "type": "text",
+            "styleRefs": [
+              "next_text_h3"
+            ],
+            "children": [
+              {
+                "id": "text_3",
+                "type": "text",
+                "text": "Avaliar atendimento"
+              }
+            ],
+            "properties": {
+              "role": "heading",
+              "level": 3
+            }
+          },
+          {
+            "id": "node_4",
+            "sourceTag": "Field",
+            "componentRef": "form_field",
+            "children": [
+              {
+                "id": "text_5",
+                "type": "text",
+                "text": "Nota"
+              },
+              {
+                "id": "node_6",
+                "sourceTag": "Select",
+                "componentRef": "form_select",
+                "sourceProps": {
+                  "value": {
+                    "expression": "score||''"
+                  },
+                  "onChange": {
+                    "expression": "e=>{setScore(Number(e.target.value));setSaved(false);}"
+                  }
+                },
+                "properties": {
+                  "type": "select",
+                  "options": [
+                    {
+                      "label": "Selecione",
+                      "value": ""
+                    },
+                    {
+                      "label": "1",
+                      "value": 1
+                    },
+                    {
+                      "label": "2",
+                      "value": 2
+                    },
+                    {
+                      "label": "3",
+                      "value": 3
+                    },
+                    {
+                      "label": "4",
+                      "value": 4
+                    },
+                    {
+                      "label": "5",
+                      "value": 5
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "node_19",
+            "sourceTag": "Field",
+            "componentRef": "form_field",
+            "children": [
+              {
+                "id": "text_20",
+                "type": "text",
+                "text": "Comentário privado"
+              },
+              {
+                "id": "node_21",
+                "sourceTag": "textarea",
+                "type": "input",
+                "sourceProps": {
+                  "maxLength": {
+                    "expression": "600"
+                  },
+                  "value": {
+                    "expression": "comment"
+                  },
+                  "onChange": {
+                    "expression": "e=>{setComment(e.target.value);setSaved(false);}"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "node_22",
+            "sourceTag": "Button",
+            "componentRef": "action_button",
+            "sourceProps": {
+              "disabled": {
+                "expression": "!score||saved||action.busy"
+              }
+            },
+            "children": [
+              {
+                "id": "text_23",
+                "type": "text",
+                "text": "Salvar avaliação"
+              }
+            ]
+          },
+          {
+            "id": "node_24",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "text_25",
+                "type": "text",
+                "text": "Avaliação salva."
+              }
+            ],
+            "sourceCondition": "saved",
+            "sourceConditions": [
+              "saved"
+            ]
+          },
+          {
+            "id": "node_26",
+            "sourceTag": "Notice",
+            "type": "text",
+            "styleRefs": [
+              "next_styles_forms_notice"
+            ],
+            "children": [
+              {
+                "id": "dynamic_27",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "action.error"
+              }
+            ],
+            "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
+            "visibleWhen": false
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/RequestDetail.tsx"
+  }
+}
+```
+
+### component / next_components_requestdetail_contact
+
+```json
+{
+  "kind": "component",
+  "id": "next_components_requestdetail_contact",
+  "status": "draft",
+  "source": "src/app/components/RequestDetail.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_components_requestdetail_contact",
+      "type": "component",
+      "name": "next_components_requestdetail_contact"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "p",
+        "type": "text",
+        "styleRefs": [
+          "next_text_p"
+        ],
+        "children": [
+          {
+            "id": "dynamic_2",
+            "type": "text",
+            "text": {
+              "ref": "props.channel"
+            },
+            "sourceExpression": "channel"
+          },
+          {
+            "id": "text_3",
+            "type": "text",
+            "text": ": "
+          },
+          {
+            "id": "dynamic_4",
+            "type": "text",
+            "text": {
+              "ref": "props.value"
+            },
+            "sourceExpression": "value"
+          },
+          {
+            "id": "text_5",
+            "type": "text",
+            "text": " "
+          },
+          {
+            "id": "node_6",
+            "sourceTag": "ExternalContact",
+            "componentRef": "next_components_requestdetail_externalcontact",
+            "properties": {},
+            "sourceProps": {
+              "href": {
+                "expression": "href"
+              },
+              "channel": {
+                "expression": "channel"
+              }
+            },
+            "sourceCondition": "href",
+            "sourceConditions": [
+              "href"
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/RequestDetail.tsx"
+  }
+}
+```
+
+### component / next_components_requestdetail_externalcontact
+
+```json
+{
+  "kind": "component",
+  "id": "next_components_requestdetail_externalcontact",
+  "status": "draft",
+  "source": "src/app/components/RequestDetail.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_components_requestdetail_externalcontact",
+      "type": "component",
+      "name": "next_components_requestdetail_externalcontact"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "root",
+        "type": "column",
+        "children": [
+          {
+            "id": "node_1",
+            "sourceTag": "span",
+            "type": "text",
+            "children": [
+              {
+                "id": "text_2",
+                "type": "text",
+                "text": "Abrir "
+              },
+              {
+                "id": "dynamic_3",
+                "type": "text",
+                "text": {
+                  "ref": "props.channel"
+                },
+                "sourceExpression": "channel"
+              },
+              {
+                "id": "text_4",
+                "type": "text",
+                "text": " fora do aplicativo? "
+              },
+              {
+                "id": "node_5",
+                "sourceTag": "a",
+                "type": "link",
+                "sourceProps": {
+                  "href": {
+                    "expression": "href"
+                  },
+                  "onClick": {
+                    "expression": "()=>setConfirming(false)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_6",
+                    "type": "text",
+                    "text": "Abrir contato"
+                  }
+                ]
+              },
+              {
+                "id": "text_7",
+                "type": "text",
+                "text": " "
+              },
+              {
+                "id": "node_8",
+                "sourceTag": "button",
+                "type": "button",
+                "sourceProps": {
+                  "onClick": {
+                    "expression": "()=>setConfirming(false)"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_9",
+                    "type": "text",
+                    "text": "Voltar"
+                  }
+                ]
+              }
+            ],
+            "sourceCondition": "confirming",
+            "sourceConditions": [
+              "confirming"
+            ],
+            "visibleWhen": false
+          },
+          {
+            "id": "node_10",
+            "sourceTag": "button",
+            "type": "button",
+            "sourceProps": {
+              "onClick": {
+                "expression": "()=>setConfirming(true)"
+              }
+            },
+            "children": [
+              {
+                "id": "text_11",
+                "type": "text",
+                "text": "Entrar em contato"
+              }
+            ],
+            "sourceCondition": "!(confirming)",
+            "sourceConditions": [
+              "!(confirming)"
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/RequestDetail.tsx"
   }
 }
 ```
@@ -7121,16 +9310,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado/agenda",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Agenda",
@@ -7140,15 +9341,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -7167,6 +9371,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_6",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -7181,16 +9386,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_8",
                           "type": "text",
-                          "text": "dias ativos"
+                          "text": " dias ativos"
                         }
                       ]
                     },
                     {
                       "id": "node_9",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
                       "sourceProps": {
                         "onClick": {
                           "expression": "()=>setDays(old=>old?.map((d,i)=>i<5?{...old[0]}:d))"
@@ -7206,6 +9409,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_11",
+                      "sourceTag": "div",
                       "type": "container",
                       "sourceProps": {
                         "key": {
@@ -7215,14 +9419,17 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "children": [
                         {
                           "id": "node_12",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
                               "id": "node_13",
+                              "sourceTag": "span",
                               "type": "text",
                               "children": [
                                 {
                                   "id": "node_14",
+                                  "sourceTag": "input",
                                   "type": "input",
                                   "properties": {
                                     "type": "checkbox"
@@ -7237,7 +9444,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                                   }
                                 },
                                 {
-                                  "id": "dynamic_15",
+                                  "id": "text_15",
+                                  "type": "text",
+                                  "text": " "
+                                },
+                                {
+                                  "id": "dynamic_16",
                                   "type": "text",
                                   "text": "Dado fictício",
                                   "sourceExpression": "labels[i]"
@@ -7247,14 +9459,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           ]
                         },
                         {
-                          "id": "node_16",
+                          "id": "node_17",
+                          "sourceTag": "Row",
                           "type": "container",
                           "styleRefs": [
                             "next_styles_forms_row"
                           ],
                           "children": [
                             {
-                              "id": "node_17",
+                              "id": "node_18",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
                               "properties": {
                                 "accessibleName": {
@@ -7277,7 +9491,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               }
                             },
                             {
-                              "id": "node_18",
+                              "id": "node_19",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
                               "properties": {
                                 "accessibleName": {
@@ -7305,22 +9520,27 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "sourceRepeat": "days"
                     },
                     {
-                      "id": "node_19",
+                      "id": "node_20",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "text_20",
+                          "id": "text_21",
                           "type": "text",
                           "text": "O horário final deve ser posterior ao inicial."
                         }
                       ],
-                      "sourceCondition": "invalid"
+                      "sourceCondition": "invalid",
+                      "sourceConditions": [
+                        "invalid"
+                      ]
                     },
                     {
-                      "id": "node_21",
+                      "id": "node_22",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -7332,31 +9552,38 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_22",
+                          "id": "text_23",
                           "type": "text",
                           "text": "Salvar agenda"
                         }
                       ]
                     },
                     {
-                      "id": "node_23",
+                      "id": "node_24",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_24",
+                          "id": "dynamic_25",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ],
-                  "sourceCondition": "days"
+                  "sourceCondition": "days",
+                  "sourceConditions": [
+                    "days"
+                  ]
                 }
               ]
             }
@@ -7374,6 +9601,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -7439,16 +9680,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado/atendimentos/detalhe",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Detalhes da solicitação",
@@ -7458,6 +9711,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RequestDetail",
                   "componentRef": "requestdetail",
                   "properties": {
                     "role": "advogado"
@@ -7479,6 +9733,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -7546,16 +9814,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado/atendimentos",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Atendimentos",
@@ -7565,6 +9845,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RequestList",
                   "componentRef": "requestlist",
                   "properties": {
                     "role": "advogado"
@@ -7591,6 +9872,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -7653,16 +9948,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado/dados-profissionais",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Dados profissionais",
@@ -7672,22 +9979,72 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "literal_5",
+                          "type": "text",
+                          "text": "Em análise",
+                          "sourceCondition": "remote.data.pending",
+                          "sourceConditions": [
+                            "remote.data.pending"
+                          ],
+                          "visibleWhen": false
+                        },
+                        {
+                          "id": "literal_6",
+                          "type": "text",
+                          "text": "OAB validada",
+                          "sourceCondition": "!(remote.data.pending)",
+                          "sourceConditions": [
+                            "remote.data.validated",
+                            "!(remote.data.pending)"
+                          ]
+                        },
+                        {
+                          "id": "literal_7",
+                          "type": "text",
+                          "text": "Correção necessária",
+                          "sourceCondition": "!(remote.data.pending)",
+                          "sourceConditions": [
+                            "remote.data.correctionRequired",
+                            "!(remote.data.validated)",
+                            "!(remote.data.pending)"
+                          ],
+                          "visibleWhen": false
+                        },
+                        {
+                          "id": "literal_8",
+                          "type": "text",
+                          "text": "Validação necessária",
+                          "sourceCondition": "!(remote.data.pending)",
+                          "sourceConditions": [
+                            "!(remote.data.correctionRequired)",
+                            "!(remote.data.validated)",
+                            "!(remote.data.pending)"
+                          ],
+                          "visibleWhen": false
+                        }
                       ]
                     },
                     {
-                      "id": "node_5",
+                      "id": "node_9",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -7699,15 +10056,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_6",
+                          "id": "text_10",
                           "type": "text",
                           "text": "Consultar análise"
                         }
                       ],
-                      "sourceCondition": "remote.data.pending"
+                      "sourceCondition": "remote.data.pending",
+                      "sourceConditions": [
+                        "remote.data.pending"
+                      ],
+                      "visibleWhen": false
                     },
                     {
-                      "id": "node_7",
+                      "id": "node_11",
+                      "sourceTag": "Form",
                       "componentRef": "form_container",
                       "sourceProps": {
                         "onSubmit": {
@@ -7716,17 +10078,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "node_8",
+                          "id": "node_12",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
-                              "id": "text_9",
+                              "id": "text_13",
                               "type": "text",
                               "text": "Número OAB"
                             },
                             {
-                              "id": "node_10",
+                              "id": "node_14",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "number"
@@ -7742,17 +10107,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           ]
                         },
                         {
-                          "id": "node_11",
+                          "id": "node_15",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
-                              "id": "text_12",
+                              "id": "text_16",
                               "type": "text",
                               "text": "UF"
                             },
                             {
-                              "id": "node_13",
+                              "id": "node_17",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "maxLength": {
                                   "expression": "2"
@@ -7768,7 +10136,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           ]
                         },
                         {
-                          "id": "node_14",
+                          "id": "node_18",
+                          "sourceTag": "label",
                           "type": "container",
                           "sourceProps": {
                             "key": {
@@ -7777,7 +10146,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "node_15",
+                              "id": "node_19",
+                              "sourceTag": "input",
                               "type": "input",
                               "properties": {
                                 "type": "checkbox"
@@ -7792,17 +10162,478 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               }
                             },
                             {
-                              "id": "dynamic_16",
+                              "id": "text_20",
                               "type": "text",
-                              "text": "Dado fictício",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_21",
+                              "type": "text",
+                              "text": "Cível",
                               "sourceExpression": "a"
                             }
                           ],
-                          "sourceRepeat": "legalAreas"
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 0
                         },
                         {
-                          "id": "node_17",
+                          "id": "node_22",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_23",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_24",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_25",
+                              "type": "text",
+                              "text": "Trabalhista",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 1
+                        },
+                        {
+                          "id": "node_26",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_27",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_28",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_29",
+                              "type": "text",
+                              "text": "Família",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 2
+                        },
+                        {
+                          "id": "node_30",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_31",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_32",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_33",
+                              "type": "text",
+                              "text": "Criminal",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 3
+                        },
+                        {
+                          "id": "node_34",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_35",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_36",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_37",
+                              "type": "text",
+                              "text": "Consumidor",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 4
+                        },
+                        {
+                          "id": "node_38",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_39",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_40",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_41",
+                              "type": "text",
+                              "text": "Previdenciário",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 5
+                        },
+                        {
+                          "id": "node_42",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_43",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_44",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_45",
+                              "type": "text",
+                              "text": "Tributário",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 6
+                        },
+                        {
+                          "id": "node_46",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_47",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_48",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_49",
+                              "type": "text",
+                              "text": "Empresarial",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 7
+                        },
+                        {
+                          "id": "node_50",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_51",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_52",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_53",
+                              "type": "text",
+                              "text": "Imobiliário",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 8
+                        },
+                        {
+                          "id": "node_54",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_55",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_56",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_57",
+                              "type": "text",
+                              "text": "Bancário",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 9
+                        },
+                        {
+                          "id": "node_58",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_59",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_60",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_61",
+                              "type": "text",
+                              "text": "Trânsito",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 10
+                        },
+                        {
+                          "id": "node_62",
+                          "sourceTag": "label",
+                          "type": "container",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "a"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_63",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "areas.includes(a)"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setAreas(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_64",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_65",
+                              "type": "text",
+                              "text": "Direito Intelectual",
+                              "sourceExpression": "a"
+                            }
+                          ],
+                          "sourceRepeat": "legalAreas",
+                          "sourceIndex": 11
+                        },
+                        {
+                          "id": "node_66",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
+                          "properties": {
+                            "disabled": true
+                          },
                           "sourceProps": {
                             "disabled": {
                               "expression": "!areas.length||remote.data.pending||action.busy"
@@ -7810,7 +10641,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_18",
+                              "id": "text_67",
                               "type": "text",
                               "text": "Enviar para análise"
                             }
@@ -7819,24 +10650,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_19",
+                      "id": "node_68",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_20",
+                          "id": "dynamic_69",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ],
-                  "sourceCondition": "remote.data"
+                  "sourceCondition": "remote.data",
+                  "sourceConditions": [
+                    "remote.data"
+                  ]
                 }
               ]
             }
@@ -7854,6 +10692,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -7874,6 +10726,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "identifiedConditions": [
       "remote.data",
       "remote.data.pending",
+      "!(remote.data.pending)",
       "action.error"
     ],
     "identifiedRepeats": [
@@ -7925,16 +10778,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado/disponibilidade",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Disponibilidade",
@@ -7944,23 +10809,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
                           "id": "node_5",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
                               "id": "node_6",
+                              "sourceTag": "input",
                               "type": "input",
                               "properties": {
                                 "type": "checkbox"
@@ -7976,21 +10846,48 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                                   "expression": "e=>{const online=e.target.checked;void action.run(async()=>{await commercialGateway().saveAvailability({online});remote.setData(old=>old?{...old,online}:old);});}"
                                 }
                               }
+                            },
+                            {
+                              "id": "text_7",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "literal_8",
+                              "type": "text",
+                              "text": "Online",
+                              "sourceCondition": "draft.online",
+                              "sourceConditions": [
+                                "draft.online"
+                              ]
+                            },
+                            {
+                              "id": "literal_9",
+                              "type": "text",
+                              "text": "Offline",
+                              "sourceCondition": "!(draft.online)",
+                              "sourceConditions": [
+                                "!(draft.online)"
+                              ],
+                              "visibleWhen": false
                             }
                           ]
                         }
                       ]
                     },
                     {
-                      "id": "node_7",
+                      "id": "node_10",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "node_8",
+                          "id": "node_11",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
-                              "id": "node_9",
+                              "id": "node_12",
+                              "sourceTag": "input",
                               "type": "input",
                               "properties": {
                                 "type": "checkbox"
@@ -8005,24 +10902,27 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               }
                             },
                             {
-                              "id": "text_10",
+                              "id": "text_13",
                               "type": "text",
-                              "text": "Contato prioritário"
+                              "text": " Contato prioritário"
                             }
                           ]
                         }
                       ]
                     },
                     {
-                      "id": "node_11",
+                      "id": "node_14",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "node_12",
+                          "id": "node_15",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
-                              "id": "node_13",
+                              "id": "node_16",
+                              "sourceTag": "input",
                               "type": "input",
                               "properties": {
                                 "type": "checkbox"
@@ -8037,16 +10937,17 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               }
                             },
                             {
-                              "id": "text_14",
+                              "id": "text_17",
                               "type": "text",
-                              "text": "Consultoria"
+                              "text": " Consultoria"
                             }
                           ]
                         }
                       ]
                     },
                     {
-                      "id": "node_15",
+                      "id": "node_18",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -8058,36 +10959,44 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_16",
+                          "id": "text_19",
                           "type": "text",
                           "text": "Salvar tipos de busca"
                         }
                       ]
                     },
                     {
-                      "id": "node_17",
+                      "id": "node_20",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_18",
+                          "id": "dynamic_21",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
-                  "id": "node_19",
-                  "type": "container",
+                  "id": "node_22",
                   "sourceTag": "PresenceForm",
+                  "componentRef": "next_advogado_disponibilidade_main_presenceform",
+                  "properties": {},
                   "sourceProps": {
                     "value": {
                       "expression": "remote.data"
@@ -8096,35 +11005,41 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "expression": "remote.reload"
                     }
                   },
-                  "sourceCondition": "remote.data"
+                  "sourceCondition": "remote.data",
+                  "sourceConditions": [
+                    "remote.data"
+                  ]
                 },
                 {
-                  "id": "node_20",
+                  "id": "node_23",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
-                      "id": "node_21",
+                      "id": "node_24",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/advogado/agenda"
                       },
                       "children": [
                         {
-                          "id": "text_22",
+                          "id": "text_25",
                           "type": "text",
                           "text": "Agenda semanal ›"
                         }
                       ]
                     },
                     {
-                      "id": "node_23",
+                      "id": "node_26",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_24",
+                          "id": "text_27",
                           "type": "text",
                           "text": "Defina seus horários de atendimento."
                         }
@@ -8148,6 +11063,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -8167,6 +11096,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceMain": "src/app/advogado/disponibilidade/main.tsx",
     "identifiedConditions": [
       "draft",
+      "draft.online",
+      "!(draft.online)",
       "action.error",
       "remote.data"
     ],
@@ -8213,16 +11144,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado/ia",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "IA Jurídica",
@@ -8232,11 +11175,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "strong",
                       "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
                       "children": [
                         {
                           "id": "text_4",
@@ -8247,6 +11195,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_5",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -8261,11 +11210,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_7",
+                      "sourceTag": "RemoteStatus",
                       "componentRef": "remotestatus",
                       "properties": {}
                     },
                     {
                       "id": "node_8",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -8274,7 +11225,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_9",
                           "type": "text",
-                          "text": "Créditos disponíveis:"
+                          "text": "Créditos disponíveis: "
                         },
                         {
                           "id": "dynamic_10",
@@ -8285,7 +11236,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_11",
                           "type": "text",
-                          "text": "de"
+                          "text": " de "
                         },
                         {
                           "id": "dynamic_12",
@@ -8296,62 +11247,92 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_13",
                           "type": "text",
-                          "text": "· saldo"
+                          "text": " · saldo "
+                        },
+                        {
+                          "id": "literal_14",
+                          "type": "text",
+                          "text": "compartilhado do escritório",
+                          "sourceCondition": "status.data.pool==='escritorio'",
+                          "sourceConditions": [
+                            "status.data.pool==='escritorio'"
+                          ]
+                        },
+                        {
+                          "id": "literal_15",
+                          "type": "text",
+                          "text": "individual",
+                          "sourceCondition": "!(status.data.pool==='escritorio')",
+                          "sourceConditions": [
+                            "!(status.data.pool==='escritorio')"
+                          ],
+                          "visibleWhen": false
                         }
                       ],
-                      "sourceCondition": "status.data"
+                      "sourceCondition": "status.data",
+                      "sourceConditions": [
+                        "status.data"
+                      ]
                     },
                     {
-                      "id": "node_14",
+                      "id": "node_16",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_15",
+                          "id": "text_17",
                           "type": "text",
-                          "text": "Próxima reposição prevista:"
+                          "text": "Próxima reposição prevista: "
                         },
                         {
-                          "id": "dynamic_16",
+                          "id": "dynamic_18",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "new Date(status.data.nextResetAt).toLocaleDateString('pt-BR')"
                         }
                       ],
-                      "sourceCondition": "status.data"
+                      "sourceCondition": "status.data",
+                      "sourceConditions": [
+                        "status.data"
+                      ]
                     },
                     {
-                      "id": "node_17",
+                      "id": "node_19",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/planos"
                       },
                       "children": [
                         {
-                          "id": "text_18",
+                          "id": "text_20",
                           "type": "text",
                           "text": "Ver planos"
                         }
                       ],
-                      "sourceCondition": "status.data"
+                      "sourceCondition": "status.data",
+                      "sourceConditions": [
+                        "status.data.remaining===0",
+                        "status.data"
+                      ]
                     }
                   ]
                 },
                 {
-                  "id": "node_19",
+                  "id": "node_21",
+                  "sourceTag": "Row",
                   "type": "container",
                   "styleRefs": [
                     "next_styles_forms_row"
                   ],
                   "children": [
                     {
-                      "id": "node_20",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "id": "node_22",
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
                       "sourceProps": {
                         "key": {
                           "expression": "x"
@@ -8363,16 +11344,79 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "expression": "()=>setTab(x)"
                         }
                       },
-                      "sourceRepeat": "(['pesquisa','historico','salvos'] as const)"
+                      "children": [
+                        {
+                          "id": "dynamic_23",
+                          "type": "text",
+                          "text": "Pesquisa",
+                          "sourceExpression": "x==='pesquisa'?'Pesquisa':x==='historico'?'Histórico':'Salvos'"
+                        }
+                      ],
+                      "sourceRepeat": "(['pesquisa','historico','salvos'] as const)",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_24",
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "x"
+                        },
+                        "aria-pressed": {
+                          "expression": "tab===x"
+                        },
+                        "onClick": {
+                          "expression": "()=>setTab(x)"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_25",
+                          "type": "text",
+                          "text": "Histórico",
+                          "sourceExpression": "x==='pesquisa'?'Pesquisa':x==='historico'?'Histórico':'Salvos'"
+                        }
+                      ],
+                      "sourceRepeat": "(['pesquisa','historico','salvos'] as const)",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_26",
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "x"
+                        },
+                        "aria-pressed": {
+                          "expression": "tab===x"
+                        },
+                        "onClick": {
+                          "expression": "()=>setTab(x)"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_27",
+                          "type": "text",
+                          "text": "Salvos",
+                          "sourceExpression": "x==='pesquisa'?'Pesquisa':x==='historico'?'Histórico':'Salvos'"
+                        }
+                      ],
+                      "sourceRepeat": "(['pesquisa','historico','salvos'] as const)",
+                      "sourceIndex": 2
                     }
                   ]
                 },
                 {
-                  "id": "node_21",
+                  "id": "node_28",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
-                      "id": "node_22",
+                      "id": "node_29",
+                      "sourceTag": "Form",
                       "componentRef": "form_container",
                       "sourceProps": {
                         "onSubmit": {
@@ -8381,17 +11425,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "node_23",
+                          "id": "node_30",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
-                              "id": "text_24",
+                              "id": "text_31",
                               "type": "text",
                               "text": "Termos da pesquisa"
                             },
                             {
-                              "id": "node_25",
+                              "id": "node_32",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "minLength": {
                                   "expression": "3"
@@ -8410,17 +11457,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           ]
                         },
                         {
-                          "id": "node_26",
+                          "id": "node_33",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
-                              "id": "text_27",
+                              "id": "text_34",
                               "type": "text",
                               "text": "Tribunal (filtro opcional)"
                             },
                             {
-                              "id": "node_28",
+                              "id": "node_35",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "maxLength": {
                                   "expression": "80"
@@ -8436,17 +11486,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           ]
                         },
                         {
-                          "id": "node_29",
+                          "id": "node_36",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
-                              "id": "text_30",
+                              "id": "text_37",
                               "type": "text",
                               "text": "Área (filtro opcional)"
                             },
                             {
-                              "id": "node_31",
+                              "id": "node_38",
+                              "sourceTag": "Select",
                               "componentRef": "form_select",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "area"
@@ -8455,42 +11508,69 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                                   "expression": "e=>setArea(e.target.value)"
                                 }
                               },
-                              "children": [
-                                {
-                                  "id": "node_32",
-                                  "type": "text",
-                                  "children": [
-                                    {
-                                      "id": "text_33",
-                                      "type": "text",
-                                      "text": "Todas"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "node_34",
-                                  "type": "text",
-                                  "sourceProps": {
-                                    "key": {
-                                      "expression": "a"
-                                    }
+                              "properties": {
+                                "type": "select",
+                                "options": [
+                                  {
+                                    "label": "Todas",
+                                    "value": ""
                                   },
-                                  "children": [
-                                    {
-                                      "id": "dynamic_35",
-                                      "type": "text",
-                                      "text": "Dado fictício",
-                                      "sourceExpression": "a"
-                                    }
-                                  ],
-                                  "sourceRepeat": "legalAreas"
-                                }
-                              ]
+                                  {
+                                    "label": "Cível",
+                                    "value": "Cível"
+                                  },
+                                  {
+                                    "label": "Trabalhista",
+                                    "value": "Trabalhista"
+                                  },
+                                  {
+                                    "label": "Família",
+                                    "value": "Família"
+                                  },
+                                  {
+                                    "label": "Criminal",
+                                    "value": "Criminal"
+                                  },
+                                  {
+                                    "label": "Consumidor",
+                                    "value": "Consumidor"
+                                  },
+                                  {
+                                    "label": "Previdenciário",
+                                    "value": "Previdenciário"
+                                  },
+                                  {
+                                    "label": "Tributário",
+                                    "value": "Tributário"
+                                  },
+                                  {
+                                    "label": "Empresarial",
+                                    "value": "Empresarial"
+                                  },
+                                  {
+                                    "label": "Imobiliário",
+                                    "value": "Imobiliário"
+                                  },
+                                  {
+                                    "label": "Bancário",
+                                    "value": "Bancário"
+                                  },
+                                  {
+                                    "label": "Trânsito",
+                                    "value": "Trânsito"
+                                  },
+                                  {
+                                    "label": "Direito Intelectual",
+                                    "value": "Direito Intelectual"
+                                  }
+                                ]
+                              }
                             }
                           ]
                         },
                         {
-                          "id": "node_36",
+                          "id": "node_65",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "disabled": {
@@ -8499,7 +11579,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_37",
+                              "id": "text_66",
                               "type": "text",
                               "text": "Pesquisar"
                             }
@@ -8508,29 +11588,33 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_38",
+                      "id": "node_67",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_39",
+                          "id": "dynamic_68",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
-                  ],
-                  "sourceCondition": "tab==='pesquisa'"
+                  ]
                 },
                 {
-                  "id": "node_40",
-                  "type": "container",
+                  "id": "node_69",
                   "sourceTag": "Entry",
+                  "componentRef": "next_advogado_ia_main_entry",
+                  "properties": {},
                   "sourceProps": {
                     "entry": {
                       "expression": "current"
@@ -8545,139 +11629,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "expression": "()=>void action.run(async()=>{await aiService.remove(current.id);setCurrent(null);history.reload();})"
                     }
                   },
-                  "sourceCondition": "tab==='pesquisa'"
-                },
-                {
-                  "id": "node_41",
-                  "componentRef": "surface_card",
-                  "children": [
-                    {
-                      "id": "node_42",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_h2"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_43",
-                          "type": "text",
-                          "text": "Privacidade"
-                        }
-                      ],
-                      "properties": {
-                        "role": "heading",
-                        "level": 2
-                      }
-                    },
-                    {
-                      "id": "node_44",
-                      "componentRef": "form_field",
-                      "children": [
-                        {
-                          "id": "node_45",
-                          "type": "text",
-                          "children": [
-                            {
-                              "id": "node_46",
-                              "type": "input",
-                              "properties": {
-                                "type": "checkbox"
-                              },
-                              "sourceProps": {
-                                "checked": {
-                                  "expression": "status.data?.historyEnabled||false"
-                                },
-                                "onChange": {
-                                  "expression": "e=>void action.run(async()=>{await aiService.setHistory(e.target.checked);status.reload();history.reload();})"
-                                }
-                              }
-                            },
-                            {
-                              "id": "text_47",
-                              "type": "text",
-                              "text": "Guardar histórico de pesquisas"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "node_48",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_p"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_49",
-                          "type": "text",
-                          "text": "Resultados salvos permanecem privados. A exclusão não repõe créditos consumidos."
-                        }
-                      ]
-                    },
-                    {
-                      "id": "node_50",
-                      "componentRef": "confirmaction",
-                      "properties": {
-                        "label": "Excluir pesquisas",
-                        "question": "Confirma a exclusão do histórico e dos salvos?"
-                      },
-                      "sourceProps": {
-                        "disabled": {
-                          "expression": "action.busy"
-                        },
-                        "onConfirm": {
-                          "expression": "()=>void action.run(async()=>{await aiService.remove('all');setCurrent(null);history.reload();})"
-                        }
-                      }
-                    }
-                  ],
-                  "sourceCondition": "tab!=='pesquisa'"
-                },
-                {
-                  "id": "node_51",
-                  "componentRef": "remotestatus",
-                  "properties": {},
-                  "sourceCondition": "tab!=='pesquisa'"
-                },
-                {
-                  "id": "node_52",
-                  "type": "container",
-                  "sourceTag": "Entry",
-                  "sourceProps": {
-                    "key": {
-                      "expression": "e.id"
-                    },
-                    "entry": {
-                      "expression": "e"
-                    },
-                    "busy": {
-                      "expression": "action.busy"
-                    },
-                    "onSave": {
-                      "expression": "()=>void action.run(()=>toggleSaved(e))"
-                    },
-                    "onDelete": {
-                      "expression": "()=>void action.run(async()=>{await aiService.remove(e.id);history.reload();})"
-                    }
-                  },
-                  "sourceRepeat": "history.data?.filter(e=>tab==='historico'||e.saved)",
-                  "sourceCondition": "tab!=='pesquisa'"
-                },
-                {
-                  "id": "node_53",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_54",
-                      "type": "text",
-                      "text": "Nenhuma pesquisa disponível."
-                    }
-                  ],
-                  "sourceCondition": "tab!=='pesquisa'"
+                  "sourceCondition": "current",
+                  "sourceConditions": [
+                    "current"
+                  ]
                 }
               ]
             }
@@ -8695,6 +11650,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -8714,14 +11683,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceMain": "src/app/advogado/ia/main.tsx",
     "identifiedConditions": [
       "status.data",
-      "tab==='pesquisa'",
+      "status.data.pool==='escritorio'",
+      "!(status.data.pool==='escritorio')",
       "action.error",
-      "tab!=='pesquisa'"
+      "current"
     ],
     "identifiedRepeats": [
-      "(['pesquisa','historico','salvos'] as const)",
-      "legalAreas",
-      "history.data?.filter(e=>tab==='historico'||e.saved)"
+      "(['pesquisa','historico','salvos'] as const)"
     ],
     "prototypeScreenRefs": [],
     "candidateScreenRefs": [
@@ -8769,16 +11737,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "advogado"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/advogado",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Novas solicitações",
@@ -8788,10 +11768,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -8810,6 +11792,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_5",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -8824,6 +11807,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_7",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/advogado/disponibilidade"
@@ -8840,6 +11824,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_9",
+                  "sourceTag": "RequestList",
                   "componentRef": "requestlist",
                   "properties": {
                     "role": "advogado"
@@ -8861,6 +11846,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -8886,7 +11885,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -8918,6 +11917,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "Welcome",
           "type": "container",
           "styleRefs": [
             "next_boas_vindas_main_welcome"
@@ -8925,6 +11925,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "Panel",
               "type": "container",
               "styleRefs": [
                 "next_boas_vindas_main_panel"
@@ -8932,6 +11933,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "Hero",
                   "type": "image",
                   "styleRefs": [
                     "next_boas_vindas_main_hero"
@@ -8943,6 +11945,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_4",
+                  "sourceTag": "Content",
                   "type": "container",
                   "styleRefs": [
                     "next_boas_vindas_main_content"
@@ -8950,6 +11953,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_5",
+                      "sourceTag": "Wordmark",
                       "type": "container",
                       "styleRefs": [
                         "next_boas_vindas_main_wordmark"
@@ -8962,6 +11966,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_7",
+                          "sourceTag": "Plus",
                           "type": "container",
                           "styleRefs": [
                             "next_boas_vindas_main_plus"
@@ -8978,6 +11983,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_9",
+                      "sourceTag": "Heading",
                       "type": "text",
                       "styleRefs": [
                         "next_boas_vindas_main_heading"
@@ -8992,6 +11998,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_11",
+                      "sourceTag": "Description",
                       "type": "text",
                       "styleRefs": [
                         "next_boas_vindas_main_description"
@@ -9006,6 +12013,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_13",
+                      "sourceTag": "Continue",
                       "type": "button",
                       "styleRefs": [
                         "next_boas_vindas_main_continue"
@@ -9098,7 +12106,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
-          "componentRef": "publicpage",
+          "sourceTag": "PublicPage",
+          "componentRef": "publicpage_entry",
           "properties": {
             "title": "Cadastro",
             "variant": "form",
@@ -9107,13 +12116,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
-              "componentRef": "surface_card",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "h2",
                   "type": "text",
                   "styleRefs": [
-                    "next_text_h2"
+                    "next_entry_h2"
                   ],
                   "children": [
                     {
@@ -9126,39 +12137,106 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     "role": "heading",
                     "level": 2
                   },
-                  "sourceCondition": "completed"
+                  "sourceCondition": "completed",
+                  "sourceConditions": [
+                    "completed"
+                  ]
                 },
                 {
                   "id": "node_5",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "sourceCondition": "completed"
-                },
-                {
-                  "id": "node_6",
+                  "sourceTag": "p",
                   "type": "text",
                   "styleRefs": [
                     "next_text_p"
                   ],
                   "children": [
                     {
-                      "id": "text_7",
+                      "id": "literal_6",
+                      "type": "text",
+                      "text": "Conta criada com e-mail verificado. Continue para o onboarding.",
+                      "sourceCondition": "draft.emailVerified==='true'",
+                      "sourceConditions": [
+                        "draft.emailVerified==='true'"
+                      ]
+                    },
+                    {
+                      "id": "literal_7",
+                      "type": "text",
+                      "text": "Conta criada. O envio não foi aceito; entre para solicitar novo link.",
+                      "sourceCondition": "!(draft.emailVerified==='true')",
+                      "sourceConditions": [
+                        "draft.confirmationQueued==='false'",
+                        "!(draft.emailVerified==='true')"
+                      ],
+                      "visibleWhen": false
+                    },
+                    {
+                      "id": "literal_8",
+                      "type": "text",
+                      "text": "Confira seu e-mail e spam para confirmar a conta.",
+                      "sourceCondition": "!(draft.emailVerified==='true')",
+                      "sourceConditions": [
+                        "!(draft.confirmationQueued==='false')",
+                        "!(draft.emailVerified==='true')"
+                      ],
+                      "visibleWhen": false
+                    }
+                  ],
+                  "sourceCondition": "completed",
+                  "sourceConditions": [
+                    "completed"
+                  ]
+                },
+                {
+                  "id": "node_9",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "text_10",
                       "type": "text",
                       "text": "Nenhum cadastro confirmado nesta sessão."
                     }
                   ],
-                  "sourceCondition": "!(completed)"
+                  "sourceCondition": "!(completed)",
+                  "sourceConditions": [
+                    "!(completed)"
+                  ],
+                  "visibleWhen": false
                 },
                 {
-                  "id": "node_8",
+                  "id": "node_11",
+                  "sourceTag": "Link",
                   "type": "link",
                   "sourceProps": {
                     "href": {
                       "expression": "session.status==='authenticated'?'/':'/entrar'"
                     }
-                  }
+                  },
+                  "children": [
+                    {
+                      "id": "literal_12",
+                      "type": "text",
+                      "text": "Continuar",
+                      "sourceCondition": "session.status==='authenticated'",
+                      "sourceConditions": [
+                        "session.status==='authenticated'"
+                      ]
+                    },
+                    {
+                      "id": "literal_13",
+                      "type": "text",
+                      "text": "Ir para login",
+                      "sourceCondition": "!(session.status==='authenticated')",
+                      "sourceConditions": [
+                        "!(session.status==='authenticated')"
+                      ],
+                      "visibleWhen": false
+                    }
+                  ]
                 }
               ]
             }
@@ -9195,7 +12273,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceMain": "src/app/cadastro/concluido/main.tsx",
     "identifiedConditions": [
       "completed",
-      "!(completed)"
+      "draft.emailVerified==='true'",
+      "!(draft.emailVerified==='true')",
+      "!(completed)",
+      "session.status==='authenticated'",
+      "!(session.status==='authenticated')"
     ],
     "identifiedRepeats": [],
     "prototypeScreenRefs": [
@@ -9237,7 +12319,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
-          "componentRef": "publicpage",
+          "sourceTag": "PublicPage",
+          "componentRef": "publicpage_entry",
           "properties": {
             "title": "Dados pessoais",
             "variant": "form",
@@ -9246,10 +12329,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
-              "componentRef": "surface_card",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "Form",
                   "componentRef": "form_container",
                   "sourceProps": {
                     "onSubmit": {
@@ -9259,9 +12344,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
-                        "next_text_h2"
+                        "next_entry_h2"
                       ],
                       "children": [
                         {
@@ -9277,6 +12363,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_6",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "sourceProps": {
                         "key": {
@@ -9285,37 +12372,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "node_7",
+                          "id": "dynamic_7",
                           "type": "text",
-                          "children": [
-                            {
-                              "id": "text_8",
-                              "type": "text",
-                              "text": "Contato"
-                            }
-                          ],
-                          "sourceCondition": "i===5"
-                        },
-                        {
-                          "id": "node_9",
-                          "type": "text",
-                          "children": [
-                            {
-                              "id": "text_10",
-                              "type": "text",
-                              "text": "Endereço"
-                            }
-                          ],
-                          "sourceCondition": "i===7"
-                        },
-                        {
-                          "id": "dynamic_11",
-                          "type": "text",
-                          "text": "Dado fictício",
+                          "text": "Nome",
                           "sourceExpression": "label"
                         },
                         {
-                          "id": "node_12",
+                          "id": "node_8",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "required": {
@@ -9333,19 +12397,598 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           }
                         }
                       ],
-                      "sourceRepeat": "fields"
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 0
                     },
                     {
-                      "id": "node_13",
+                      "id": "node_9",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_10",
+                          "type": "text",
+                          "text": "Sobrenome",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_11",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_12",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_13",
+                          "type": "text",
+                          "text": "Nome do meio",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_14",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 2
+                    },
+                    {
+                      "id": "node_15",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_16",
+                          "type": "text",
+                          "text": "Nome social",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_17",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 3
+                    },
+                    {
+                      "id": "node_18",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_19",
+                          "type": "text",
+                          "text": "CPF",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_20",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 4
+                    },
+                    {
+                      "id": "node_21",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "node_22",
+                          "sourceTag": "strong",
+                          "type": "text",
+                          "styleRefs": [
+                            "next_text_strong"
+                          ],
+                          "children": [
+                            {
+                              "id": "text_23",
+                              "type": "text",
+                              "text": "Contato"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "dynamic_24",
+                          "type": "text",
+                          "text": "Data de nascimento",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_25",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 5
+                    },
+                    {
+                      "id": "node_26",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_27",
+                          "type": "text",
+                          "text": "E-mail",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_28",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 6
+                    },
+                    {
+                      "id": "node_29",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "node_30",
+                          "sourceTag": "strong",
+                          "type": "text",
+                          "styleRefs": [
+                            "next_text_strong"
+                          ],
+                          "children": [
+                            {
+                              "id": "text_31",
+                              "type": "text",
+                              "text": "Endereço"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "dynamic_32",
+                          "type": "text",
+                          "text": "Telefone com DDI",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_33",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 7
+                    },
+                    {
+                      "id": "node_34",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_35",
+                          "type": "text",
+                          "text": "CEP",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_36",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 8
+                    },
+                    {
+                      "id": "node_37",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_38",
+                          "type": "text",
+                          "text": "Logradouro",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_39",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 9
+                    },
+                    {
+                      "id": "node_40",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_41",
+                          "type": "text",
+                          "text": "Número",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_42",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 10
+                    },
+                    {
+                      "id": "node_43",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_44",
+                          "type": "text",
+                          "text": "Complemento",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_45",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 11
+                    },
+                    {
+                      "id": "node_46",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_47",
+                          "type": "text",
+                          "text": "Bairro",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_48",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 12
+                    },
+                    {
+                      "id": "node_49",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_50",
+                          "type": "text",
+                          "text": "Distrito",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_51",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 13
+                    },
+                    {
+                      "id": "node_52",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_53",
+                          "type": "text",
+                          "text": "Cidade",
+                          "sourceExpression": "label"
+                        },
+                        {
+                          "id": "node_54",
+                          "sourceTag": "Input",
+                          "componentRef": "form_input",
+                          "sourceProps": {
+                            "required": {
+                              "expression": "!optional.includes(key)&&(key!=='neighborhood'||draft.country?.trim().toLowerCase()==='brasil')"
+                            },
+                            "type": {
+                              "expression": "key==='birthday'?'date':key==='email'?'email':key==='phoneE164'?'tel':'text'"
+                            },
+                            "value": {
+                              "expression": "draft[key]||''"
+                            },
+                            "onChange": {
+                              "expression": "e=>save({[key]:key==='cpf'?maskCpf(e.target.value):key==='zipCode'&&draft.country?.trim().toLowerCase()==='brasil'?maskCep(e.target.value):key==='phoneE164'?maskPhone(e.target.value):e.target.value})"
+                            }
+                          }
+                        }
+                      ],
+                      "sourceRepeat": "fields",
+                      "sourceIndex": 14
+                    },
+                    {
+                      "id": "node_55",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_14",
+                          "id": "text_56",
                           "type": "text",
                           "text": "Gênero"
                         },
                         {
-                          "id": "node_15",
+                          "id": "node_57",
+                          "sourceTag": "Select",
                           "componentRef": "form_select",
                           "sourceProps": {
                             "value": {
@@ -9355,51 +12998,47 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               "expression": "e=>save({gender:e.target.value})"
                             }
                           },
-                          "children": [
-                            {
-                              "id": "node_16",
-                              "type": "text",
-                              "children": [
-                                {
-                                  "id": "text_17",
-                                  "type": "text",
-                                  "text": "Selecione"
-                                }
-                              ]
-                            },
-                            {
-                              "id": "node_18",
-                              "type": "text",
-                              "sourceProps": {
-                                "key": {
-                                  "expression": "v"
-                                }
+                          "properties": {
+                            "type": "select",
+                            "options": [
+                              {
+                                "label": "Selecione",
+                                "value": ""
                               },
-                              "children": [
-                                {
-                                  "id": "dynamic_19",
-                                  "type": "text",
-                                  "text": "Dado fictício",
-                                  "sourceExpression": "v"
-                                }
-                              ],
-                              "sourceRepeat": "['Feminino','Masculino','Outro','Prefiro não informar']"
-                            }
-                          ]
+                              {
+                                "label": "Feminino",
+                                "value": "Feminino"
+                              },
+                              {
+                                "label": "Masculino",
+                                "value": "Masculino"
+                              },
+                              {
+                                "label": "Outro",
+                                "value": "Outro"
+                              },
+                              {
+                                "label": "Prefiro não informar",
+                                "value": "Prefiro não informar"
+                              }
+                            ]
+                          }
                         }
                       ]
                     },
                     {
-                      "id": "node_20",
+                      "id": "node_68",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_21",
+                          "id": "text_69",
                           "type": "text",
                           "text": "UF/região"
                         },
                         {
-                          "id": "node_22",
+                          "id": "node_70",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "value": {
@@ -9409,10 +13048,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               "expression": "e=>save({uf:e.target.value})"
                             }
                           },
-                          "sourceCondition": "draft.country?.trim().toLowerCase()!=='brasil'"
+                          "sourceCondition": "draft.country?.trim().toLowerCase()!=='brasil'",
+                          "sourceConditions": [
+                            "draft.country?.trim().toLowerCase()!=='brasil'"
+                          ]
                         },
                         {
-                          "id": "node_23",
+                          "id": "node_71",
+                          "sourceTag": "Select",
                           "componentRef": "form_select",
                           "sourceProps": {
                             "value": {
@@ -9422,52 +13065,40 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               "expression": "e=>save({uf:e.target.value})"
                             }
                           },
-                          "children": [
-                            {
-                              "id": "node_24",
-                              "type": "text",
-                              "children": [
-                                {
-                                  "id": "text_25",
-                                  "type": "text",
-                                  "text": "Selecione"
-                                }
-                              ]
-                            },
-                            {
-                              "id": "node_26",
-                              "type": "text",
-                              "sourceProps": {
-                                "key": {
-                                  "expression": "v"
-                                }
+                          "properties": {
+                            "type": "select",
+                            "options": [
+                              {
+                                "label": "Selecione",
+                                "value": ""
                               },
-                              "children": [
-                                {
-                                  "id": "dynamic_27",
-                                  "type": "text",
-                                  "text": "Dado fictício",
-                                  "sourceExpression": "v"
-                                }
-                              ],
-                              "sourceRepeat": "'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')"
-                            }
+                              {
+                                "label": "Dado fictício",
+                                "value": "Dado fictício"
+                              }
+                            ]
+                          },
+                          "sourceCondition": "!(draft.country?.trim().toLowerCase()!=='brasil')",
+                          "sourceConditions": [
+                            "!(draft.country?.trim().toLowerCase()!=='brasil')"
                           ],
-                          "sourceCondition": "!(draft.country?.trim().toLowerCase()!=='brasil')"
+                          "visibleWhen": false
                         }
                       ]
                     },
                     {
-                      "id": "node_28",
+                      "id": "node_76",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_29",
+                          "id": "text_77",
                           "type": "text",
                           "text": "País"
                         },
                         {
-                          "id": "node_30",
+                          "id": "node_78",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "value": {
@@ -9481,16 +13112,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_31",
+                      "id": "node_79",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_32",
+                          "id": "text_80",
                           "type": "text",
                           "text": "Nacionalidade"
                         },
                         {
-                          "id": "node_33",
+                          "id": "node_81",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "value": {
@@ -9504,16 +13137,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_34",
+                      "id": "node_82",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_35",
+                          "id": "text_83",
                           "type": "text",
                           "text": "Estado civil"
                         },
                         {
-                          "id": "node_36",
+                          "id": "node_84",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "value": {
@@ -9527,16 +13162,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_37",
+                      "id": "node_85",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_38",
+                          "id": "text_86",
                           "type": "text",
                           "text": "Foto de perfil (opcional · JPG ou PNG)"
                         },
                         {
-                          "id": "node_39",
+                          "id": "node_87",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "onChange": {
@@ -9545,7 +13182,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           }
                         },
                         {
-                          "id": "dynamic_40",
+                          "id": "dynamic_88",
                           "type": "text",
                           "text": "Exemplo",
                           "sourceExpression": "photo?.name"
@@ -9553,14 +13190,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_41",
+                      "id": "node_89",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
-                        "next_text_h2"
+                        "next_entry_h2"
                       ],
                       "children": [
                         {
-                          "id": "text_42",
+                          "id": "text_90",
                           "type": "text",
                           "text": "Acesso e segurança"
                         }
@@ -9571,7 +13209,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_43",
+                      "id": "node_91",
+                      "sourceTag": "PasswordField",
                       "componentRef": "passwordfield",
                       "properties": {},
                       "sourceProps": {
@@ -9590,9 +13229,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_44",
+                      "id": "node_92",
+                      "sourceTag": "PasswordField",
                       "componentRef": "passwordfield",
                       "properties": {},
+                      "value": "",
                       "sourceProps": {
                         "label": {
                           "expression": "social?\"Confirmar senha (opcional)\":\"Confirmar senha\""
@@ -9609,39 +13250,21 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_45",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_styles_forms_notice"
-                      ],
+                      "id": "node_93",
+                      "sourceTag": "Button",
+                      "componentRef": "entry_button",
                       "children": [
                         {
-                          "id": "dynamic_46",
-                          "type": "text",
-                          "text": "Dado fictício",
-                          "sourceExpression": "error"
-                        }
-                      ],
-                      "sourceCondition": "error",
-                      "visibleWhen": false
-                    },
-                    {
-                      "id": "node_47",
-                      "componentRef": "action_button",
-                      "children": [
-                        {
-                          "id": "text_48",
+                          "id": "text_94",
                           "type": "text",
                           "text": "Continuar"
                         }
                       ]
                     },
                     {
-                      "id": "node_49",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "id": "node_95",
+                      "sourceTag": "Secondary",
+                      "componentRef": "entry_secondary_button",
                       "sourceProps": {
                         "onClick": {
                           "expression": "()=>router.push('/cadastro/tipo-conta')"
@@ -9649,7 +13272,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_50",
+                          "id": "text_96",
                           "type": "text",
                           "text": "Voltar"
                         }
@@ -9691,16 +13314,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/cadastro/dados-pessoais/identificacao/page.tsx",
     "sourceMain": "src/app/cadastro/dados-pessoais/identificacao/main.tsx",
     "identifiedConditions": [
-      "i===5",
-      "i===7",
       "draft.country?.trim().toLowerCase()!=='brasil'",
-      "!(draft.country?.trim().toLowerCase()!=='brasil')",
-      "error"
+      "!(draft.country?.trim().toLowerCase()!=='brasil')"
     ],
     "identifiedRepeats": [
-      "fields",
-      "['Feminino','Masculino','Outro','Prefiro não informar']",
-      "'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')"
+      "fields"
     ],
     "prototypeScreenRefs": [
       "identification"
@@ -9740,6 +13358,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "PublicPage",
           "componentRef": "publicpage",
           "properties": {
             "title": {
@@ -9756,6 +13375,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "LegalDocumentReading",
               "componentRef": "legaldocumentreading",
               "properties": {},
               "sourceProps": {
@@ -9772,10 +13392,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "expression": "back"
                 }
               },
-              "sourceCondition": "doc"
+              "sourceCondition": "doc",
+              "sourceConditions": [
+                "doc"
+              ]
             },
             {
               "id": "node_3",
+              "sourceTag": "p",
               "type": "text",
               "sourceProps": {
                 "role": {
@@ -9789,11 +13413,15 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 {
                   "id": "dynamic_4",
                   "type": "text",
-                  "text": "Dado fictício",
+                  "text": "Carregando documento...",
                   "sourceExpression": "error||'Carregando documento...'"
                 }
               ],
-              "sourceCondition": "!(doc)"
+              "sourceCondition": "!(doc)",
+              "sourceConditions": [
+                "!(doc)"
+              ],
+              "visibleWhen": false
             }
           ]
         },
@@ -9871,7 +13499,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
-          "componentRef": "publicpage",
+          "sourceTag": "PublicPage",
+          "componentRef": "publicpage_entry",
           "properties": {
             "title": "Revisão do cadastro",
             "variant": "form",
@@ -9880,7 +13509,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
-              "componentRef": "surface_card",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
               "sourceProps": {
                 "key": {
                   "expression": "title"
@@ -9889,15 +13519,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "h2",
                   "type": "text",
                   "styleRefs": [
-                    "next_text_h2"
+                    "next_entry_h2"
                   ],
                   "children": [
                     {
                       "id": "dynamic_4",
                       "type": "text",
-                      "text": "Dado fictício",
+                      "text": "Conta",
                       "sourceExpression": "title"
                     }
                   ],
@@ -9908,6 +13539,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_5",
+                  "sourceTag": "Link",
                   "type": "link",
                   "sourceProps": {
                     "href": {
@@ -9927,6 +13559,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_7",
+                  "sourceTag": "p",
                   "type": "text",
                   "sourceProps": {
                     "key": {
@@ -9940,81 +13573,761 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     {
                       "id": "dynamic_8",
                       "type": "text",
-                      "text": "Dado fictício",
+                      "text": "Tipo de conta",
                       "sourceExpression": "label"
                     },
                     {
                       "id": "text_9",
                       "type": "text",
-                      "text": ":"
-                    },
-                    {
-                      "id": "dynamic_10",
-                      "type": "text",
-                      "text": "Dado fictício",
-                      "sourceExpression": "draft[key]||'—'"
+                      "text": ": "
                     }
                   ],
-                  "sourceRepeat": "fields"
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 0
                 }
               ],
-              "sourceRepeat": "sections"
+              "sourceRepeat": "sections",
+              "sourceIndex": 0
             },
             {
-              "id": "node_11",
-              "componentRef": "surface_card",
+              "id": "node_10",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
+              "sourceProps": {
+                "key": {
+                  "expression": "title"
+                }
+              },
               "children": [
                 {
-                  "id": "node_12",
+                  "id": "node_11",
+                  "sourceTag": "h2",
                   "type": "text",
                   "styleRefs": [
-                    "next_text_p"
+                    "next_entry_h2"
                   ],
                   "children": [
                     {
-                      "id": "text_13",
+                      "id": "dynamic_12",
                       "type": "text",
-                      "text": "Foto de perfil:"
-                    },
-                    {
-                      "id": "dynamic_14",
-                      "type": "text",
-                      "text": "Exemplo",
-                      "sourceExpression": "photo?.name||'Não selecionada'"
+                      "text": "Identificação",
+                      "sourceExpression": "title"
                     }
-                  ]
-                },
-                {
-                  "id": "node_15",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
                   ],
-                  "children": [
-                    {
-                      "id": "text_16",
-                      "type": "text",
-                      "text": "Senha:"
-                    }
-                  ]
-                },
-                {
-                  "id": "node_17",
-                  "type": "link",
                   "properties": {
-                    "href": "/cadastro/dados-pessoais/identificacao"
+                    "role": "heading",
+                    "level": 2
+                  }
+                },
+                {
+                  "id": "node_13",
+                  "sourceTag": "Link",
+                  "type": "link",
+                  "sourceProps": {
+                    "href": {
+                      "expression": "href"
+                    },
+                    "onClick": {
+                      "expression": "()=>save({editing:'true'})"
+                    }
                   },
                   "children": [
                     {
-                      "id": "text_18",
+                      "id": "text_14",
                       "type": "text",
                       "text": "Editar"
                     }
                   ]
                 },
                 {
-                  "id": "node_19",
-                  "componentRef": "action_button",
+                  "id": "node_15",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_16",
+                      "type": "text",
+                      "text": "Nome",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_17",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 0
+                },
+                {
+                  "id": "node_18",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_19",
+                      "type": "text",
+                      "text": "Sobrenome",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_20",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 1
+                },
+                {
+                  "id": "node_21",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_22",
+                      "type": "text",
+                      "text": "Nome do meio",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_23",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 2
+                },
+                {
+                  "id": "node_24",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_25",
+                      "type": "text",
+                      "text": "Nome social",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_26",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 3
+                },
+                {
+                  "id": "node_27",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_28",
+                      "type": "text",
+                      "text": "CPF",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_29",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 4
+                },
+                {
+                  "id": "node_30",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_31",
+                      "type": "text",
+                      "text": "Nascimento",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_32",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 5
+                },
+                {
+                  "id": "node_33",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_34",
+                      "type": "text",
+                      "text": "Gênero",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_35",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 6
+                }
+              ],
+              "sourceRepeat": "sections",
+              "sourceIndex": 1
+            },
+            {
+              "id": "node_36",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
+              "sourceProps": {
+                "key": {
+                  "expression": "title"
+                }
+              },
+              "children": [
+                {
+                  "id": "node_37",
+                  "sourceTag": "h2",
+                  "type": "text",
+                  "styleRefs": [
+                    "next_entry_h2"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_38",
+                      "type": "text",
+                      "text": "Contato",
+                      "sourceExpression": "title"
+                    }
+                  ],
+                  "properties": {
+                    "role": "heading",
+                    "level": 2
+                  }
+                },
+                {
+                  "id": "node_39",
+                  "sourceTag": "Link",
+                  "type": "link",
+                  "sourceProps": {
+                    "href": {
+                      "expression": "href"
+                    },
+                    "onClick": {
+                      "expression": "()=>save({editing:'true'})"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "text_40",
+                      "type": "text",
+                      "text": "Editar"
+                    }
+                  ]
+                },
+                {
+                  "id": "node_41",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_42",
+                      "type": "text",
+                      "text": "E-mail",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_43",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 0
+                },
+                {
+                  "id": "node_44",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_45",
+                      "type": "text",
+                      "text": "Telefone",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_46",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 1
+                }
+              ],
+              "sourceRepeat": "sections",
+              "sourceIndex": 2
+            },
+            {
+              "id": "node_47",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
+              "sourceProps": {
+                "key": {
+                  "expression": "title"
+                }
+              },
+              "children": [
+                {
+                  "id": "node_48",
+                  "sourceTag": "h2",
+                  "type": "text",
+                  "styleRefs": [
+                    "next_entry_h2"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_49",
+                      "type": "text",
+                      "text": "Endereço",
+                      "sourceExpression": "title"
+                    }
+                  ],
+                  "properties": {
+                    "role": "heading",
+                    "level": 2
+                  }
+                },
+                {
+                  "id": "node_50",
+                  "sourceTag": "Link",
+                  "type": "link",
+                  "sourceProps": {
+                    "href": {
+                      "expression": "href"
+                    },
+                    "onClick": {
+                      "expression": "()=>save({editing:'true'})"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "text_51",
+                      "type": "text",
+                      "text": "Editar"
+                    }
+                  ]
+                },
+                {
+                  "id": "node_52",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_53",
+                      "type": "text",
+                      "text": "CEP",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_54",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 0
+                },
+                {
+                  "id": "node_55",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_56",
+                      "type": "text",
+                      "text": "Logradouro",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_57",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 1
+                },
+                {
+                  "id": "node_58",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_59",
+                      "type": "text",
+                      "text": "Número",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_60",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 2
+                },
+                {
+                  "id": "node_61",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_62",
+                      "type": "text",
+                      "text": "Complemento",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_63",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 3
+                },
+                {
+                  "id": "node_64",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_65",
+                      "type": "text",
+                      "text": "Bairro",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_66",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 4
+                },
+                {
+                  "id": "node_67",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_68",
+                      "type": "text",
+                      "text": "Distrito",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_69",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 5
+                },
+                {
+                  "id": "node_70",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_71",
+                      "type": "text",
+                      "text": "Cidade",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_72",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 6
+                },
+                {
+                  "id": "node_73",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_74",
+                      "type": "text",
+                      "text": "UF",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_75",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 7
+                },
+                {
+                  "id": "node_76",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "key"
+                    }
+                  },
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "dynamic_77",
+                      "type": "text",
+                      "text": "País",
+                      "sourceExpression": "label"
+                    },
+                    {
+                      "id": "text_78",
+                      "type": "text",
+                      "text": ": "
+                    }
+                  ],
+                  "sourceRepeat": "fields",
+                  "sourceIndex": 8
+                }
+              ],
+              "sourceRepeat": "sections",
+              "sourceIndex": 3
+            },
+            {
+              "id": "node_79",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
+              "children": [
+                {
+                  "id": "node_80",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "text_81",
+                      "type": "text",
+                      "text": "Foto de perfil: "
+                    }
+                  ]
+                },
+                {
+                  "id": "node_82",
+                  "sourceTag": "p",
+                  "type": "text",
+                  "styleRefs": [
+                    "next_text_p"
+                  ],
+                  "children": [
+                    {
+                      "id": "text_83",
+                      "type": "text",
+                      "text": "Senha: "
+                    },
+                    {
+                      "id": "literal_84",
+                      "type": "text",
+                      "text": "Definida",
+                      "sourceCondition": "password",
+                      "sourceConditions": [
+                        "password"
+                      ]
+                    },
+                    {
+                      "id": "literal_85",
+                      "type": "text",
+                      "text": "Não definida",
+                      "sourceCondition": "!(password)",
+                      "sourceConditions": [
+                        "!(password)"
+                      ],
+                      "visibleWhen": false
+                    }
+                  ]
+                },
+                {
+                  "id": "node_86",
+                  "sourceTag": "Link",
+                  "type": "link",
+                  "properties": {
+                    "href": "/cadastro/dados-pessoais/identificacao"
+                  },
+                  "children": [
+                    {
+                      "id": "text_87",
+                      "type": "text",
+                      "text": "Editar"
+                    }
+                  ]
+                },
+                {
+                  "id": "node_88",
+                  "sourceTag": "Button",
+                  "componentRef": "entry_button",
                   "sourceProps": {
                     "disabled": {
                       "expression": "action.busy||(!social&&!password)||!draft.email||!draft.accountType"
@@ -10025,27 +14338,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "text_20",
+                      "id": "text_89",
                       "type": "text",
                       "text": "Criar conta"
                     }
                   ]
                 },
                 {
-                  "id": "node_21",
+                  "id": "node_90",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_22",
+                      "id": "dynamic_91",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     }
                   ],
                   "sourceCondition": "action.error",
+                  "sourceConditions": [
+                    "action.error"
+                  ],
                   "visibleWhen": false
                 }
               ]
@@ -10082,6 +14399,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/cadastro/revisao/page.tsx",
     "sourceMain": "src/app/cadastro/revisao/main.tsx",
     "identifiedConditions": [
+      "password",
+      "!(password)",
       "action.error"
     ],
     "identifiedRepeats": [
@@ -10126,6 +14445,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "p",
           "type": "text",
           "styleRefs": [
             "next_text_p"
@@ -10207,7 +14527,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
-          "componentRef": "publicpage",
+          "sourceTag": "PublicPage",
+          "componentRef": "publicpage_entry",
           "properties": {
             "title": "Criar conta",
             "variant": "form",
@@ -10216,6 +14537,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "EntryIntro",
               "type": "container",
               "styleRefs": [
                 "next_styles_layouts_entryintro"
@@ -10223,9 +14545,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "h2",
                   "type": "text",
                   "styleRefs": [
-                    "next_text_h2"
+                    "next_entry_h2"
                   ],
                   "children": [
                     {
@@ -10243,10 +14566,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             {
               "id": "node_5",
-              "componentRef": "surface_card",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
               "children": [
                 {
                   "id": "node_6",
+                  "sourceTag": "Form",
                   "componentRef": "form_container",
                   "sourceProps": {
                     "onSubmit": {
@@ -10256,6 +14581,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_7",
+                      "sourceTag": "Choices",
                       "type": "container",
                       "styleRefs": [
                         "next_cadastro_tipo_conta_main_choices"
@@ -10263,8 +14589,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "children": [
                         {
                           "id": "node_8",
-                          "type": "container",
                           "sourceTag": "legend",
+                          "type": "text",
+                          "styleRefs": [
+                            "next_text_legend",
+                            "next_cadastro_tipo_conta_main_choices_nested_0"
+                          ],
                           "children": [
                             {
                               "id": "text_9",
@@ -10275,6 +14605,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_10",
+                          "sourceTag": "Option",
                           "type": "container",
                           "styleRefs": [
                             "next_cadastro_tipo_conta_main_option"
@@ -10287,6 +14618,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "children": [
                             {
                               "id": "node_11",
+                              "sourceTag": "input",
                               "type": "input",
                               "properties": {
                                 "type": "radio"
@@ -10302,28 +14634,38 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_12",
+                              "sourceTag": "span",
                               "type": "text",
                               "children": [
                                 {
                                   "id": "node_13",
+                                  "sourceTag": "strong",
                                   "type": "text",
+                                  "styleRefs": [
+                                    "next_text_strong"
+                                  ],
                                   "children": [
                                     {
                                       "id": "dynamic_14",
                                       "type": "text",
-                                      "text": "Dado fictício",
+                                      "text": "Cliente",
                                       "sourceExpression": "type"
                                     }
                                   ]
                                 },
                                 {
                                   "id": "node_15",
+                                  "sourceTag": "small",
                                   "type": "text",
+                                  "styleRefs": [
+                                    "next_text_small",
+                                    "next_cadastro_tipo_conta_main_option_nested_0"
+                                  ],
                                   "children": [
                                     {
                                       "id": "dynamic_16",
                                       "type": "text",
-                                      "text": "Dado fictício",
+                                      "text": "Quero encontrar e entrar em contato com profissionais.",
                                       "sourceExpression": "description"
                                     }
                                   ]
@@ -10331,23 +14673,96 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               ]
                             }
                           ],
-                          "sourceRepeat": "options"
+                          "sourceRepeat": "options",
+                          "sourceIndex": 0
+                        },
+                        {
+                          "id": "node_17",
+                          "sourceTag": "Option",
+                          "type": "container",
+                          "styleRefs": [
+                            "next_cadastro_tipo_conta_main_option"
+                          ],
+                          "sourceProps": {
+                            "key": {
+                              "expression": "type"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "node_18",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "radio"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "draft.accountType === type"
+                                },
+                                "onChange": {
+                                  "expression": "() => save({accountType: type})"
+                                }
+                              }
+                            },
+                            {
+                              "id": "node_19",
+                              "sourceTag": "span",
+                              "type": "text",
+                              "children": [
+                                {
+                                  "id": "node_20",
+                                  "sourceTag": "strong",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "next_text_strong"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "dynamic_21",
+                                      "type": "text",
+                                      "text": "Advogado",
+                                      "sourceExpression": "type"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "node_22",
+                                  "sourceTag": "small",
+                                  "type": "text",
+                                  "styleRefs": [
+                                    "next_text_small",
+                                    "next_cadastro_tipo_conta_main_option_nested_0"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "dynamic_23",
+                                      "type": "text",
+                                      "text": "Quero criar meu perfil profissional e receber solicitações.",
+                                      "sourceExpression": "description"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "sourceRepeat": "options",
+                          "sourceIndex": 1
                         }
                       ]
                     },
                     {
-                      "id": "node_17",
+                      "id": "node_24",
+                      "sourceTag": "EntryActions",
                       "type": "container",
                       "styleRefs": [
                         "next_styles_layouts_entryactions"
                       ],
                       "children": [
                         {
-                          "id": "node_18",
-                          "componentRef": "action_button",
-                          "properties": {
-                            "variant": "secondary"
-                          },
+                          "id": "node_25",
+                          "sourceTag": "Secondary",
+                          "componentRef": "entry_secondary_button",
                           "sourceProps": {
                             "onClick": {
                               "expression": "() => router.push('/entrar')"
@@ -10355,15 +14770,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_19",
+                              "id": "text_26",
                               "type": "text",
                               "text": "Voltar"
                             }
                           ]
                         },
                         {
-                          "id": "node_20",
-                          "componentRef": "action_button",
+                          "id": "node_27",
+                          "sourceTag": "Button",
+                          "componentRef": "entry_button",
                           "sourceProps": {
                             "disabled": {
                               "expression": "!draft.accountType"
@@ -10371,7 +14787,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_21",
+                              "id": "text_28",
                               "type": "text",
                               "text": "Continuar"
                             }
@@ -10423,7 +14839,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -10457,16 +14873,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "cliente"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/cliente/contatos",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Contatos liberados",
@@ -10476,6 +14904,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RequestList",
                   "componentRef": "requestlist",
                   "properties": {
                     "role": "cliente"
@@ -10502,6 +14931,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -10563,16 +15006,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "cliente"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/cliente/localizacao",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Minha localização",
@@ -10582,10 +15037,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "onClick": {
@@ -10602,16 +15059,21 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_5",
+                      "sourceTag": "LocationMap",
                       "componentRef": "location_map",
                       "sourceProps": {
                         "point": {
                           "expression": "position"
                         }
                       },
-                      "sourceCondition": "position"
+                      "sourceCondition": "position",
+                      "sourceConditions": [
+                        "position"
+                      ]
                     },
                     {
                       "id": "node_6",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -10623,10 +15085,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "text": "Localização obtida. Deseja atualizar?"
                         }
                       ],
-                      "sourceCondition": "position"
+                      "sourceCondition": "position",
+                      "sourceConditions": [
+                        "position"
+                      ]
                     },
                     {
                       "id": "node_8",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -10643,23 +15109,23 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "text": "Confirmar localização"
                         }
                       ],
-                      "sourceCondition": "position"
+                      "sourceCondition": "position",
+                      "sourceConditions": [
+                        "position"
+                      ]
                     },
                     {
                       "id": "node_10",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
-                      "children": [
-                        {
-                          "id": "dynamic_11",
-                          "type": "text",
-                          "text": "Dado fictício",
-                          "sourceExpression": "error||action.error"
-                        }
+                      "sourceCondition": "(error||action.error)",
+                      "sourceConditions": [
+                        "(error||action.error)"
                       ],
-                      "sourceCondition": "(error||action.error)"
+                      "visibleWhen": false
                     }
                   ]
                 }
@@ -10679,6 +15145,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -10711,7 +15191,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -10744,16 +15224,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "cliente"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/cliente",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Início",
@@ -10763,6 +15255,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Intro",
                   "type": "container",
                   "styleRefs": [
                     "next_cliente_main_intro"
@@ -10770,103 +15263,80 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
-                        "next_text_h2"
+                        "next_text_h2",
+                        "next_cliente_main_intro_nested_0"
                       ],
                       "children": [
                         {
                           "id": "text_4",
                           "type": "text",
-                          "text": "Encontre um profissional"
+                          "text": "Encontre profissionais perto de você"
                         }
                       ],
                       "properties": {
                         "role": "heading",
                         "level": 2
                       }
-                    },
-                    {
-                      "id": "node_5",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_p"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_6",
-                          "type": "text",
-                          "text": "Veja profissionais próximos no raio padrão ou refine o resultado pelos filtros."
-                        }
-                      ]
                     }
                   ]
                 },
                 {
-                  "id": "node_7",
+                  "id": "node_5",
+                  "sourceTag": "Filters",
                   "type": "container",
                   "styleRefs": [
                     "next_cliente_main_filters"
                   ],
                   "children": [
                     {
-                      "id": "node_8",
-                      "type": "container",
+                      "id": "node_6",
+                      "sourceTag": "h3",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h3",
+                        "next_cliente_main_filters_nested_0"
+                      ],
                       "children": [
                         {
-                          "id": "node_9",
+                          "id": "text_7",
                           "type": "text",
-                          "styleRefs": [
-                            "next_text_h3"
-                          ],
-                          "children": [
-                            {
-                              "id": "text_10",
-                              "type": "text",
-                              "text": "Filtrar profissionais"
-                            }
-                          ],
-                          "properties": {
-                            "role": "heading",
-                            "level": 3
-                          }
-                        },
-                        {
-                          "id": "node_11",
-                          "type": "text",
-                          "styleRefs": [
-                            "next_text_p"
-                          ],
-                          "children": [
-                            {
-                              "id": "text_12",
-                              "type": "text",
-                              "text": "O Início já mostra todos os profissionais dentro do raio padrão. Use os filtros apenas quando quiser refinar."
-                            }
-                          ]
+                          "text": "Filtrar profissionais"
                         }
-                      ]
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 3
+                      }
                     },
                     {
-                      "id": "node_13",
+                      "id": "node_8",
+                      "sourceTag": "FieldGroup",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_fieldgroup"
                       ],
                       "children": [
                         {
-                          "id": "node_14",
+                          "id": "node_9",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
-                              "id": "text_15",
+                              "id": "text_10",
                               "type": "text",
                               "text": "Tipo de atendimento"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_fieldgroup_nested_0"
                           ]
                         },
                         {
-                          "id": "node_16",
+                          "id": "node_11",
+                          "sourceTag": "Pills",
                           "type": "container",
                           "styleRefs": [
                             "next_cliente_main_pills"
@@ -10876,7 +15346,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "node_17",
+                              "id": "node_12",
+                              "sourceTag": "Pill",
                               "type": "button",
                               "styleRefs": [
                                 "next_cliente_main_pill"
@@ -10894,49 +15365,171 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               },
                               "children": [
                                 {
-                                  "id": "dynamic_18",
+                                  "id": "dynamic_13",
                                   "type": "text",
-                                  "text": "Dado fictício",
+                                  "text": "Todos",
                                   "sourceExpression": "type"
                                 }
                               ],
-                              "sourceRepeat": "['Todos','Contato prioritário','Consultoria']"
+                              "sourceRepeat": "['Todos','Contato prioritário','Consultoria']",
+                              "sourceIndex": 0
+                            },
+                            {
+                              "id": "node_14",
+                              "sourceTag": "Pill",
+                              "type": "button",
+                              "styleRefs": [
+                                "next_cliente_main_pill"
+                              ],
+                              "sourceProps": {
+                                "key": {
+                                  "expression": "type"
+                                },
+                                "aria-pressed": {
+                                  "expression": "draft.type===type"
+                                },
+                                "onClick": {
+                                  "expression": "()=>setDraft({...draft,type})"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "dynamic_15",
+                                  "type": "text",
+                                  "text": "Contato prioritário",
+                                  "sourceExpression": "type"
+                                }
+                              ],
+                              "sourceRepeat": "['Todos','Contato prioritário','Consultoria']",
+                              "sourceIndex": 1
+                            },
+                            {
+                              "id": "node_16",
+                              "sourceTag": "Pill",
+                              "type": "button",
+                              "styleRefs": [
+                                "next_cliente_main_pill"
+                              ],
+                              "sourceProps": {
+                                "key": {
+                                  "expression": "type"
+                                },
+                                "aria-pressed": {
+                                  "expression": "draft.type===type"
+                                },
+                                "onClick": {
+                                  "expression": "()=>setDraft({...draft,type})"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "id": "dynamic_17",
+                                  "type": "text",
+                                  "text": "Consultoria",
+                                  "sourceExpression": "type"
+                                }
+                              ],
+                              "sourceRepeat": "['Todos','Contato prioritário','Consultoria']",
+                              "sourceIndex": 2
                             }
                           ]
                         }
                       ]
                     },
                     {
-                      "id": "node_19",
+                      "id": "node_18",
+                      "sourceTag": "FieldGroup",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_fieldgroup"
                       ],
                       "children": [
                         {
-                          "id": "node_20",
+                          "id": "node_19",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
-                              "id": "text_21",
+                              "id": "text_20",
                               "type": "text",
                               "text": "Áreas"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_fieldgroup_nested_0"
                           ]
                         },
                         {
-                          "id": "node_22",
+                          "id": "node_21",
+                          "sourceTag": "AreaPick",
                           "type": "container",
                           "styleRefs": [
                             "next_cliente_main_areapick"
                           ],
                           "children": [
                             {
-                              "id": "node_23",
+                              "id": "node_22",
+                              "sourceTag": "Select",
                               "componentRef": "form_select",
                               "properties": {
-                                "accessibleName": "Escolher área para adicionar"
+                                "accessibleName": "Escolher área para adicionar",
+                                "type": "select",
+                                "options": [
+                                  {
+                                    "label": "Todas as áreas",
+                                    "value": ""
+                                  },
+                                  {
+                                    "label": "Cível",
+                                    "value": "Cível"
+                                  },
+                                  {
+                                    "label": "Trabalhista",
+                                    "value": "Trabalhista"
+                                  },
+                                  {
+                                    "label": "Família",
+                                    "value": "Família"
+                                  },
+                                  {
+                                    "label": "Criminal",
+                                    "value": "Criminal"
+                                  },
+                                  {
+                                    "label": "Consumidor",
+                                    "value": "Consumidor"
+                                  },
+                                  {
+                                    "label": "Previdenciário",
+                                    "value": "Previdenciário"
+                                  },
+                                  {
+                                    "label": "Tributário",
+                                    "value": "Tributário"
+                                  },
+                                  {
+                                    "label": "Empresarial",
+                                    "value": "Empresarial"
+                                  },
+                                  {
+                                    "label": "Imobiliário",
+                                    "value": "Imobiliário"
+                                  },
+                                  {
+                                    "label": "Bancário",
+                                    "value": "Bancário"
+                                  },
+                                  {
+                                    "label": "Trânsito",
+                                    "value": "Trânsito"
+                                  },
+                                  {
+                                    "label": "Direito Intelectual",
+                                    "value": "Direito Intelectual"
+                                  }
+                                ]
                               },
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "area"
@@ -10944,45 +15537,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                                 "onChange": {
                                   "expression": "event=>setArea(event.target.value)"
                                 }
-                              },
-                              "children": [
-                                {
-                                  "id": "node_24",
-                                  "type": "text",
-                                  "children": [
-                                    {
-                                      "id": "text_25",
-                                      "type": "text",
-                                      "text": "Todas as áreas"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "node_26",
-                                  "type": "text",
-                                  "sourceProps": {
-                                    "key": {
-                                      "expression": "item"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "dynamic_27",
-                                      "type": "text",
-                                      "text": "Dado fictício",
-                                      "sourceExpression": "item"
-                                    }
-                                  ],
-                                  "sourceRepeat": "legalAreas.filter(item=>!draft.areas.includes(item))"
-                                }
-                              ]
+                              }
                             },
                             {
-                              "id": "node_28",
-                              "type": "container",
+                              "id": "node_49",
+                              "sourceTag": "AddArea",
+                              "type": "button",
                               "styleRefs": [
                                 "next_cliente_main_addarea"
                               ],
+                              "properties": {
+                                "disabled": true
+                              },
                               "sourceProps": {
                                 "disabled": {
                                   "expression": "!area"
@@ -10993,7 +15559,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               },
                               "children": [
                                 {
-                                  "id": "text_29",
+                                  "id": "text_50",
                                   "type": "text",
                                   "text": "Adicionar"
                                 }
@@ -11002,109 +15568,109 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           ]
                         },
                         {
-                          "id": "node_30",
+                          "id": "node_51",
+                          "sourceTag": "Chips",
                           "type": "container",
                           "styleRefs": [
                             "next_cliente_main_chips"
                           ],
                           "children": [
                             {
-                              "id": "node_31",
+                              "id": "node_52",
+                              "sourceTag": "Chip",
                               "type": "button",
                               "styleRefs": [
                                 "next_cliente_main_chip"
                               ],
+                              "properties": {
+                                "disabled": true
+                              },
                               "sourceProps": {
                                 "disabled": true
                               },
                               "children": [
                                 {
-                                  "id": "text_32",
+                                  "id": "text_53",
                                   "type": "text",
                                   "text": "Todas as áreas"
                                 }
-                              ],
-                              "sourceCondition": "!(draft.areas.length)"
+                              ]
                             }
                           ]
                         }
                       ]
                     },
                     {
-                      "id": "node_33",
+                      "id": "node_54",
+                      "sourceTag": "FieldGroup",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_fieldgroup"
                       ],
                       "children": [
                         {
-                          "id": "node_34",
+                          "id": "node_55",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
-                              "id": "text_35",
+                              "id": "text_56",
                               "type": "text",
                               "text": "Raio"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_fieldgroup_nested_0"
                           ]
                         },
                         {
-                          "id": "node_36",
-                          "type": "container",
+                          "id": "node_57",
+                          "sourceTag": "Radius",
+                          "type": "input",
                           "styleRefs": [
                             "next_cliente_main_radius"
                           ],
                           "properties": {
-                            "accessibleName": "Raio"
+                            "accessibleName": "Raio",
+                            "type": "select",
+                            "options": [
+                              {
+                                "label": "5  km",
+                                "value": 5
+                              },
+                              {
+                                "label": "10  km",
+                                "value": 10
+                              },
+                              {
+                                "label": "20  km",
+                                "value": 20
+                              }
+                            ]
                           },
+                          "value": 10,
                           "sourceProps": {
                             "value": {
                               "expression": "draft.radius"
                             },
                             "onChange": {
-                              "expression": "event=>setDraft({...draft,radius:Number(event.target.value)})"
+                              "expression": "event=>{const radius=Number(event.target.value);setDraft(current=>({...current,radius}));setFilter(current=>({...current,radius}));}"
                             }
-                          },
-                          "children": [
-                            {
-                              "id": "node_37",
-                              "type": "text",
-                              "sourceProps": {
-                                "value": {
-                                  "expression": "value"
-                                },
-                                "key": {
-                                  "expression": "value"
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "dynamic_38",
-                                  "type": "text",
-                                  "text": "Dado fictício",
-                                  "sourceExpression": "value"
-                                },
-                                {
-                                  "id": "text_39",
-                                  "type": "text",
-                                  "text": "km"
-                                }
-                              ],
-                              "sourceRepeat": "[5,10,20]"
-                            }
-                          ]
+                          }
                         }
                       ]
                     },
                     {
-                      "id": "node_40",
+                      "id": "node_67",
+                      "sourceTag": "Online",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_online"
                       ],
                       "children": [
                         {
-                          "id": "node_41",
+                          "id": "node_68",
+                          "sourceTag": "input",
                           "type": "input",
                           "properties": {
                             "type": "checkbox"
@@ -11119,21 +15685,23 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           }
                         },
                         {
-                          "id": "text_42",
+                          "id": "text_69",
                           "type": "text",
                           "text": "Somente online"
                         }
                       ]
                     },
                     {
-                      "id": "node_43",
+                      "id": "node_70",
+                      "sourceTag": "Actions",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_actions"
                       ],
                       "children": [
                         {
-                          "id": "node_44",
+                          "id": "node_71",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "onClick": {
@@ -11142,18 +15710,19 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_45",
+                              "id": "text_72",
                               "type": "text",
                               "text": "Aplicar filtro"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_actions_nested_0"
                           ]
                         },
                         {
-                          "id": "node_46",
-                          "componentRef": "action_button",
-                          "properties": {
-                            "variant": "secondary"
-                          },
+                          "id": "node_73",
+                          "sourceTag": "Secondary",
+                          "componentRef": "secondary_button",
                           "sourceProps": {
                             "onClick": {
                               "expression": "()=>{setDraft(initial);setFilter(initial);setArea('')}"
@@ -11161,10 +15730,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_47",
+                              "id": "text_74",
                               "type": "text",
                               "text": "Limpar filtros"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_actions_nested_0"
                           ]
                         }
                       ]
@@ -11172,25 +15744,29 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   ]
                 },
                 {
-                  "id": "node_48",
+                  "id": "node_75",
+                  "sourceTag": "ResultsTitle",
                   "type": "container",
                   "styleRefs": [
                     "next_cliente_main_resultstitle"
                   ],
                   "children": [
                     {
-                      "id": "node_49",
+                      "id": "node_76",
+                      "sourceTag": "div",
                       "type": "container",
                       "children": [
                         {
-                          "id": "node_50",
+                          "id": "node_77",
+                          "sourceTag": "h2",
                           "type": "text",
                           "styleRefs": [
-                            "next_text_h2"
+                            "next_text_h2",
+                            "next_cliente_main_resultstitle_nested_0"
                           ],
                           "children": [
                             {
-                              "id": "text_51",
+                              "id": "text_78",
                               "type": "text",
                               "text": "Profissionais próximos"
                             }
@@ -11201,14 +15777,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           }
                         },
                         {
-                          "id": "node_52",
+                          "id": "node_79",
+                          "sourceTag": "p",
                           "type": "text",
                           "styleRefs": [
-                            "next_text_p"
+                            "next_text_p",
+                            "next_cliente_main_resultstitle_nested_1"
                           ],
                           "children": [
                             {
-                              "id": "text_53",
+                              "id": "text_80",
                               "type": "text",
                               "text": "Mapa e lista usam sempre o mesmo recorte."
                             }
@@ -11217,7 +15795,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_54",
+                      "id": "node_81",
+                      "sourceTag": "Count",
                       "type": "text",
                       "styleRefs": [
                         "next_cliente_main_count"
@@ -11234,9 +15813,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "dynamic_55",
+                          "id": "dynamic_82",
                           "type": "text",
-                          "text": "2",
+                          "text": "1",
                           "sourceExpression": "professionals?.length??'–'"
                         }
                       ]
@@ -11244,15 +15823,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   ]
                 },
                 {
-                  "id": "node_56",
+                  "id": "node_83",
+                  "sourceTag": "MapArea",
                   "type": "container",
                   "styleRefs": [
                     "next_cliente_main_maparea"
                   ],
                   "children": [
                     {
-                      "id": "node_57",
+                      "id": "node_84",
+                      "sourceTag": "LocationMap",
                       "componentRef": "location_map",
+                      "properties": {
+                        "variant": "home"
+                      },
                       "sourceProps": {
                         "point": {
                           "expression": "location.data?.location"
@@ -11274,7 +15858,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   ]
                 },
                 {
-                  "id": "node_58",
+                  "id": "node_85",
+                  "sourceTag": "Applied",
                   "type": "container",
                   "styleRefs": [
                     "next_cliente_main_applied"
@@ -11284,70 +15869,58 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "node_59",
+                      "id": "node_86",
+                      "sourceTag": "span",
                       "type": "text",
                       "children": [
                         {
-                          "id": "text_60",
+                          "id": "text_87",
                           "type": "text",
-                          "text": "Raio:"
+                          "text": "Raio: "
                         },
                         {
-                          "id": "dynamic_61",
+                          "id": "dynamic_88",
                           "type": "text",
-                          "text": "Dado fictício",
+                          "text": "10",
                           "sourceExpression": "filter.radius"
                         },
                         {
-                          "id": "text_62",
+                          "id": "text_89",
                           "type": "text",
-                          "text": "km"
+                          "text": " km"
                         }
+                      ],
+                      "styleRefs": [
+                        "next_cliente_main_applied_nested_0"
                       ]
                     },
                     {
-                      "id": "node_63",
-                      "type": "text"
-                    },
-                    {
-                      "id": "node_64",
-                      "type": "text",
-                      "sourceProps": {
-                        "key": {
-                          "expression": "item"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "dynamic_65",
-                          "type": "text",
-                          "text": "Dado fictício",
-                          "sourceExpression": "item"
-                        }
-                      ],
-                      "sourceRepeat": "filter.areas"
-                    },
-                    {
-                      "id": "node_66",
+                      "id": "node_90",
+                      "sourceTag": "span",
                       "type": "text",
                       "children": [
                         {
-                          "id": "text_67",
+                          "id": "dynamic_91",
                           "type": "text",
-                          "text": "Somente online"
+                          "text": "Todos os atendimentos",
+                          "sourceExpression": "filter.type==='Todos'?'Todos os atendimentos':filter.type"
                         }
                       ],
-                      "sourceCondition": "filter.online"
+                      "styleRefs": [
+                        "next_cliente_main_applied_nested_0"
+                      ]
                     }
                   ]
                 },
                 {
-                  "id": "node_68",
+                  "id": "node_92",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
-                  "id": "node_69",
+                  "id": "node_93",
+                  "sourceTag": "Profile",
                   "type": "container",
                   "styleRefs": [
                     "next_cliente_main_profile"
@@ -11362,38 +15935,42 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "node_70",
+                      "id": "node_94",
+                      "sourceTag": "Avatar",
                       "type": "text",
                       "styleRefs": [
                         "next_cliente_main_avatar"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_71",
+                          "id": "dynamic_95",
                           "type": "text",
-                          "text": "Mariana Costa",
+                          "text": "CA",
                           "sourceExpression": "person.name.split(/\\s+/).slice(0,2).map(part=>part[0]).join('').toUpperCase()"
                         }
                       ]
                     },
                     {
-                      "id": "node_72",
+                      "id": "node_96",
+                      "sourceTag": "ProfileInfo",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_profileinfo"
                       ],
                       "children": [
                         {
-                          "id": "node_73",
+                          "id": "node_97",
+                          "sourceTag": "h3",
                           "type": "text",
                           "styleRefs": [
-                            "next_text_h3"
+                            "next_text_h3",
+                            "next_cliente_main_profile_nested_0"
                           ],
                           "children": [
                             {
-                              "id": "dynamic_74",
+                              "id": "dynamic_98",
                               "type": "text",
-                              "text": "Mariana Costa",
+                              "text": "Carlos Almeida",
                               "sourceExpression": "person.name"
                             }
                           ],
@@ -11403,54 +15980,57 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           }
                         },
                         {
-                          "id": "node_75",
+                          "id": "node_99",
+                          "sourceTag": "p",
                           "type": "text",
                           "styleRefs": [
-                            "next_text_p"
+                            "next_text_p",
+                            "next_cliente_main_profile_nested_1"
                           ],
                           "children": [
                             {
-                              "id": "text_76",
+                              "id": "text_100",
                               "type": "text",
-                              "text": "OAB"
+                              "text": "OAB "
                             },
                             {
-                              "id": "dynamic_77",
+                              "id": "dynamic_101",
                               "type": "text",
-                              "text": "12345/SP",
+                              "text": "SE 12345",
                               "sourceExpression": "person.oab"
                             },
                             {
-                              "id": "text_78",
+                              "id": "text_102",
                               "type": "text",
-                              "text": "·"
+                              "text": " · "
                             },
                             {
-                              "id": "dynamic_79",
+                              "id": "dynamic_103",
                               "type": "text",
-                              "text": "Dado fictício",
+                              "text": "Cível · Trabalhista",
                               "sourceExpression": "person.areas.join(' · ')"
                             },
                             {
-                              "id": "text_80",
+                              "id": "text_104",
                               "type": "text",
-                              "text": "·"
+                              "text": " · "
                             },
                             {
-                              "id": "dynamic_81",
+                              "id": "dynamic_105",
                               "type": "text",
-                              "text": "3,2",
+                              "text": "2.5",
                               "sourceExpression": "person.distanceKm.toFixed(1)"
                             },
                             {
-                              "id": "text_82",
+                              "id": "text_106",
                               "type": "text",
-                              "text": "km"
+                              "text": " km"
                             }
                           ]
                         },
                         {
-                          "id": "node_83",
+                          "id": "node_107",
+                          "sourceTag": "Status",
                           "type": "text",
                           "styleRefs": [
                             "next_cliente_main_status"
@@ -11459,19 +16039,42 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             "$online": {
                               "expression": "person.online"
                             }
-                          }
+                          },
+                          "children": [
+                            {
+                              "id": "literal_108",
+                              "type": "text",
+                              "text": "ONLINE",
+                              "sourceCondition": "person.online",
+                              "sourceConditions": [
+                                "person.online"
+                              ]
+                            },
+                            {
+                              "id": "literal_109",
+                              "type": "text",
+                              "text": "OFFLINE",
+                              "sourceCondition": "!(person.online)",
+                              "sourceConditions": [
+                                "!(person.online)"
+                              ],
+                              "visibleWhen": false
+                            }
+                          ]
                         }
                       ]
                     },
                     {
-                      "id": "node_84",
+                      "id": "node_110",
+                      "sourceTag": "ProfileActions",
                       "type": "container",
                       "styleRefs": [
                         "next_cliente_main_profileactions"
                       ],
                       "children": [
                         {
-                          "id": "node_85",
+                          "id": "node_111",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "onClick": {
@@ -11480,14 +16083,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_86",
+                              "id": "text_112",
                               "type": "text",
                               "text": "Mostrar no mapa"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_profile_nested_3"
                           ]
                         },
                         {
-                          "id": "node_87",
+                          "id": "node_113",
+                          "sourceTag": "Link",
                           "type": "link",
                           "sourceProps": {
                             "href": {
@@ -11496,10 +16103,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_88",
+                              "id": "text_114",
                               "type": "text",
                               "text": "Ver perfil ›"
                             }
+                          ],
+                          "styleRefs": [
+                            "next_cliente_main_profile_nested_2"
                           ]
                         }
                       ]
@@ -11508,16 +16118,27 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "sourceRepeat": "professionals"
                 },
                 {
-                  "id": "node_89",
+                  "id": "node_115",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
-                      "id": "text_90",
+                      "id": "text_116",
                       "type": "text",
-                      "text": "Nenhum profissional encontrado."
+                      "text": "Nenhum profissional encontrado. "
+                    },
+                    {
+                      "id": "dynamic_117",
+                      "type": "text",
+                      "text": "Experimente ampliar o raio.",
+                      "sourceExpression": "filter.radius<20?'Experimente ampliar o raio.':'Revise os filtros.'"
                     }
                   ],
-                  "sourceCondition": "professionals?.length===0"
+                  "sourceCondition": "professionals?.length===0",
+                  "sourceConditions": [
+                    "professionals?.length===0"
+                  ],
+                  "visibleWhen": false
                 }
               ]
             }
@@ -11535,6 +16156,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -11553,15 +16188,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/cliente/page.tsx",
     "sourceMain": "src/app/cliente/main.tsx",
     "identifiedConditions": [
-      "!(draft.areas.length)",
-      "filter.online",
+      "person.online",
+      "!(person.online)",
       "professionals?.length===0"
     ],
     "identifiedRepeats": [
       "['Todos','Contato prioritário','Consultoria']",
-      "legalAreas.filter(item=>!draft.areas.includes(item))",
-      "[5,10,20]",
-      "filter.areas",
       "professionals"
     ],
     "prototypeScreenRefs": [
@@ -11570,7 +16202,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -11604,18 +16236,29 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "cliente"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/cliente/profissional",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
-              "type": "container",
               "sourceTag": "Suspense",
+              "type": "container",
               "sourceProps": {
                 "fallback": {
                   "expression": "<p>Carregando...</p>"
@@ -11624,8 +16267,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
-                  "type": "container",
-                  "sourceTag": "ProfessionalProfile"
+                  "sourceTag": "ProfessionalProfile",
+                  "componentRef": "next_cliente_profissional_main_professionalprofile",
+                  "properties": {}
                 }
               ]
             }
@@ -11643,6 +16287,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -11703,16 +16361,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "cliente"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/cliente/solicitacoes/detalhe",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Detalhes da solicitação",
@@ -11722,6 +16392,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RequestDetail",
                   "componentRef": "requestdetail",
                   "properties": {
                     "role": "cliente"
@@ -11743,6 +16414,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -11804,16 +16489,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "cliente"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/cliente/solicitacoes",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Minhas solicitações",
@@ -11823,6 +16520,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RequestList",
                   "componentRef": "requestlist",
                   "properties": {
                     "role": "cliente"
@@ -11849,6 +16547,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -11905,6 +16617,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "PublicPage",
           "componentRef": "publicpage",
           "properties": {
             "title": "Confirmação de e-mail",
@@ -11914,26 +16627,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "Card",
               "componentRef": "surface_card",
               "children": [
                 {
                   "id": "node_3",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_4",
-                      "type": "text",
-                      "text": "Conta confirmada. Entre para continuar."
-                    }
-                  ],
-                  "sourceCondition": "done"
-                },
-                {
-                  "id": "node_5",
+                  "sourceTag": "Button",
                   "componentRef": "action_button",
+                  "properties": {
+                    "disabled": true
+                  },
                   "sourceProps": {
                     "disabled": {
                       "expression": "!token||action.busy"
@@ -11944,44 +16647,48 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "text_6",
+                      "id": "text_4",
                       "type": "text",
                       "text": "Confirmar e-mail"
                     }
-                  ],
-                  "sourceCondition": "!(done)"
+                  ]
                 },
                 {
-                  "id": "node_7",
+                  "id": "node_5",
+                  "sourceTag": "p",
                   "type": "text",
                   "styleRefs": [
                     "next_text_p"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_8",
+                      "id": "dynamic_6",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     },
                     {
-                      "id": "text_9",
+                      "id": "text_7",
                       "type": "text",
-                      "text": "Entre para solicitar novo link."
+                      "text": " Entre para solicitar novo link."
                     }
                   ],
                   "sourceCondition": "action.error",
+                  "sourceConditions": [
+                    "action.error"
+                  ],
                   "visibleWhen": false
                 },
                 {
-                  "id": "node_10",
+                  "id": "node_8",
+                  "sourceTag": "Link",
                   "type": "link",
                   "properties": {
                     "href": "/entrar"
                   },
                   "children": [
                     {
-                      "id": "text_11",
+                      "id": "text_9",
                       "type": "text",
                       "text": "Ir para login"
                     }
@@ -12021,8 +16728,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/confirmar-email/page.tsx",
     "sourceMain": "src/app/confirmar-email/main.tsx",
     "identifiedConditions": [
-      "done",
-      "!(done)",
       "action.error"
     ],
     "identifiedRepeats": [],
@@ -12063,16 +16768,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "conta"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/conta/configuracoes",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Configurações",
@@ -12082,15 +16799,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -12109,6 +16829,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_6",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -12123,6 +16844,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_8",
+                      "sourceTag": "ChannelSelection",
                       "componentRef": "channelselection",
                       "properties": {},
                       "sourceProps": {
@@ -12136,6 +16858,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_9",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -12145,6 +16868,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_11",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "properties": {
                             "placeholder": "Ex.: 18h às 21h"
@@ -12162,6 +16886,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_12",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -12175,14 +16900,19 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
                   "id": "node_14",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_15",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -12201,6 +16931,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_17",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "sourceProps": {
                         "key": {
@@ -12210,10 +16941,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "children": [
                         {
                           "id": "node_18",
+                          "sourceTag": "span",
                           "type": "text",
                           "children": [
                             {
                               "id": "node_19",
+                              "sourceTag": "input",
                               "type": "input",
                               "properties": {
                                 "type": "checkbox"
@@ -12228,35 +16961,142 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               }
                             },
                             {
-                              "id": "dynamic_20",
+                              "id": "text_20",
                               "type": "text",
-                              "text": "Dado fictício",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_21",
+                              "type": "text",
+                              "text": "Notificações operacionais",
                               "sourceExpression": "label"
                             }
                           ]
                         }
                       ],
-                      "sourceRepeat": "([['notifications','Notificações operacionais'],['location','Localização pontual'],['marketing','Comunicações promocionais']] as const)"
+                      "sourceRepeat": "([['notifications','Notificações operacionais'],['location','Localização pontual'],['marketing','Comunicações promocionais']] as const)",
+                      "sourceIndex": 0
                     },
                     {
-                      "id": "node_21",
+                      "id": "node_22",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "node_23",
+                          "sourceTag": "span",
+                          "type": "text",
+                          "children": [
+                            {
+                              "id": "node_24",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "draft[key]"
+                                },
+                                "onChange": {
+                                  "expression": "e=>update({[key]:e.target.checked})"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_25",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_26",
+                              "type": "text",
+                              "text": "Localização pontual",
+                              "sourceExpression": "label"
+                            }
+                          ]
+                        }
+                      ],
+                      "sourceRepeat": "([['notifications','Notificações operacionais'],['location','Localização pontual'],['marketing','Comunicações promocionais']] as const)",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_27",
+                      "sourceTag": "Field",
+                      "componentRef": "form_field",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "key"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "node_28",
+                          "sourceTag": "span",
+                          "type": "text",
+                          "children": [
+                            {
+                              "id": "node_29",
+                              "sourceTag": "input",
+                              "type": "input",
+                              "properties": {
+                                "type": "checkbox"
+                              },
+                              "sourceProps": {
+                                "checked": {
+                                  "expression": "draft[key]"
+                                },
+                                "onChange": {
+                                  "expression": "e=>update({[key]:e.target.checked})"
+                                }
+                              }
+                            },
+                            {
+                              "id": "text_30",
+                              "type": "text",
+                              "text": " "
+                            },
+                            {
+                              "id": "dynamic_31",
+                              "type": "text",
+                              "text": "Comunicações promocionais",
+                              "sourceExpression": "label"
+                            }
+                          ]
+                        }
+                      ],
+                      "sourceRepeat": "([['notifications','Notificações operacionais'],['location','Localização pontual'],['marketing','Comunicações promocionais']] as const)",
+                      "sourceIndex": 2
+                    },
+                    {
+                      "id": "node_32",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_22",
+                          "id": "text_33",
                           "type": "text",
                           "text": "Comunicações essenciais permanecem disponíveis."
                         }
                       ]
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
-                  "id": "node_23",
+                  "id": "node_34",
+                  "sourceTag": "Button",
                   "componentRef": "action_button",
                   "sourceProps": {
                     "disabled": {
@@ -12268,57 +17108,53 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "text_24",
+                      "id": "text_35",
                       "type": "text",
                       "text": "Salvar preferências"
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
-                  "id": "node_25",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_26",
-                      "type": "text",
-                      "text": "Preferências salvas."
-                    }
-                  ],
-                  "sourceCondition": "draft"
-                },
-                {
-                  "id": "node_27",
+                  "id": "node_36",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_28",
+                      "id": "dynamic_37",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "action.error",
+                    "draft"
+                  ],
+                  "visibleWhen": false
                 },
                 {
-                  "id": "node_29",
+                  "id": "node_38",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
-                      "id": "node_30",
+                      "id": "node_39",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
                       ],
                       "children": [
                         {
-                          "id": "text_31",
+                          "id": "text_40",
                           "type": "text",
                           "text": "Termos e privacidade"
                         }
@@ -12329,35 +17165,38 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_32",
+                      "id": "node_41",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/cadastro/documento-legal?tipo=termos"
                       },
                       "children": [
                         {
-                          "id": "text_33",
+                          "id": "text_42",
                           "type": "text",
                           "text": "Termos de uso ›"
                         }
                       ]
                     },
                     {
-                      "id": "node_34",
+                      "id": "node_43",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/cadastro/documento-legal?tipo=privacidade"
                       },
                       "children": [
                         {
-                          "id": "text_35",
+                          "id": "text_44",
                           "type": "text",
                           "text": "Política de privacidade ›"
                         }
                       ]
                     },
                     {
-                      "id": "node_36",
+                      "id": "node_45",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/conta/suporte"
@@ -12369,7 +17208,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_37",
+                          "id": "text_46",
                           "type": "text",
                           "text": "Suporte ›"
                         }
@@ -12393,6 +17232,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -12462,16 +17315,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "conta"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/conta/notificacoes",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Notificações",
@@ -12481,6 +17346,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Row",
                   "type": "container",
                   "styleRefs": [
                     "next_styles_forms_row"
@@ -12488,10 +17354,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_3",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
                       "sourceProps": {
                         "aria-pressed": {
                           "expression": "!unread"
@@ -12510,10 +17374,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_5",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
                       "sourceProps": {
                         "aria-pressed": {
                           "expression": "unread"
@@ -12534,11 +17396,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_7",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_8",
+                  "sourceTag": "Button",
                   "componentRef": "action_button",
                   "sourceProps": {
                     "disabled": {
@@ -12555,10 +17419,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "text": "Marcar todas como lidas"
                     }
                   ],
-                  "sourceCondition": "remote.data"
+                  "sourceCondition": "remote.data",
+                  "sourceConditions": [
+                    "remote.data"
+                  ]
                 },
                 {
                   "id": "node_10",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "sourceProps": {
                     "key": {
@@ -12568,7 +17436,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_11",
+                      "sourceTag": "small",
                       "type": "text",
+                      "styleRefs": [
+                        "next_text_small"
+                      ],
                       "children": [
                         {
                           "id": "dynamic_12",
@@ -12580,6 +17452,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_13",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -12599,6 +17472,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_15",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -12614,6 +17488,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_17",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -12633,10 +17508,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_19",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
                       "sourceProps": {
                         "disabled": {
                           "expression": "action.busy"
@@ -12652,13 +17525,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "text": "Marcar como lida"
                         }
                       ],
-                      "sourceCondition": "!n.read"
+                      "sourceCondition": "!n.read",
+                      "sourceConditions": [
+                        "!n.read"
+                      ],
+                      "visibleWhen": false
                     }
                   ],
                   "sourceRepeat": "list"
                 },
                 {
                   "id": "node_21",
+                  "sourceTag": "p",
                   "type": "text",
                   "styleRefs": [
                     "next_text_p"
@@ -12670,10 +17548,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "text": "Nenhuma notificação."
                     }
                   ],
-                  "sourceCondition": "list?.length===0"
+                  "sourceCondition": "list?.length===0",
+                  "sourceConditions": [
+                    "list?.length===0"
+                  ]
                 },
                 {
                   "id": "node_23",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
@@ -12687,6 +17569,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     }
                   ],
                   "sourceCondition": "action.error",
+                  "sourceConditions": [
+                    "action.error"
+                  ],
                   "visibleWhen": false
                 }
               ]
@@ -12705,6 +17590,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -12770,16 +17669,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "conta"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/conta/perfil",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Meu perfil",
@@ -12789,15 +17700,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -12816,6 +17730,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_6",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -12825,6 +17740,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_8",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "value": {
@@ -12839,6 +17755,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_9",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -12848,6 +17765,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_11",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
                           "sourceProps": {
                             "value": {
@@ -12862,6 +17780,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_12",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -12876,6 +17795,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_14",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -12885,7 +17805,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_16",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
+                          "value": "",
                           "sourceProps": {
                             "value": {
                               "expression": "password"
@@ -12899,6 +17821,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_17",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -12907,10 +17830,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_18",
                           "type": "text",
-                          "text": "Se sua conta social não possui senha,"
+                          "text": "Se sua conta social não possui senha, "
                         },
                         {
                           "id": "node_19",
+                          "sourceTag": "Link",
                           "type": "link",
                           "properties": {
                             "href": "/esqueceu-senha"
@@ -12932,7 +17856,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_22",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
+                      "properties": {
+                        "disabled": true
+                      },
                       "sourceProps": {
                         "disabled": {
                           "expression": "!password||action.busy||!draft.name.trim()||draft.name===remote.data?.name"
@@ -12951,7 +17879,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_24",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
+                      "properties": {
+                        "disabled": true
+                      },
                       "sourceProps": {
                         "disabled": {
                           "expression": "!password||action.busy||!draft.birthday||draft.birthday===remote.data?.birthday"
@@ -12969,14 +17901,19 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
                   "id": "node_26",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_27",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -12995,6 +17932,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_29",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -13003,7 +17941,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_30",
                           "type": "text",
-                          "text": "Atual:"
+                          "text": "Atual: "
                         },
                         {
                           "id": "dynamic_31",
@@ -13020,6 +17958,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_33",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -13029,7 +17968,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_35",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
+                          "value": "",
                           "sourceProps": {
                             "value": {
                               "expression": "newEmail"
@@ -13043,7 +17984,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_36",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
+                      "properties": {
+                        "disabled": true
+                      },
                       "sourceProps": {
                         "disabled": {
                           "expression": "!password||!newEmail||action.busy"
@@ -13059,58 +18004,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "text": "Enviar confirmação"
                         }
                       ]
-                    },
-                    {
-                      "id": "node_38",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_p"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_39",
-                          "type": "text",
-                          "text": "O link pode ser reenviado após 60 segundos, até cinco vezes por hora."
-                        }
-                      ],
-                      "sourceCondition": "emailPending"
-                    },
-                    {
-                      "id": "node_40",
-                      "componentRef": "action_button",
-                      "sourceProps": {
-                        "disabled": {
-                          "expression": "action.busy"
-                        },
-                        "onClick": {
-                          "expression": "()=>void action.run(async()=>{const result=await accountGateway().confirmChangedEmail(emailToken);setEmailToken('');remote.setData({...draft,email:result.email});setMessage('Novo e-mail confirmado.');})"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "text_41",
-                          "type": "text",
-                          "text": "Confirmar novo e-mail"
-                        }
-                      ],
-                      "sourceCondition": "emailToken"
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
-                  "id": "node_42",
+                  "id": "node_38",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
-                      "id": "node_43",
+                      "id": "node_39",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
                       ],
                       "children": [
                         {
-                          "id": "text_44",
+                          "id": "text_40",
                           "type": "text",
                           "text": "Telefone"
                         }
@@ -13121,37 +18036,35 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_45",
+                      "id": "node_41",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_46",
+                          "id": "text_42",
                           "type": "text",
-                          "text": "Atual:"
-                        },
-                        {
-                          "id": "dynamic_47",
-                          "type": "text",
-                          "text": "Dado fictício",
-                          "sourceExpression": "draft.phone||'Não cadastrado'"
+                          "text": "Atual: "
                         }
                       ]
                     },
                     {
-                      "id": "node_48",
+                      "id": "node_43",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
-                          "id": "text_49",
+                          "id": "text_44",
                           "type": "text",
                           "text": "Novo telefone"
                         },
                         {
-                          "id": "node_50",
+                          "id": "node_45",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
+                          "value": "",
                           "sourceProps": {
                             "value": {
                               "expression": "newPhone"
@@ -13164,8 +18077,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_51",
+                      "id": "node_46",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
+                      "properties": {
+                        "disabled": true
+                      },
                       "sourceProps": {
                         "disabled": {
                           "expression": "!password||!newPhone||action.busy"
@@ -13176,75 +18093,33 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_52",
+                          "id": "text_47",
                           "type": "text",
                           "text": "Enviar código"
                         }
                       ]
-                    },
-                    {
-                      "id": "node_53",
-                      "componentRef": "form_field",
-                      "children": [
-                        {
-                          "id": "text_54",
-                          "type": "text",
-                          "text": "Código de seis dígitos"
-                        },
-                        {
-                          "id": "node_55",
-                          "componentRef": "form_input",
-                          "sourceProps": {
-                            "maxLength": {
-                              "expression": "6"
-                            },
-                            "value": {
-                              "expression": "phoneCode"
-                            },
-                            "onChange": {
-                              "expression": "e=>setPhoneCode(e.target.value.replace(/\\D/g,''))"
-                            }
-                          }
-                        }
-                      ],
-                      "sourceCondition": "phonePending"
-                    },
-                    {
-                      "id": "node_56",
-                      "componentRef": "action_button",
-                      "sourceProps": {
-                        "disabled": {
-                          "expression": "phoneCode.length!==6||action.busy"
-                        },
-                        "onClick": {
-                          "expression": "()=>void action.run(async()=>{const result=await accountGateway().confirmChangedPhone(phoneCode);remote.setData({...draft,phone:result.phone});setPhonePending(false);setPhoneCode('');setMessage('Telefone confirmado.');})"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "text_57",
-                          "type": "text",
-                          "text": "Confirmar telefone"
-                        }
-                      ],
-                      "sourceCondition": "phonePending"
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
-                  "id": "node_58",
+                  "id": "node_48",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
-                      "id": "node_59",
+                      "id": "node_49",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
                       ],
                       "children": [
                         {
-                          "id": "text_60",
+                          "id": "text_50",
                           "type": "text",
                           "text": "Exclusão da conta"
                         }
@@ -13255,72 +18130,84 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_61",
+                      "id": "node_51",
+                      "sourceTag": "RemoteStatus",
                       "componentRef": "remotestatus",
                       "properties": {}
                     },
                     {
-                      "id": "node_62",
+                      "id": "node_52",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_63",
+                          "id": "text_53",
                           "type": "text",
-                          "text": "Pedido registrado. Prazo de desistência até"
+                          "text": "Pedido registrado. Prazo de desistência até "
                         },
                         {
-                          "id": "dynamic_64",
+                          "id": "dynamic_54",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "new Date(deletion.data.eligibleAt).toLocaleDateString('pt-BR')"
                         },
                         {
-                          "id": "text_65",
+                          "id": "text_55",
                           "type": "text",
                           "text": "."
                         }
                       ],
-                      "sourceCondition": "deletion.data"
+                      "sourceCondition": "deletion.data",
+                      "sourceConditions": [
+                        "deletion.data"
+                      ]
                     },
                     {
-                      "id": "node_66",
+                      "id": "node_56",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_67",
+                          "id": "text_57",
                           "type": "text",
-                          "text": "Para concluir a exclusão, transfira a titularidade ou encerre o escritório na"
+                          "text": "Para concluir a exclusão, transfira a titularidade ou encerre o escritório na "
                         },
                         {
-                          "id": "node_68",
+                          "id": "node_58",
+                          "sourceTag": "Link",
                           "type": "link",
                           "properties": {
                             "href": "/escritorio"
                           },
                           "children": [
                             {
-                              "id": "text_69",
+                              "id": "text_59",
                               "type": "text",
                               "text": "área do escritório"
                             }
                           ]
                         },
                         {
-                          "id": "text_70",
+                          "id": "text_60",
                           "type": "text",
                           "text": "."
                         }
                       ],
-                      "sourceCondition": "deletion.data"
+                      "sourceCondition": "deletion.data",
+                      "sourceConditions": [
+                        "deletion.data.officeResolutionRequired",
+                        "deletion.data"
+                      ]
                     },
                     {
-                      "id": "node_71",
+                      "id": "node_61",
+                      "sourceTag": "ConfirmAction",
                       "componentRef": "confirmaction",
                       "properties": {
                         "label": "Desistir da exclusão",
@@ -13334,29 +18221,39 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "expression": "()=>void action.run(async()=>{await accountGateway().cancelDeletion();deletion.reload();setMessage('Pedido cancelado.');})"
                         }
                       },
-                      "sourceCondition": "deletion.data"
+                      "sourceCondition": "deletion.data",
+                      "sourceConditions": [
+                        "deletion.data"
+                      ]
                     },
                     {
-                      "id": "node_72",
+                      "id": "node_62",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
                       ],
                       "children": [
                         {
-                          "id": "text_73",
+                          "id": "text_63",
                           "type": "text",
                           "text": "A solicitação abrange todos os perfis. A conclusão respeita o prazo de sete dias e as obrigações legais de retenção."
                         }
                       ],
-                      "sourceCondition": "!(deletion.data)"
+                      "sourceCondition": "!(deletion.data)",
+                      "sourceConditions": [
+                        "!(deletion.data)"
+                      ],
+                      "visibleWhen": false
                     },
                     {
-                      "id": "node_74",
+                      "id": "node_64",
+                      "sourceTag": "ConfirmAction",
                       "componentRef": "confirmaction",
                       "properties": {
                         "label": "Solicitar exclusão",
-                        "question": "Confirma o pedido de exclusão de todos os perfis?"
+                        "question": "Confirma o pedido de exclusão de todos os perfis?",
+                        "disabled": true
                       },
                       "sourceProps": {
                         "disabled": {
@@ -13366,42 +18263,39 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "expression": "()=>void action.run(async()=>{await accountGateway().requestDeletion(password);deletion.reload();setMessage('Pedido registrado. A renovação de assinaturas foi cancelada.');})"
                         }
                       },
-                      "sourceCondition": "!(deletion.data)"
+                      "sourceCondition": "!(deletion.data)",
+                      "sourceConditions": [
+                        "!(deletion.data)"
+                      ],
+                      "visibleWhen": false
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "draft"
+                  ]
                 },
                 {
-                  "id": "node_75",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "dynamic_76",
-                      "type": "text",
-                      "text": "Dado fictício",
-                      "sourceExpression": "message"
-                    }
-                  ],
-                  "sourceCondition": "draft"
-                },
-                {
-                  "id": "node_77",
+                  "id": "node_65",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_78",
+                      "id": "dynamic_66",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     }
                   ],
-                  "sourceCondition": "draft"
+                  "sourceCondition": "draft",
+                  "sourceConditions": [
+                    "action.error",
+                    "draft"
+                  ],
+                  "visibleWhen": false
                 }
               ]
             }
@@ -13419,6 +18313,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -13438,9 +18346,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceMain": "src/app/conta/perfil/main.tsx",
     "identifiedConditions": [
       "draft",
-      "emailPending",
-      "emailToken",
-      "phonePending",
       "deletion.data",
       "!(deletion.data)"
     ],
@@ -13490,16 +18395,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "conta"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/conta/suporte",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Falar com suporte",
@@ -13509,10 +18426,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -13531,13 +18450,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_5",
-                      "type": "container",
                       "sourceTag": "details",
+                      "type": "container",
                       "children": [
                         {
                           "id": "node_6",
-                          "type": "container",
                           "sourceTag": "summary",
+                          "type": "container",
                           "children": [
                             {
                               "id": "text_7",
@@ -13548,6 +18467,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_8",
+                          "sourceTag": "p",
                           "type": "text",
                           "styleRefs": [
                             "next_text_p"
@@ -13564,13 +18484,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_10",
-                      "type": "container",
                       "sourceTag": "details",
+                      "type": "container",
                       "children": [
                         {
                           "id": "node_11",
-                          "type": "container",
                           "sourceTag": "summary",
+                          "type": "container",
                           "children": [
                             {
                               "id": "text_12",
@@ -13581,6 +18501,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_13",
+                          "sourceTag": "p",
                           "type": "text",
                           "styleRefs": [
                             "next_text_p"
@@ -13597,13 +18518,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_15",
-                      "type": "container",
                       "sourceTag": "details",
+                      "type": "container",
                       "children": [
                         {
                           "id": "node_16",
-                          "type": "container",
                           "sourceTag": "summary",
+                          "type": "container",
                           "children": [
                             {
                               "id": "text_17",
@@ -13614,6 +18535,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_18",
+                          "sourceTag": "p",
                           "type": "text",
                           "styleRefs": [
                             "next_text_p"
@@ -13632,10 +18554,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_20",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_21",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -13650,11 +18574,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_23",
+                      "sourceTag": "RemoteStatus",
                       "componentRef": "remotestatus",
                       "properties": {}
                     },
                     {
                       "id": "node_24",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -13663,7 +18589,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "text_25",
                           "type": "text",
-                          "text": "Nome:"
+                          "text": "Nome: "
                         },
                         {
                           "id": "dynamic_26",
@@ -13673,12 +18599,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_27",
+                          "sourceTag": "br",
                           "type": "text"
                         },
                         {
                           "id": "text_28",
                           "type": "text",
-                          "text": "E-mail para resposta:"
+                          "text": "E-mail para resposta: "
                         },
                         {
                           "id": "dynamic_29",
@@ -13687,10 +18614,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "sourceExpression": "profile.data.email"
                         }
                       ],
-                      "sourceCondition": "profile.data"
+                      "sourceCondition": "profile.data",
+                      "sourceConditions": [
+                        "profile.data"
+                      ]
                     },
                     {
                       "id": "node_30",
+                      "sourceTag": "Form",
                       "componentRef": "form_container",
                       "sourceProps": {
                         "onSubmit": {
@@ -13700,6 +18631,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "children": [
                         {
                           "id": "node_31",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -13709,7 +18641,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_33",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "subject"
@@ -13723,6 +18657,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_34",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -13732,7 +18667,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_36",
+                              "sourceTag": "textarea",
                               "type": "input",
+                              "value": "",
                               "sourceProps": {
                                 "rows": {
                                   "expression": "6"
@@ -13749,6 +18686,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_37",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "disabled": {
@@ -13767,45 +18705,23 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_39",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_p"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_40",
-                          "type": "text",
-                          "text": "Protocolo:"
-                        },
-                        {
-                          "id": "dynamic_41",
-                          "type": "text",
-                          "text": "Dado fictício",
-                          "sourceExpression": "protocol"
-                        },
-                        {
-                          "id": "text_42",
-                          "type": "text",
-                          "text": ". A resposta inicial será enviada por e-mail em até 2 dias úteis."
-                        }
-                      ],
-                      "sourceCondition": "protocol"
-                    },
-                    {
-                      "id": "node_43",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_44",
+                          "id": "dynamic_40",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ]
@@ -13826,6 +18742,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -13845,7 +18775,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceMain": "src/app/conta/suporte/main.tsx",
     "identifiedConditions": [
       "profile.data",
-      "protocol",
       "action.error"
     ],
     "identifiedRepeats": [],
@@ -13890,7 +18819,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
-          "componentRef": "publicpage",
+          "sourceTag": "PublicPage",
+          "componentRef": "publicpage_entry",
           "properties": {
             "title": "Login",
             "variant": "form",
@@ -13899,6 +18829,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "EntryIntro",
               "type": "container",
               "styleRefs": [
                 "next_styles_layouts_entryintro"
@@ -13906,9 +18837,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "h2",
                   "type": "text",
                   "styleRefs": [
-                    "next_text_h2"
+                    "next_entry_h2"
                   ],
                   "children": [
                     {
@@ -13924,9 +18856,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_5",
+                  "sourceTag": "p",
                   "type": "text",
                   "styleRefs": [
-                    "next_text_p"
+                    "next_text_p",
+                    "next_styles_layouts_entryintro_nested_0"
                   ],
                   "children": [
                     {
@@ -13940,10 +18874,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             {
               "id": "node_7",
-              "componentRef": "surface_card",
+              "sourceTag": "Card",
+              "componentRef": "entry_card",
               "children": [
                 {
                   "id": "node_8",
+                  "sourceTag": "Form",
                   "componentRef": "form_container",
                   "sourceProps": {
                     "onSubmit": {
@@ -13953,6 +18889,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_9",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -13962,7 +18899,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_11",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
+                          "value": "",
                           "sourceProps": {
                             "value": {
                               "expression": "email"
@@ -13976,11 +18915,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_12",
+                      "sourceTag": "PasswordField",
                       "componentRef": "passwordfield",
                       "properties": {
                         "label": "Senha",
                         "autoComplete": "current-password"
                       },
+                      "value": "",
                       "sourceProps": {
                         "value": {
                           "expression": "password"
@@ -13992,6 +18933,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_13",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/esqueceu-senha"
@@ -14006,7 +18948,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_15",
-                      "componentRef": "action_button",
+                      "sourceTag": "Button",
+                      "componentRef": "entry_button",
                       "sourceProps": {
                         "disabled": {
                           "expression": "action.busy"
@@ -14024,107 +18967,44 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_17",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_18",
-                      "type": "text",
-                      "text": "Confirme seu e-mail antes de entrar."
-                    }
-                  ],
-                  "sourceCondition": "unconfirmed",
-                  "visibleWhen": false
-                },
-                {
-                  "id": "node_19",
-                  "componentRef": "action_button",
-                  "properties": {
-                    "variant": "secondary"
-                  },
-                  "sourceProps": {
-                    "disabled": {
-                      "expression": "action.busy||countdown.seconds>0"
-                    },
-                    "onClick": {
-                      "expression": "()=>void action.run(async()=>{await identityGateway().resendConfirmation(unconfirmed,password);countdown.start();setSent(true);})"
-                    }
-                  },
-                  "sourceCondition": "unconfirmed",
-                  "visibleWhen": false
-                },
-                {
-                  "id": "node_20",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_21",
-                      "type": "text",
-                      "text": "Solicitação aceita. Confira a caixa de entrada e o spam."
-                    }
-                  ],
-                  "sourceCondition": "unconfirmed",
-                  "visibleWhen": false
-                },
-                {
-                  "id": "node_22",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "dynamic_23",
-                      "type": "text",
-                      "text": "Dado fictício",
-                      "sourceExpression": "message"
-                    }
-                  ],
-                  "sourceCondition": "message",
-                  "visibleWhen": false
-                },
-                {
-                  "id": "node_24",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_25",
+                      "id": "dynamic_18",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     }
                   ],
                   "sourceCondition": "action.error",
+                  "sourceConditions": [
+                    "action.error"
+                  ],
                   "visibleWhen": false
                 },
                 {
-                  "id": "node_26",
+                  "id": "node_19",
+                  "sourceTag": "p",
                   "type": "text",
                   "styleRefs": [
                     "next_text_p"
                   ],
                   "children": [
                     {
-                      "id": "text_27",
+                      "id": "text_20",
                       "type": "text",
                       "text": "ou"
                     }
                   ]
                 },
                 {
-                  "id": "node_28",
-                  "componentRef": "action_button",
-                  "properties": {
-                    "variant": "secondary"
-                  },
+                  "id": "node_21",
+                  "sourceTag": "Secondary",
+                  "componentRef": "entry_secondary_button",
                   "sourceProps": {
                     "disabled": {
                       "expression": "action.busy"
@@ -14135,18 +19015,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "text_29",
+                      "id": "text_22",
                       "type": "text",
                       "text": "Continuar com Google"
                     }
                   ]
                 },
                 {
-                  "id": "node_30",
-                  "componentRef": "action_button",
-                  "properties": {
-                    "variant": "secondary"
-                  },
+                  "id": "node_23",
+                  "sourceTag": "Secondary",
+                  "componentRef": "entry_secondary_button",
                   "sourceProps": {
                     "disabled": {
                       "expression": "action.busy"
@@ -14157,33 +19035,35 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "text_31",
+                      "id": "text_24",
                       "type": "text",
                       "text": "Continuar com Apple"
                     }
                   ]
                 },
                 {
-                  "id": "node_32",
+                  "id": "node_25",
+                  "sourceTag": "p",
                   "type": "text",
                   "styleRefs": [
                     "next_text_p"
                   ],
                   "children": [
                     {
-                      "id": "text_33",
+                      "id": "text_26",
                       "type": "text",
-                      "text": "Ainda não tem conta?"
+                      "text": "Ainda não tem conta? "
                     },
                     {
-                      "id": "node_34",
+                      "id": "node_27",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/cadastro/tipo-conta"
                       },
                       "children": [
                         {
-                          "id": "text_35",
+                          "id": "text_28",
                           "type": "text",
                           "text": "Criar uma conta"
                         }
@@ -14225,8 +19105,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/entrar/page.tsx",
     "sourceMain": "src/app/entrar/main.tsx",
     "identifiedConditions": [
-      "unconfirmed",
-      "message",
       "action.error"
     ],
     "identifiedRepeats": [],
@@ -14235,7 +19113,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -14269,16 +19147,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "escritorio"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/escritorio/convidar",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Adicionar advogado",
@@ -14288,10 +19178,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "Form",
                       "componentRef": "form_container",
                       "sourceProps": {
                         "onSubmit": {
@@ -14301,6 +19193,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "children": [
                         {
                           "id": "node_4",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -14310,7 +19203,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_6",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "email"
@@ -14324,6 +19219,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_7",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -14333,7 +19229,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_9",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "oab"
@@ -14347,6 +19245,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_10",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -14356,7 +19255,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_12",
+                              "sourceTag": "Select",
                               "componentRef": "form_select",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "uf"
@@ -14365,42 +19266,25 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                                   "expression": "e=>{setUf(e.target.value);setSent(false);}"
                                 }
                               },
-                              "children": [
-                                {
-                                  "id": "node_13",
-                                  "type": "text",
-                                  "children": [
-                                    {
-                                      "id": "text_14",
-                                      "type": "text",
-                                      "text": "Selecione"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "node_15",
-                                  "type": "text",
-                                  "sourceProps": {
-                                    "key": {
-                                      "expression": "s"
-                                    }
+                              "properties": {
+                                "type": "select",
+                                "options": [
+                                  {
+                                    "label": "Selecione",
+                                    "value": ""
                                   },
-                                  "children": [
-                                    {
-                                      "id": "dynamic_16",
-                                      "type": "text",
-                                      "text": "Dado fictício",
-                                      "sourceExpression": "s"
-                                    }
-                                  ],
-                                  "sourceRepeat": "states"
-                                }
-                              ]
+                                  {
+                                    "label": "Dado fictício",
+                                    "value": "Dado fictício"
+                                  }
+                                ]
+                              }
                             }
                           ]
                         },
                         {
                           "id": "node_17",
+                          "sourceTag": "p",
                           "type": "text",
                           "styleRefs": [
                             "next_text_p"
@@ -14415,6 +19299,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_19",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "disabled": {
@@ -14433,35 +19318,23 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_21",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_p"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_22",
-                          "type": "text",
-                          "text": "Convite enviado."
-                        }
-                      ],
-                      "sourceCondition": "sent",
-                      "visibleWhen": false
-                    },
-                    {
-                      "id": "node_23",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_24",
+                          "id": "dynamic_22",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ]
@@ -14482,6 +19355,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -14500,12 +19387,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/escritorio/convidar/page.tsx",
     "sourceMain": "src/app/escritorio/convidar/main.tsx",
     "identifiedConditions": [
-      "sent",
       "action.error"
     ],
-    "identifiedRepeats": [
-      "states"
-    ],
+    "identifiedRepeats": [],
     "prototypeScreenRefs": [
       "office_adicionar_advogado",
       "office_invited"
@@ -14546,16 +19430,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "escritorio"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/escritorio/criar",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Criar escritório",
@@ -14565,10 +19461,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -14583,6 +19481,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_5",
+                      "sourceTag": "Form",
                       "componentRef": "form_container",
                       "sourceProps": {
                         "onSubmit": {
@@ -14592,6 +19491,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       "children": [
                         {
                           "id": "node_6",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -14601,7 +19501,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_8",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "maxLength": {
                                   "expression": "200"
@@ -14618,6 +19520,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_9",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -14627,7 +19530,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_11",
+                              "sourceTag": "Select",
                               "componentRef": "form_select",
+                              "value": "Digital",
                               "sourceProps": {
                                 "value": {
                                   "expression": "modality"
@@ -14636,35 +19541,25 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                                   "expression": "e=>setModality(e.target.value)"
                                 }
                               },
-                              "children": [
-                                {
-                                  "id": "node_12",
-                                  "type": "text",
-                                  "children": [
-                                    {
-                                      "id": "text_13",
-                                      "type": "text",
-                                      "text": "Digital"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "node_14",
-                                  "type": "text",
-                                  "children": [
-                                    {
-                                      "id": "text_15",
-                                      "type": "text",
-                                      "text": "Físico"
-                                    }
-                                  ]
-                                }
-                              ]
+                              "properties": {
+                                "type": "select",
+                                "options": [
+                                  {
+                                    "label": "Digital",
+                                    "value": "Digital"
+                                  },
+                                  {
+                                    "label": "Físico",
+                                    "value": "Físico"
+                                  }
+                                ]
+                              }
                             }
                           ]
                         },
                         {
                           "id": "node_16",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "children": [
                             {
@@ -14674,7 +19569,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                             },
                             {
                               "id": "node_18",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
+                              "value": "",
                               "sourceProps": {
                                 "value": {
                                   "expression": "cnpj"
@@ -14688,20 +19585,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_19",
-                          "componentRef": "officeaddressfields",
-                          "properties": {},
-                          "sourceProps": {
-                            "value": {
-                              "expression": "address"
-                            },
-                            "onChange": {
-                              "expression": "setAddress"
-                            }
-                          },
-                          "sourceCondition": "modality==='Físico'"
-                        },
-                        {
-                          "id": "node_20",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "disabled": {
@@ -14710,7 +19594,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_21",
+                              "id": "text_20",
                               "type": "text",
                               "text": "Criar escritório"
                             }
@@ -14719,20 +19603,24 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_22",
+                      "id": "node_21",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_23",
+                          "id": "dynamic_22",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ]
@@ -14753,6 +19641,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -14771,7 +19673,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/escritorio/criar/page.tsx",
     "sourceMain": "src/app/escritorio/criar/main.tsx",
     "identifiedConditions": [
-      "modality==='Físico'",
       "action.error"
     ],
     "identifiedRepeats": [],
@@ -14815,16 +19716,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "escritorio"
+                "area": "Advogado"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/escritorio",
+                "areaLabel": "Área Advogado"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Escritório",
@@ -14834,15 +19747,18 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "h2",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h2"
@@ -14862,6 +19778,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_6",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -14877,6 +19794,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_8",
+                      "sourceTag": "h3",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h3"
@@ -14895,8 +19813,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_10",
-                      "type": "container",
                       "sourceTag": "MemberRow",
+                      "componentRef": "next_escritorio_main_memberrow",
+                      "properties": {},
                       "sourceProps": {
                         "key": {
                           "expression": "m.id"
@@ -14915,6 +19834,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_11",
+                      "sourceTag": "h3",
                       "type": "text",
                       "styleRefs": [
                         "next_text_h3"
@@ -14933,6 +19853,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_13",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -14948,6 +19869,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_15",
+                      "sourceTag": "OfficeDataForm",
                       "componentRef": "officedataform",
                       "properties": {},
                       "sourceProps": {
@@ -14964,6 +19886,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_16",
+                      "sourceTag": "OfficeContactForm",
                       "componentRef": "officecontactform",
                       "properties": {},
                       "sourceProps": {
@@ -14977,6 +19900,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_17",
+                      "sourceTag": "OfficeOwnership",
                       "componentRef": "officeownership",
                       "properties": {},
                       "sourceProps": {
@@ -14990,6 +19914,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_18",
+                      "sourceTag": "OfficeRequests",
                       "componentRef": "officerequests",
                       "properties": {},
                       "sourceProps": {
@@ -15000,6 +19925,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_19",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/escritorio/convidar"
@@ -15011,12 +19937,16 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           "text": "Adicionar advogado ›"
                         }
                       ],
-                      "sourceCondition": "remote.data.members.some(m=>m.id===session.user?.id&&['Proprietário','Administrador'].includes(m.role))"
+                      "sourceCondition": "remote.data.members.some(m=>m.id===session.user?.id&&['Proprietário','Administrador'].includes(m.role))",
+                      "sourceConditions": [
+                        "remote.data.members.some(m=>m.id===session.user?.id&&['Proprietário','Administrador'].includes(m.role))"
+                      ]
                     },
                     {
                       "id": "node_21",
-                      "type": "container",
                       "sourceTag": "SentInvitations",
+                      "componentRef": "next_escritorio_main_sentinvitations",
+                      "properties": {},
                       "sourceProps": {
                         "office": {
                           "expression": "remote.data"
@@ -15024,14 +19954,19 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     }
                   ],
-                  "sourceCondition": "remote.data"
+                  "sourceCondition": "remote.data",
+                  "sourceConditions": [
+                    "remote.data"
+                  ]
                 },
                 {
                   "id": "node_22",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_23",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
@@ -15046,6 +19981,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_25",
+                      "sourceTag": "Link",
                       "type": "link",
                       "properties": {
                         "href": "/escritorio/criar"
@@ -15060,8 +19996,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_27",
-                      "type": "container",
                       "sourceTag": "IncomingInvitations",
+                      "componentRef": "next_escritorio_main_incominginvitations",
+                      "properties": {},
                       "sourceProps": {
                         "onChanged": {
                           "expression": "remote.reload"
@@ -15069,7 +20006,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     }
                   ],
-                  "sourceCondition": "remote.data===null"
+                  "sourceCondition": "remote.data===null",
+                  "sourceConditions": [
+                    "remote.data===null"
+                  ]
                 }
               ]
             }
@@ -15087,6 +20027,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -15163,6 +20117,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "PublicPage",
           "componentRef": "publicpage",
           "properties": {
             "title": "Recuperação de senha",
@@ -15172,10 +20127,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "Card",
               "componentRef": "surface_card",
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "Form",
                   "componentRef": "form_container",
                   "sourceProps": {
                     "onSubmit": {
@@ -15185,6 +20142,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "Field",
                       "componentRef": "form_field",
                       "children": [
                         {
@@ -15194,7 +20152,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         },
                         {
                           "id": "node_6",
+                          "sourceTag": "Input",
                           "componentRef": "form_input",
+                          "value": "",
                           "sourceProps": {
                             "value": {
                               "expression": "email"
@@ -15208,6 +20168,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_7",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -15226,46 +20187,35 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_9",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_10",
-                      "type": "text",
-                      "text": "Se a conta existir, as instruções serão enviadas ao e-mail informado."
-                    }
-                  ],
-                  "sourceCondition": "sent",
-                  "visibleWhen": false
-                },
-                {
-                  "id": "node_11",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_12",
+                      "id": "dynamic_10",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     }
                   ],
                   "sourceCondition": "action.error",
+                  "sourceConditions": [
+                    "action.error"
+                  ],
                   "visibleWhen": false
                 },
                 {
-                  "id": "node_13",
+                  "id": "node_11",
+                  "sourceTag": "Link",
                   "type": "link",
                   "properties": {
                     "href": "/entrar"
                   },
                   "children": [
                     {
-                      "id": "text_14",
+                      "id": "text_12",
                       "type": "text",
                       "text": "Voltar"
                     }
@@ -15305,7 +20255,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/esqueceu-senha/page.tsx",
     "sourceMain": "src/app/esqueceu-senha/main.tsx",
     "identifiedConditions": [
-      "sent",
       "action.error"
     ],
     "identifiedRepeats": [],
@@ -15348,16 +20297,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "estudante"
+                "area": "Estudante"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/estudante/catalogo",
+                "areaLabel": "Área Estudante"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Catálogo de cursos",
@@ -15367,13 +20328,55 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
-                  "componentRef": "courselist",
-                  "properties": {},
-                  "sourceProps": {
-                    "startedOnly": {
-                      "expression": "false"
+                  "sourceTag": "EducationSectionHead",
+                  "type": "container",
+                  "styleRefs": [
+                    "next_styles_education_educationsectionhead"
+                  ],
+                  "children": [
+                    {
+                      "id": "node_3",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2",
+                        "next_styles_education_educationsectionhead_nested_0"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_4",
+                          "type": "text",
+                          "text": "Encontre seu próximo curso"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_5",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_p",
+                        "next_styles_education_educationsectionhead_nested_1"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_6",
+                          "type": "text",
+                          "text": "Conheça os cursos no aplicativo. Aulas, materiais, módulos e progresso ficam na The Members."
+                        }
+                      ]
                     }
-                  }
+                  ]
+                },
+                {
+                  "id": "node_7",
+                  "sourceTag": "CourseList",
+                  "componentRef": "courselist",
+                  "properties": {}
                 }
               ]
             }
@@ -15391,6 +20394,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -15415,7 +20432,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -15449,18 +20466,29 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "estudante"
+                "area": "Estudante"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/estudante/curso",
+                "areaLabel": "Área Estudante"
               }
             },
             {
               "id": "node_1",
-              "type": "container",
               "sourceTag": "Suspense",
+              "type": "container",
               "sourceProps": {
                 "fallback": {
                   "expression": "<p>Carregando...</p>"
@@ -15469,8 +20497,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
-                  "type": "container",
-                  "sourceTag": "Course"
+                  "sourceTag": "Course",
+                  "componentRef": "next_estudante_curso_main_course",
+                  "properties": {}
                 }
               ]
             }
@@ -15488,6 +20517,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -15513,7 +20556,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -15547,16 +20590,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "estudante"
+                "area": "Estudante"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/estudante/dados-academicos",
+                "areaLabel": "Área Estudante"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Dados acadêmicos",
@@ -15566,22 +20621,72 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "RemoteStatus",
                   "componentRef": "remotestatus",
                   "properties": {}
                 },
                 {
                   "id": "node_3",
+                  "sourceTag": "Card",
                   "componentRef": "surface_card",
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "p",
                       "type": "text",
                       "styleRefs": [
                         "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "literal_5",
+                          "type": "text",
+                          "text": "Em análise",
+                          "sourceCondition": "remote.data.pending",
+                          "sourceConditions": [
+                            "remote.data.pending"
+                          ],
+                          "visibleWhen": false
+                        },
+                        {
+                          "id": "literal_6",
+                          "type": "text",
+                          "text": "Cadastro validado",
+                          "sourceCondition": "!(remote.data.pending)",
+                          "sourceConditions": [
+                            "remote.data.validated",
+                            "!(remote.data.pending)"
+                          ]
+                        },
+                        {
+                          "id": "literal_7",
+                          "type": "text",
+                          "text": "Correção necessária",
+                          "sourceCondition": "!(remote.data.pending)",
+                          "sourceConditions": [
+                            "remote.data.correctionRequired",
+                            "!(remote.data.validated)",
+                            "!(remote.data.pending)"
+                          ],
+                          "visibleWhen": false
+                        },
+                        {
+                          "id": "literal_8",
+                          "type": "text",
+                          "text": "Validação necessária",
+                          "sourceCondition": "!(remote.data.pending)",
+                          "sourceConditions": [
+                            "!(remote.data.correctionRequired)",
+                            "!(remote.data.validated)",
+                            "!(remote.data.pending)"
+                          ],
+                          "visibleWhen": false
+                        }
                       ]
                     },
                     {
-                      "id": "node_5",
+                      "id": "node_9",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -15593,15 +20698,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_6",
+                          "id": "text_10",
                           "type": "text",
                           "text": "Consultar análise"
                         }
                       ],
-                      "sourceCondition": "remote.data.pending"
+                      "sourceCondition": "remote.data.pending",
+                      "sourceConditions": [
+                        "remote.data.pending"
+                      ],
+                      "visibleWhen": false
                     },
                     {
-                      "id": "node_7",
+                      "id": "node_11",
+                      "sourceTag": "Form",
                       "componentRef": "form_container",
                       "sourceProps": {
                         "onSubmit": {
@@ -15610,7 +20720,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "node_8",
+                          "id": "node_12",
+                          "sourceTag": "Field",
                           "componentRef": "form_field",
                           "sourceProps": {
                             "key": {
@@ -15619,13 +20730,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "dynamic_9",
+                              "id": "dynamic_13",
                               "type": "text",
-                              "text": "Dado fictício",
+                              "text": "Instituição",
                               "sourceExpression": "label"
                             },
                             {
-                              "id": "node_10",
+                              "id": "node_14",
+                              "sourceTag": "Input",
                               "componentRef": "form_input",
                               "sourceProps": {
                                 "maxLength": {
@@ -15640,10 +20752,120 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                               }
                             }
                           ],
-                          "sourceRepeat": "([['institution','Instituição'],['course','Curso'],['period','Período'],['enrollment','Matrícula']] as const)"
+                          "sourceRepeat": "([['institution','Instituição'],['course','Curso'],['period','Período'],['enrollment','Matrícula']] as const)",
+                          "sourceIndex": 0
                         },
                         {
-                          "id": "node_11",
+                          "id": "node_15",
+                          "sourceTag": "Field",
+                          "componentRef": "form_field",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "key"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "dynamic_16",
+                              "type": "text",
+                              "text": "Curso",
+                              "sourceExpression": "label"
+                            },
+                            {
+                              "id": "node_17",
+                              "sourceTag": "Input",
+                              "componentRef": "form_input",
+                              "sourceProps": {
+                                "maxLength": {
+                                  "expression": "key==='period'?40:key==='enrollment'?80:200"
+                                },
+                                "value": {
+                                  "expression": "draft[key]"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setDraft({...draft,[key]:e.target.value})"
+                                }
+                              }
+                            }
+                          ],
+                          "sourceRepeat": "([['institution','Instituição'],['course','Curso'],['period','Período'],['enrollment','Matrícula']] as const)",
+                          "sourceIndex": 1
+                        },
+                        {
+                          "id": "node_18",
+                          "sourceTag": "Field",
+                          "componentRef": "form_field",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "key"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "dynamic_19",
+                              "type": "text",
+                              "text": "Período",
+                              "sourceExpression": "label"
+                            },
+                            {
+                              "id": "node_20",
+                              "sourceTag": "Input",
+                              "componentRef": "form_input",
+                              "sourceProps": {
+                                "maxLength": {
+                                  "expression": "key==='period'?40:key==='enrollment'?80:200"
+                                },
+                                "value": {
+                                  "expression": "draft[key]"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setDraft({...draft,[key]:e.target.value})"
+                                }
+                              }
+                            }
+                          ],
+                          "sourceRepeat": "([['institution','Instituição'],['course','Curso'],['period','Período'],['enrollment','Matrícula']] as const)",
+                          "sourceIndex": 2
+                        },
+                        {
+                          "id": "node_21",
+                          "sourceTag": "Field",
+                          "componentRef": "form_field",
+                          "sourceProps": {
+                            "key": {
+                              "expression": "key"
+                            }
+                          },
+                          "children": [
+                            {
+                              "id": "dynamic_22",
+                              "type": "text",
+                              "text": "Matrícula",
+                              "sourceExpression": "label"
+                            },
+                            {
+                              "id": "node_23",
+                              "sourceTag": "Input",
+                              "componentRef": "form_input",
+                              "sourceProps": {
+                                "maxLength": {
+                                  "expression": "key==='period'?40:key==='enrollment'?80:200"
+                                },
+                                "value": {
+                                  "expression": "draft[key]"
+                                },
+                                "onChange": {
+                                  "expression": "e=>setDraft({...draft,[key]:e.target.value})"
+                                }
+                              }
+                            }
+                          ],
+                          "sourceRepeat": "([['institution','Instituição'],['course','Curso'],['period','Período'],['enrollment','Matrícula']] as const)",
+                          "sourceIndex": 3
+                        },
+                        {
+                          "id": "node_24",
+                          "sourceTag": "Button",
                           "componentRef": "action_button",
                           "sourceProps": {
                             "disabled": {
@@ -15652,7 +20874,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                           },
                           "children": [
                             {
-                              "id": "text_12",
+                              "id": "text_25",
                               "type": "text",
                               "text": "Enviar para análise"
                             }
@@ -15661,24 +20883,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       ]
                     },
                     {
-                      "id": "node_13",
+                      "id": "node_26",
+                      "sourceTag": "Notice",
                       "type": "text",
                       "styleRefs": [
                         "next_styles_forms_notice"
                       ],
                       "children": [
                         {
-                          "id": "dynamic_14",
+                          "id": "dynamic_27",
                           "type": "text",
                           "text": "Dado fictício",
                           "sourceExpression": "action.error"
                         }
                       ],
                       "sourceCondition": "action.error",
+                      "sourceConditions": [
+                        "action.error"
+                      ],
                       "visibleWhen": false
                     }
                   ],
-                  "sourceCondition": "remote.data"
+                  "sourceCondition": "remote.data",
+                  "sourceConditions": [
+                    "remote.data"
+                  ]
                 }
               ]
             }
@@ -15696,6 +20925,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -15716,6 +20959,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "identifiedConditions": [
       "remote.data",
       "remote.data.pending",
+      "!(remote.data.pending)",
       "action.error"
     ],
     "identifiedRepeats": [
@@ -15761,16 +21005,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "estudante"
+                "area": "Estudante"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/estudante/meus-cursos",
+                "areaLabel": "Área Estudante"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Meus cursos",
@@ -15780,12 +21036,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "CourseList",
                   "componentRef": "courselist",
-                  "properties": {},
-                  "sourceProps": {
-                    "startedOnly": {
-                      "expression": "true"
-                    }
+                  "properties": {
+                    "accessibleOnly": true,
+                    "variant": "accessible"
                   }
                 }
               ]
@@ -15804,6 +21059,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -15830,7 +21099,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -15863,16 +21132,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "estudante"
+                "area": "Estudante"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/estudante",
+                "areaLabel": "Área Estudante"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Área Estudante",
@@ -15882,19 +21163,40 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
-                  "componentRef": "surface_card",
+                  "sourceTag": "EducationHero",
+                  "type": "container",
+                  "styleRefs": [
+                    "next_styles_education_educationhero"
+                  ],
                   "children": [
                     {
                       "id": "node_3",
+                      "sourceTag": "EducationEyebrow",
                       "type": "text",
                       "styleRefs": [
-                        "next_text_h2"
+                        "next_styles_education_educationeyebrow"
                       ],
                       "children": [
                         {
                           "id": "text_4",
                           "type": "text",
-                          "text": "Seu ambiente de estudos"
+                          "text": "Cursos na The Members"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_5",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2",
+                        "next_styles_education_educationhero_nested_0"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_6",
+                          "type": "text",
+                          "text": "Seu próximo passo na prática jurídica"
                         }
                       ],
                       "properties": {
@@ -15903,58 +21205,367 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_5",
-                      "type": "link",
-                      "properties": {
-                        "href": "/estudante/catalogo"
-                      },
-                      "children": [
-                        {
-                          "id": "text_6",
-                          "type": "text",
-                          "text": "Catálogo de cursos ›"
-                        }
-                      ]
-                    },
-                    {
                       "id": "node_7",
-                      "type": "link",
-                      "properties": {
-                        "href": "/estudante/meus-cursos"
-                      },
+                      "sourceTag": "p",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_p",
+                        "next_styles_education_educationhero_nested_1"
+                      ],
                       "children": [
                         {
                           "id": "text_8",
                           "type": "text",
-                          "text": "Meus cursos ›"
+                          "text": "Explore os cursos por aqui. Ao escolher um curso, o acesso às aulas e aos materiais acontece na The Members."
                         }
                       ]
                     },
                     {
                       "id": "node_9",
-                      "type": "link",
-                      "properties": {
-                        "href": "/planos"
-                      },
+                      "sourceTag": "EducationActions",
+                      "type": "container",
+                      "styleRefs": [
+                        "next_styles_education_educationactions"
+                      ],
                       "children": [
                         {
-                          "id": "text_10",
+                          "id": "node_10",
+                          "sourceTag": "EducationLink",
+                          "type": "link",
+                          "styleRefs": [
+                            "next_styles_education_educationlink"
+                          ],
+                          "properties": {
+                            "href": "/estudante/catalogo"
+                          },
+                          "children": [
+                            {
+                              "id": "text_11",
+                              "type": "text",
+                              "text": "Explorar catálogo →"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "node_12",
+                          "sourceTag": "EducationOutline",
+                          "type": "link",
+                          "styleRefs": [
+                            "next_styles_education_educationoutline"
+                          ],
+                          "properties": {
+                            "href": "/estudante/meus-cursos"
+                          },
+                          "children": [
+                            {
+                              "id": "text_13",
+                              "type": "text",
+                              "text": "Meus cursos"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "node_14",
+                  "sourceTag": "EducationSection",
+                  "type": "container",
+                  "styleRefs": [
+                    "next_styles_education_educationsection"
+                  ],
+                  "children": [
+                    {
+                      "id": "node_15",
+                      "sourceTag": "EducationSectionHead",
+                      "type": "container",
+                      "styleRefs": [
+                        "next_styles_education_educationsectionhead"
+                      ],
+                      "children": [
+                        {
+                          "id": "node_16",
+                          "sourceTag": "h2",
                           "type": "text",
-                          "text": "Minha assinatura ›"
+                          "styleRefs": [
+                            "next_text_h2",
+                            "next_styles_education_educationsectionhead_nested_0"
+                          ],
+                          "children": [
+                            {
+                              "id": "text_17",
+                              "type": "text",
+                              "text": "Como funciona"
+                            }
+                          ],
+                          "properties": {
+                            "role": "heading",
+                            "level": 2
+                          }
+                        },
+                        {
+                          "id": "node_18",
+                          "sourceTag": "p",
+                          "type": "text",
+                          "styleRefs": [
+                            "next_text_p",
+                            "next_styles_education_educationsectionhead_nested_1"
+                          ],
+                          "children": [
+                            {
+                              "id": "text_19",
+                              "type": "text",
+                              "text": "Uma jornada simples, do plano ao conteúdo."
+                            }
+                          ]
                         }
                       ]
                     },
                     {
-                      "id": "node_11",
-                      "type": "text",
+                      "id": "node_20",
+                      "sourceTag": "CourseGrid",
+                      "type": "container",
                       "styleRefs": [
-                        "next_text_p"
+                        "next_styles_education_coursegrid"
                       ],
                       "children": [
                         {
-                          "id": "text_12",
-                          "type": "text",
-                          "text": "O conteúdo dos cursos é acessado na plataforma The Members."
+                          "id": "node_21",
+                          "sourceTag": "CourseCard",
+                          "type": "container",
+                          "styleRefs": [
+                            "next_styles_education_coursecard"
+                          ],
+                          "children": [
+                            {
+                              "id": "node_22",
+                              "sourceTag": "CourseTag",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_styles_education_coursetag"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_23",
+                                  "type": "text",
+                                  "text": "01 · Descubra"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "node_24",
+                              "sourceTag": "h3",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_text_h3",
+                                "next_styles_education_coursecard_nested_0"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_25",
+                                  "type": "text",
+                                  "text": "Encontre seu curso"
+                                }
+                              ],
+                              "properties": {
+                                "role": "heading",
+                                "level": 3
+                              }
+                            },
+                            {
+                              "id": "node_26",
+                              "sourceTag": "p",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_text_p",
+                                "next_styles_education_coursecard_nested_1"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_27",
+                                  "type": "text",
+                                  "text": "Veja as opções disponíveis no catálogo e escolha o assunto que interessa a você."
+                                }
+                              ]
+                            },
+                            {
+                              "id": "node_28",
+                              "sourceTag": "CourseCardLink",
+                              "type": "link",
+                              "styleRefs": [
+                                "next_styles_education_coursecardlink"
+                              ],
+                              "properties": {
+                                "href": "/estudante/catalogo"
+                              },
+                              "children": [
+                                {
+                                  "id": "text_29",
+                                  "type": "text",
+                                  "text": "Ver catálogo →"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "node_30",
+                          "sourceTag": "CourseCard",
+                          "type": "container",
+                          "styleRefs": [
+                            "next_styles_education_coursecard"
+                          ],
+                          "children": [
+                            {
+                              "id": "node_31",
+                              "sourceTag": "CourseTag",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_styles_education_coursetag"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_32",
+                                  "type": "text",
+                                  "text": "02 · Acesse"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "node_33",
+                              "sourceTag": "h3",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_text_h3",
+                                "next_styles_education_coursecard_nested_0"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_34",
+                                  "type": "text",
+                                  "text": "Confira seu plano"
+                                }
+                              ],
+                              "properties": {
+                                "role": "heading",
+                                "level": 3
+                              }
+                            },
+                            {
+                              "id": "node_35",
+                              "sourceTag": "p",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_text_p",
+                                "next_styles_education_coursecard_nested_1"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_36",
+                                  "type": "text",
+                                  "text": "A contratação do plano Estudante acontece aqui no aplicativo. O acesso depende da elegibilidade."
+                                }
+                              ]
+                            },
+                            {
+                              "id": "node_37",
+                              "sourceTag": "CourseCardLink",
+                              "type": "link",
+                              "styleRefs": [
+                                "next_styles_education_coursecardlink"
+                              ],
+                              "properties": {
+                                "href": "/planos"
+                              },
+                              "children": [
+                                {
+                                  "id": "text_38",
+                                  "type": "text",
+                                  "text": "Ver planos →"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "node_39",
+                          "sourceTag": "CourseCard",
+                          "type": "container",
+                          "styleRefs": [
+                            "next_styles_education_coursecard"
+                          ],
+                          "children": [
+                            {
+                              "id": "node_40",
+                              "sourceTag": "CourseTag",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_styles_education_coursetag"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_41",
+                                  "type": "text",
+                                  "text": "03 · Estude"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "node_42",
+                              "sourceTag": "h3",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_text_h3",
+                                "next_styles_education_coursecard_nested_0"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_43",
+                                  "type": "text",
+                                  "text": "Continue na The Members"
+                                }
+                              ],
+                              "properties": {
+                                "role": "heading",
+                                "level": 3
+                              }
+                            },
+                            {
+                              "id": "node_44",
+                              "sourceTag": "p",
+                              "type": "text",
+                              "styleRefs": [
+                                "next_text_p",
+                                "next_styles_education_coursecard_nested_1"
+                              ],
+                              "children": [
+                                {
+                                  "id": "text_45",
+                                  "type": "text",
+                                  "text": "Vídeos, materiais, módulos e progresso ficam na plataforma de cursos."
+                                }
+                              ]
+                            },
+                            {
+                              "id": "node_46",
+                              "sourceTag": "CourseCardLink",
+                              "type": "link",
+                              "styleRefs": [
+                                "next_styles_education_coursecardlink"
+                              ],
+                              "properties": {
+                                "href": "/estudante/meus-cursos"
+                              },
+                              "children": [
+                                {
+                                  "id": "text_47",
+                                  "type": "text",
+                                  "text": "Meus cursos →"
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     }
@@ -15976,6 +21587,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -16000,7 +21625,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -16030,6 +21655,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "Splash",
           "type": "container",
           "styleRefs": [
             "next_main_splash"
@@ -16037,6 +21663,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "Start",
               "type": "button",
               "styleRefs": [
                 "next_main_start"
@@ -16057,6 +21684,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_3",
+                  "sourceTag": "SymbolBox",
                   "type": "text",
                   "styleRefs": [
                     "next_main_symbolbox"
@@ -16064,6 +21692,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_4",
+                      "sourceTag": "Symbol",
                       "type": "image",
                       "styleRefs": [
                         "next_main_symbol"
@@ -16077,6 +21706,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                 },
                 {
                   "id": "node_5",
+                  "sourceTag": "Wordmark",
                   "type": "text",
                   "styleRefs": [
                     "next_main_wordmark"
@@ -16089,6 +21719,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                     },
                     {
                       "id": "node_7",
+                      "sourceTag": "Plus",
                       "type": "container",
                       "styleRefs": [
                         "next_main_plus"
@@ -16107,6 +21738,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             },
             {
               "id": "node_9",
+              "sourceTag": "p",
               "type": "text",
               "styleRefs": [
                 "next_text_p"
@@ -16118,10 +21750,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "text": "Serviço indisponível. Toque para tentar novamente."
                 }
               ],
-              "sourceCondition": "session.status==='unavailable'"
+              "sourceCondition": "session.status==='unavailable'",
+              "sourceConditions": [
+                "session.status==='unavailable'"
+              ]
             },
             {
               "id": "node_11",
+              "sourceTag": "p",
               "type": "text",
               "styleRefs": [
                 "next_text_p"
@@ -16133,7 +21769,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "text": "Destino de sessão inválido."
                 }
               ],
-              "sourceCondition": "session.status==='authenticated'&&!destination"
+              "sourceCondition": "session.status==='authenticated'&&!destination",
+              "sourceConditions": [
+                "session.status==='authenticated'&&!destination"
+              ]
             }
           ]
         },
@@ -16210,18 +21849,29 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "planos"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/planos/contratar",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
-              "type": "container",
               "sourceTag": "Suspense",
+              "type": "container",
               "sourceProps": {
                 "fallback": {
                   "expression": "<p>Carregando...</p>"
@@ -16230,8 +21880,9 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
-                  "type": "container",
-                  "sourceTag": "Checkout"
+                  "sourceTag": "Checkout",
+                  "componentRef": "next_planos_contratar_main_checkout",
+                  "properties": {}
                 }
               ]
             }
@@ -16249,6 +21900,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -16307,16 +21972,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "elements": {
           "id": "screen_root",
           "type": "column",
+          "styleRefs": [
+            "next_frame"
+          ],
           "children": [
             {
               "id": "screen_header",
               "componentRef": "header",
               "properties": {
-                "area": "planos"
+                "area": "Cliente"
+              }
+            },
+            {
+              "id": "screen_menu",
+              "componentRef": "preview_commercial_menu",
+              "properties": {
+                "route": "/planos",
+                "areaLabel": "Área Cliente"
               }
             },
             {
               "id": "node_1",
+              "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
                 "title": "Planos",
@@ -16326,6 +22003,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
               "children": [
                 {
                   "id": "node_2",
+                  "sourceTag": "Row",
                   "type": "container",
                   "styleRefs": [
                     "next_styles_forms_row"
@@ -16333,10 +22011,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   "children": [
                     {
                       "id": "node_3",
-                      "componentRef": "action_button",
-                      "properties": {
-                        "variant": "secondary"
-                      },
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
                       "sourceProps": {
                         "key": {
                           "expression": "t"
@@ -16352,24 +22028,926 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                         {
                           "id": "dynamic_4",
                           "type": "text",
-                          "text": "Dado fictício",
+                          "text": "Disponíveis",
                           "sourceExpression": "t"
                         }
                       ],
-                      "sourceRepeat": "(['Disponíveis','Meus planos','Histórico'] as const)"
+                      "sourceRepeat": "(['Disponíveis','Meus planos','Histórico'] as const)",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_5",
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "t"
+                        },
+                        "aria-pressed": {
+                          "expression": "tab===t"
+                        },
+                        "onClick": {
+                          "expression": "()=>setTab(t)"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_6",
+                          "type": "text",
+                          "text": "Meus planos",
+                          "sourceExpression": "t"
+                        }
+                      ],
+                      "sourceRepeat": "(['Disponíveis','Meus planos','Histórico'] as const)",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_7",
+                      "sourceTag": "Secondary",
+                      "componentRef": "secondary_button",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "t"
+                        },
+                        "aria-pressed": {
+                          "expression": "tab===t"
+                        },
+                        "onClick": {
+                          "expression": "()=>setTab(t)"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "dynamic_8",
+                          "type": "text",
+                          "text": "Histórico",
+                          "sourceExpression": "t"
+                        }
+                      ],
+                      "sourceRepeat": "(['Disponíveis','Meus planos','Histórico'] as const)",
+                      "sourceIndex": 2
                     }
                   ]
                 },
                 {
-                  "id": "node_5",
-                  "type": "container",
-                  "sourceTag": "Subscriptions",
+                  "id": "node_9",
+                  "sourceTag": "Card",
+                  "componentRef": "surface_card",
                   "sourceProps": {
-                    "history": {
-                      "expression": "tab==='Histórico'"
+                    "key": {
+                      "expression": "p.id"
                     }
                   },
-                  "sourceCondition": "!(tab==='Disponíveis')"
+                  "children": [
+                    {
+                      "id": "node_10",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_11",
+                          "type": "text",
+                          "text": "Cliente Essencial",
+                          "sourceExpression": "p.name"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_12",
+                      "sourceTag": "strong",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_13",
+                          "type": "text",
+                          "text": "Gratuito",
+                          "sourceExpression": "p.price?money(p.price)+'/mês':'Gratuito'"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_14",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_15",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_16",
+                          "type": "text",
+                          "text": "Busca de profissionais",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_17",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_18",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_19",
+                          "type": "text",
+                          "text": "Solicitações e histórico",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_20",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_21",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_22",
+                          "type": "text",
+                          "text": "Contatos liberados",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 2
+                    },
+                    {
+                      "id": "node_23",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_24",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_25",
+                          "type": "text",
+                          "text": "Avaliação e suporte",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 3
+                    }
+                  ],
+                  "sourceRepeat": "plans",
+                  "sourceIndex": 0
+                },
+                {
+                  "id": "node_26",
+                  "sourceTag": "Card",
+                  "componentRef": "surface_card",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "p.id"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "node_27",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_28",
+                          "type": "text",
+                          "text": "Advogado Essencial",
+                          "sourceExpression": "p.name"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_29",
+                      "sourceTag": "strong",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_30",
+                          "type": "text",
+                          "text": "R$ 29,90/mês",
+                          "sourceExpression": "p.price?money(p.price)+'/mês':'Gratuito'"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_31",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_32",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_33",
+                          "type": "text",
+                          "text": "Perfil profissional",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_34",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_35",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_36",
+                          "type": "text",
+                          "text": "Disponibilidade e agenda",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_37",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_38",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_39",
+                          "type": "text",
+                          "text": "Solicitações e atendimentos",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 2
+                    },
+                    {
+                      "id": "node_40",
+                      "sourceTag": "Link",
+                      "type": "link",
+                      "sourceProps": {
+                        "href": {
+                          "expression": "'/planos/contratar?plano='+p.id"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "text_41",
+                          "type": "text",
+                          "text": "Conhecer plano ›"
+                        }
+                      ]
+                    }
+                  ],
+                  "sourceRepeat": "plans",
+                  "sourceIndex": 1
+                },
+                {
+                  "id": "node_42",
+                  "sourceTag": "Card",
+                  "componentRef": "surface_card",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "p.id"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "node_43",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_44",
+                          "type": "text",
+                          "text": "Advogado Plus",
+                          "sourceExpression": "p.name"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_45",
+                      "sourceTag": "strong",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_46",
+                          "type": "text",
+                          "text": "R$ 99,90/mês",
+                          "sourceExpression": "p.price?money(p.price)+'/mês':'Gratuito'"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_47",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_48",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_49",
+                          "type": "text",
+                          "text": "Benefícios do Advogado Essencial",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_50",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_51",
+                          "type": "text",
+                          "text": "IA jurídica simulada em desenvolvimento e homologação"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_52",
+                      "sourceTag": "Link",
+                      "type": "link",
+                      "sourceProps": {
+                        "href": {
+                          "expression": "'/planos/contratar?plano='+p.id"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "text_53",
+                          "type": "text",
+                          "text": "Conhecer plano ›"
+                        }
+                      ]
+                    }
+                  ],
+                  "sourceRepeat": "plans",
+                  "sourceIndex": 2
+                },
+                {
+                  "id": "node_54",
+                  "sourceTag": "Card",
+                  "componentRef": "surface_card",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "p.id"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "node_55",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_56",
+                          "type": "text",
+                          "text": "Ouro/Sociedade",
+                          "sourceExpression": "p.name"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_57",
+                      "sourceTag": "strong",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_58",
+                          "type": "text",
+                          "text": "R$ 139,90/mês",
+                          "sourceExpression": "p.price?money(p.price)+'/mês':'Gratuito'"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_59",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_60",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_61",
+                          "type": "text",
+                          "text": "Benefícios do Advogado Essencial",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_62",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_63",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_64",
+                          "type": "text",
+                          "text": "Escritório, equipe e distribuição",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_65",
+                      "sourceTag": "Link",
+                      "type": "link",
+                      "sourceProps": {
+                        "href": {
+                          "expression": "'/planos/contratar?plano='+p.id"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "text_66",
+                          "type": "text",
+                          "text": "Conhecer plano ›"
+                        }
+                      ]
+                    }
+                  ],
+                  "sourceRepeat": "plans",
+                  "sourceIndex": 3
+                },
+                {
+                  "id": "node_67",
+                  "sourceTag": "Card",
+                  "componentRef": "surface_card",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "p.id"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "node_68",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_69",
+                          "type": "text",
+                          "text": "Sociedade Plus",
+                          "sourceExpression": "p.name"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_70",
+                      "sourceTag": "strong",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_71",
+                          "type": "text",
+                          "text": "R$ 199,90/mês",
+                          "sourceExpression": "p.price?money(p.price)+'/mês':'Gratuito'"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_72",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_73",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_74",
+                          "type": "text",
+                          "text": "Benefícios do Ouro/Sociedade",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_75",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_76",
+                          "type": "text",
+                          "text": "IA jurídica simulada em desenvolvimento e homologação"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_77",
+                      "sourceTag": "Link",
+                      "type": "link",
+                      "sourceProps": {
+                        "href": {
+                          "expression": "'/planos/contratar?plano='+p.id"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "text_78",
+                          "type": "text",
+                          "text": "Conhecer plano ›"
+                        }
+                      ]
+                    }
+                  ],
+                  "sourceRepeat": "plans",
+                  "sourceIndex": 4
+                },
+                {
+                  "id": "node_79",
+                  "sourceTag": "Card",
+                  "componentRef": "surface_card",
+                  "sourceProps": {
+                    "key": {
+                      "expression": "p.id"
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "node_80",
+                      "sourceTag": "h2",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_h2"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_81",
+                          "type": "text",
+                          "text": "Estudante",
+                          "sourceExpression": "p.name"
+                        }
+                      ],
+                      "properties": {
+                        "role": "heading",
+                        "level": 2
+                      }
+                    },
+                    {
+                      "id": "node_82",
+                      "sourceTag": "strong",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_strong"
+                      ],
+                      "children": [
+                        {
+                          "id": "dynamic_83",
+                          "type": "text",
+                          "text": "R$ 19,90/mês",
+                          "sourceExpression": "p.price?money(p.price)+'/mês':'Gratuito'"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_84",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_85",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_86",
+                          "type": "text",
+                          "text": "Catálogo de cursos no aplicativo",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 0
+                    },
+                    {
+                      "id": "node_87",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_88",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_89",
+                          "type": "text",
+                          "text": "Acesso aos cursos na The Members",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 1
+                    },
+                    {
+                      "id": "node_90",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_91",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_92",
+                          "type": "text",
+                          "text": "Vídeos, materiais e progresso na The Members",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 2
+                    },
+                    {
+                      "id": "node_93",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "sourceProps": {
+                        "key": {
+                          "expression": "b"
+                        }
+                      },
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "text_94",
+                          "type": "text",
+                          "text": "✓ "
+                        },
+                        {
+                          "id": "dynamic_95",
+                          "type": "text",
+                          "text": "Acesso educacional conforme elegibilidade",
+                          "sourceExpression": "b"
+                        }
+                      ],
+                      "sourceRepeat": "p.benefits",
+                      "sourceIndex": 3
+                    },
+                    {
+                      "id": "node_96",
+                      "sourceTag": "p",
+                      "type": "text",
+                      "styleRefs": [
+                        "next_text_p"
+                      ],
+                      "children": [
+                        {
+                          "id": "node_97",
+                          "sourceTag": "Link",
+                          "type": "link",
+                          "properties": {
+                            "href": "/estudante/dados-academicos"
+                          },
+                          "children": [
+                            {
+                              "id": "text_98",
+                              "type": "text",
+                              "text": "Dados acadêmicos ›"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "node_99",
+                      "sourceTag": "Link",
+                      "type": "link",
+                      "sourceProps": {
+                        "href": {
+                          "expression": "'/planos/contratar?plano='+p.id"
+                        }
+                      },
+                      "children": [
+                        {
+                          "id": "text_100",
+                          "type": "text",
+                          "text": "Conhecer plano ›"
+                        }
+                      ]
+                    }
+                  ],
+                  "sourceRepeat": "plans",
+                  "sourceIndex": 5
                 }
               ]
             }
@@ -16387,6 +22965,20 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "name": "Estado identificado no código",
         "structureRef": 0,
         "navigationRef": 0
+      },
+      {
+        "id": 1,
+        "name": "Prévia do menu: cliente + estudante (dados fictícios)",
+        "structureRef": 0,
+        "navigationRef": 0,
+        "sourceContext": {
+          "profile": "client",
+          "clientEnabled": true,
+          "lawyerEnabled": false,
+          "studentAccess": true,
+          "userName": "Conta Exemplo",
+          "initials": "CE"
+        }
       }
     ],
     "navigation": [
@@ -16404,11 +22996,11 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceRoute": "/planos",
     "sourcePage": "src/app/planos/page.tsx",
     "sourceMain": "src/app/planos/main.tsx",
-    "identifiedConditions": [
-      "!(tab==='Disponíveis')"
-    ],
+    "identifiedConditions": [],
     "identifiedRepeats": [
-      "(['Disponíveis','Meus planos','Histórico'] as const)"
+      "(['Disponíveis','Meus planos','Histórico'] as const)",
+      "plans",
+      "p.benefits"
     ],
     "prototypeScreenRefs": [
       "plans",
@@ -16419,7 +23011,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
-    "visualValidation": "not_executed",
+    "visualValidation": "browser_sample_checked",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
   }
 }
@@ -16451,6 +23043,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "id": 0,
         "elements": {
           "id": "node_1",
+          "sourceTag": "PublicPage",
           "componentRef": "publicpage",
           "properties": {
             "title": "Redefinição de senha",
@@ -16460,25 +23053,12 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
           "children": [
             {
               "id": "node_2",
+              "sourceTag": "Card",
               "componentRef": "surface_card",
               "children": [
                 {
                   "id": "node_3",
-                  "type": "text",
-                  "styleRefs": [
-                    "next_text_p"
-                  ],
-                  "children": [
-                    {
-                      "id": "text_4",
-                      "type": "text",
-                      "text": "Senha redefinida."
-                    }
-                  ],
-                  "sourceCondition": "done"
-                },
-                {
-                  "id": "node_5",
+                  "sourceTag": "Form",
                   "componentRef": "form_container",
                   "sourceProps": {
                     "onSubmit": {
@@ -16487,11 +23067,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                   },
                   "children": [
                     {
-                      "id": "node_6",
+                      "id": "node_4",
+                      "sourceTag": "PasswordField",
                       "componentRef": "passwordfield",
                       "properties": {
                         "label": "Nova senha"
                       },
+                      "value": "",
                       "sourceProps": {
                         "value": {
                           "expression": "password"
@@ -16502,11 +23084,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_7",
+                      "id": "node_5",
+                      "sourceTag": "PasswordField",
                       "componentRef": "passwordfield",
                       "properties": {
                         "label": "Confirmar nova senha"
                       },
+                      "value": "",
                       "sourceProps": {
                         "value": {
                           "expression": "confirmation"
@@ -16517,7 +23101,8 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       }
                     },
                     {
-                      "id": "node_8",
+                      "id": "node_6",
+                      "sourceTag": "Button",
                       "componentRef": "action_button",
                       "sourceProps": {
                         "disabled": {
@@ -16526,55 +23111,60 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
                       },
                       "children": [
                         {
-                          "id": "text_9",
+                          "id": "text_7",
                           "type": "text",
                           "text": "Redefinir senha"
                         }
                       ]
                     }
-                  ],
-                  "sourceCondition": "!(done)"
+                  ]
                 },
                 {
-                  "id": "node_10",
+                  "id": "node_8",
+                  "sourceTag": "Notice",
                   "type": "text",
                   "styleRefs": [
                     "next_styles_forms_notice"
                   ],
                   "children": [
                     {
-                      "id": "dynamic_11",
+                      "id": "dynamic_9",
                       "type": "text",
                       "text": "Dado fictício",
                       "sourceExpression": "action.error"
                     }
                   ],
                   "sourceCondition": "action.error",
+                  "sourceConditions": [
+                    "action.error"
+                  ],
                   "visibleWhen": false
                 },
                 {
-                  "id": "node_12",
+                  "id": "node_10",
+                  "sourceTag": "Link",
                   "type": "link",
                   "properties": {
                     "href": "/esqueceu-senha"
                   },
                   "children": [
                     {
-                      "id": "text_13",
+                      "id": "text_11",
                       "type": "text",
                       "text": "Solicitar novo link"
                     }
                   ]
                 },
                 {
-                  "id": "node_14",
+                  "id": "node_12",
+                  "sourceTag": "Link",
                   "type": "link",
                   "properties": {
                     "href": "/entrar"
                   },
                   "children": [
                     {
-                      "id": "text_15",
+                      "id": "text_13",
                       "type": "text",
                       "text": "Voltar ao login"
                     }
@@ -16614,8 +23204,6 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourcePage": "src/app/redefinir-senha/page.tsx",
     "sourceMain": "src/app/redefinir-senha/main.tsx",
     "identifiedConditions": [
-      "done",
-      "!(done)",
       "action.error"
     ],
     "identifiedRepeats": [],
@@ -16626,6 +23214,728 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "conversionStatus": "derived_from_static_jsx",
     "visualValidation": "not_executed",
     "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
+  }
+}
+```
+
+### style / preview_menu_current
+
+```json
+{
+  "kind": "style",
+  "id": "preview_menu_current",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "backgroundColor": "#ffffff1c",
+      "fontWeight": 800
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Cliente_0
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Cliente_0",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/cliente"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Cliente_1
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Cliente_1",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/cliente/localizacao"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Cliente_2
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Cliente_2",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/cliente/solicitacoes"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Cliente_3
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Cliente_3",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/cliente/contatos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Cliente_4
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Cliente_4",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/conta/perfil"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Cliente_5
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Cliente_5",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/planos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_config_cliente
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_config_cliente",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/conta/configuracoes"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_0
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_0",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/advogado"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_1
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_1",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/advogado/atendimentos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_2
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_2",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/conta/perfil"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_3
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_3",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/advogado/dados-profissionais"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_4
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_4",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/advogado/disponibilidade"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_5
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_5",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/planos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_6
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_6",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/advogado/ia"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Advogado_7
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Advogado_7",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/escritorio"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Estudante_0
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Estudante_0",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/estudante"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Estudante_1
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Estudante_1",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/estudante/catalogo"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Estudante_2
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Estudante_2",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/estudante/meus-cursos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Estudante_3
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Estudante_3",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/planos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_Estudante_4
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_Estudante_4",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/estudante/dados-academicos"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_config
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_config",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/conta/configuracoes"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### style / preview_current_menu_support
+
+```json
+{
+  "kind": "style",
+  "id": "preview_current_menu_support",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "rule": {
+      "variants": [
+        {
+          "when": {
+            "eq": [
+              {
+                "ref": "props.route"
+              },
+              "/conta/suporte"
+            ]
+          },
+          "style": {
+            "backgroundColor": "#ffffff1c",
+            "fontWeight": 800
+          }
+        }
+      ]
+    },
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
   }
 }
 ```
@@ -16732,6 +24042,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "direction": "column",
+      "flex": "1",
       "padding": "30px 24px 26px",
       "responsive": [
         {
@@ -16761,8 +24072,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "marginBottom": 10,
       "fontSize": 12,
+      "letterSpacing": 1.08,
       "color": "#b88932",
-      "fontWeight": "800"
+      "fontWeight": "800",
+      "textTransform": "uppercase"
     },
     "sourceCss": "margin-bottom:10px;font-size:12px;letter-spacing:1.08px;color:#b88932;font-weight:800;text-transform:uppercase;",
     "sourceFile": "src/app/boas-vindas/main.tsx",
@@ -16801,6 +24114,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "fontSize": 28,
+      "letterSpacing": "-.98px",
       "lineHeight": 30.24,
       "color": "#10233f",
       "fontWeight": "700"
@@ -16869,6 +24183,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
+### style / next_cadastro_tipo_conta_main_choices_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cadastro_tipo_conta_main_choices_nested_0",
+  "status": "draft",
+  "source": "src/app/cadastro/tipo-conta/main.tsx",
+  "payload": {
+    "rule": {
+      "padding": "0",
+      "marginBottom": 10,
+      "fontSize": 14,
+      "fontWeight": "700"
+    },
+    "sourceCss": " padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; ",
+    "sourceFile": "src/app/cadastro/tipo-conta/main.tsx",
+    "sourceSymbol": "Choices legend"
+  }
+}
+```
+
 ### style / next_cadastro_tipo_conta_main_choices
 
 ```json
@@ -16881,14 +24217,32 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "minWidth": "0",
       "margin": "0",
-      "padding": "0",
-      "marginBottom": 10,
-      "fontSize": 14,
-      "fontWeight": "700"
+      "padding": "0"
     },
     "sourceCss": "\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; }\n",
     "sourceFile": "src/app/cadastro/tipo-conta/main.tsx",
     "sourceSymbol": "Choices"
+  }
+}
+```
+
+### style / next_cadastro_tipo_conta_main_option_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cadastro_tipo_conta_main_option_nested_0",
+  "status": "draft",
+  "source": "src/app/cadastro/tipo-conta/main.tsx",
+  "payload": {
+    "rule": {
+      "marginTop": 4,
+      "color": "#667085",
+      "lineHeight": "1.45"
+    },
+    "sourceCss": " display: block; margin-top: 4px; color: #667085; line-height: 1.45; ",
+    "sourceFile": "src/app/cadastro/tipo-conta/main.tsx",
+    "sourceSymbol": "Option small"
   }
 }
 ```
@@ -16904,6 +24258,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "columns": [
+        "auto",
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
       "gap": 10,
       "alignItems": "center",
       "borderWidth": 1,
@@ -16918,6 +24279,26 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
+### style / next_cliente_main_intro_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_intro_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": "clamp(20px,3vw,24px)",
+      "lineHeight": "1.25"
+    },
+    "sourceCss": "font-size:clamp(20px,3vw,24px);line-height:1.25",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Intro h2"
+  }
+}
+```
+
 ### style / next_cliente_main_intro
 
 ```json
@@ -16928,12 +24309,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "source": "src/app/cliente/main.tsx",
   "payload": {
     "rule": {
-      "layout": "grid",
-      "gap": 8
+      "padding": "4px 0 8px"
     },
-    "sourceCss": "display:grid;gap:8px;h2{font-size:24px;line-height:1.2}p{color:var(--muted);font-size:14px;line-height:1.5}",
+    "sourceCss": "padding:4px 0 8px;h2{font-size:clamp(20px,3vw,24px);line-height:1.25}",
     "sourceFile": "src/app/cliente/main.tsx",
     "sourceSymbol": "Intro"
+  }
+}
+```
+
+### style / next_cliente_main_filters_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_filters_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 16,
+      "lineHeight": "1.3"
+    },
+    "sourceCss": "font-size:16px;line-height:1.3",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Filters h3"
   }
 }
 ```
@@ -16948,13 +24348,45 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "source": "src/app/cliente/main.tsx",
   "payload": {
     "rule": {
-      "gap": 14,
+      "backgroundColor": "#ffffff",
+      "borderWidth": 1,
+      "borderColor": "#dbe2eb",
       "borderRadius": 14,
+      "padding": 24,
+      "layout": "grid",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
+      "gap": 18,
+      "minWidth": "0",
       "boxShadow": "0 4px 12px #0f172a09"
     },
-    "sourceCss": "gap:14px;border-radius:14px;box-shadow:0 4px 12px #0f172a09;h3{font-size:16px;line-height:1.3}p{color:var(--muted);font-size:12px;line-height:1.45}",
+    "sourceCss": "gap:18px;border-radius:14px;box-shadow:0 4px 12px #0f172a09;h3{font-size:16px;line-height:1.3}",
     "sourceFile": "src/app/cliente/main.tsx",
     "sourceSymbol": "Filters"
+  }
+}
+```
+
+### style / next_cliente_main_fieldgroup_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_fieldgroup_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 12,
+      "fontWeight": "800"
+    },
+    "sourceCss": "font-size:12px;font-weight:800",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "FieldGroup >span"
   }
 }
 ```
@@ -17039,8 +24471,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
-      "gap": 7,
-      "borderRadius": 10
+      "gap": 7
     },
     "sourceCss": "display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;${Select}{min-height:40px;border-radius:10px;font-size:12px}",
     "sourceFile": "src/app/cliente/main.tsx",
@@ -17061,11 +24492,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "minHeight": 40,
       "padding": "8px 11px",
-      "borderColor": "#a9c6ee",
       "borderRadius": 10,
+      "borderWidth": 1,
+      "borderColor": "#a9c6ee",
       "backgroundColor": "#e7f0ff",
-      "fontSize": 11,
-      "fontWeight": "900"
+      "color": "#10233f",
+      "fontWeight": "900",
+      "fontSize": 11
     },
     "sourceCss": "min-height:40px;padding:8px 11px;border-color:#a9c6ee;border-radius:10px;background:#e7f0ff;font-size:11px;font-weight:900;",
     "sourceFile": "src/app/cliente/main.tsx",
@@ -17132,8 +24565,13 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "source": "src/app/cliente/main.tsx",
   "payload": {
     "rule": {
+      "width": "100%",
       "minHeight": 40,
+      "borderWidth": 1,
+      "borderColor": "#cbd5e1",
       "borderRadius": 10,
+      "padding": 10,
+      "backgroundColor": "#ffffff",
       "fontSize": 12
     },
     "sourceCss": "min-height:40px;border-radius:10px;font-size:12px;",
@@ -17162,6 +24600,28 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;input{accent-color:var(--navy)}",
     "sourceFile": "src/app/cliente/main.tsx",
     "sourceSymbol": "Online"
+  }
+}
+```
+
+### style / next_cliente_main_actions_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_actions_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "minHeight": 40,
+      "padding": "8px 12px",
+      "fontSize": 12,
+      "fontWeight": "800"
+    },
+    "sourceCss": "min-height:40px;padding:8px 12px;font-size:12px;font-weight:800",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Actions button"
   }
 }
 ```
@@ -17196,6 +24656,46 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
+### style / next_cliente_main_resultstitle_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_resultstitle_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 18
+    },
+    "sourceCss": "font-size:18px",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "ResultsTitle h2"
+  }
+}
+```
+
+### style / next_cliente_main_resultstitle_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_resultstitle_nested_1",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "marginTop": 5,
+      "color": "#667085",
+      "fontSize": 12
+    },
+    "sourceCss": "margin-top:5px;color:var(--muted);font-size:12px",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "ResultsTitle p"
+  }
+}
+```
+
 ### style / next_cliente_main_resultstitle
 
 ```json
@@ -17209,9 +24709,10 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "direction": "row",
       "alignItems": "start",
       "justifyContent": "space-between",
-      "gap": 12
+      "gap": 12,
+      "marginTop": 12
     },
-    "sourceCss": "display:flex;align-items:start;justify-content:space-between;gap:12px;h2{font-size:18px}p{margin-top:5px;color:var(--muted);font-size:12px}",
+    "sourceCss": "display:flex;align-items:start;justify-content:space-between;gap:12px;margin-top:12px;h2{font-size:18px}p{margin-top:5px;color:var(--muted);font-size:12px}",
     "sourceFile": "src/app/cliente/main.tsx",
     "sourceSymbol": "ResultsTitle"
   }
@@ -17229,6 +24730,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
       "minWidth": 30,
       "height": 30,
       "padding": "0 7px",
@@ -17240,6 +24742,26 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "display:grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border-radius:999px;background:#e7f0ff;font-size:12px;font-weight:800;",
     "sourceFile": "src/app/cliente/main.tsx",
     "sourceSymbol": "Count"
+  }
+}
+```
+
+### style / next_cliente_main_maparea_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_maparea_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 11
+    },
+    "sourceCss": "color:var(--muted);font-size:11px",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "MapArea >small"
   }
 }
 ```
@@ -17260,6 +24782,31 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "display:grid;gap:8px;--map-height:340px;>small{color:var(--muted);font-size:11px}@media(max-width:600px){--map-height:260px}",
     "sourceFile": "src/app/cliente/main.tsx",
     "sourceSymbol": "MapArea"
+  }
+}
+```
+
+### style / next_cliente_main_applied_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_applied_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "padding": "6px 9px",
+      "borderWidth": 1,
+      "borderColor": "#dbe3ee",
+      "borderRadius": 999,
+      "backgroundColor": "#fff",
+      "fontSize": 11,
+      "fontWeight": "700"
+    },
+    "sourceCss": "padding:6px 9px;border:1px solid #dbe3ee;border-radius:999px;background:#fff;font-size:11px;font-weight:700",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Applied span"
   }
 }
 ```
@@ -17285,6 +24832,88 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
 }
 ```
 
+### style / next_cliente_main_profile_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_profile_nested_0",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 15
+    },
+    "sourceCss": "font-size:15px",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Profile h3"
+  }
+}
+```
+
+### style / next_cliente_main_profile_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_profile_nested_1",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 12,
+      "lineHeight": "1.5"
+    },
+    "sourceCss": "color:var(--muted);font-size:12px;line-height:1.5",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Profile p"
+  }
+}
+```
+
+### style / next_cliente_main_profile_nested_2
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_profile_nested_2",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "textDecoration": "none",
+      "fontSize": 13,
+      "fontWeight": "800"
+    },
+    "sourceCss": "text-decoration:none;font-size:13px;font-weight:800",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Profile a"
+  }
+}
+```
+
+### style / next_cliente_main_profile_nested_3
+
+```json
+{
+  "kind": "style",
+  "id": "next_cliente_main_profile_nested_3",
+  "status": "draft",
+  "source": "src/app/cliente/main.tsx",
+  "payload": {
+    "rule": {
+      "minHeight": 34,
+      "padding": "6px 9px",
+      "fontSize": 11
+    },
+    "sourceCss": "min-height:34px;padding:6px 9px;font-size:11px",
+    "sourceFile": "src/app/cliente/main.tsx",
+    "sourceSymbol": "Profile button"
+  }
+}
+```
+
 ### style / next_cliente_main_profile
 
 ```json
@@ -17295,10 +24924,21 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "source": "src/app/cliente/main.tsx",
   "payload": {
     "rule": {
+      "backgroundColor": "#ffffff",
+      "borderWidth": 1,
+      "borderColor": "#dbe2eb",
+      "borderRadius": 12,
+      "padding": "14px 16px",
       "layout": "grid",
-      "alignItems": "center",
+      "columns": [
+        {
+          "size": "flex",
+          "value": 1
+        }
+      ],
       "gap": 12,
-      "padding": "14px 16px"
+      "minWidth": "0",
+      "alignItems": "center"
     },
     "sourceCss": "display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;h3{font-size:15px}p{color:var(--muted);font-size:12px;line-height:1.5}a{text-decoration:none;font-size:13px;font-weight:800}button{min-height:34px;padding:6px 9px;font-size:11px}@media(max-width:600px){grid-template-columns:auto minmax(0,1fr);button,a{grid-column:2}}",
     "sourceFile": "src/app/cliente/main.tsx",
@@ -17318,6 +24958,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
       "width": 42,
       "height": 42,
       "borderRadius": "50%",
@@ -17406,6 +25047,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "minHeight": "100dvh",
       "layout": "grid",
+      "placeItems": "center",
       "padding": 28,
       "backgroundColor": "radial-gradient(circle at 50% 20%,#284e7d 0%,#10233f 48%,#08172d 100%)",
       "color": "white"
@@ -17450,6 +25092,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
   "payload": {
     "rule": {
       "layout": "grid",
+      "placeItems": "center",
       "width": 76,
       "height": 76,
       "borderRadius": 24,
@@ -17496,6 +25139,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "rule": {
       "marginTop": 22,
       "fontSize": 31.04,
+      "letterSpacing": "-1.24px",
       "lineHeight": 31.04,
       "fontWeight": "700"
     },
@@ -17521,6 +25165,2677 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "sourceCss": "color:#d6ac60;",
     "sourceFile": "src/app/main.tsx",
     "sourceSymbol": "Plus"
+  }
+}
+```
+
+### component / preview_commercial_menu
+
+```json
+{
+  "kind": "component",
+  "id": "preview_commercial_menu",
+  "status": "draft",
+  "source": "src/app/components/navigation/CommercialMenu.tsx",
+  "payload": {
+    "identity": {
+      "id": "preview_commercial_menu",
+      "type": "component",
+      "name": "preview_commercial_menu"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "commercial_menu",
+        "type": "row",
+        "styleRefs": [
+          "next_components_navigation_commercialmenu_layer"
+        ],
+        "visibleWhen": {
+          "ref": "local.menuOpen",
+          "default": false
+        },
+        "children": [
+          {
+            "id": "menu_backdrop",
+            "type": "button",
+            "styleRefs": [
+              "next_components_navigation_commercialmenu_backdrop"
+            ],
+            "properties": {
+              "action": {
+                "kind": "menu",
+                "open": false
+              },
+              "ariaLabel": "Fechar menu"
+            }
+          },
+          {
+            "id": "menu_panel",
+            "type": "column",
+            "styleRefs": [
+              "next_components_navigation_commercialmenu_panel"
+            ],
+            "children": [
+              {
+                "id": "menu_account",
+                "type": "row",
+                "styleRefs": [
+                  "next_components_navigation_commercialmenu_account"
+                ],
+                "children": [
+                  {
+                    "id": "menu_initials",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_components_navigation_commercialmenu_initials"
+                    ],
+                    "text": {
+                      "ref": "context.initials",
+                      "default": "AJ"
+                    }
+                  },
+                  {
+                    "id": "menu_account_text",
+                    "type": "column",
+                    "styleRefs": [
+                      "next_components_navigation_commercialmenu_accounttext"
+                    ],
+                    "children": [
+                      {
+                        "id": "menu_name",
+                        "type": "text",
+                        "text": {
+                          "ref": "context.userName",
+                          "default": "Minha conta"
+                        },
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_accounttext_nested_0"
+                        ]
+                      },
+                      {
+                        "id": "menu_area",
+                        "type": "text",
+                        "text": {
+                          "ref": "props.areaLabel"
+                        },
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_accounttext_nested_1"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "menu_nav",
+                "type": "column",
+                "styleRefs": [
+                  "next_components_navigation_commercialmenu_navigation"
+                ],
+                "children": [
+                  {
+                    "id": "menu_group_Cliente",
+                    "type": "column",
+                    "visibleWhen": {
+                      "ref": "context.clientEnabled",
+                      "default": false
+                    },
+                    "children": [
+                      {
+                        "id": "menu_title_Cliente",
+                        "type": "text",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_group"
+                        ],
+                        "text": "Área Cliente"
+                      },
+                      {
+                        "id": "menu_Cliente_0",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Cliente_0"
+                        ],
+                        "text": "Início",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "client_home"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Cliente_1",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Cliente_1"
+                        ],
+                        "text": "Localização",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "client_onboarding_location"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Cliente_2",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Cliente_2"
+                        ],
+                        "text": "Minhas solicitações",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "client_requests"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Cliente_3",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Cliente_3"
+                        ],
+                        "text": "Contatos liberados",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "external_contact_notice"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Cliente_4",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Cliente_4"
+                        ],
+                        "text": "Meu perfil",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "client_profile"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Cliente_5",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Cliente_5"
+                        ],
+                        "text": "Planos",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "plans"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_config_cliente",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_config_cliente"
+                        ],
+                        "text": "Configurações",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "client_settings"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "menu_group_Advogado",
+                    "type": "column",
+                    "visibleWhen": {
+                      "ref": "context.lawyerEnabled",
+                      "default": false
+                    },
+                    "children": [
+                      {
+                        "id": "menu_title_Advogado",
+                        "type": "text",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_group"
+                        ],
+                        "text": "Área Advogado"
+                      },
+                      {
+                        "id": "menu_Advogado_0",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_0"
+                        ],
+                        "text": "Início",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "lawyer_home"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_1",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_1"
+                        ],
+                        "text": "Atendimentos",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "lawyer_atendimentos"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_2",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_2"
+                        ],
+                        "text": "Meu perfil",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "client_profile"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_3",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_3"
+                        ],
+                        "text": "Dados profissionais",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "lawyer_professional"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_4",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_4"
+                        ],
+                        "text": "Disponibilidade",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "lawyer_disponibilidade"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_5",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_5"
+                        ],
+                        "text": "Planos",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "plans"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_6",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_6"
+                        ],
+                        "text": "IA Jurídica",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "ia_credits"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Advogado_7",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Advogado_7"
+                        ],
+                        "text": "Escritório",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "office_link"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "menu_group_Estudante",
+                    "type": "column",
+                    "visibleWhen": {
+                      "ref": "context.studentAccess",
+                      "default": {
+                        "ref": "context.studentPlan",
+                        "in": [
+                          "active"
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "menu_title_Estudante",
+                        "type": "text",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_group"
+                        ],
+                        "text": "Área Estudante"
+                      },
+                      {
+                        "id": "menu_Estudante_0",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Estudante_0"
+                        ],
+                        "text": "Início Estudante",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "student_home"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Estudante_1",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Estudante_1"
+                        ],
+                        "text": "Catálogo",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "student_catalog"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Estudante_2",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Estudante_2"
+                        ],
+                        "text": "Meus cursos",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "student_courses"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Estudante_3",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Estudante_3"
+                        ],
+                        "text": "Minha assinatura",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "plans"
+                          }
+                        }
+                      },
+                      {
+                        "id": "menu_Estudante_4",
+                        "type": "link",
+                        "styleRefs": [
+                          "next_components_navigation_commercialmenu_menulink",
+                          "preview_current_menu_Estudante_4"
+                        ],
+                        "text": "Dados acadêmicos",
+                        "properties": {
+                          "action": {
+                            "kind": "navigate",
+                            "pageRef": "student_academic"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "menu_config",
+                    "type": "link",
+                    "styleRefs": [
+                      "next_components_navigation_commercialmenu_menulink",
+                      "preview_current_menu_config"
+                    ],
+                    "text": "Configurações",
+                    "properties": {
+                      "action": {
+                        "kind": "navigate",
+                        "pageRef": "client_settings"
+                      }
+                    },
+                    "visibleWhen": {
+                      "eq": [
+                        {
+                          "ref": "context.clientEnabled",
+                          "default": false
+                        },
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "id": "menu_support",
+                    "type": "link",
+                    "styleRefs": [
+                      "next_components_navigation_commercialmenu_menulink",
+                      "preview_current_menu_support"
+                    ],
+                    "text": "Suporte",
+                    "properties": {
+                      "action": {
+                        "kind": "navigate",
+                        "pageRef": "client_support"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "menu_footer",
+                "type": "column",
+                "styleRefs": [
+                  "next_components_navigation_commercialmenu_footer"
+                ],
+                "children": [
+                  {
+                    "id": "menu_exit",
+                    "type": "button",
+                    "styleRefs": [
+                      "next_components_navigation_commercialmenu_exit"
+                    ],
+                    "text": "Sair"
+                  },
+                  {
+                    "id": "menu_exit_all",
+                    "type": "button",
+                    "styleRefs": [
+                      "next_components_navigation_commercialmenu_exitall"
+                    ],
+                    "text": "Sair de todos os dispositivos"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/components/navigation/CommercialMenu.tsx"
+  }
+}
+```
+
+### component / next_advogado_disponibilidade_main_presenceform
+
+```json
+{
+  "kind": "component",
+  "id": "next_advogado_disponibilidade_main_presenceform",
+  "status": "draft",
+  "source": "src/app/advogado/disponibilidade/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_advogado_disponibilidade_main_presenceform",
+      "type": "component",
+      "name": "next_advogado_disponibilidade_main_presenceform"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "Card",
+        "componentRef": "surface_card",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "Form",
+            "componentRef": "form_container",
+            "sourceProps": {
+              "onSubmit": {
+                "expression": "e=>{e.preventDefault();void action.run(async()=>{await commercialGateway().saveAvailability({modality,radiusKm:radius?Number(radius):undefined,city:city.trim(),uf});onSaved();});}"
+              }
+            },
+            "children": [
+              {
+                "id": "node_3",
+                "sourceTag": "h2",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_h2"
+                ],
+                "children": [
+                  {
+                    "id": "text_4",
+                    "type": "text",
+                    "text": "Atendimento presencial"
+                  }
+                ],
+                "properties": {
+                  "role": "heading",
+                  "level": 2
+                }
+              },
+              {
+                "id": "node_5",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "text_6",
+                    "type": "text",
+                    "text": "Modalidade"
+                  },
+                  {
+                    "id": "node_7",
+                    "sourceTag": "Select",
+                    "componentRef": "form_select",
+                    "sourceProps": {
+                      "value": {
+                        "expression": "modality"
+                      },
+                      "onChange": {
+                        "expression": "e=>setModality(e.target.value)"
+                      }
+                    },
+                    "properties": {
+                      "type": "select",
+                      "options": [
+                        {
+                          "label": "Online",
+                          "value": "Online"
+                        },
+                        {
+                          "label": "Presencial",
+                          "value": "Presencial"
+                        },
+                        {
+                          "label": "Híbrido",
+                          "value": "Híbrido"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "node_14",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "text_15",
+                    "type": "text",
+                    "text": "Raio presencial (km)"
+                  },
+                  {
+                    "id": "node_16",
+                    "sourceTag": "Input",
+                    "componentRef": "form_input",
+                    "sourceProps": {
+                      "required": {
+                        "expression": "onsite"
+                      },
+                      "value": {
+                        "expression": "radius"
+                      },
+                      "onChange": {
+                        "expression": "e=>setRadius(e.target.value)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "node_17",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "text_18",
+                    "type": "text",
+                    "text": "Cidade"
+                  },
+                  {
+                    "id": "node_19",
+                    "sourceTag": "Input",
+                    "componentRef": "form_input",
+                    "sourceProps": {
+                      "maxLength": {
+                        "expression": "120"
+                      },
+                      "required": {
+                        "expression": "onsite"
+                      },
+                      "value": {
+                        "expression": "city"
+                      },
+                      "onChange": {
+                        "expression": "e=>setCity(e.target.value)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "node_20",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "text_21",
+                    "type": "text",
+                    "text": "UF"
+                  },
+                  {
+                    "id": "node_22",
+                    "sourceTag": "Select",
+                    "componentRef": "form_select",
+                    "sourceProps": {
+                      "required": {
+                        "expression": "onsite"
+                      },
+                      "value": {
+                        "expression": "uf"
+                      },
+                      "onChange": {
+                        "expression": "e=>setUf(e.target.value)"
+                      }
+                    },
+                    "properties": {
+                      "type": "select",
+                      "options": [
+                        {
+                          "label": "Selecione",
+                          "value": ""
+                        },
+                        {
+                          "label": "",
+                          "value": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "node_27",
+                "sourceTag": "Button",
+                "componentRef": "action_button",
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "action.busy"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_28",
+                    "type": "text",
+                    "text": "Salvar atendimento"
+                  }
+                ]
+              },
+              {
+                "id": "node_29",
+                "sourceTag": "Notice",
+                "type": "text",
+                "styleRefs": [
+                  "next_styles_forms_notice"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_30",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "action.error"
+                  }
+                ],
+                "sourceCondition": "action.error",
+                "sourceConditions": [
+                  "action.error"
+                ],
+                "visibleWhen": false
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/advogado/disponibilidade/main.tsx"
+  }
+}
+```
+
+### component / next_advogado_ia_main_entry
+
+```json
+{
+  "kind": "component",
+  "id": "next_advogado_ia_main_entry",
+  "status": "draft",
+  "source": "src/app/advogado/ia/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_advogado_ia_main_entry",
+      "type": "component",
+      "name": "next_advogado_ia_main_entry"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "Card",
+        "componentRef": "surface_card",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "h2",
+            "type": "text",
+            "styleRefs": [
+              "next_text_h2"
+            ],
+            "properties": {
+              "role": "heading",
+              "level": 2
+            }
+          },
+          {
+            "id": "node_3",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "dynamic_4",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "new Date(entry.createdAt).toLocaleString('pt-BR')"
+              }
+            ]
+          },
+          {
+            "id": "node_5",
+            "sourceTag": "strong",
+            "type": "text",
+            "styleRefs": [
+              "next_text_strong"
+            ],
+            "children": [
+              {
+                "id": "text_6",
+                "type": "text",
+                "text": "Resultados fictícios de demonstração"
+              }
+            ]
+          },
+          {
+            "id": "node_7",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "text_8",
+                "type": "text",
+                "text": "Nenhum resultado no cenário simulado. Tente outros termos ou filtros."
+              }
+            ],
+            "sourceCondition": "entry.results.length===0",
+            "sourceConditions": [
+              "entry.results.length===0"
+            ],
+            "visibleWhen": false
+          },
+          {
+            "id": "node_9",
+            "sourceTag": "section",
+            "type": "container",
+            "sourceProps": {
+              "key": {
+                "expression": "r.id"
+              }
+            },
+            "children": [
+              {
+                "id": "node_10",
+                "sourceTag": "h3",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_h3"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_11",
+                    "type": "text",
+                    "text": "Exemplo",
+                    "sourceExpression": "r.title"
+                  }
+                ],
+                "properties": {
+                  "role": "heading",
+                  "level": 3
+                }
+              },
+              {
+                "id": "node_12",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_13",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "r.court"
+                  },
+                  {
+                    "id": "text_14",
+                    "type": "text",
+                    "text": " · "
+                  },
+                  {
+                    "id": "dynamic_15",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "r.reference"
+                  }
+                ]
+              },
+              {
+                "id": "node_16",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_17",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "r.summary"
+                  }
+                ]
+              },
+              {
+                "id": "node_18",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_19",
+                    "type": "text",
+                    "text": "Fonte oficial indisponível neste cenário fictício."
+                  }
+                ]
+              }
+            ],
+            "sourceRepeat": "entry.results",
+            "sourceCondition": "!(entry.results.length===0)",
+            "sourceConditions": [
+              "!(entry.results.length===0)"
+            ]
+          },
+          {
+            "id": "node_20",
+            "sourceTag": "Row",
+            "type": "container",
+            "styleRefs": [
+              "next_styles_forms_row"
+            ],
+            "children": [
+              {
+                "id": "node_21",
+                "sourceTag": "Secondary",
+                "componentRef": "secondary_button",
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "busy"
+                  },
+                  "onClick": {
+                    "expression": "onSave"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "literal_22",
+                    "type": "text",
+                    "text": "Remover dos salvos",
+                    "sourceCondition": "entry.saved",
+                    "sourceConditions": [
+                      "entry.saved"
+                    ]
+                  },
+                  {
+                    "id": "literal_23",
+                    "type": "text",
+                    "text": "Salvar",
+                    "sourceCondition": "!(entry.saved)",
+                    "sourceConditions": [
+                      "!(entry.saved)"
+                    ],
+                    "visibleWhen": false
+                  }
+                ]
+              },
+              {
+                "id": "node_24",
+                "sourceTag": "ConfirmAction",
+                "componentRef": "confirmaction",
+                "properties": {
+                  "label": "Excluir",
+                  "question": "Excluir esta pesquisa?"
+                },
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "busy"
+                  },
+                  "onConfirm": {
+                    "expression": "onDelete"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/advogado/ia/main.tsx"
+  }
+}
+```
+
+### component / next_cliente_profissional_main_professionalprofile
+
+```json
+{
+  "kind": "component",
+  "id": "next_cliente_profissional_main_professionalprofile",
+  "status": "draft",
+  "source": "src/app/cliente/profissional/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_cliente_profissional_main_professionalprofile",
+      "type": "component",
+      "name": "next_cliente_profissional_main_professionalprofile"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "MainContainer",
+        "componentRef": "main_container",
+        "properties": {
+          "title": "Perfil profissional",
+          "variant": "detail",
+          "appearance": "standard"
+        },
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "RemoteStatus",
+            "componentRef": "remotestatus",
+            "properties": {}
+          },
+          {
+            "id": "node_3",
+            "sourceTag": "Card",
+            "componentRef": "surface_card",
+            "children": [
+              {
+                "id": "node_4",
+                "sourceTag": "h2",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_h2"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_5",
+                    "type": "text",
+                    "text": "Exemplo",
+                    "sourceExpression": "p.name"
+                  }
+                ],
+                "properties": {
+                  "role": "heading",
+                  "level": 2
+                }
+              },
+              {
+                "id": "node_6",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_7",
+                    "type": "text",
+                    "text": "OAB "
+                  },
+                  {
+                    "id": "dynamic_8",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "p.oab"
+                  }
+                ]
+              },
+              {
+                "id": "node_9",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_10",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "p.areas.join(' · ')"
+                  }
+                ]
+              },
+              {
+                "id": "node_11",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_12",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "p.bio"
+                  }
+                ]
+              },
+              {
+                "id": "node_13",
+                "sourceTag": "strong",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_strong"
+                ],
+                "children": [
+                  {
+                    "id": "literal_14",
+                    "type": "text",
+                    "text": "ONLINE",
+                    "sourceCondition": "p.online",
+                    "sourceConditions": [
+                      "p.online"
+                    ]
+                  },
+                  {
+                    "id": "literal_15",
+                    "type": "text",
+                    "text": "OFFLINE",
+                    "sourceCondition": "!(p.online)",
+                    "sourceConditions": [
+                      "!(p.online)"
+                    ],
+                    "visibleWhen": false
+                  }
+                ]
+              }
+            ],
+            "sourceCondition": "p",
+            "sourceConditions": [
+              "p"
+            ]
+          },
+          {
+            "id": "node_16",
+            "sourceTag": "Card",
+            "componentRef": "surface_card",
+            "children": [
+              {
+                "id": "node_17",
+                "sourceTag": "Form",
+                "componentRef": "form_container",
+                "sourceProps": {
+                  "onSubmit": {
+                    "expression": "e=>{e.preventDefault();if(!confirming){setConfirming(true);return;}void action.run(async()=>{const r=await commercialGateway().createRequest({lawyerId:p.id,area,type,description,channels});router.push('/cliente/solicitacoes/detalhe?id='+encodeURIComponent(r.id));});}"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "node_18",
+                    "sourceTag": "Field",
+                    "componentRef": "form_field",
+                    "children": [
+                      {
+                        "id": "text_19",
+                        "type": "text",
+                        "text": "Tipo de atendimento"
+                      },
+                      {
+                        "id": "node_20",
+                        "sourceTag": "Select",
+                        "componentRef": "form_select",
+                        "sourceProps": {
+                          "value": {
+                            "expression": "type"
+                          },
+                          "onChange": {
+                            "expression": "e=>{setType(e.target.value as typeof type);setConfirming(false);}"
+                          }
+                        },
+                        "properties": {
+                          "type": "select",
+                          "options": [
+                            {
+                              "label": "Consultoria",
+                              "value": "Consultoria"
+                            },
+                            {
+                              "label": "Prioritário",
+                              "value": "Prioritário"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_25",
+                    "sourceTag": "Field",
+                    "componentRef": "form_field",
+                    "children": [
+                      {
+                        "id": "text_26",
+                        "type": "text",
+                        "text": "Área"
+                      },
+                      {
+                        "id": "node_27",
+                        "sourceTag": "Select",
+                        "componentRef": "form_select",
+                        "sourceProps": {
+                          "value": {
+                            "expression": "area"
+                          },
+                          "onChange": {
+                            "expression": "e=>{setArea(e.target.value);setConfirming(false);}"
+                          }
+                        },
+                        "properties": {
+                          "type": "select",
+                          "options": [
+                            {
+                              "label": "Selecione",
+                              "value": ""
+                            },
+                            {
+                              "label": "",
+                              "value": ""
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_32",
+                    "sourceTag": "Field",
+                    "componentRef": "form_field",
+                    "children": [
+                      {
+                        "id": "text_33",
+                        "type": "text",
+                        "text": "Descrição (opcional)"
+                      },
+                      {
+                        "id": "node_34",
+                        "sourceTag": "textarea",
+                        "type": "input",
+                        "sourceProps": {
+                          "maxLength": {
+                            "expression": "500"
+                          },
+                          "rows": {
+                            "expression": "4"
+                          },
+                          "value": {
+                            "expression": "description"
+                          },
+                          "onChange": {
+                            "expression": "e=>{setDescription(e.target.value);setConfirming(false);}"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_35",
+                    "sourceTag": "p",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_p"
+                    ],
+                    "children": [
+                      {
+                        "id": "text_36",
+                        "type": "text",
+                        "text": "Não informe dados sensíveis."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_37",
+                    "sourceTag": "ChannelSelection",
+                    "componentRef": "channelselection",
+                    "properties": {},
+                    "sourceProps": {
+                      "value": {
+                        "expression": "channels"
+                      },
+                      "onChange": {
+                        "expression": "v=>{setChannels(v);setConfirming(false);}"
+                      }
+                    }
+                  },
+                  {
+                    "id": "node_38",
+                    "sourceTag": "p",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_p"
+                    ],
+                    "children": [
+                      {
+                        "id": "text_39",
+                        "type": "text",
+                        "text": "Os dados de contato serão liberados somente após o aceite, nos canais em comum."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "node_40",
+                    "sourceTag": "p",
+                    "type": "text",
+                    "styleRefs": [
+                      "next_text_p"
+                    ],
+                    "children": [
+                      {
+                        "id": "text_41",
+                        "type": "text",
+                        "text": "Confirme a solicitação de "
+                      },
+                      {
+                        "id": "dynamic_42",
+                        "type": "text",
+                        "text": "Dado fictício",
+                        "sourceExpression": "type.toLowerCase()"
+                      },
+                      {
+                        "id": "text_43",
+                        "type": "text",
+                        "text": " para "
+                      },
+                      {
+                        "id": "dynamic_44",
+                        "type": "text",
+                        "text": "Exemplo",
+                        "sourceExpression": "p.name"
+                      },
+                      {
+                        "id": "text_45",
+                        "type": "text",
+                        "text": "."
+                      }
+                    ],
+                    "sourceCondition": "confirming",
+                    "sourceConditions": [
+                      "confirming"
+                    ],
+                    "visibleWhen": false
+                  },
+                  {
+                    "id": "node_46",
+                    "sourceTag": "Button",
+                    "componentRef": "action_button",
+                    "sourceProps": {
+                      "disabled": {
+                        "expression": "action.busy||!area||!channels.length"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "literal_47",
+                        "type": "text",
+                        "text": "Confirmar solicitação",
+                        "sourceCondition": "confirming",
+                        "sourceConditions": [
+                          "confirming"
+                        ],
+                        "visibleWhen": false
+                      },
+                      {
+                        "id": "literal_48",
+                        "type": "text",
+                        "text": "Solicitar atendimento",
+                        "sourceCondition": "!(confirming)",
+                        "sourceConditions": [
+                          "!(confirming)"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "node_49",
+                "sourceTag": "Notice",
+                "type": "text",
+                "styleRefs": [
+                  "next_styles_forms_notice"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_50",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "action.error"
+                  }
+                ],
+                "sourceCondition": "action.error",
+                "sourceConditions": [
+                  "action.error"
+                ],
+                "visibleWhen": false
+              }
+            ],
+            "sourceCondition": "p",
+            "sourceConditions": [
+              "p.online",
+              "p"
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/cliente/profissional/main.tsx"
+  }
+}
+```
+
+### component / next_escritorio_main_incominginvitations
+
+```json
+{
+  "kind": "component",
+  "id": "next_escritorio_main_incominginvitations",
+  "status": "draft",
+  "source": "src/app/escritorio/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_escritorio_main_incominginvitations",
+      "type": "component",
+      "name": "next_escritorio_main_incominginvitations"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "section",
+        "type": "container",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "h3",
+            "type": "text",
+            "styleRefs": [
+              "next_text_h3"
+            ],
+            "children": [
+              {
+                "id": "text_3",
+                "type": "text",
+                "text": "Convites recebidos"
+              }
+            ],
+            "properties": {
+              "role": "heading",
+              "level": 3
+            }
+          },
+          {
+            "id": "node_4",
+            "sourceTag": "RemoteStatus",
+            "componentRef": "remotestatus",
+            "properties": {}
+          },
+          {
+            "id": "node_5",
+            "sourceTag": "Card",
+            "componentRef": "surface_card",
+            "sourceProps": {
+              "key": {
+                "expression": "invite.id"
+              }
+            },
+            "children": [
+              {
+                "id": "node_6",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_7",
+                    "type": "text",
+                    "text": "Convite para escritório · válido até "
+                  },
+                  {
+                    "id": "dynamic_8",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "new Date(invite.expiresAt).toLocaleDateString('pt-BR')"
+                  }
+                ]
+              },
+              {
+                "id": "node_9",
+                "sourceTag": "Button",
+                "componentRef": "action_button",
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "action.busy"
+                  },
+                  "onClick": {
+                    "expression": "()=>void action.run(async()=>{await extendedCommercial.respondInvitation(invite.id,'accept');remote.reload();onChanged();})"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_10",
+                    "type": "text",
+                    "text": "Aceitar convite"
+                  }
+                ]
+              },
+              {
+                "id": "node_11",
+                "sourceTag": "Secondary",
+                "componentRef": "secondary_button",
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "action.busy"
+                  },
+                  "onClick": {
+                    "expression": "()=>void action.run(async()=>{await extendedCommercial.respondInvitation(invite.id,'reject');remote.reload();})"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_12",
+                    "type": "text",
+                    "text": "Recusar"
+                  }
+                ]
+              }
+            ],
+            "sourceRepeat": "remote.data"
+          },
+          {
+            "id": "node_13",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "text_14",
+                "type": "text",
+                "text": "Nenhum convite pendente."
+              }
+            ],
+            "sourceCondition": "remote.data?.length===0",
+            "sourceConditions": [
+              "remote.data?.length===0"
+            ],
+            "visibleWhen": false
+          },
+          {
+            "id": "node_15",
+            "sourceTag": "Notice",
+            "type": "text",
+            "styleRefs": [
+              "next_styles_forms_notice"
+            ],
+            "children": [
+              {
+                "id": "dynamic_16",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "action.error"
+              }
+            ],
+            "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
+            "visibleWhen": false
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/escritorio/main.tsx"
+  }
+}
+```
+
+### component / next_escritorio_main_sentinvitations
+
+```json
+{
+  "kind": "component",
+  "id": "next_escritorio_main_sentinvitations",
+  "status": "draft",
+  "source": "src/app/escritorio/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_escritorio_main_sentinvitations",
+      "type": "component",
+      "name": "next_escritorio_main_sentinvitations"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "SentInvitationsList",
+        "componentRef": "next_escritorio_main_sentinvitationslist",
+        "properties": {}
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/escritorio/main.tsx"
+  }
+}
+```
+
+### component / next_escritorio_main_sentinvitationslist
+
+```json
+{
+  "kind": "component",
+  "id": "next_escritorio_main_sentinvitationslist",
+  "status": "draft",
+  "source": "src/app/escritorio/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_escritorio_main_sentinvitationslist",
+      "type": "component",
+      "name": "next_escritorio_main_sentinvitationslist"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "section",
+        "type": "container",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "h3",
+            "type": "text",
+            "styleRefs": [
+              "next_text_h3"
+            ],
+            "children": [
+              {
+                "id": "text_3",
+                "type": "text",
+                "text": "Convites enviados"
+              }
+            ],
+            "properties": {
+              "role": "heading",
+              "level": 3
+            }
+          },
+          {
+            "id": "node_4",
+            "sourceTag": "RemoteStatus",
+            "componentRef": "remotestatus",
+            "properties": {}
+          },
+          {
+            "id": "node_5",
+            "sourceTag": "p",
+            "type": "text",
+            "sourceProps": {
+              "key": {
+                "expression": "invite.id"
+              }
+            },
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "dynamic_6",
+                "type": "text",
+                "text": "alex@example.test",
+                "sourceExpression": "invite.email"
+              },
+              {
+                "id": "text_7",
+                "type": "text",
+                "text": " · OAB "
+              },
+              {
+                "id": "dynamic_8",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "invite.oab"
+              },
+              {
+                "id": "text_9",
+                "type": "text",
+                "text": "/"
+              },
+              {
+                "id": "dynamic_10",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "invite.uf"
+              },
+              {
+                "id": "text_11",
+                "type": "text",
+                "text": " · "
+              },
+              {
+                "id": "literal_12",
+                "type": "text",
+                "text": "expirado",
+                "sourceCondition": "invite.status==='pendente'&&new Date(invite.expiresAt)<new Date()",
+                "sourceConditions": [
+                  "invite.status==='pendente'&&new Date(invite.expiresAt)<new Date()"
+                ]
+              }
+            ],
+            "sourceRepeat": "remote.data"
+          },
+          {
+            "id": "node_13",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "text_14",
+                "type": "text",
+                "text": "Nenhum convite enviado."
+              }
+            ],
+            "sourceCondition": "remote.data?.length===0",
+            "sourceConditions": [
+              "remote.data?.length===0"
+            ],
+            "visibleWhen": false
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/escritorio/main.tsx"
+  }
+}
+```
+
+### component / next_escritorio_main_memberrow
+
+```json
+{
+  "kind": "component",
+  "id": "next_escritorio_main_memberrow",
+  "status": "draft",
+  "source": "src/app/escritorio/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_escritorio_main_memberrow",
+      "type": "component",
+      "name": "next_escritorio_main_memberrow"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "div",
+        "type": "container",
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "p",
+            "type": "text",
+            "styleRefs": [
+              "next_text_p"
+            ],
+            "children": [
+              {
+                "id": "dynamic_3",
+                "type": "text",
+                "text": "Exemplo",
+                "sourceExpression": "member.name"
+              },
+              {
+                "id": "text_4",
+                "type": "text",
+                "text": " · "
+              },
+              {
+                "id": "dynamic_5",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "member.role"
+              }
+            ]
+          },
+          {
+            "id": "node_6",
+            "sourceTag": "Button",
+            "componentRef": "action_button",
+            "sourceProps": {
+              "disabled": {
+                "expression": "action.busy"
+              },
+              "onClick": {
+                "expression": "()=>void action.run(()=>run(member.role==='Administrador'?'demote':'promote'))"
+              }
+            },
+            "children": [
+              {
+                "id": "literal_7",
+                "type": "text",
+                "text": "Retirar administração",
+                "sourceCondition": "member.role==='Administrador'",
+                "sourceConditions": [
+                  "member.role==='Administrador'"
+                ]
+              },
+              {
+                "id": "literal_8",
+                "type": "text",
+                "text": "Definir administrador",
+                "sourceCondition": "!(member.role==='Administrador')",
+                "sourceConditions": [
+                  "!(member.role==='Administrador')"
+                ],
+                "visibleWhen": false
+              }
+            ],
+            "sourceCondition": "actor?.role==='Proprietário'&&member.id!==actor.id",
+            "sourceConditions": [
+              "actor?.role==='Proprietário'&&member.id!==actor.id"
+            ]
+          },
+          {
+            "id": "node_9",
+            "sourceTag": "ConfirmAction",
+            "componentRef": "confirmaction",
+            "properties": {
+              "label": "Sair do escritório",
+              "question": "Confirma a saída do escritório?"
+            },
+            "sourceProps": {
+              "disabled": {
+                "expression": "action.busy"
+              },
+              "onConfirm": {
+                "expression": "()=>void action.run(()=>run('leave'))"
+              }
+            },
+            "sourceCondition": "member.id===actor?.id&&actor.role!=='Proprietário'",
+            "sourceConditions": [
+              "member.id===actor?.id&&actor.role!=='Proprietário'"
+            ]
+          },
+          {
+            "id": "text_10",
+            "type": "text",
+            "text": " "
+          },
+          {
+            "id": "node_11",
+            "sourceTag": "Notice",
+            "type": "text",
+            "styleRefs": [
+              "next_styles_forms_notice"
+            ],
+            "children": [
+              {
+                "id": "dynamic_12",
+                "type": "text",
+                "text": "Dado fictício",
+                "sourceExpression": "action.error"
+              }
+            ],
+            "sourceCondition": "action.error",
+            "sourceConditions": [
+              "action.error"
+            ],
+            "visibleWhen": false
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/escritorio/main.tsx"
+  }
+}
+```
+
+### component / next_estudante_curso_main_course
+
+```json
+{
+  "kind": "component",
+  "id": "next_estudante_curso_main_course",
+  "status": "draft",
+  "source": "src/app/estudante/curso/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_estudante_curso_main_course",
+      "type": "component",
+      "name": "next_estudante_curso_main_course"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "MainContainer",
+        "componentRef": "main_container",
+        "properties": {
+          "title": "Detalhes do curso",
+          "variant": "detail",
+          "appearance": "standard"
+        },
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "RemoteStatus",
+            "componentRef": "remotestatus",
+            "properties": {}
+          },
+          {
+            "id": "node_3",
+            "sourceTag": "EducationPanel",
+            "type": "container",
+            "styleRefs": [
+              "next_styles_education_educationpanel"
+            ],
+            "children": [
+              {
+                "id": "node_4",
+                "sourceTag": "EducationEyebrow",
+                "type": "text",
+                "styleRefs": [
+                  "next_styles_education_educationeyebrow"
+                ],
+                "children": [
+                  {
+                    "id": "text_5",
+                    "type": "text",
+                    "text": "Curso · The Members"
+                  }
+                ]
+              },
+              {
+                "id": "node_6",
+                "sourceTag": "h2",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_h2",
+                  "next_styles_education_educationpanel_nested_0"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_7",
+                    "type": "text",
+                    "text": "Introdução à prática jurídica (fictício)",
+                    "sourceExpression": "c.name"
+                  }
+                ],
+                "properties": {
+                  "role": "heading",
+                  "level": 2
+                }
+              },
+              {
+                "id": "node_8",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p",
+                  "next_styles_education_educationpanel_nested_2"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_9",
+                    "type": "text",
+                    "text": "Curso de teste",
+                    "sourceExpression": "c.description"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "node_10",
+            "sourceTag": "HandoffPanel",
+            "type": "container",
+            "styleRefs": [
+              "next_styles_education_handoffpanel"
+            ],
+            "children": [
+              {
+                "id": "node_11",
+                "sourceTag": "h3",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_h3"
+                ],
+                "children": [
+                  {
+                    "id": "text_12",
+                    "type": "text",
+                    "text": "Continue na The Members"
+                  }
+                ],
+                "properties": {
+                  "role": "heading",
+                  "level": 3
+                }
+              },
+              {
+                "id": "node_13",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_14",
+                    "type": "text",
+                    "text": "As aulas, os materiais, os módulos e o progresso deste curso ficam na plataforma The Members."
+                  }
+                ]
+              },
+              {
+                "id": "node_15",
+                "sourceTag": "EducationDivider",
+                "type": "container",
+                "styleRefs": [
+                  "next_styles_education_educationdivider"
+                ]
+              },
+              {
+                "id": "node_16",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_17",
+                    "type": "text",
+                    "text": "Para acessar o curso, é preciso ter validação acadêmica e um plano Estudante ativo."
+                  }
+                ]
+              },
+              {
+                "id": "node_18",
+                "sourceTag": "EducationLink",
+                "type": "link",
+                "styleRefs": [
+                  "next_styles_education_educationlink"
+                ],
+                "properties": {
+                  "href": "/planos"
+                },
+                "children": [
+                  {
+                    "id": "text_19",
+                    "type": "text",
+                    "text": "Ver plano Estudante →"
+                  }
+                ]
+              },
+              {
+                "id": "node_20",
+                "sourceTag": "Notice",
+                "type": "text",
+                "styleRefs": [
+                  "next_styles_forms_notice"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_21",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "action.error"
+                  }
+                ],
+                "sourceCondition": "action.error",
+                "sourceConditions": [
+                  "action.error"
+                ],
+                "visibleWhen": false
+              }
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/estudante/curso/main.tsx"
+  }
+}
+```
+
+### component / next_planos_contratar_main_checkout
+
+```json
+{
+  "kind": "component",
+  "id": "next_planos_contratar_main_checkout",
+  "status": "draft",
+  "source": "src/app/planos/contratar/main.tsx",
+  "payload": {
+    "identity": {
+      "id": "next_planos_contratar_main_checkout",
+      "type": "component",
+      "name": "next_planos_contratar_main_checkout"
+    },
+    "classification": {
+      "source": "frontend_nextjs"
+    },
+    "properties": [],
+    "structure": {
+      "elements": {
+        "id": "node_1",
+        "sourceTag": "MainContainer",
+        "componentRef": "main_container",
+        "properties": {
+          "title": "Pagamento",
+          "variant": "form",
+          "appearance": "standard"
+        },
+        "children": [
+          {
+            "id": "node_2",
+            "sourceTag": "Notice",
+            "type": "text",
+            "styleRefs": [
+              "next_styles_forms_notice"
+            ],
+            "children": [
+              {
+                "id": "text_3",
+                "type": "text",
+                "text": "Plano indisponível."
+              }
+            ],
+            "sourceCondition": "!plan||!plan.price",
+            "sourceConditions": [
+              "!plan||!plan.price"
+            ],
+            "visibleWhen": false
+          },
+          {
+            "id": "node_4",
+            "sourceTag": "Card",
+            "componentRef": "surface_card",
+            "children": [
+              {
+                "id": "node_5",
+                "sourceTag": "h2",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_h2"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_6",
+                    "type": "text",
+                    "text": "Exemplo",
+                    "sourceExpression": "plan.name"
+                  }
+                ],
+                "properties": {
+                  "role": "heading",
+                  "level": 2
+                }
+              },
+              {
+                "id": "node_7",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_8",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "money(plan.price)"
+                  },
+                  {
+                    "id": "text_9",
+                    "type": "text",
+                    "text": " por mês"
+                  }
+                ]
+              },
+              {
+                "id": "node_10",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_11",
+                    "type": "text",
+                    "text": "Antes de contratar, "
+                  },
+                  {
+                    "id": "node_12",
+                    "sourceTag": "Link",
+                    "type": "link",
+                    "properties": {
+                      "href": "/estudante/dados-academicos"
+                    },
+                    "children": [
+                      {
+                        "id": "text_13",
+                        "type": "text",
+                        "text": "envie seus dados acadêmicos para validação"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "text_14",
+                    "type": "text",
+                    "text": "."
+                  }
+                ],
+                "sourceCondition": "plan.id==='estudante'",
+                "sourceConditions": [
+                  "plan.id==='estudante'"
+                ]
+              },
+              {
+                "id": "node_15",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "node_16",
+                    "sourceTag": "span",
+                    "type": "text",
+                    "children": [
+                      {
+                        "id": "node_17",
+                        "sourceTag": "input",
+                        "type": "input",
+                        "properties": {
+                          "type": "radio"
+                        },
+                        "sourceProps": {
+                          "checked": {
+                            "expression": "method==='cartao'"
+                          },
+                          "onChange": {
+                            "expression": "()=>setMethod('cartao')"
+                          }
+                        }
+                      },
+                      {
+                        "id": "text_18",
+                        "type": "text",
+                        "text": " Cartão"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "node_19",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "node_20",
+                    "sourceTag": "span",
+                    "type": "text",
+                    "children": [
+                      {
+                        "id": "node_21",
+                        "sourceTag": "input",
+                        "type": "input",
+                        "properties": {
+                          "type": "radio"
+                        },
+                        "sourceProps": {
+                          "checked": {
+                            "expression": "method==='pix'"
+                          },
+                          "onChange": {
+                            "expression": "()=>setMethod('pix')"
+                          }
+                        }
+                      },
+                      {
+                        "id": "text_22",
+                        "type": "text",
+                        "text": " Pix"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "node_23",
+                "sourceTag": "Field",
+                "componentRef": "form_field",
+                "children": [
+                  {
+                    "id": "node_24",
+                    "sourceTag": "span",
+                    "type": "text",
+                    "children": [
+                      {
+                        "id": "node_25",
+                        "sourceTag": "input",
+                        "type": "input",
+                        "properties": {
+                          "type": "checkbox"
+                        },
+                        "sourceProps": {
+                          "checked": {
+                            "expression": "consent"
+                          },
+                          "onChange": {
+                            "expression": "e=>setConsent(e.target.checked)"
+                          }
+                        }
+                      },
+                      {
+                        "id": "text_26",
+                        "type": "text",
+                        "text": " Autorizo a renovação mensal automática."
+                      }
+                    ]
+                  }
+                ],
+                "sourceCondition": "method==='cartao'",
+                "sourceConditions": [
+                  "method==='cartao'"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_27",
+                "sourceTag": "Button",
+                "componentRef": "action_button",
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "!method||(method==='cartao'&&!consent)||action.busy||(!!pending&&!['recusado','expirado'].includes(resultStatus))"
+                  },
+                  "onClick": {
+                    "expression": "()=>{if(method)void action.run(async()=>{const result=await commercialGateway().checkout(plan.id,method,consent);setPending(result.id);setResultStatus('pendente');});}"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_28",
+                    "type": "text",
+                    "text": "Continuar"
+                  }
+                ]
+              },
+              {
+                "id": "node_29",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_30",
+                    "type": "text",
+                    "text": "Pagamento simulado pendente. Nenhuma cobrança realizada. Referência: "
+                  },
+                  {
+                    "id": "dynamic_31",
+                    "type": "text",
+                    "text": {
+                      "ref": "props.pending"
+                    },
+                    "sourceExpression": "pending"
+                  }
+                ],
+                "sourceCondition": "pending&&resultStatus==='pendente'",
+                "sourceConditions": [
+                  "pending&&resultStatus==='pendente'"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_32",
+                "sourceTag": "Button",
+                "componentRef": "action_button",
+                "sourceProps": {
+                  "disabled": {
+                    "expression": "action.busy"
+                  },
+                  "onClick": {
+                    "expression": "()=>void action.run(async()=>{const result=await commercialGateway().confirmCheckout(pending);setResultStatus(result.status);if(result.status==='ativo')window.dispatchEvent(new Event('aj-session-changed'));})"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "text_33",
+                    "type": "text",
+                    "text": "Consultar retorno simulado"
+                  }
+                ],
+                "sourceCondition": "pending&&resultStatus==='pendente'",
+                "sourceConditions": [
+                  "pending&&resultStatus==='pendente'"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_34",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_35",
+                    "type": "text",
+                    "text": "Assinatura ativada após retorno assinado do Mock. Nenhuma cobrança realizada."
+                  }
+                ],
+                "sourceCondition": "resultStatus==='ativo'",
+                "sourceConditions": [
+                  "resultStatus==='ativo'"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_36",
+                "sourceTag": "p",
+                "type": "text",
+                "styleRefs": [
+                  "next_text_p"
+                ],
+                "children": [
+                  {
+                    "id": "text_37",
+                    "type": "text",
+                    "text": "Pagamento simulado "
+                  },
+                  {
+                    "id": "dynamic_38",
+                    "type": "text",
+                    "text": {
+                      "ref": "props.resultStatus"
+                    },
+                    "sourceExpression": "resultStatus"
+                  },
+                  {
+                    "id": "text_39",
+                    "type": "text",
+                    "text": ". Inicie outra operação para tentar novamente."
+                  }
+                ],
+                "sourceCondition": "['recusado','expirado'].includes(resultStatus)",
+                "sourceConditions": [
+                  "['recusado','expirado'].includes(resultStatus)"
+                ],
+                "visibleWhen": false
+              },
+              {
+                "id": "node_40",
+                "sourceTag": "Notice",
+                "type": "text",
+                "styleRefs": [
+                  "next_styles_forms_notice"
+                ],
+                "children": [
+                  {
+                    "id": "dynamic_41",
+                    "type": "text",
+                    "text": "Dado fictício",
+                    "sourceExpression": "action.error"
+                  }
+                ],
+                "sourceCondition": "action.error",
+                "sourceConditions": [
+                  "action.error"
+                ],
+                "visibleWhen": false
+              }
+            ],
+            "sourceCondition": "!(!plan||!plan.price)",
+            "sourceConditions": [
+              "!(!plan||!plan.price)"
+            ]
+          }
+        ]
+      },
+      "styles": {
+        "tokens": {},
+        "rules": {}
+      }
+    },
+    "states": [],
+    "interactions": [],
+    "data": {
+      "values": {},
+      "local": {}
+    },
+    "mocks": [],
+    "sourceFile": "src/app/planos/contratar/main.tsx"
   }
 }
 ```
@@ -22285,6 +32600,74 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     "relatedDecisions": [
       "DEC-CAD-009"
     ]
+  }
+}
+```
+
+### decision / DEC-EDU-006
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-EDU-006",
+  "status": "approved",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-EDU-006",
+    "category": "produto",
+    "title": "Área Estudante concedida pelo plano",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Esclarecimento expresso do responsável nesta conversa em 2026-12-21"
+    ],
+    "scopes": [
+      "J11",
+      "navegação",
+      "frontend",
+      "backend",
+      "mock"
+    ],
+    "decision": "Estudante não é um perfil isolado. A conta mantém perfil Cliente ou Advogado; o plano Estudante ativo concede acesso à Área Estudante em qualquer dos dois casos.",
+    "rules": [
+      "Mostrar a seção Estudante no menu somente enquanto o plano Estudante estiver ativo; manter as seções dos perfis próprios da conta e a ordem visual aprovada.",
+      "Antes da ativação, permitir a consulta e o envio dos dados acadêmicos a partir de Planos, sem expor a Área Estudante no menu.",
+      "Preservar a validação acadêmica exigida para contratação e acesso aos cursos; verificar a vigência do plano na API e na sessão."
+    ],
+    "acceptance": [
+      "Cliente e Advogado com plano ativo alcançam a Área Estudante sem adquirir perfil Estudante; contas sem plano ativo não recebem a seção nem acesso aos cursos; dados acadêmicos continuam acessíveis pelos Planos."
+    ],
+    "notes": "Revisa a interpretação de perfil Estudante em DEC-ID-001 e complementa DEC-EDU-005. A prévia estática de estados do protótipo continua disponível para inspeção, sem conceder autorização comercial.",
+    "relatedDecisions": [
+      "DEC-ID-001",
+      "DEC-NAV-003",
+      "DEC-EDU-005"
+    ]
+  }
+}
+```
+
+### decision / DEC-VIS-INC-0001
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-VIS-INC-0001",
+  "status": "approved",
+  "source": "Definição expressa do responsável em 2026-12-21",
+  "payload": {
+    "id": "DEC-VIS-INC-0001",
+    "category": "design",
+    "title": "Alinhamento das linhas do menu V5",
+    "status": "approved",
+    "date": "2026-12-21",
+    "scopes": [
+      "menu_drawer",
+      "visualizador V5"
+    ],
+    "decision": "Preservar a sequência e os itens existentes do menu. Alinhar à esquerda os ícones e rótulos de cada linha do menu lateral.",
+    "evidence": "Home Estudante, Plano ativo: desalinhamento observado no Chrome; estilo menu_drawer:base/item corrigido na definição compartilhada.",
+    "impact": "O estilo compartilhado possui cinco referências de nó no componente menu_drawer e alcança as telas consumidoras do menu. Abertura e fechamento verificados em 390, 768 e 1440 px."
   }
 }
 ```
@@ -36423,8 +46806,17 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "aplicacoes/nextjs/frontend/src/app/estudante/layout.tsx"
     ],
     "jsxComponents": [
-      "Card",
-      "Link",
+      "CourseCard",
+      "CourseCardLink",
+      "CourseGrid",
+      "CourseTag",
+      "EducationActions",
+      "EducationEyebrow",
+      "EducationHero",
+      "EducationLink",
+      "EducationOutline",
+      "EducationSection",
+      "EducationSectionHead",
       "MainContainer"
     ],
     "staticImports": [],
@@ -36435,7 +46827,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "evidence": "<MainContainer title=\"Área Estudante\" variant=\"dashboard\">"
       }
     ],
-    "verification": "static_code_only",
+    "verification": "static_code_refreshed_2026_12_21",
     "screenRefsDocumented": [
       "student_home"
     ],
@@ -36464,6 +46856,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
     ],
     "jsxComponents": [
       "CourseList",
+      "EducationSectionHead",
       "MainContainer"
     ],
     "staticImports": [],
@@ -36474,7 +46867,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "evidence": "<MainContainer title=\"Catálogo de cursos\" variant=\"list\">"
       }
     ],
-    "verification": "static_code_only",
+    "verification": "static_code_refreshed_2026_12_21",
     "screenRefsDocumented": [
       "student_catalog"
     ],
@@ -36502,9 +46895,14 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       "aplicacoes/nextjs/frontend/src/app/estudante/layout.tsx"
     ],
     "jsxComponents": [
-      "Button",
-      "Card",
       "Course",
+      "EducationButton",
+      "EducationDivider",
+      "EducationEyebrow",
+      "EducationLink",
+      "EducationPanel",
+      "ExternalLink",
+      "HandoffPanel",
       "MainContainer",
       "Notice",
       "RemoteStatus",
@@ -36518,7 +46916,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "evidence": "<MainContainer title=\"Detalhes do curso\" variant=\"detail\">"
       }
     ],
-    "verification": "static_code_only",
+    "verification": "static_code_refreshed_2026_12_21",
     "screenRefsDocumented": [
       "student_course",
       "course_external"
@@ -36564,7 +46962,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "evidence": "<MainContainer title=\"Dados acadêmicos\" variant=\"form\">"
       }
     ],
-    "verification": "static_code_only",
+    "verification": "static_code_refreshed_2026_12_21",
     "screenRefsDocumented": [
       "student_academic",
       "student_complete"
@@ -36604,7 +47002,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
         "evidence": "<MainContainer title=\"Meus cursos\" variant=\"list\">"
       }
     ],
-    "verification": "static_code_only",
+    "verification": "static_code_refreshed_2026_12_21",
     "screenRefsDocumented": [
       "student_courses",
       "student_history",
@@ -48410,7 +58808,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "id": "C11.01.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "client",
               "profileLabel": "Cliente"
@@ -48528,7 +58926,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "id": "C11.02.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "client",
               "profileLabel": "Cliente"
@@ -48885,7 +59283,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "id": "A12.01.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "lawyer",
               "profileLabel": "Advogado"
@@ -49003,7 +59401,7 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
             "id": "A12.02.03",
             "pageRef": "student_course",
             "stateRef": 0,
-            "title": "Módulos do curso",
+            "title": "Detalhes do curso",
             "context": {
               "profile": "lawyer",
               "profileLabel": "Advogado"
@@ -55857,6 +66255,46 @@ Representação derivada estaticamente do código Next.js. Não aprovada visualm
       }
     },
     "rollback": "Original ZIP and local-to-global style aliases are retained as reference. This record does not alter applications."
+  }
+}
+```
+
+### decision / DEC-EDU-005
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-EDU-005",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-EDU-005",
+    "category": "produto",
+    "title": "Catálogo no aplicativo e conteúdo na The Members",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Definição do responsável nesta conversa em 2026-12-21"
+    ],
+    "scopes": [
+      "J11",
+      "frontend",
+      "backend",
+      "mock"
+    ],
+    "decision": "A contratação dos planos permanece no AdvogadoJá Plus. O aplicativo apresenta a lista de cursos e direciona o usuário autorizado à The Members. Vídeos, materiais, módulos e progresso dos cursos ficam na The Members, sem reprodução dessas funções no aplicativo.",
+    "rules": [
+      "Preservar a consulta ao catálogo no aplicativo e o controle de acesso ligado ao plano; retirar da interface interna a lista de módulos, a indicação de progresso e o registro de conclusão.",
+      "O destino externo depende da integração autorizada com a The Members; o Mock pode simular a resposta sem acessar o serviço real."
+    ],
+    "acceptance": [
+      "Catálogo consultável no aplicativo; contratação dos planos mantida; acesso autorizado encaminhado à The Members; nenhuma tela interna apresenta módulos, vídeos, materiais ou progresso do curso."
+    ],
+    "notes": "Revisa DEC-EDU-002 e DEC-EDU-003 apenas quanto à localização de módulos e progresso. Integração real, autenticação e sincronização com a The Members permanecem pendentes de homologação.",
+    "relatedDecisions": [
+      "DEC-EDU-002",
+      "DEC-EDU-003"
+    ]
   }
 }
 ```
