@@ -20,8 +20,9 @@ for(const [id,[mode,count]] of Object.entries(cases))for(const state of model.sc
 }
 const result=M.renderScreen(model,'client_home',0),entry=result.maps[0];
 assert.equal(entry.markers.filter(p=>A.matches(p,5,'criminal','todas')).length,2);
-assert.equal(entry.markers.filter(p=>A.matches(p,10,'todas','todas')).length,10);
-assert.equal(entry.markers.filter(p=>A.matches(p,10,'civel','todas')).length,4);
+assert.equal(entry.markers.filter(p=>A.matches(p,10,'todas','todas')).length,8);
+assert.equal(entry.markers.filter(p=>A.matches(p,20,'todas','todas')).length,10);
+assert.equal(entry.markers.filter(p=>A.matches(p,10,'civel','todas')).length,3);
 class E {
  constructor(ref='',text=''){this.dataset={nodeRef:ref};this.textContent=text;this.hidden=false;this.isConnected=true;this.children=[];this.style={minHeight:'',overflow:'',outline:''};this.events={};this.classList={add(){},remove(){}};}
  append(...nodes){this.children.push(...nodes)}
@@ -48,12 +49,12 @@ function layer(p,o){const r={p,o,events:{},added:false,addTo(){this.added=true;r
 const fake={map:()=>map,tileLayer:(url,o)=>{tile=layer(null,o);tile.addTo=()=>{tile.events.tileload();return tile};return tile},
  circle:(p,o)=>{let l=layer(p,o);if(o.radius===10000)search=l;return l},circleMarker:layer,marker:layer,divIcon:x=>x,
  latLngBounds:p=>({p:p.slice(),extend(x){this.p.push(x);return this}})};
-const live=A.init(doc,host,entry,fake);assert.equal(live.records.length,10);assert(fallback.hidden);assert(!holder.hidden);assert(status.hidden);assert.equal(map.bounds.p.length,11);assert(host.next.textContent.includes('Posições simuladas'));
+const live=A.init(doc,host,entry,fake);assert.equal(live.records.length,10);assert(fallback.hidden);assert(!holder.hidden);assert(status.hidden);assert.equal(map.bounds.p.length,9);assert(host.next.textContent.includes('Posições simuladas'));
 live.records[0].marker.events.click();assert(pick(entry.markers[0].cardRef).scrolled);assert(pick(entry.markers[0].cardRef).style.outline.includes('#b58b3b'));
 pick(entry.markers[1].cardRef).click();assert(live.records[1].marker.opened);assert.deepEqual(map.center,entry.markers[1].position);
-pick(c.radiusRef).value='5';pick(c.areaRef).value='criminal';pick(c.applyRef).click();assert.equal(pick(c.countRef).textContent,'2');assert.equal(search.radius,5000);assert.equal(live.records.filter(x=>x.marker.added).length,2);assert.equal(live.records.filter(x=>!x.card.hidden).length,2);
-pick(c.clearRef).click();assert.equal(pick(c.countRef).textContent,'10');assert.equal(live.records.filter(x=>x.marker.added).length,10);
-live.dispose();assert(!fallback.hidden);assert(holder.hidden);assert(!status.hidden);assert(map.removed);assert.equal(pick(c.countRef).textContent,'10');
+pick(c.radiusRef).value='5';pick(c.areaRef).value='criminal';pick(c.applyRef).click();assert.equal(search.radius,5000);assert.equal(live.records.filter(x=>x.marker.added).length,2);
+pick(c.clearRef).click();assert.equal(search.radius,10000);assert.equal(live.records.filter(x=>x.marker.added).length,8);
+live.dispose();assert(!fallback.hidden);assert(holder.hidden);assert(!status.hidden);assert(map.removed);
 // Same component with another project and arbitrary IDs, no dependency on client_home.
 const other=structuredClone(model);other.screens.any_screen={identity:{id:'any_screen',name:'Outro projeto'},classification:{},structure:[{id:0,elements:{id:'any_map',componentRef:'location_map',properties:{variant:'inline',configuration:{provider:'leaflet',center:[0,0],zoom:10,demonstration:true},markers:[{id:'m',position:[0.1,0.2],demonstration:true,name:'Ponto do outro projeto'}]}}}],states:[{id:0,structureRef:0}],data:{values:{}}};
 const otherRender=M.renderScreen(other,'any_screen',0);

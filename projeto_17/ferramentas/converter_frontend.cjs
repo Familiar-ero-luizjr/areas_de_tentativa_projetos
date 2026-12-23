@@ -23,6 +23,9 @@ const routes = records.filter((x) => x.kind === "route");
 const protoScreens = new Set(
   records.filter((x) => x.kind === "screen").map((x) => x.id),
 );
+const referenceHome = records.find((x) => x.kind === "screen" && x.id === "lawyer_home");
+const referenceHomeMain = referenceHome?.payload.structure[0].elements.children
+  .find((node) => node.id === "main_slot_0_0")?.children[0];
 const output = [];
 const styles = new Map(),
   components = new Map(),
@@ -213,6 +216,34 @@ const styleProps = {
   overflowX: "overflowX",
   overflowY: "overflowY",
 };
+function parsedGradient(value) {
+  const match = /^(linear|radial)-gradient\(([^()]*)\)$/i.exec(value);
+  if (!match) return null;
+  const parts = match[2].split(",").map((part) => part.trim());
+  const head = parts.shift();
+  const gradient = { type: match[1].toLowerCase(), stops: [] };
+  if (gradient.type === "linear") {
+    const angle = /^(\d+(?:\.\d+)?)deg$/i.exec(head);
+    if (!angle) return null;
+    gradient.angle = Number(angle[1]);
+  } else {
+    const center = /^(circle|ellipse) at (\d+(?:\.\d+)?)% (\d+(?:\.\d+)?)%$/i.exec(head);
+    if (!center) return null;
+    gradient.shape = center[1].toLowerCase();
+    gradient.center = [Number(center[2]) / 100, Number(center[3]) / 100];
+  }
+  for (const part of parts) {
+    const stop = /^(#[\da-f]{3,8})(?:\s+(\d+(?:\.\d+)?)%)?$/i.exec(part);
+    if (!stop) return null;
+    const entry = { color: stop[1] };
+    if (stop[2] !== undefined) {
+      entry.position = Number(stop[2]) / 100;
+      entry.unit = "fraction";
+    }
+    gradient.stops.push(entry);
+  }
+  return gradient.stops.length >= 2 ? gradient : null;
+}
 function cssRule(raw) {
   const rule = {};
   for (const d of raw.replace(/\/\*[\s\S]*?\*\//g, "").split(";")) {
@@ -240,11 +271,13 @@ function cssRule(raw) {
         rule.columns = [{ size: "flex", value: 1 }];
       continue;
     }
-    if (k === "border") {
+    if (k === "border" || k === "borderBottom") {
       const m = /^(\d+)px\s+solid\s+(#[\da-f]{3,8}|var\(--[\w-]+\))$/i.exec(v);
       if (m) {
-        rule.borderWidth = +m[1];
-        rule.borderColor = m[2].startsWith("var(")
+        const prefix = k === "borderBottom" ? "borderBottom" : "border";
+        rule[prefix + "Width"] = +m[1];
+        rule[prefix + "Style"] = "solid";
+        rule[prefix + "Color"] = m[2].startsWith("var(")
           ? globalVars[m[2].slice(4, -1)] || m[2]
           : m[2];
       }
@@ -255,6 +288,13 @@ function cssRule(raw) {
       /var\((--[\w-]+)\)/g,
       (_, name) => globalVars[name] || "",
     );
+    if (prop === "backgroundColor") {
+      const gradient = parsedGradient(resolved);
+      if (gradient) {
+        rule.gradient = gradient;
+        continue;
+      }
+    }
     rule[prop] = /^\d+(?:\.\d+)?px$/.test(resolved)
       ? parseFloat(resolved)
       : resolved;
@@ -1187,7 +1227,7 @@ for (const [name, sty] of formStyles) {
 }
 styles.set("next_title", {
   rule: parsedStyle(
-    "width:100%;min-height:40px;display:flex;align-items:center;padding:9px 18px;font-size:13px;font-weight:700;line-height:19px;color:#10233f;background:#ffffff",
+    "width:100%;min-height:40px;display:flex;align-items:center;padding:9px 18px;font-size:13px;font-weight:700;line-height:19px;color:#10233f;background:#ffffff;border-bottom:1px solid #dbe3ee",
   ),
   source: "src/app/styles/forms.ts",
 });
@@ -1333,6 +1373,16 @@ for (const name of sharedNames) {
     canonical[name] || name.toLowerCase().replace(/([a-z])([A-Z])/g, "$1_$2");
   const tree = normalize(mainTree(p, true));
   component(id, tree, rel(p));
+}
+if (components.has("channelselection")) {
+  const selection = components.get("channelselection");
+  selection.properties = [{ id: "allowed", default: ["WhatsApp", "Ligação", "E-mail"] }];
+  const choice = selection.structure.elements.children?.find((node) => node.sourceRepeat === "allowed");
+  if (choice) {
+    choice.repeat = { source: { ref: "props.allowed" }, as: "channel" };
+    const label = choice.children?.find((node) => node.sourceExpression === "channel");
+    if (label) label.text = { ref: "channel" };
+  }
 }
 if (components.has("location_map")) {
   const original = components.get("location_map"),
@@ -1797,6 +1847,14 @@ for (const p of pages.sort()) {
       properties: { route, areaLabel: "Área " + headerArea(route) },
     });
   hideTransient(tree);
+  if (route === "/advogado" && referenceHomeMain) {
+    const mainNode = tree.children.find((node) => node.componentRef === "main_container");
+    if (mainNode) {
+      const visualMain = structuredClone(referenceHomeMain);
+      delete visualMain.visibleWhen;
+      mainNode.children = [visualMain];
+    }
+  }
   const state = {
     id: 0,
     name: "Estado identificado no código",
@@ -1856,6 +1914,8 @@ for (const p of pages.sort()) {
     dynamicConditions:
       "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados",
   };
+  if (route === "/advogado")
+    payload.visualReference = "lawyer_home:0/main_0 do protótipo V5; somente a main, com dados demonstrativos";
   add("screen", id, payload, src);
 }
 const manifest = {
@@ -1865,7 +1925,7 @@ const manifest = {
   screenCount: pages.length,
   sourceCommit: null,
   conversionStatus: "derived_from_source_partially_visually_checked",
-  prototypeVisualsReused: false,
+  prototypeVisualsReused: true,
   unresolvedJsxTags: [...ignored],
   libraryMapping: [
     "next",
@@ -1895,6 +1955,16 @@ for (const [id, v] of styles)
       },
       v.source,
     );
+if (referenceHomeMain) {
+  const refs = new Set();
+  function collectStyles(node) {
+    for (const ref of node.styleRefs || []) refs.add(ref);
+    for (const child of node.children || []) collectStyles(child);
+  }
+  collectStyles(referenceHomeMain);
+  for (const record of records.filter((item) => item.kind === "style" && refs.has(item.id)))
+    if (!output.some((item) => item.kind === "style" && item.id === record.id)) output.push(structuredClone(record));
+}
 for (const [id, v] of components)
   if (!output.some((r) => r.kind === "component" && r.id === id))
     add("component", id, v, v.sourceFile);

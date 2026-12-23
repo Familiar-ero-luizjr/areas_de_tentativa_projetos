@@ -217,7 +217,7 @@
    const frame=$('preview');
    frame.setAttribute('sandbox',state.onlineMaps&&state.result.map?'allow-same-origin allow-scripts':'allow-same-origin');
    const mapEntries=state.result.maps;
-   frame.onload=()=>{if(serial===renderSerial){wireFrame(frame);if(state.onlineMaps&&mapEntries.length)MapaVisualV5.mount(frame.contentDocument,mapEntries)}};
+   frame.onload=()=>{if(serial===renderSerial){wireFrame(frame);if(state.onlineMaps&&mapEntries.length)MapaVisualV5.mount(frame.contentDocument,mapEntries);const main=frame.contentDocument?.querySelector('[data-node-ref="main_region"]');if(main){main.style.overflowAnchor='none';main.scrollTop=0}}};
    frame.srcdoc=MotorVisualV5.documentHtml(state.result,new URL('css/tela.css',root).href,state.onlineMaps,$('preview-css-inline')?.textContent);
    status(title(state.screen)+' · '+(screen.states.find(s=>String(s.id)===state.stateId)?.name||'Estado')+(state.result.warnings.length?' · '+state.result.warnings.length+' aviso(s) de referência':''));
   }catch(e){empty('Não foi possível compor a tela: '+e.message);status('Erro de renderização.');}
@@ -230,6 +230,7 @@
   for(const entry of state.result?.maps||[]){
    const c=entry.controls||{},radius=lookup(c.radiusRef),area=lookup(c.areaRef),apply=lookup(c.applyRef),clear=lookup(c.clearRef);
    if(!radius||!Array.isArray(entry.markers))continue;
+   const host=lookup(entry.ref),fallbackPins=host?[...host.querySelectorAll('button')].filter(button=>!button.closest('.md-map-content')):[];
    const defaultKm=Number(c.defaultRadiusKm)||10,all=String(c.allAreasValue||'todas');
    const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/-/g,' ').trim();
    function update(reset=false){
@@ -237,10 +238,11 @@
     const km=Number(radius.value)>0?Number(radius.value):defaultKm,wanted=area?.value||all;
     state.data[c.radiusRef]=String(km);if(c.areaRef&&area)state.data[c.areaRef]=wanted;
     let count=0;
-    for(const point of entry.markers){
+    for(const [index,point] of entry.markers.entries()){
      const card=lookup(point.cardRef);if(!card)continue;
      const matches=Number.isFinite(point.distanceKm)&&point.distanceKm<=km&&(normalize(wanted)===normalize(all)||point.areas?.some(value=>normalize(value)===normalize(wanted)));
      card.hidden=!matches;card.dataset.previewFilterHidden=matches?'false':'true';if(matches)count++;
+     if(fallbackPins.length===entry.markers.length)fallbackPins[index].hidden=!matches;
     }
     const counter=lookup(c.countRef),applied=lookup(c.appliedRadiusRef),summary=lookup(c.summaryRef);
     if(counter)counter.textContent=String(count);

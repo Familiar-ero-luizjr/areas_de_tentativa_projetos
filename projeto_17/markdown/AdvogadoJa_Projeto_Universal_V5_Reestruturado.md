@@ -4926,7 +4926,7 @@ Estilos globais referenciados pelos nós; os tokens representam valores observad
   "status": "approved",
   "source": "DEC-VIS-J03-001 · client_home",
   "payload": {
-    "rule": {"gap": 20, "rowGap": 20, "rows": ["auto", "auto", "auto"]},
+    "rule": {"paddingTop": 22, "gap": 20, "rowGap": 20, "rows": ["auto", "auto", "auto"]},
     "category": "geometry",
     "sourceOccurrences": 1,
     "nodeReferences": 1

@@ -36,7 +36,7 @@
  const sem={start:'flex-start',end:'flex-end',spaceBetween:'space-between',spaceAround:'space-around',spaceEvenly:'space-evenly'};
  const safeCss=v=>typeof v==='string'&&!/[<>{};\u0000-\u001f]/.test(v)&&!/url\s*\(|expression\s*\(|javascript:/i.test(v);
  const cssName=k=>k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
- const cssValue=(v,k)=> typeof v==='number'&&Number.isFinite(v)?(unitless.has(k)?String(v):v+'px'):typeof v==='string'&&safeCss(v)?(sem[v]&&['justifyContent','alignItems','alignSelf','justifyItems'].includes(k)?sem[v]:v):null;
+ const cssValue=(v,k)=> typeof v==='number'&&Number.isFinite(v)?(unitless.has(k)||(k==='lineHeight'&&v>0&&v<4)?String(v):v+'px'):typeof v==='string'&&safeCss(v)?(sem[v]&&['justifyContent','alignItems','alignSelf','justifyItems'].includes(k)?sem[v]:v):null;
  function track(v){
   if(typeof v==='number'&&Number.isFinite(v))return Math.max(0,v)+'px';
   if(typeof v==='string'&&safeCss(v))return v;
@@ -169,7 +169,9 @@
   const children=list(n.children).map(ch=>renderNode(ch,env)).join('');
   const label=readable(evaluate(n.text,env)),value=evaluate(n.value,env);
   const id=extra?.rootId||n.id,ref=readable(p.nodeRef)||String(id);
-  const style=declarations(type,Boolean(children),n,env,extra);
+  let style=declarations(type,Boolean(children),n,env,extra);
+  // Imported empty overlays may cover live controls; keep only intentional hotspots clickable.
+  if(type==='container'&&!children&&!label&&!p.action&&!p.sectionTarget&&!env.actionRefs?.has(ref)&&/(?:^|;)position:absolute(?:;|$)/.test(style))style+=';pointer-events:none';
   const role=typeof p.role==='string'?p.role:undefined;
   let a=attr('data-node-ref',ref)+attr('data-node-id',id)+attr('data-component-ref',extra?.componentId)+attr('data-kind',type)+attr('style',style||undefined);
   if(p.accessibleName!==undefined)a+=attr('aria-label',readable(p.accessibleName));
@@ -273,7 +275,7 @@
   const structure=page.structure.find(s=>String(s.id)===String(state.structureRef));if(!structure)throw Error('Estrutura inexistente: '+state.structureRef);
   const warnings=new Set(),step=options.step||null,width=Math.max(240,Math.min(3840,Number(options.width)||390));
   const data={...(page.data?.values||{}),...(state.previewValues||{}),...(step?.data||{}),...(options.data||{})};
-  const env={model,scope:structure,context:contextFor(model,page,state,step,options),data,local:{...(page.data?.local||{}),...(options.local||{})},state,props:{},componentData:{},
+  const env={model,scope:structure,context:contextFor(model,page,state,step,options),data,local:{...(page.data?.local||{}),...(options.local||{})},state,props:{},componentData:{},actionRefs:new Set(list(page.interactions).map(i=>i.origin?.nodeRef).filter(Boolean)),
    layout:{fullBleed:structure.layoutVariant==='full_bleed'},width,slots:{},stack:[],warnings,onlineMaps:options.onlineMaps!==false,maps:[]};
   const html=layoutContent(model,structure,env);
   return {html,warnings:[...warnings],title:page.identity.name,screenId,stateId:state.id,context:env.context,data,local:env.local,map:env.maps.length>0,maps:env.maps};

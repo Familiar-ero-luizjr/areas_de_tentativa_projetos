@@ -4,7 +4,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
 
 ## Resultados da conversão
 
-- 39 rotas examinadas; 47 componentes compartilhados; 187 regras de estilo extraídas.
+- 39 rotas examinadas; 47 componentes compartilhados; 204 regras de estilo extraídas.
 - IDs canônicos reutilizados apenas quando o catálogo do protótipo já registra a correspondência da rota. `prototypeScreenRefs` preserva as demais relações sem afirmar equivalência de estado.
 - Estilos `sourceCss` preservam declarações, seletores, variáveis e media queries que o motor ainda não interpreta integralmente.
 
@@ -41,7 +41,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "screenCount": 39,
     "sourceCommit": null,
     "conversionStatus": "derived_from_source_partially_visually_checked",
-    "prototypeVisualsReused": false,
+    "prototypeVisualsReused": true,
     "unresolvedJsxTags": [
       "Suspense",
       "ClientLegalStep",
@@ -1152,6 +1152,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "rule": {
       "minHeight": 36,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#ffffff55",
       "borderRadius": 8,
       "backgroundColor": "#ffffff19",
@@ -1335,6 +1336,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "minHeight": 40,
       "padding": "8px 10px",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe3ee",
       "borderRadius": 9,
       "backgroundColor": "#fff",
@@ -1644,7 +1646,10 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "lineHeight": 19,
       "textAlign": "start",
       "color": "#10233f",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#ffffff",
+      "borderBottomWidth": 1,
+      "borderBottomStyle": "solid",
+      "borderBottomColor": "#dbe3ee"
     },
     "sourceCss": "width:100%;min-height:40px;display:flex;align-items:center;flex-shrink:0;padding:9px 18px;font-size:var(--title-size);font-weight:700;line-height:19px;text-align:start;overflow-wrap:anywhere;color:var(--navy);background:var(--surface);border-bottom:1px solid #dbe3ee;",
     "sourceFile": "src/app/styles/forms.ts",
@@ -1696,6 +1701,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "rule": {
       "backgroundColor": "#ffffff",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "borderRadius": 12,
       "padding": 24,
@@ -1784,6 +1790,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "width": "100%",
       "minHeight": 48,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#cbd5e1",
       "borderRadius": 8,
       "padding": "10px 12px",
@@ -1810,6 +1817,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "width": "100%",
       "minHeight": 48,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#cbd5e1",
       "borderRadius": 8,
       "padding": 10,
@@ -1836,6 +1844,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "12px 16px",
       "borderRadius": 8,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#10233f",
       "backgroundColor": "#10233f",
       "color": "#ffffff",
@@ -1862,6 +1871,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "12px 16px",
       "borderRadius": 8,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#10233f",
       "backgroundColor": "#ffffff",
       "color": "#10233f",
@@ -2170,7 +2180,22 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "gap": 18,
       "padding": "clamp(24px,4vw,40px)",
       "borderRadius": 20,
-      "backgroundColor": "linear-gradient(125deg,#10233f 0%,#243e69 100%)",
+      "gradient": {
+        "type": "linear",
+        "stops": [
+          {
+            "color": "#10233f",
+            "position": 0,
+            "unit": "fraction"
+          },
+          {
+            "color": "#243e69",
+            "position": 1,
+            "unit": "fraction"
+          }
+        ],
+        "angle": 125
+      },
       "color": "#fff",
       "boxShadow": "0 14px 34px #10233f18"
     },
@@ -2282,6 +2307,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "fontSize": 14,
       "fontWeight": "800",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#ffffff75"
     },
     "sourceCss": "background:transparent;color:#fff;border:1px solid #ffffff75;",
@@ -2452,6 +2478,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": 22,
       "borderRadius": 16,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "backgroundColor": "#ffffff",
       "boxShadow": "0 4px 16px #10233f09"
@@ -2508,6 +2535,9 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "fontSize": 14,
       "fontWeight": "800",
       "textDecoration": "none",
+      "borderBottomWidth": 2,
+      "borderBottomStyle": "solid",
+      "borderBottomColor": "#d9b65b",
       "paddingBottom": 3
     },
     "sourceCss": "\n  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:var(--navy);\n  font-size:14px;font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:3px;\n  &:hover{color:#284d80}\n",
@@ -2592,6 +2622,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "clamp(20px,3vw,30px)",
       "borderRadius": 16,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "backgroundColor": "#ffffff"
     },
@@ -2617,8 +2648,21 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "clamp(20px,3vw,30px)",
       "borderRadius": 16,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#d8c791",
-      "backgroundColor": "linear-gradient(145deg,#fffdfa,#fff)"
+      "backgroundColor": "#ffffff",
+      "gradient": {
+        "type": "linear",
+        "stops": [
+          {
+            "color": "#fffdfa"
+          },
+          {
+            "color": "#fff"
+          }
+        ],
+        "angle": 145
+      }
     },
     "sourceCss": "border-color:#d8c791;background:linear-gradient(145deg,#fffdfa,#fff);",
     "sourceFile": "src/app/styles/education.ts",
@@ -2722,7 +2766,10 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "fontWeight": "700",
       "lineHeight": 19,
       "color": "#10233f",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#ffffff",
+      "borderBottomWidth": 1,
+      "borderBottomStyle": "solid",
+      "borderBottomColor": "#dbe3ee"
     },
     "sourceFile": "src/app/styles/forms.ts"
   }
@@ -3224,6 +3271,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "rule": {
       "backgroundColor": "#ffffff",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "borderRadius": 18,
       "padding": 18,
@@ -3264,6 +3312,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "12px 16px",
       "borderRadius": 8,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#10233f",
       "backgroundColor": "#ffffff",
       "color": "#10233f",
@@ -3288,6 +3337,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "12px 16px",
       "borderRadius": 12,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#10233f",
       "backgroundColor": "#10233f",
       "color": "#ffffff",
@@ -3313,6 +3363,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "12px 16px",
       "borderRadius": 12,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#10233f",
       "backgroundColor": "#ffffff",
       "color": "#10233f",
@@ -7034,7 +7085,16 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "classification": {
       "source": "frontend_nextjs"
     },
-    "properties": [],
+    "properties": [
+      {
+        "id": "allowed",
+        "default": [
+          "WhatsApp",
+          "Ligação",
+          "E-mail"
+        ]
+      }
+    ],
     "structure": {
       "elements": {
         "id": "node_1",
@@ -7064,12 +7124,18 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
                 "id": "dynamic_3",
                 "type": "text",
                 "text": {
-                  "ref": "props.channel"
+                  "ref": "channel"
                 },
                 "sourceExpression": "channel"
               }
             ],
-            "sourceRepeat": "allowed"
+            "sourceRepeat": "allowed",
+            "repeat": {
+              "source": {
+                "ref": "props.allowed"
+              },
+              "as": "channel"
+            }
           }
         ]
       },
@@ -11761,73 +11827,531 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
               "sourceTag": "MainContainer",
               "componentRef": "main_container",
               "properties": {
-                "title": "Novas solicitações",
+                "title": "Início",
                 "variant": "dashboard",
                 "appearance": "standard"
               },
               "children": [
                 {
-                  "id": "node_2",
-                  "sourceTag": "Card",
-                  "componentRef": "surface_card",
+                  "id": "main_0",
+                  "type": "scroll",
+                  "styleRefs": [
+                    "layout_95cb2bc1c6a9",
+                    "geometry_0ec212b9056c",
+                    "geometry_39c68c13a6d1"
+                  ],
                   "children": [
                     {
-                      "id": "node_3",
-                      "sourceTag": "h2",
-                      "type": "text",
+                      "id": "main_0_0",
+                      "type": "container",
                       "styleRefs": [
-                        "next_text_h2"
+                        "typography_c017ad04de41",
+                        "geometry_557a528123da"
                       ],
                       "children": [
                         {
-                          "id": "text_4",
-                          "type": "text",
-                          "text": "Novas solicitações"
-                        }
-                      ],
-                      "properties": {
-                        "role": "heading",
-                        "level": 2
-                      }
-                    },
-                    {
-                      "id": "node_5",
-                      "sourceTag": "p",
-                      "type": "text",
-                      "styleRefs": [
-                        "next_text_p"
-                      ],
-                      "children": [
-                        {
-                          "id": "text_6",
-                          "type": "text",
-                          "text": "Analise os novos pedidos de contato que aguardam sua resposta."
-                        }
-                      ]
-                    },
-                    {
-                      "id": "node_7",
-                      "sourceTag": "Link",
-                      "type": "link",
-                      "properties": {
-                        "href": "/advogado/disponibilidade"
-                      },
-                      "children": [
-                        {
-                          "id": "text_8",
-                          "type": "text",
-                          "text": "Disponibilidade ›"
+                          "id": "main_0_0_0",
+                          "type": "grid",
+                          "styleRefs": [
+                            "typography_dc2b7aa05c58",
+                            "layout_9edc8e18d77a",
+                            "geometry_9237a38c47a9"
+                          ],
+                          "children": [
+                            {
+                              "id": "main_0_0_0_0",
+                              "type": "container",
+                              "styleRefs": [
+                                "typography_b0d6eca97189",
+                                "geometry_557a528123da"
+                              ],
+                              "children": [
+                                {
+                                  "id": "main_0_0_0_0_0",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "typography_43932788b945",
+                                    "geometry_557a528123da"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_0_0_0_0_0_0",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "typography_2c67ebb9aeb4",
+                                        "geometry_557a528123da"
+                                      ],
+                                      "text": "Novas solicitações"
+                                    },
+                                    {
+                                      "id": "main_0_0_0_0_0_1",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "typography_e28bb8251a3c",
+                                        "geometry_557a528123da",
+                                        "typography_4bc2de008d1b"
+                                      ],
+                                      "text": "Olá, Dr. Profissional",
+                                      "properties": {
+                                        "role": "heading",
+                                        "level": 1
+                                      }
+                                    },
+                                    {
+                                      "id": "main_0_0_0_0_0_2",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "typography_f8520db121c1",
+                                        "geometry_557a528123da"
+                                      ],
+                                      "text": "Analise os novos pedidos de contato que aguardam sua resposta."
+                                    }
+                                  ],
+                                  "properties": {
+                                    "role": "region"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "main_0_0_0_1",
+                              "type": "button",
+                              "styleRefs": [
+                                "typography_3da91eefeab9",
+                                "layout_6d191690fd28"
+                              ],
+                              "children": [
+                                {
+                                  "id": "main_0_0_0_1_0",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "surface_addfb3fae8f5",
+                                    "geometry_557a528123da"
+                                  ]
+                                },
+                                {
+                                  "id": "main_0_0_0_1_1",
+                                  "type": "container",
+                                  "styleRefs": [
+                                    "typography_dc8bce1aee73",
+                                    "geometry_557a528123da"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_0_0_0_1_1_0",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "typography_58b917295533",
+                                        "geometry_557a528123da"
+                                      ],
+                                      "text": "Online"
+                                    },
+                                    {
+                                      "id": "main_0_0_0_1_1_1",
+                                      "type": "text",
+                                      "styleRefs": [
+                                        "typography_20d25da3f851",
+                                        "geometry_557a528123da"
+                                      ],
+                                      "text": "Recebendo novas solicitações"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "main_0_0_0_1_2",
+                                  "type": "stack",
+                                  "styleRefs": [
+                                    "typography_29c544c74e35",
+                                    "geometry_557a528123da"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_0_0_0_1_2_0",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "typography_5e62174c4979"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "properties": {
+                                "accessibleName": "Alternar status online",
+                                "action": {
+                                  "kind": "availability"
+                                },
+                                "pressed": {
+                                  "ref": "context.online"
+                                }
+                              }
+                            },
+                            {
+                              "id": "main_0_0_0_2",
+                              "type": "grid",
+                              "styleRefs": [
+                                "typography_e29bd826d08f",
+                                "layout_e5fd5bba9006"
+                              ],
+                              "children": [
+                                {
+                                  "id": "main_0_0_0_2_0",
+                                  "type": "row",
+                                  "styleRefs": [
+                                    "typography_ef7f8d6e9af6",
+                                    "geometry_557a528123da"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_0_0_0_2_0_0",
+                                      "type": "container",
+                                      "styleRefs": [
+                                        "typography_b0d6eca97189",
+                                        "geometry_557a528123da"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "main_0_0_0_2_0_0_0",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_23f9ed5fb9db",
+                                            "geometry_557a528123da",
+                                            "typography_aa427ec65bd3"
+                                          ],
+                                          "text": "Novas solicitações",
+                                          "properties": {
+                                            "role": "heading",
+                                            "level": 2
+                                          }
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_0_0_1",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_9bf1d2e6bdbd",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "3 aguardando análise"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "main_0_0_0_2_1",
+                                  "type": "grid",
+                                  "styleRefs": [
+                                    "typography_290639c4ab3d",
+                                    "layout_9edc8e18d77a"
+                                  ],
+                                  "children": [
+                                    {
+                                      "id": "main_0_0_0_2_1_0",
+                                      "type": "button",
+                                      "styleRefs": [
+                                        "surface_51ba403f14f4",
+                                        "geometry_3bcedf49fcc7"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "main_0_0_0_2_1_0_0",
+                                          "type": "row",
+                                          "styleRefs": [
+                                            "typography_8444b141c2ee",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "main_0_0_0_2_1_0_0_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_8e18121c9679",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "Prioritário"
+                                            },
+                                            {
+                                              "id": "main_0_0_0_2_1_0_0_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_91c6aa9f5576",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "há 8 min"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_0_1",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_47504d6573d9",
+                                            "geometry_557a528123da",
+                                            "typography_78a8064e7313"
+                                          ],
+                                          "text": "Direito do Consumidor",
+                                          "properties": {
+                                            "role": "heading",
+                                            "level": 3
+                                          }
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_0_2",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_1fb8086b61bd",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "Contato prioritário · São Paulo/SP · Online"
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_0_3",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_cc88234ee3c7",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "Problema com cobrança indevida e tentativa de cancelamento sem solução."
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_0_4",
+                                          "type": "row",
+                                          "styleRefs": [
+                                            "typography_3ef68e821c90",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "main_0_0_0_2_1_0_4_0",
+                                              "type": "text",
+                                              "text": "Ver solicitação",
+                                              "styleRefs": [
+                                                "geometry_557a528123da"
+                                              ]
+                                            },
+                                            {
+                                              "id": "main_0_0_0_2_1_0_4_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_702492d7c4fd",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "›"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "main_0_0_0_2_1_1",
+                                      "type": "button",
+                                      "styleRefs": [
+                                        "surface_51ba403f14f4",
+                                        "geometry_3bcedf49fcc7"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "main_0_0_0_2_1_1_0",
+                                          "type": "row",
+                                          "styleRefs": [
+                                            "typography_8444b141c2ee",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "main_0_0_0_2_1_1_0_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_8e18121c9679",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "Nova"
+                                            },
+                                            {
+                                              "id": "main_0_0_0_2_1_1_0_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_91c6aa9f5576",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "há 24 min"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_1_1",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_47504d6573d9",
+                                            "geometry_557a528123da",
+                                            "typography_78a8064e7313"
+                                          ],
+                                          "text": "Direito de Família",
+                                          "properties": {
+                                            "role": "heading",
+                                            "level": 3
+                                          }
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_1_2",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_1fb8086b61bd",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "Consultoria · Campinas/SP · Online"
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_1_3",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_cc88234ee3c7",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "Orientação inicial sobre guarda e regulamentação de convivência."
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_1_4",
+                                          "type": "row",
+                                          "styleRefs": [
+                                            "typography_3ef68e821c90",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "main_0_0_0_2_1_1_4_0",
+                                              "type": "text",
+                                              "text": "Ver solicitação",
+                                              "styleRefs": [
+                                                "geometry_557a528123da"
+                                              ]
+                                            },
+                                            {
+                                              "id": "main_0_0_0_2_1_1_4_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_702492d7c4fd",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "›"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "main_0_0_0_2_1_2",
+                                      "type": "button",
+                                      "styleRefs": [
+                                        "surface_51ba403f14f4",
+                                        "geometry_3bcedf49fcc7"
+                                      ],
+                                      "children": [
+                                        {
+                                          "id": "main_0_0_0_2_1_2_0",
+                                          "type": "row",
+                                          "styleRefs": [
+                                            "typography_8444b141c2ee",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "main_0_0_0_2_1_2_0_0",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_8e18121c9679",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "Nova"
+                                            },
+                                            {
+                                              "id": "main_0_0_0_2_1_2_0_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_91c6aa9f5576",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "há 41 min"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_2_1",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_47504d6573d9",
+                                            "geometry_557a528123da",
+                                            "typography_78a8064e7313"
+                                          ],
+                                          "text": "Direito Trabalhista",
+                                          "properties": {
+                                            "role": "heading",
+                                            "level": 3
+                                          }
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_2_2",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_1fb8086b61bd",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "Consultoria · São Paulo/SP · Presencial"
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_2_3",
+                                          "type": "text",
+                                          "styleRefs": [
+                                            "typography_cc88234ee3c7",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "text": "Dúvidas sobre verbas rescisórias após desligamento da empresa."
+                                        },
+                                        {
+                                          "id": "main_0_0_0_2_1_2_4",
+                                          "type": "row",
+                                          "styleRefs": [
+                                            "typography_3ef68e821c90",
+                                            "geometry_557a528123da"
+                                          ],
+                                          "children": [
+                                            {
+                                              "id": "main_0_0_0_2_1_2_4_0",
+                                              "type": "text",
+                                              "text": "Ver solicitação",
+                                              "styleRefs": [
+                                                "geometry_557a528123da"
+                                              ]
+                                            },
+                                            {
+                                              "id": "main_0_0_0_2_1_2_4_1",
+                                              "type": "text",
+                                              "styleRefs": [
+                                                "typography_702492d7c4fd",
+                                                "geometry_557a528123da"
+                                              ],
+                                              "text": "›"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "properties": {
+                                "role": "region"
+                              }
+                            }
+                          ],
+                          "properties": {
+                            "role": "main"
+                          }
                         }
                       ]
                     }
-                  ]
-                },
-                {
-                  "id": "node_9",
-                  "sourceTag": "RequestList",
-                  "componentRef": "requestlist",
+                  ],
                   "properties": {
-                    "role": "advogado"
+                    "layoutRegion": "main"
                   }
                 }
               ]
@@ -11886,7 +12410,8 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "candidateScreenRefs": [],
     "conversionStatus": "derived_from_static_jsx",
     "visualValidation": "browser_sample_checked",
-    "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados"
+    "dynamicConditions": "sourceCondition/sourceRepeat/sourceExpression em nós; estados de negócio não homologados",
+    "visualReference": "lawyer_home:0/main_0 do protótipo V5; somente a main, com dados demonstrativos"
   }
 }
 ```
@@ -23940,6 +24465,384 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
 }
 ```
 
+### style / next_advogado_main_intro_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_intro_nested_0",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": "clamp(22px,3vw,30px)",
+      "lineHeight": "1.2",
+      "color": "#10233f"
+    },
+    "sourceCss": "font-size:clamp(22px,3vw,30px);line-height:1.2;color:var(--navy)",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Intro h1"
+  }
+}
+```
+
+### style / next_advogado_main_intro_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_intro_nested_1",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 14,
+      "lineHeight": "1.5"
+    },
+    "sourceCss": "color:var(--muted);font-size:14px;line-height:1.5",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Intro p"
+  }
+}
+```
+
+### style / next_advogado_main_intro_nested_2
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_intro_nested_2",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "marginBottom": 6,
+      "color": "#667085",
+      "fontSize": 11,
+      "fontWeight": "800",
+      "textTransform": "uppercase",
+      "letterSpacing": ".05em"
+    },
+    "sourceCss": "display:block;margin-bottom:6px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Intro small"
+  }
+}
+```
+
+### style / next_advogado_main_intro
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_intro",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "justifyContent": "space-between",
+      "alignItems": "center",
+      "gap": 18,
+      "responsive": [
+        {
+          "maxWidth": 640,
+          "style": {
+            "alignItems": "stretch",
+            "direction": "column"
+          }
+        }
+      ]
+    },
+    "sourceCss": "display:flex;justify-content:space-between;align-items:center;gap:18px;@media(max-width:640px){align-items:stretch;flex-direction:column}h1{font-size:clamp(22px,3vw,30px);line-height:1.2;color:var(--navy)}p{color:var(--muted);font-size:14px;line-height:1.5}small{display:block;margin-bottom:6px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Intro"
+  }
+}
+```
+
+### style / next_advogado_main_introtext
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_introtext",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 8
+    },
+    "sourceCss": "display:grid;gap:8px;",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "IntroText"
+  }
+}
+```
+
+### style / next_advogado_main_status_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_status_nested_0",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 14
+    },
+    "sourceCss": "display:block;font-size:14px",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Status strong"
+  }
+}
+```
+
+### style / next_advogado_main_status_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_status_nested_1",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "margin": "3px 0 0",
+      "color": "#667085",
+      "fontSize": 11,
+      "textTransform": "none",
+      "letterSpacing": "0"
+    },
+    "sourceCss": "display:block;margin:3px 0 0;color:var(--muted);font-size:11px;text-transform:none;letter-spacing:0",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Status small"
+  }
+}
+```
+
+### style / next_advogado_main_status
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_status",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "alignItems": "center",
+      "gap": 12,
+      "minHeight": 60,
+      "padding": "12px 16px",
+      "borderRadius": 12,
+      "color": "#10233f",
+      "textAlign": "left"
+    },
+    "sourceCss": "display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 16px;border:1px solid ${p=>p.$online?'#bfe7d2':'var(--border)'};border-radius:var(--radius-card);background:${p=>p.$online?'#eaf8f0':'var(--surface)'};color:var(--navy);text-align:left;cursor:pointer;strong{display:block;font-size:14px}small{display:block;margin:3px 0 0;color:var(--muted);font-size:11px;text-transform:none;letter-spacing:0}span:first-child{width:10px;height:10px;border-radius:50%;background:${p=>p.$online?'#16a34a':'#94a3b8'};flex:none}span:last-child{min-width:148px}",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Status"
+  }
+}
+```
+
+### style / next_advogado_main_sectionhead_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_sectionhead_nested_0",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 19,
+      "color": "#10233f"
+    },
+    "sourceCss": "font-size:19px;color:var(--navy)",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "SectionHead h2"
+  }
+}
+```
+
+### style / next_advogado_main_sectionhead_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_sectionhead_nested_1",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "color": "#667085",
+      "fontSize": 13
+    },
+    "sourceCss": "color:var(--muted);font-size:13px",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "SectionHead p"
+  }
+}
+```
+
+### style / next_advogado_main_sectionhead
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_sectionhead",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "direction": "row",
+      "alignItems": "center",
+      "justifyContent": "space-between",
+      "gap": 12,
+      "flexWrap": "wrap"
+    },
+    "sourceCss": "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;h2{font-size:19px;color:var(--navy)}p{color:var(--muted);font-size:13px}",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "SectionHead"
+  }
+}
+```
+
+### style / next_advogado_main_requests
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_requests",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 10
+    },
+    "sourceCss": "display:grid;gap:10px;",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "Requests"
+  }
+}
+```
+
+### style / next_advogado_main_requestlink_nested_0
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_requestlink_nested_0",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 15
+    },
+    "sourceCss": "font-size:15px",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "RequestLink strong"
+  }
+}
+```
+
+### style / next_advogado_main_requestlink_nested_1
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_requestlink_nested_1",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 12,
+      "color": "#667085"
+    },
+    "sourceCss": "font-size:12px;color:var(--muted)",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "RequestLink small"
+  }
+}
+```
+
+### style / next_advogado_main_requestlink_nested_2
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_requestlink_nested_2",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "fontSize": 13,
+      "lineHeight": "1.45",
+      "color": "#667085"
+    },
+    "sourceCss": "font-size:13px;line-height:1.45;color:var(--muted)",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "RequestLink p"
+  }
+}
+```
+
+### style / next_advogado_main_requestlink
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_requestlink",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "layout": "grid",
+      "gap": 6,
+      "padding": 16,
+      "borderWidth": 1,
+      "borderStyle": "solid",
+      "borderColor": "#dbe2eb",
+      "borderRadius": 12,
+      "backgroundColor": "#ffffff",
+      "color": "#10233f",
+      "textDecoration": "none"
+    },
+    "sourceCss": "display:grid;gap:6px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);color:var(--navy);text-decoration:none;&:hover{border-color:var(--navy);background:#f8fafc}strong{font-size:15px}small{font-size:12px;color:var(--muted)}p{font-size:13px;line-height:1.45;color:var(--muted)}",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "RequestLink"
+  }
+}
+```
+
+### style / next_advogado_main_more
+
+```json
+{
+  "kind": "style",
+  "id": "next_advogado_main_more",
+  "status": "draft",
+  "source": "src/app/advogado/main.tsx",
+  "payload": {
+    "rule": {
+      "color": "#10233f",
+      "fontSize": 13,
+      "fontWeight": "700",
+      "textDecoration": "none"
+    },
+    "sourceCss": "justify-self:start;color:var(--navy);font-size:13px;font-weight:700;text-decoration:none;&:hover{text-decoration:underline}",
+    "sourceFile": "src/app/advogado/main.tsx",
+    "sourceSymbol": "More"
+  }
+}
+```
+
 ### style / next_boas_vindas_main_welcome
 
 ```json
@@ -24268,6 +25171,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "gap": 10,
       "alignItems": "center",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "borderRadius": 12,
       "padding": 14
@@ -24350,6 +25254,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "rule": {
       "backgroundColor": "#ffffff",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "borderRadius": 14,
       "padding": 24,
@@ -24446,6 +25351,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "minHeight": 34,
       "padding": "7px 10px",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe3ee",
       "borderRadius": 999,
       "backgroundColor": "#f8fafc",
@@ -24494,6 +25400,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "padding": "8px 11px",
       "borderRadius": 10,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#a9c6ee",
       "backgroundColor": "#e7f0ff",
       "color": "#10233f",
@@ -24541,6 +25448,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "minHeight": 29,
       "padding": "5px 8px",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe3ee",
       "borderRadius": 999,
       "backgroundColor": "#f1f5f9",
@@ -24568,6 +25476,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "width": "100%",
       "minHeight": 40,
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#cbd5e1",
       "borderRadius": 10,
       "padding": 10,
@@ -24798,6 +25707,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "rule": {
       "padding": "6px 9px",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe3ee",
       "borderRadius": 999,
       "backgroundColor": "#fff",
@@ -24926,6 +25836,7 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "rule": {
       "backgroundColor": "#ffffff",
       "borderWidth": 1,
+      "borderStyle": "solid",
       "borderColor": "#dbe2eb",
       "borderRadius": 12,
       "padding": "14px 16px",
@@ -25049,7 +25960,31 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
       "layout": "grid",
       "placeItems": "center",
       "padding": 28,
-      "backgroundColor": "radial-gradient(circle at 50% 20%,#284e7d 0%,#10233f 48%,#08172d 100%)",
+      "gradient": {
+        "type": "radial",
+        "stops": [
+          {
+            "color": "#284e7d",
+            "position": 0,
+            "unit": "fraction"
+          },
+          {
+            "color": "#10233f",
+            "position": 0.48,
+            "unit": "fraction"
+          },
+          {
+            "color": "#08172d",
+            "position": 1,
+            "unit": "fraction"
+          }
+        ],
+        "shape": "circle",
+        "center": [
+          0.5,
+          0.2
+        ]
+      },
       "color": "white"
     },
     "sourceCss": "min-height:100dvh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 50% 20%,#284e7d 0%,#10233f 48%,#08172d 100%);color:white;",
@@ -25165,6 +26100,1483 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "sourceCss": "color:#d6ac60;",
     "sourceFile": "src/app/main.tsx",
     "sourceSymbol": "Plus"
+  }
+}
+```
+
+### style / geometry_0ec212b9056c
+
+```json
+{
+  "kind": "style",
+  "id": "geometry_0ec212b9056c",
+  "status": "imported",
+  "source": "lawyer_aceitar_contato:0/responsive_scroll_s0_2",
+  "payload": {
+    "rule": {
+      "minWidth": 0,
+      "minHeight": 0,
+      "overflowX": "hidden"
+    },
+    "firstEvidence": "lawyer_aceitar_contato:0/responsive_scroll_s0_2",
+    "category": "geometry",
+    "sourceOccurrences": 194,
+    "nodeReferences": 191
+  }
+}
+```
+
+### style / geometry_39c68c13a6d1
+
+```json
+{
+  "kind": "style",
+  "id": "geometry_39c68c13a6d1",
+  "status": "imported",
+  "source": "lawyer_aceitar_contato:0/responsive_scroll_s0_2_1",
+  "payload": {
+    "rule": {
+      "height": "auto",
+      "minHeight": 0,
+      "flexGrow": 1,
+      "flexBasis": "auto",
+      "overflowY": "visible"
+    },
+    "firstEvidence": "lawyer_aceitar_contato:0/responsive_scroll_s0_2_1",
+    "category": "geometry",
+    "sourceOccurrences": 126,
+    "nodeReferences": 123
+  }
+}
+```
+
+### style / geometry_3bcedf49fcc7
+
+```json
+{
+  "kind": "style",
+  "id": "geometry_3bcedf49fcc7",
+  "status": "imported",
+  "source": "lawyer_home:0/responsive_main_0_0_0_2_1_0",
+  "payload": {
+    "rule": {
+      "minWidth": 0,
+      "height": "auto",
+      "minHeight": 193.39,
+      "maxWidth": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/responsive_main_0_0_0_2_1_0",
+    "category": "geometry",
+    "sourceOccurrences": 6,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / geometry_557a528123da
+
+```json
+{
+  "kind": "style",
+  "id": "geometry_557a528123da",
+  "status": "imported",
+  "source": "lawyer_aceitar_contato:0/responsive_column_s0",
+  "payload": {
+    "rule": {
+      "minWidth": 0,
+      "maxWidth": "100%"
+    },
+    "firstEvidence": "lawyer_aceitar_contato:0/responsive_column_s0",
+    "category": "geometry",
+    "sourceOccurrences": 3119,
+    "nodeReferences": 3089
+  }
+}
+```
+
+### style / geometry_9237a38c47a9
+
+```json
+{
+  "kind": "style",
+  "id": "geometry_9237a38c47a9",
+  "status": "imported",
+  "source": "lawyer_aceitar_contato:0/layout_spacing_container_s0_2_0_0_0_0_0_0",
+  "payload": {
+    "rule": {
+      "paddingTop": 0,
+      "paddingRight": 0,
+      "paddingBottom": 0,
+      "paddingLeft": 0
+    },
+    "firstEvidence": "lawyer_aceitar_contato:0/layout_spacing_container_s0_2_0_0_0_0_0_0",
+    "category": "geometry",
+    "sourceOccurrences": 122,
+    "nodeReferences": 119
+  }
+}
+```
+
+### style / layout_6d191690fd28
+
+```json
+{
+  "kind": "style",
+  "id": "layout_6d191690fd28",
+  "status": "imported",
+  "source": "lawyer_home:0/responsive_main_0_0_0_1",
+  "payload": {
+    "rule": {
+      "minWidth": 0,
+      "height": "auto",
+      "minHeight": 65,
+      "columns": [
+        {
+          "size": "fixed",
+          "value": 9
+        },
+        {
+          "size": "flex",
+          "value": 237
+        },
+        {
+          "size": "fixed",
+          "value": 38
+        }
+      ],
+      "rows": [
+        "auto"
+      ],
+      "maxWidth": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/responsive_main_0_0_0_1",
+    "category": "layout",
+    "sourceOccurrences": 2,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / layout_95cb2bc1c6a9
+
+```json
+{
+  "kind": "style",
+  "id": "layout_95cb2bc1c6a9",
+  "status": "imported",
+  "source": "lawyer_aceitar_contato:0/style_15",
+  "payload": {
+    "rule": {
+      "backgroundColor": {
+        "tokenRef": "color_app_background"
+      },
+      "overflowY": "auto",
+      "flexGrow": 1,
+      "direction": "column",
+      "width": "100%",
+      "minHeight": 0
+    },
+    "firstEvidence": "lawyer_aceitar_contato:0/style_15",
+    "category": "layout",
+    "sourceOccurrences": 103,
+    "nodeReferences": 112
+  }
+}
+```
+
+### style / layout_9edc8e18d77a
+
+```json
+{
+  "kind": "style",
+  "id": "layout_9edc8e18d77a",
+  "status": "imported",
+  "source": "lawyer_home:0/responsive_main_0_0_0",
+  "payload": {
+    "rule": {
+      "minWidth": 0,
+      "columns": [
+        {
+          "size": "flex",
+          "value": 340
+        }
+      ],
+      "rows": [
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "maxWidth": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/responsive_main_0_0_0",
+    "category": "layout",
+    "sourceOccurrences": 4,
+    "nodeReferences": 4
+  }
+}
+```
+
+### style / layout_e5fd5bba9006
+
+```json
+{
+  "kind": "style",
+  "id": "layout_e5fd5bba9006",
+  "status": "imported",
+  "source": "lawyer_home:0/responsive_main_0_0_0_2",
+  "payload": {
+    "rule": {
+      "minWidth": 0,
+      "columns": [
+        {
+          "size": "flex",
+          "value": 340
+        }
+      ],
+      "rows": [
+        "auto",
+        "auto"
+      ],
+      "maxWidth": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/responsive_main_0_0_0_2",
+    "category": "layout",
+    "sourceOccurrences": 2,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / surface_51ba403f14f4
+
+```json
+{
+  "kind": "style",
+  "id": "surface_51ba403f14f4",
+  "status": "imported",
+  "source": "lawyer_home:0/style_30",
+  "payload": {
+    "rule": {
+      "paddingTop": 15,
+      "paddingRight": 15,
+      "paddingBottom": 15,
+      "paddingLeft": 15,
+      "borderTopWidth": 1,
+      "borderRightWidth": 1,
+      "borderBottomWidth": 1,
+      "borderLeftWidth": 1,
+      "borderTopLeftRadius": 16,
+      "borderTopRightRadius": 16,
+      "borderBottomLeftRadius": 16,
+      "borderBottomRightRadius": 16,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "borderTopColor": {
+        "tokenRef": "color_observed_dbe3ee"
+      },
+      "borderTopStyle": "solid",
+      "borderRightColor": {
+        "tokenRef": "color_observed_dbe3ee"
+      },
+      "borderRightStyle": "solid",
+      "borderBottomColor": {
+        "tokenRef": "color_observed_dbe3ee"
+      },
+      "borderBottomStyle": "solid",
+      "borderLeftColor": {
+        "tokenRef": "color_observed_dbe3ee"
+      },
+      "borderLeftStyle": "solid",
+      "backgroundColor": {
+        "tokenRef": "color_surface_white"
+      },
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "width": "100%",
+      "height": 193.39,
+      "shadow": [
+        {
+          "color": {
+            "tokenRef": "color_observed_10233f09"
+          },
+          "offsetX": 0,
+          "offsetY": 2,
+          "blur": 7,
+          "spread": 0,
+          "inset": false
+        }
+      ]
+    },
+    "firstEvidence": "lawyer_home:0/style_30",
+    "category": "surface",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / surface_addfb3fae8f5
+
+```json
+{
+  "kind": "style",
+  "id": "surface_addfb3fae8f5",
+  "status": "imported",
+  "source": "lawyer_home:0/style_19",
+  "payload": {
+    "rule": {
+      "borderTopLeftRadius": "50%",
+      "borderTopRightRadius": "50%",
+      "borderBottomLeftRadius": "50%",
+      "borderBottomRightRadius": "50%",
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "backgroundColor": {
+        "tokenRef": "color_observed_4ade80"
+      },
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "width": 9,
+      "height": 9,
+      "shadow": [
+        {
+          "color": {
+            "tokenRef": "color_observed_4ade8024"
+          },
+          "offsetX": 0,
+          "offsetY": 0,
+          "blur": 0,
+          "spread": 4,
+          "inset": false
+        }
+      ]
+    },
+    "firstEvidence": "lawyer_home:0/style_19",
+    "category": "surface",
+    "sourceOccurrences": 1,
+    "nodeReferences": 1
+  }
+}
+```
+
+### style / typography_1fb8086b61bd
+
+```json
+{
+  "kind": "style",
+  "id": "typography_1fb8086b61bd",
+  "status": "imported",
+  "source": "lawyer_home:0/style_35",
+  "payload": {
+    "rule": {
+      "marginTop": 5,
+      "fontSize": 12,
+      "lineHeight": 17.4,
+      "color": {
+        "tokenRef": "color_observed_667085"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_35",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_20d25da3f851
+
+```json
+{
+  "kind": "style",
+  "id": "typography_20d25da3f851",
+  "status": "imported",
+  "source": "lawyer_home:0/style_22",
+  "payload": {
+    "rule": {
+      "marginTop": 3,
+      "fontSize": 12,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_667085"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "block": true,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_22",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_23f9ed5fb9db
+
+```json
+{
+  "kind": "style",
+  "id": "typography_23f9ed5fb9db",
+  "status": "imported",
+  "source": "lawyer_home:0/style_27",
+  "payload": {
+    "rule": {
+      "fontSize": 18,
+      "letterSpacing": -0.27,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_brand_navy"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 700,
+      "block": true,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_27",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_290639c4ab3d
+
+```json
+{
+  "kind": "style",
+  "id": "typography_290639c4ab3d",
+  "status": "imported",
+  "source": "lawyer_home:0/style_29",
+  "payload": {
+    "rule": {
+      "gap": 10,
+      "rowGap": 10,
+      "columnGap": 10,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "columns": [
+        340
+      ],
+      "rows": [
+        193.39,
+        193.39,
+        193.39
+      ],
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_29",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_29c544c74e35
+
+```json
+{
+  "kind": "style",
+  "id": "typography_29c544c74e35",
+  "status": "imported",
+  "source": "lawyer_home:0/style_23",
+  "payload": {
+    "rule": {
+      "borderTopLeftRadius": 999,
+      "borderTopRightRadius": 999,
+      "borderBottomLeftRadius": 999,
+      "borderBottomRightRadius": 999,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "backgroundColor": {
+        "tokenRef": "color_observed_22c55e"
+      },
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "position": "relative",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400
+    },
+    "firstEvidence": "lawyer_home:0/style_23",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 1
+  }
+}
+```
+
+### style / typography_2c67ebb9aeb4
+
+```json
+{
+  "kind": "style",
+  "id": "typography_2c67ebb9aeb4",
+  "status": "imported",
+  "source": "lawyer_home:0/style_15",
+  "payload": {
+    "rule": {
+      "marginBottom": 6,
+      "fontSize": 11,
+      "letterSpacing": 0.88,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_b88932"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "textTransform": "uppercase",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 900,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_15",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 3
+  }
+}
+```
+
+### style / typography_3da91eefeab9
+
+```json
+{
+  "kind": "style",
+  "id": "typography_3da91eefeab9",
+  "status": "imported",
+  "source": "lawyer_home:0/style_18",
+  "payload": {
+    "rule": {
+      "paddingTop": 14,
+      "paddingRight": 15,
+      "paddingBottom": 14,
+      "paddingLeft": 15,
+      "gap": 12,
+      "rowGap": 12,
+      "columnGap": 12,
+      "borderTopWidth": 1,
+      "borderRightWidth": 1,
+      "borderBottomWidth": 1,
+      "borderLeftWidth": 1,
+      "borderTopLeftRadius": 16,
+      "borderTopRightRadius": 16,
+      "borderBottomLeftRadius": 16,
+      "borderBottomRightRadius": 16,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "borderTopColor": {
+        "tokenRef": "color_observed_a8dfc8"
+      },
+      "borderTopStyle": "solid",
+      "borderRightColor": {
+        "tokenRef": "color_observed_a8dfc8"
+      },
+      "borderRightStyle": "solid",
+      "borderBottomColor": {
+        "tokenRef": "color_observed_a8dfc8"
+      },
+      "borderBottomStyle": "solid",
+      "borderLeftColor": {
+        "tokenRef": "color_observed_a8dfc8"
+      },
+      "borderLeftStyle": "solid",
+      "backgroundColor": {
+        "tokenRef": "color_observed_f1fbf6"
+      },
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "alignItems": "center",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "columns": [
+        9,
+        237,
+        38
+      ],
+      "rows": [
+        35
+      ],
+      "layout": "grid",
+      "width": "100%",
+      "height": 65
+    },
+    "firstEvidence": "lawyer_home:0/style_18",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 1
+  }
+}
+```
+
+### style / typography_3ef68e821c90
+
+```json
+{
+  "kind": "style",
+  "id": "typography_3ef68e821c90",
+  "status": "imported",
+  "source": "lawyer_home:0/style_37",
+  "payload": {
+    "rule": {
+      "marginTop": 13,
+      "gap": 6,
+      "rowGap": 6,
+      "columnGap": 6,
+      "fontSize": 12,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_173c6b"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "alignItems": "center",
+      "justifyContent": "end",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 800
+    },
+    "firstEvidence": "lawyer_home:0/style_37",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_43932788b945
+
+```json
+{
+  "kind": "style",
+  "id": "typography_43932788b945",
+  "status": "imported",
+  "source": "lawyer_home:0/style_14",
+  "payload": {
+    "rule": {
+      "paddingTop": 2,
+      "paddingRight": 2,
+      "paddingBottom": 4,
+      "paddingLeft": 2,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_14",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_47504d6573d9
+
+```json
+{
+  "kind": "style",
+  "id": "typography_47504d6573d9",
+  "status": "imported",
+  "source": "lawyer_home:0/style_34",
+  "payload": {
+    "rule": {
+      "marginTop": 12,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_brand_navy"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 700,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_34",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_4bc2de008d1b
+
+```json
+{
+  "kind": "style",
+  "id": "typography_4bc2de008d1b",
+  "status": "imported",
+  "source": "academic_edit:0/ux_v9_11",
+  "payload": {
+    "rule": {
+      "fontSize": 24,
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "overflowWrap": "break-word"
+    },
+    "firstEvidence": "academic_edit:0/ux_v9_11",
+    "category": "typography",
+    "sourceOccurrences": 92,
+    "nodeReferences": 92
+  }
+}
+```
+
+### style / typography_58b917295533
+
+```json
+{
+  "kind": "style",
+  "id": "typography_58b917295533",
+  "status": "imported",
+  "source": "lawyer_disponibilidade:0/style_36",
+  "payload": {
+    "rule": {
+      "fontSize": 14,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_brand_navy"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 700,
+      "block": true,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_disponibilidade:0/style_36",
+    "category": "typography",
+    "sourceOccurrences": 3,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_5e62174c4979
+
+```json
+{
+  "kind": "style",
+  "id": "typography_5e62174c4979",
+  "status": "imported",
+  "source": "lawyer_home:0/style_24",
+  "payload": {
+    "rule": {
+      "borderTopLeftRadius": "50%",
+      "borderTopRightRadius": "50%",
+      "borderBottomLeftRadius": "50%",
+      "borderBottomRightRadius": "50%",
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 19,
+      "backgroundColor": {
+        "tokenRef": "color_surface_white"
+      },
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "position": "absolute",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 700
+    },
+    "firstEvidence": "lawyer_home:0/style_24",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 1
+  }
+}
+```
+
+### style / typography_702492d7c4fd
+
+```json
+{
+  "kind": "style",
+  "id": "typography_702492d7c4fd",
+  "status": "imported",
+  "source": "lawyer_home:0/style_38",
+  "payload": {
+    "rule": {
+      "fontSize": 20,
+      "lineHeight": 20,
+      "color": {
+        "tokenRef": "color_observed_b88932"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 900,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_38",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_78a8064e7313
+
+```json
+{
+  "kind": "style",
+  "id": "typography_78a8064e7313",
+  "status": "imported",
+  "source": "accepted:0/ux_v9_13",
+  "payload": {
+    "rule": {
+      "fontSize": 16,
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "overflowWrap": "break-word"
+    },
+    "firstEvidence": "accepted:0/ux_v9_13",
+    "category": "typography",
+    "sourceOccurrences": 147,
+    "nodeReferences": 147
+  }
+}
+```
+
+### style / typography_8444b141c2ee
+
+```json
+{
+  "kind": "style",
+  "id": "typography_8444b141c2ee",
+  "status": "imported",
+  "source": "lawyer_home:0/style_31",
+  "payload": {
+    "rule": {
+      "gap": 10,
+      "rowGap": 10,
+      "columnGap": 10,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "alignItems": "center",
+      "justifyContent": "spaceBetween",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400
+    },
+    "firstEvidence": "lawyer_home:0/style_31",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_8e18121c9679
+
+```json
+{
+  "kind": "style",
+  "id": "typography_8e18121c9679",
+  "status": "imported",
+  "source": "lawyer_home:0/style_32",
+  "payload": {
+    "rule": {
+      "paddingTop": 3,
+      "paddingRight": 9,
+      "paddingBottom": 3,
+      "paddingLeft": 9,
+      "minHeight": 24,
+      "borderTopLeftRadius": 99,
+      "borderTopRightRadius": 99,
+      "borderBottomLeftRadius": 99,
+      "borderBottomRightRadius": 99,
+      "fontSize": 10,
+      "letterSpacing": 0.45,
+      "lineHeight": "normal",
+      "backgroundColor": {
+        "tokenRef": "color_observed_fff7e8"
+      },
+      "color": {
+        "tokenRef": "color_observed_8a5a08"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "textTransform": "uppercase",
+      "alignItems": "center",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 900,
+      "direction": "row"
+    },
+    "firstEvidence": "lawyer_home:0/style_32",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_91c6aa9f5576
+
+```json
+{
+  "kind": "style",
+  "id": "typography_91c6aa9f5576",
+  "status": "imported",
+  "source": "lawyer_home:0/style_33",
+  "payload": {
+    "rule": {
+      "fontSize": 11,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_667085"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_33",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_9bf1d2e6bdbd
+
+```json
+{
+  "kind": "style",
+  "id": "typography_9bf1d2e6bdbd",
+  "status": "imported",
+  "source": "lawyer_home:0/style_28",
+  "payload": {
+    "rule": {
+      "marginTop": 4,
+      "fontSize": 12,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_667085"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "block": true,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_28",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_aa427ec65bd3
+
+```json
+{
+  "kind": "style",
+  "id": "typography_aa427ec65bd3",
+  "status": "imported",
+  "source": "home_empty:0/ux_v9_13",
+  "payload": {
+    "rule": {
+      "fontSize": 20,
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "overflowWrap": "break-word"
+    },
+    "firstEvidence": "home_empty:0/ux_v9_13",
+    "category": "typography",
+    "sourceOccurrences": 339,
+    "nodeReferences": 339
+  }
+}
+```
+
+### style / typography_b0d6eca97189
+
+```json
+{
+  "kind": "style",
+  "id": "typography_b0d6eca97189",
+  "status": "imported",
+  "source": "lawyer_agenda_semanal:0/style_27",
+  "payload": {
+    "rule": {
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400
+    },
+    "firstEvidence": "lawyer_agenda_semanal:0/style_27",
+    "category": "typography",
+    "sourceOccurrences": 19,
+    "nodeReferences": 44
+  }
+}
+```
+
+### style / typography_c017ad04de41
+
+```json
+{
+  "kind": "style",
+  "id": "typography_c017ad04de41",
+  "status": "imported",
+  "source": "lawyer_atendimentos:0/style_16",
+  "payload": {
+    "rule": {
+      "minHeight": "100%",
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "backgroundColor": {
+        "tokenRef": "color_app_background"
+      },
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_atendimentos:0/style_16",
+    "category": "typography",
+    "sourceOccurrences": 12,
+    "nodeReferences": 17
+  }
+}
+```
+
+### style / typography_cc88234ee3c7
+
+```json
+{
+  "kind": "style",
+  "id": "typography_cc88234ee3c7",
+  "status": "imported",
+  "source": "lawyer_home:0/style_36",
+  "payload": {
+    "rule": {
+      "marginTop": 11,
+      "fontSize": 13,
+      "lineHeight": 19.5,
+      "color": {
+        "tokenRef": "color_observed_344054"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_36",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 6
+  }
+}
+```
+
+### style / typography_dc2b7aa05c58
+
+```json
+{
+  "kind": "style",
+  "id": "typography_dc2b7aa05c58",
+  "status": "imported",
+  "source": "lawyer_home:0/style_12",
+  "payload": {
+    "rule": {
+      "paddingTop": 22,
+      "paddingRight": 24,
+      "paddingBottom": 28,
+      "paddingLeft": 24,
+      "gap": 12,
+      "rowGap": 12,
+      "columnGap": 12,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "columns": [
+        340
+      ],
+      "rows": [
+        103.59,
+        65,
+        652.17
+      ],
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_12",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_dc8bce1aee73
+
+```json
+{
+  "kind": "style",
+  "id": "typography_dc8bce1aee73",
+  "status": "imported",
+  "source": "lawyer_configuracoes:0/style_27",
+  "payload": {
+    "rule": {
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "left",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400
+    },
+    "firstEvidence": "lawyer_configuracoes:0/style_27",
+    "category": "typography",
+    "sourceOccurrences": 15,
+    "nodeReferences": 35
+  }
+}
+```
+
+### style / typography_e28bb8251a3c
+
+```json
+{
+  "kind": "style",
+  "id": "typography_e28bb8251a3c",
+  "status": "imported",
+  "source": "lawyer_home:0/style_16",
+  "payload": {
+    "rule": {
+      "fontSize": 24,
+      "letterSpacing": -0.6,
+      "lineHeight": 27.6,
+      "color": {
+        "tokenRef": "color_brand_navy"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 700,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_16",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 3
+  }
+}
+```
+
+### style / typography_e29bd826d08f
+
+```json
+{
+  "kind": "style",
+  "id": "typography_e29bd826d08f",
+  "status": "imported",
+  "source": "lawyer_home:0/style_25",
+  "payload": {
+    "rule": {
+      "gap": 12,
+      "rowGap": 12,
+      "columnGap": 12,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "columns": [
+        340
+      ],
+      "rows": [
+        40,
+        600.17
+      ]
+    },
+    "firstEvidence": "lawyer_home:0/style_25",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_ef7f8d6e9af6
+
+```json
+{
+  "kind": "style",
+  "id": "typography_ef7f8d6e9af6",
+  "status": "imported",
+  "source": "lawyer_home:0/style_26",
+  "payload": {
+    "rule": {
+      "gap": 12,
+      "rowGap": 12,
+      "columnGap": 12,
+      "fontSize": 16,
+      "lineHeight": "normal",
+      "color": {
+        "tokenRef": "color_observed_172033"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "alignItems": "end",
+      "justifyContent": "spaceBetween",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "width": "100%"
+    },
+    "firstEvidence": "lawyer_home:0/style_26",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 2
+  }
+}
+```
+
+### style / typography_f8520db121c1
+
+```json
+{
+  "kind": "style",
+  "id": "typography_f8520db121c1",
+  "status": "imported",
+  "source": "lawyer_home:0/style_17",
+  "payload": {
+    "rule": {
+      "marginTop": 8,
+      "maxWidth": 560,
+      "fontSize": 14,
+      "lineHeight": 21,
+      "color": {
+        "tokenRef": "color_observed_667085"
+      },
+      "fontFamily": {
+        "tokenRef": "font_observed_inter_segoe_ui_arial_sans_serif_e6f3ce"
+      },
+      "textAlign": "start",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "textOverflow": "clip",
+      "listStyleType": "disc",
+      "fontWeight": 400,
+      "block": true
+    },
+    "firstEvidence": "lawyer_home:0/style_17",
+    "category": "typography",
+    "sourceOccurrences": 1,
+    "nodeReferences": 3
   }
 }
 ```
@@ -32668,6 +35080,31 @@ Representação derivada estaticamente do código Next.js. Uma amostra de telas 
     "decision": "Preservar a sequência e os itens existentes do menu. Alinhar à esquerda os ícones e rótulos de cada linha do menu lateral.",
     "evidence": "Home Estudante, Plano ativo: desalinhamento observado no Chrome; estilo menu_drawer:base/item corrigido na definição compartilhada.",
     "impact": "O estilo compartilhado possui cinco referências de nó no componente menu_drawer e alcança as telas consumidoras do menu. Abertura e fechamento verificados em 390, 768 e 1440 px."
+  }
+}
+```
+
+### decision / DEC-VIS-INC-0002
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-VIS-INC-0002",
+  "status": "approved",
+  "source": "DEC-VIS-J03-001 · aprovação expressa do responsável em 2026-12-21",
+  "payload": {
+    "id": "DEC-VIS-INC-0002",
+    "category": "design",
+    "title": "Home Cliente com introdução única e raio sincronizado",
+    "status": "approved",
+    "date": "2026-12-21",
+    "scopes": [
+      "client_home",
+      "visualizador V5"
+    ],
+    "decision": "Preservar Início, reduzir textos repetidos e separar introdução, filtros, mapa e resultados. A mudança do raio reflete imediatamente nos pontos, na lista, na contagem e no indicador aplicado.",
+    "evidence": "Aprovação expressa do responsável; DEC-VIS-J03-001 na Central de Decisões.",
+    "impact": "Nós locais de client_home e controle demonstrativo do mapa. IDs e ordem existentes preservados."
   }
 }
 ```
