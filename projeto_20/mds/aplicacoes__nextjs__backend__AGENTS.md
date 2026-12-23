@@ -1,0 +1,2 @@
+# Backend Node/MongoDB
+Leia [../../../AGENTS.md](../../../AGENTS.md) e README.md local. Backend é parte integral da V1. Preserve Express/CommonJS, Mongoose, JWT, controllers por domínio, validações, autorização e propriedade. MongoDB persiste contas, vínculos sociais, aceites e estados sem collections redundantes. Mock simula integrações externas; não consumir serviços reais. Mantenha /v1, ordem das rotas públicas/protegidas e contratos do Frontend. Sem testes, builds, servidores ou homologação nesta etapa.
