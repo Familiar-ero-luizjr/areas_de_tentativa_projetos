@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Catálogo de projetos independentes." />
+    <meta name="theme-color" content="#10233f" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>Áreas de tentativa — Projetos</title>
     <style>
       :root {
@@ -184,5 +186,10 @@
         Escolha um projeto para acessar seu ambiente independente.
       </footer>
     </main>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+      }
+    </script>
   </body>
 </html>

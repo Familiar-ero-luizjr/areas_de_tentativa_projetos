@@ -70,6 +70,8 @@ function assemble(source = root, compiled = out, target = dist) {
     path.join(source, "index.html"),
     path.join(target, "index.html"),
   );
+  for (const name of ['manifest.webmanifest', 'service-worker.js', 'icons'])
+    fs.cpSync(path.join(source, name), path.join(target, name), { recursive: true });
   const filter = (file) => {
     const rel = path.relative(source, file).split(path.sep),
       name = rel.at(-1);
