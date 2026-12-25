@@ -95,6 +95,19 @@ function assemble(source = root, compiled = out, target = dist) {
       recursive: true,
       filter,
     });
+  // O GitHub Pages não serve arquivos cujo nome começa com ponto.
+  // Preserve os nomes exibidos na árvore e publique os dados de exemplo com nomes acessíveis.
+  const project19 = path.join(target, "projeto_19");
+  const treePath = path.join(project19, "data", "tree.json");
+  const tree = JSON.parse(fs.readFileSync(treePath, "utf8"));
+  tree.contentRefs = tree.contentRefs.map((ref) => {
+    if (!ref.startsWith("data/files/") || !ref.endsWith("/.env.example.json"))
+      return ref;
+    const publicRef = ref.replace(/\/\.env\.example\.json$/, "/env.example.json");
+    fs.renameSync(path.join(project19, ref), path.join(project19, publicRef));
+    return publicRef;
+  });
+  fs.writeFileSync(treePath, JSON.stringify(tree));
   const viewer = path.join(target, 'projeto_20');
   const catalog = Object.fromEntries(Object.entries({ mds: /\.md$/i, htmls: /\.html?$/i }).map(([dir, pattern]) => [
     dir,
