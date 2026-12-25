@@ -13,3 +13,15 @@ Abra a raiz no VS Code e execute index.html com Live Server. A descoberta autom�
 
 ## Visualizadores
 MDs: somente .md, seções e blocos de código colapsáveis. HTMLs: somente .html/.htm, visualização em iframe. Arquivos com recursos externos ou caminhos absolutos podem precisar de ajustes próprios para GitHub Pages. Não publique documentos confidenciais em sites públicos.
+
+## JSON Universal
+
+Abra o [Universal JSON Studio](htmls/Universal_JSON_Studio_V3.html) e selecione o
+[Markdown V3 seccionado](mds/01_AdvogadoJa_Universal_JSON_V3_Seccionado.md) ou o
+[JSON V3 extraído](jsons/01_AdvogadoJa_Universal_JSON_V3_Seccionado.json).
+O Studio também abre a V2 e exporta no formato do documento importado.
+
+O V3 representa uma revisão estática. O código Next.js do Acompanhamento é a
+fonte de implementação e pode ter alterações posteriores ao inventário no V3.
+O contrato agregado em prototipo/dist/contrato_aplicacao.json pertence ao
+visualizador do protótipo e tem formato próprio.
