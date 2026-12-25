@@ -12,6 +12,7 @@ const projects = [
   "projeto_16",
   "projeto_17",
   "projeto_18",
+  "projeto_19",
   "projeto_20",
 ];
 const prototype16 = path.join("projeto_16", "prototipo");
@@ -85,7 +86,7 @@ function assemble(source = root, compiled = out, target = dist) {
       return false;
     return (
       ![".git", "node_modules", ".next", "__pycache__"].includes(name) &&
-      !/^\.env(?:\.|$)/.test(name) &&
+      (!/^\.env(?:\.|$)/.test(name) || (rel[0] === 'projeto_19' && rel[1] === 'data' && rel[2] === 'files' && name === '.env.example.json')) &&
       !/\.(pem|key)$/i.test(name)
     );
   };
