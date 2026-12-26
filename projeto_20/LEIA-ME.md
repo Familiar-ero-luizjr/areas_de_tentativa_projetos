@@ -25,3 +25,27 @@ O V3 representa uma revisão estática. O código Next.js do Acompanhamento é a
 fonte de implementação e pode ter alterações posteriores ao inventário no V3.
 O contrato agregado em prototipo/dist/contrato_aplicacao.json pertence ao
 visualizador do protótipo e tem formato próprio.
+
+## Piloto Cliente e organização do JSON
+
+O [visualizador](htmls/Piloto_Jornada_Cliente.html) apresenta Telas, Árvore JSON e
+Markdown a partir do [mesmo arquivo](jsons/Piloto_Jornada_Cliente.json).
+
+| Seção | O que editar |
+| --- | --- |
+| layouts | Posição das regiões e componentes que as ocupam. |
+| components | Contrato e estados que pertencem ao componente. O Menu declara aberto e fechado aqui. |
+| styles | Estilos compartilhados. A rotação do Plus está na regra brandPlus. |
+| libraries e implementations | Biblioteca por tecnologia, adaptador e alternativas. O mapa declara o mesmo contrato para a versão ilustrativa do HTML e para o Leaflet observado no frontend. |
+| data | Conta, solicitações e profissionais fictícios do piloto. |
+| screens | Composição e estados de cada tela. A Home Cliente é client_home e contém quatro estados em states. |
+
+Para testar um raio novo, acrescente um estado em client_home.states. Os
+filtros do estado enviam o mesmo recorte aos marcadores ilustrativos e aos
+cartões. Para alterar o Plus, edite brandPlus uma vez. Ao importar o JSON,
+todas as telas que usam o cabeçalho recebem o estilo.
+
+As capturas do frontend orientam a prévia local. O mapa do piloto é
+ilustrativo. Suporte e saída aparecem para inspeção visual. O Menu do V2
+apresenta outro conjunto de itens e o recorte comparado do V2 não inclui
+o controle Somente online.
