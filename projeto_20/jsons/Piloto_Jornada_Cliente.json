@@ -1,0 +1,791 @@
+{
+  "schema": "advogadoja-piloto-cliente/1",
+  "project": {
+    "name": "AdvogadoJá Plus",
+    "scope": "Home Cliente e telas relacionadas",
+    "status": "Prévia visual independente",
+    "reference": "Capturas de homologação do frontend em celular e computador",
+    "initialScreen": "client_home"
+  },
+  "layouts": {
+    "client_shell": {
+      "styleRef": "app",
+      "regions": [
+        {
+          "id": "header",
+          "componentRef": "header"
+        },
+        {
+          "id": "title",
+          "componentRef": "title_header"
+        },
+        {
+          "id": "main"
+        },
+        {
+          "id": "overlay",
+          "componentRef": "menu_drawer"
+        }
+      ]
+    }
+  },
+  "components": {
+    "header": {
+      "label": "Cabeçalho compartilhado",
+      "styleRef": "header",
+      "children": [
+        {
+          "id": "open_menu",
+          "componentRef": "action",
+          "props": {
+            "label": "Abrir menu",
+            "icon": "menu",
+            "action": "openMenu"
+          }
+        },
+        {
+          "id": "identity",
+          "componentRef": "brand",
+          "props": {
+            "name": "AdvogadoJá",
+            "emphasis": "Plus",
+            "symbol": "pin",
+            "area": "Cliente"
+          }
+        },
+        {
+          "id": "notifications",
+          "componentRef": "action",
+          "props": {
+            "label": "Notificações",
+            "icon": "bell",
+            "previewOnly": true
+          }
+        }
+      ]
+    },
+    "brand": {
+      "label": "Marca, símbolo e área",
+      "styleRef": "brand"
+    },
+    "title_header": {
+      "label": "Faixa de título da tela",
+      "styleRef": "title"
+    },
+    "menu_drawer": {
+      "label": "Menu lateral compartilhado",
+      "styleRef": "menu",
+      "dataRef": "menuItems"
+    },
+    "headline": {
+      "label": "Título de conteúdo",
+      "styleRef": "headline"
+    },
+    "text": {
+      "label": "Texto descritivo",
+      "styleRef": "bodyText"
+    },
+    "section": {
+      "label": "Agrupamento de conteúdo",
+      "styleRef": "stack"
+    },
+    "card": {
+      "label": "Superfície de conteúdo",
+      "styleRef": "card"
+    },
+    "row": {
+      "label": "Fila de controles",
+      "styleRef": "row"
+    },
+    "action": {
+      "label": "Botão de ação",
+      "styleRef": "button"
+    },
+    "field": {
+      "label": "Campo de formulário",
+      "styleRef": "field"
+    },
+    "choices": {
+      "label": "Grupo de opções",
+      "styleRef": "choices"
+    },
+    "list": {
+      "label": "Lista de cartões",
+      "styleRef": "stack"
+    },
+    "location_map": {
+      "label": "Mapa da busca",
+      "styleRef": "map",
+      "dataRef": "professionals"
+    }
+  },
+  "styles": {
+    "tokens": {
+      "navy": "#10233f",
+      "ink": "#122746",
+      "muted": "#536782",
+      "canvas": "#eef2f6",
+      "white": "#ffffff",
+      "line": "#d6e1ee",
+      "soft": "#e8f0fb",
+      "accent": "#d9b65b",
+      "drawer": "#394675",
+      "radius": "13px",
+      "gap": "16px",
+      "pageWidth": "960px"
+    },
+    "rules": {
+      "app": {
+        "backgroundColor": "canvas",
+        "color": "ink"
+      },
+      "header": {
+        "backgroundColor": "navy",
+        "color": "white",
+        "minHeight": "64px",
+        "paddingInline": "16px",
+        "gap": "12px"
+      },
+      "brand": {
+        "color": "white",
+        "gap": "7px"
+      },
+      "title": {
+        "backgroundColor": "white",
+        "paddingInline": "18px",
+        "minHeight": "40px",
+        "fontSize": "13px"
+      },
+      "menu": {
+        "backgroundColor": "drawer",
+        "color": "white",
+        "width": "300px",
+        "padding": "16px"
+      },
+      "headline": {
+        "fontSize": "22px",
+        "lineHeight": "1.2",
+        "fontWeight": "750"
+      },
+      "bodyText": {
+        "color": "muted",
+        "fontSize": "14px",
+        "lineHeight": "1.55"
+      },
+      "stack": {
+        "gap": "12px"
+      },
+      "card": {
+        "backgroundColor": "white",
+        "borderColor": "line",
+        "borderRadius": "radius",
+        "padding": "16px",
+        "gap": "12px"
+      },
+      "row": {
+        "gap": "8px"
+      },
+      "button": {
+        "borderRadius": "8px",
+        "minHeight": "40px"
+      },
+      "field": {
+        "backgroundColor": "white",
+        "borderColor": "line",
+        "borderRadius": "8px",
+        "minHeight": "43px"
+      },
+      "choices": {
+        "gap": "8px"
+      },
+      "map": {
+        "minHeight": "180px",
+        "borderRadius": "radius",
+        "borderColor": "line"
+      }
+    }
+  },
+  "implementations": {
+    "html": {
+      "default": {
+        "kind": "native",
+        "description": "Elementos HTML, CSS e JavaScript do visualizador"
+      },
+      "overrides": {
+        "location_map": {
+          "kind": "native",
+          "adapter": "mapPlaceholder",
+          "status": "prévia offline"
+        }
+      }
+    },
+    "nextjs": {
+      "default": {
+        "kind": "native",
+        "description": "Componente React que recebe as propriedades do modelo",
+        "status": "exemplo de associação"
+      },
+      "overrides": {
+        "location_map": {
+          "kind": "library",
+          "package": "leaflet",
+          "adapter": "LocationMapAdapter",
+          "status": "exemplo de adaptação"
+        }
+      }
+    }
+  },
+  "data": {
+    "menuItems": [
+      {
+        "label": "Início",
+        "screenRef": "client_home"
+      },
+      {
+        "label": "Localização",
+        "screenRef": "client_location"
+      },
+      {
+        "label": "Minhas solicitações",
+        "screenRef": "client_requests"
+      },
+      {
+        "label": "Contatos liberados",
+        "screenRef": "client_contacts"
+      },
+      {
+        "label": "Meu perfil",
+        "screenRef": "client_profile"
+      },
+      {
+        "label": "Planos",
+        "screenRef": "plans"
+      },
+      {
+        "label": "Configurações",
+        "screenRef": "client_settings"
+      }
+    ],
+    "professionals": [
+      {
+        "title": "Dr. Rafael Costa",
+        "detail": "OAB/SP 445566 · Criminal · Trabalhista · 0,6 km",
+        "status": "Online",
+        "distanceKm": 0.6,
+        "screenRef": "professional_profile"
+      },
+      {
+        "title": "Ravi Simulação",
+        "detail": "OAB/SE · Cível · Trabalhista · 1,0 km",
+        "status": "Online",
+        "distanceKm": 1,
+        "screenRef": "professional_profile"
+      },
+      {
+        "title": "Dra. Beatriz Lima",
+        "detail": "OAB/SP · Família · Cível · 2,5 km",
+        "status": "Offline",
+        "distanceKm": 2.5,
+        "screenRef": "professional_profile"
+      }
+    ],
+    "requests": [
+      {
+        "title": "Cível",
+        "detail": "Consultoria · Ravi Simulação",
+        "status": "Expirada",
+        "screenRef": "client_request_detail"
+      },
+      {
+        "title": "Cível",
+        "detail": "Atendimento fictício de homologação",
+        "status": "Encerrada",
+        "screenRef": "client_request_detail"
+      }
+    ]
+  },
+  "screens": {
+    "client_home": {
+      "title": "Início",
+      "tab": "Home Cliente",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "headline",
+          "props": {
+            "text": "Encontre profissionais perto de você"
+          }
+        },
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Filtrar profissionais",
+                "level": 2
+              }
+            },
+            {
+              "componentRef": "choices",
+              "props": {
+                "label": "Tipo de atendimento",
+                "options": [
+                  "Todos",
+                  "Contato prioritário",
+                  "Consultoria"
+                ],
+                "initial": "Todos"
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Áreas",
+                "options": [
+                  "Todas as áreas",
+                  "Cível",
+                  "Criminal",
+                  "Família",
+                  "Trabalhista"
+                ]
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Raio de busca",
+                "type": "range",
+                "min": 0,
+                "max": 4178,
+                "initial": 10,
+                "unit": "km",
+                "name": "radius"
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Somente online",
+                "type": "checkbox",
+                "name": "online"
+              }
+            },
+            {
+              "componentRef": "row",
+              "children": [
+                {
+                  "componentRef": "action",
+                  "props": {
+                    "label": "Aplicar filtro",
+                    "action": "applyFilters"
+                  }
+                },
+                {
+                  "componentRef": "action",
+                  "props": {
+                    "label": "Limpar filtros",
+                    "action": "resetFilters",
+                    "variant": "secondary"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "componentRef": "section",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Profissionais próximos",
+                "level": 2
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "Mapa e lista usam sempre o mesmo recorte."
+              }
+            },
+            {
+              "componentRef": "location_map"
+            },
+            {
+              "componentRef": "list",
+              "props": {
+                "dataRef": "professionals",
+                "empty": "Nenhum profissional encontrado."
+              }
+            }
+          ]
+        }
+      ],
+      "states": {
+        "initial": {
+          "label": "Inicial"
+        },
+        "no_results": {
+          "label": "Sem resultados",
+          "emptyData": "professionals"
+        }
+      }
+    },
+    "professional_profile": {
+      "title": "Perfil profissional",
+      "tab": "Profissional",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Rafael Costa",
+                "fromSelection": "title"
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "OAB SP 445566 · Criminal · Trabalhista",
+                "fromSelection": "detail"
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "Online",
+                "fromSelection": "status"
+              }
+            }
+          ]
+        },
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Tipo de atendimento",
+                "options": [
+                  "Consultoria",
+                  "Contato prioritário"
+                ]
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Área",
+                "options": [
+                  "Selecione",
+                  "Criminal",
+                  "Trabalhista"
+                ]
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Descrição (opcional)",
+                "type": "textarea"
+              }
+            },
+            {
+              "componentRef": "action",
+              "props": {
+                "label": "Solicitar atendimento",
+                "previewOnly": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "client_requests": {
+      "title": "Minhas solicitações",
+      "tab": "Solicitações",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "text",
+          "props": {
+            "text": "Acompanhe solicitações pendentes, aceitas e recusadas."
+          }
+        },
+        {
+          "componentRef": "choices",
+          "props": {
+            "label": "Status da solicitação",
+            "options": [
+              "Todas",
+              "Pendentes",
+              "Aceitas",
+              "Recusadas",
+              "Canceladas",
+              "Encerradas",
+              "Expiradas"
+            ],
+            "initial": "Todas",
+            "filterData": "requests",
+            "valueMap": {
+              "Encerradas": "Encerrada",
+              "Expiradas": "Expirada"
+            }
+          }
+        },
+        {
+          "componentRef": "list",
+          "props": {
+            "dataRef": "requests",
+            "empty": "Nenhuma solicitação neste status."
+          }
+        }
+      ],
+      "states": {
+        "history": {
+          "label": "Com histórico"
+        },
+        "empty": {
+          "label": "Sem solicitações",
+          "emptyData": "requests"
+        }
+      }
+    },
+    "client_request_detail": {
+      "title": "Detalhes da solicitação",
+      "tab": "Detalhe",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Cível",
+                "fromSelection": "title"
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "Ravi Simulação · Consultoria",
+                "fromSelection": "detail"
+              }
+            },
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Expirada",
+                "fromSelection": "status",
+                "level": 2
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "Solicitação fictícia para homologação"
+              }
+            }
+          ]
+        },
+        {
+          "componentRef": "action",
+          "props": {
+            "label": "Voltar às solicitações",
+            "screenRef": "client_requests",
+            "variant": "secondary"
+          }
+        }
+      ]
+    },
+    "client_contacts": {
+      "title": "Contatos liberados",
+      "tab": "Contatos",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "text",
+          "props": {
+            "text": "Acompanhe os contatos aceitos e liberados."
+          }
+        },
+        {
+          "componentRef": "card",
+          "props": {
+            "align": "center"
+          },
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Nenhum contato liberado.",
+                "level": 2
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "As solicitações aparecerão aqui quando forem criadas."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "client_profile": {
+      "title": "Meu perfil",
+      "tab": "Perfil",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Identidade"
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Nome civil",
+                "initial": "Mara Cenário"
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Data de nascimento",
+                "type": "date",
+                "initial": "1990-01-01"
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "CPF não pode ser alterado por esta tela."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "plans": {
+      "title": "Planos",
+      "tab": "Planos",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "choices",
+          "props": {
+            "label": "Visão de planos",
+            "options": [
+              "Disponíveis",
+              "Meus planos",
+              "Histórico"
+            ],
+            "initial": "Disponíveis",
+            "previewOnly": true
+          }
+        },
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Cliente Essencial"
+              }
+            },
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Gratuito",
+                "level": 2
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "Busca de profissionais · Solicitações e histórico · Contatos liberados"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "client_settings": {
+      "title": "Configurações",
+      "tab": "Configurações",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "headline",
+              "props": {
+                "text": "Como prefere ser contatado?"
+              }
+            },
+            {
+              "componentRef": "text",
+              "props": {
+                "text": "Escolha os canais que funcionam para você."
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "WhatsApp",
+                "type": "checkbox",
+                "initial": true
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "Ligação",
+                "type": "checkbox",
+                "initial": false
+              }
+            },
+            {
+              "componentRef": "field",
+              "props": {
+                "label": "E-mail",
+                "type": "checkbox",
+                "initial": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "client_location": {
+      "title": "Minha localização",
+      "tab": "Localização",
+      "layoutRef": "client_shell",
+      "main": [
+        {
+          "componentRef": "card",
+          "children": [
+            {
+              "componentRef": "action",
+              "props": {
+                "label": "Usar localização atual",
+                "previewOnly": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

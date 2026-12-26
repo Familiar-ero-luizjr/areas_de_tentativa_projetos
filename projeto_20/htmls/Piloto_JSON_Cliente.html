@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estrutura do JSON Cliente</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eef4;color:#142642;font:15px/1.45 system-ui,sans-serif}button,input,select,textarea{font:inherit}button,select,input[type=range],summary{cursor:pointer}button{background:white;border:1px solid #c6d4e3;border-radius:8px;color:inherit;padding:.55rem .75rem;font-weight:650}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2874cf;outline-offset:2px}button[aria-pressed=true],button[aria-current=true]{background:#dbe9fb;border-color:#96b8e5}h1,h2,p{margin:0}a{color:inherit}
+[hidden]{display:none!important}
+.view-tabs{margin-top:14px;border-bottom:1px solid #d6e1ee;padding-bottom:8px}
+.view-tabs [aria-selected=true]{background:#10233f;color:white;border-color:#10233f}
+.markdown{max-width:1100px;margin:auto;padding:20px clamp(12px,3vw,30px)}
+.markdown h2{font-size:20px;margin:24px 0 8px}
+.markdown h3{font-size:16px;margin:18px 0 8px}
+.markdown pre{margin:0;overflow:auto;background:white;border:1px solid #d6e1ee;border-radius:8px;padding:14px;font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:2}
+.markdown .md-format{display:inline-block;margin-bottom:7px;color:#536782;font:12px ui-monospace,Consolas,monospace}
+.toolbar{background:white;padding:14px clamp(12px,3vw,30px);border-bottom:1px solid #c6d4e3}.toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar h1{font-size:19px}.toolbar small,.muted{color:#536782}.tools,.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tools select{max-width:150px}.tabs{margin-top:12px}.tabs button{font-size:13px}.status{display:block;min-height:1.3em;margin-top:5px}.error{color:#a02130}
+.stage{padding:18px;overflow:auto}.viewport{width:100%;margin:auto;max-width:1440px;position:relative;isolation:isolate;border:1px solid #c6d4e3;border-radius:10px;overflow:hidden}.viewport.mobile{width:min(100%,390px)}.app{min-height:650px}.app [data-region]{position:relative}.main{width:min(100%,var(--pageWidth,960px));margin:auto;display:grid;gap:18px;padding:20px 16px 26px}.portal-header{display:flex;align-items:center;justify-content:space-between}.portal-header>.brand{margin-right:auto}.brand{display:flex;flex-direction:column;justify-content:center}.brand-mark{display:flex;align-items:center;gap:8px;font-weight:850;white-space:nowrap}.brand-mark em{color:var(--accent);font-size:.75em;font-weight:850;margin-left:2px}.brand small{font-weight:700;font-size:11px;line-height:1.1}.brand svg,.icon-button svg{width:24px;height:24px}.icon-button{color:white;background:#ffffff12;border:0;min-width:40px;display:grid;place-items:center;padding:8px}.portal-title{display:flex;align-items:center;font-weight:750;border-bottom:1px solid var(--line)}
+.stack,.card{display:grid;align-content:start}.card{border:1px solid;box-shadow:0 3px 12px #13244208}.card h2{font-size:17px}.row,.choices{display:flex;align-items:center;flex-wrap:wrap}.row>*{flex:1}.choices-label{width:100%;font-weight:750;font-size:13px}.choices button{font-size:12px}.primary{background:var(--navy);color:white}.secondary{background:var(--white);color:var(--navy)}.field-label{display:grid;gap:5px;font-size:14px}.field-label>input:not([type=range]),.field-label>select,.field-label>textarea{width:100%;border:1px solid;padding:8px;color:inherit}.check{display:flex;align-items:center;gap:8px}.range-line{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center}.range-line input{width:100%;accent-color:var(--navy)}
+.map{border:1px dashed;display:grid;place-content:center;background:#e9eef4;color:#536782;text-align:center;padding:14px}.item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left}.item small{display:block;font-weight:400;margin-top:2px;color:var(--muted)}.pill{font-size:11px;border-radius:20px;padding:4px 8px;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.viewport [data-region=overlay]{position:absolute;inset:0;pointer-events:none}.drawer-layer{position:absolute;inset:0;z-index:1;pointer-events:auto;background:#0b172ca0;display:flex}.drawer{height:100%;max-width:85%;overflow:auto}.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.drawer details summary{font-size:12px;font-weight:750;letter-spacing:.04em;padding:8px}.drawer nav button{width:100%;background:transparent;color:white;text-align:left;border:0}.drawer nav button[aria-current=true]{background:#ffffff21}.backdrop{flex:1;background:transparent;border:0}
+.viewport[data-inspect=true] [data-region]{outline:1px dashed #e88e2e;outline-offset:-2px}.viewport[data-inspect=true] [data-region]:not([data-region=overlay])::before{content:attr(data-inspect-label);position:absolute;right:2px;top:2px;background:#ffedbf;color:#53340e;font:11px monospace;padding:2px 4px;z-index:1;pointer-events:none}
+.inspector{max-width:1100px;margin:auto;padding:20px clamp(12px,3vw,30px)}.inspector details{border:1px solid #d6e1ee;border-radius:8px;background:white;margin:6px 0}.inspector details>summary{padding:9px 12px;font-weight:650}.branch{margin:0 9px 9px 16px}.leaf{padding:5px 8px;overflow-wrap:anywhere;font:13px/1.45 ui-monospace,Consolas,monospace}.leaf strong{color:#153761}.leaf button{padding:2px 6px;font:inherit}.tree-count{margin-left:9px;color:#536782;font-size:12px;font-weight:500}.highlight{outline:2px solid #2874cf}
+@media(max-width:550px){.stage{padding:8px}.main{gap:14px}.toolbar{padding:10px}.tabs{gap:5px}.inspector .branch{margin-left:9px}.viewport.mobile{width:100%}}
+</style>
+</head>
+<body data-mode="json">
+<header class="toolbar">
+  <div class="toolbar-row">
+    <div><h1>Estrutura do JSON Cliente</h1><small>AdvogadoJá Plus · prévia offline com dados fictícios</small></div>
+    <div class="tools">
+      <button id="importButton" type="button">Importar JSON</button>
+      <input id="inputFile" type="file" accept=".json,application/json" hidden>
+      <button id="exportButton" type="button">Exportar JSON</button>
+    </div>
+  </div>
+  <div id="viewTabs" class="tabs view-tabs" role="tablist" aria-label="Visualização do piloto">
+    <button id="viewVisual" role="tab" type="button" data-view="visual" aria-controls="stage" aria-selected="false" tabindex="-1">Telas</button>
+    <button id="viewJson" role="tab" type="button" data-view="json" aria-controls="tree" aria-selected="false" tabindex="-1">Árvore JSON</button>
+    <button id="viewMarkdown" role="tab" type="button" data-view="markdown" aria-controls="markdown" aria-selected="false" tabindex="-1">Markdown</button>
+  </div>
+  <div id="previewControls" class="tabs" hidden>
+    <button id="widthButton" type="button" aria-pressed="false">Modo celular</button>
+    <button id="regionsButton" type="button" aria-pressed="false">Mostrar regiões</button>
+    <label>Estado <select id="statePicker"></select></label>
+  </div>
+  <nav id="tabs" class="tabs" aria-label="Telas da jornada" hidden></nav>
+  <div id="treeControls" class="tabs" hidden>
+    <button id="expandButton" type="button">Abrir seções</button>
+    <button id="collapseButton" type="button">Recolher tudo</button>
+  </div>
+  <div id="markdownControls" class="tabs" hidden>
+    <button id="downloadMarkdown" type="button">Baixar Markdown</button>
+  </div>
+  <output id="status" class="status muted" aria-live="polite"></output>
+</header>
+<main>
+  <section id="stage" class="stage" role="tabpanel" aria-labelledby="viewVisual" hidden><div id="viewport" class="viewport"></div></section>
+  <section id="tree" class="inspector" role="tabpanel" aria-labelledby="viewJson" tabindex="0" hidden></section>
+  <section id="markdown" class="markdown" role="tabpanel" aria-labelledby="viewMarkdown" tabindex="0" hidden></section>
+</main>
+<script type="application/json" id="seed">{"schema":"advogadoja-piloto-cliente/1","project":{"name":"AdvogadoJá Plus","scope":"Home Cliente e telas relacionadas","status":"Prévia visual independente","reference":"Capturas de homologação do frontend em celular e computador","initialScreen":"client_home"},"layouts":{"client_shell":{"styleRef":"app","regions":[{"id":"header","componentRef":"header"},{"id":"title","componentRef":"title_header"},{"id":"main"},{"id":"overlay","componentRef":"menu_drawer"}]}},"components":{"header":{"label":"Cabeçalho compartilhado","styleRef":"header","children":[{"id":"open_menu","componentRef":"action","props":{"label":"Abrir menu","icon":"menu","action":"openMenu"}},{"id":"identity","componentRef":"brand","props":{"name":"AdvogadoJá","emphasis":"Plus","symbol":"pin","area":"Cliente"}},{"id":"notifications","componentRef":"action","props":{"label":"Notificações","icon":"bell","previewOnly":true}}]},"brand":{"label":"Marca, símbolo e área","styleRef":"brand"},"title_header":{"label":"Faixa de título da tela","styleRef":"title"},"menu_drawer":{"label":"Menu lateral compartilhado","styleRef":"menu","dataRef":"menuItems"},"headline":{"label":"Título de conteúdo","styleRef":"headline"},"text":{"label":"Texto descritivo","styleRef":"bodyText"},"section":{"label":"Agrupamento de conteúdo","styleRef":"stack"},"card":{"label":"Superfície de conteúdo","styleRef":"card"},"row":{"label":"Fila de controles","styleRef":"row"},"action":{"label":"Botão de ação","styleRef":"button"},"field":{"label":"Campo de formulário","styleRef":"field"},"choices":{"label":"Grupo de opções","styleRef":"choices"},"list":{"label":"Lista de cartões","styleRef":"stack"},"location_map":{"label":"Mapa da busca","styleRef":"map","dataRef":"professionals"}},"styles":{"tokens":{"navy":"#10233f","ink":"#122746","muted":"#536782","canvas":"#eef2f6","white":"#ffffff","line":"#d6e1ee","soft":"#e8f0fb","accent":"#d9b65b","drawer":"#394675","radius":"13px","gap":"16px","pageWidth":"960px"},"rules":{"app":{"backgroundColor":"canvas","color":"ink"},"header":{"backgroundColor":"navy","color":"white","minHeight":"64px","paddingInline":"16px","gap":"12px"},"brand":{"color":"white","gap":"7px"},"title":{"backgroundColor":"white","paddingInline":"18px","minHeight":"40px","fontSize":"13px"},"menu":{"backgroundColor":"drawer","color":"white","width":"300px","padding":"16px"},"headline":{"fontSize":"22px","lineHeight":"1.2","fontWeight":"750"},"bodyText":{"color":"muted","fontSize":"14px","lineHeight":"1.55"},"stack":{"gap":"12px"},"card":{"backgroundColor":"white","borderColor":"line","borderRadius":"radius","padding":"16px","gap":"12px"},"row":{"gap":"8px"},"button":{"borderRadius":"8px","minHeight":"40px"},"field":{"backgroundColor":"white","borderColor":"line","borderRadius":"8px","minHeight":"43px"},"choices":{"gap":"8px"},"map":{"minHeight":"180px","borderRadius":"radius","borderColor":"line"}}},"implementations":{"html":{"default":{"kind":"native","description":"Elementos HTML, CSS e JavaScript do visualizador"},"overrides":{"location_map":{"kind":"native","adapter":"mapPlaceholder","status":"prévia offline"}}},"nextjs":{"default":{"kind":"native","description":"Componente React que recebe as propriedades do modelo","status":"exemplo de associação"},"overrides":{"location_map":{"kind":"library","package":"leaflet","adapter":"LocationMapAdapter","status":"exemplo de adaptação"}}}},"data":{"menuItems":[{"label":"Início","screenRef":"client_home"},{"label":"Localização","screenRef":"client_location"},{"label":"Minhas solicitações","screenRef":"client_requests"},{"label":"Contatos liberados","screenRef":"client_contacts"},{"label":"Meu perfil","screenRef":"client_profile"},{"label":"Planos","screenRef":"plans"},{"label":"Configurações","screenRef":"client_settings"}],"professionals":[{"title":"Dr. Rafael Costa","detail":"OAB/SP 445566 · Criminal · Trabalhista · 0,6 km","status":"Online","distanceKm":0.6,"screenRef":"professional_profile"},{"title":"Ravi Simulação","detail":"OAB/SE · Cível · Trabalhista · 1,0 km","status":"Online","distanceKm":1,"screenRef":"professional_profile"},{"title":"Dra. Beatriz Lima","detail":"OAB/SP · Família · Cível · 2,5 km","status":"Offline","distanceKm":2.5,"screenRef":"professional_profile"}],"requests":[{"title":"Cível","detail":"Consultoria · Ravi Simulação","status":"Expirada","screenRef":"client_request_detail"},{"title":"Cível","detail":"Atendimento fictício de homologação","status":"Encerrada","screenRef":"client_request_detail"}]},"screens":{"client_home":{"title":"Início","tab":"Home Cliente","layoutRef":"client_shell","main":[{"componentRef":"headline","props":{"text":"Encontre profissionais perto de você"}},{"componentRef":"card","children":[{"componentRef":"headline","props":{"text":"Filtrar profissionais","level":2}},{"componentRef":"choices","props":{"label":"Tipo de atendimento","options":["Todos","Contato prioritário","Consultoria"],"initial":"Todos"}},{"componentRef":"field","props":{"label":"Áreas","options":["Todas as áreas","Cível","Criminal","Família","Trabalhista"]}},{"componentRef":"field","props":{"label":"Raio de busca","type":"range","min":0,"max":4178,"initial":10,"unit":"km","name":"radius"}},{"componentRef":"field","props":{"label":"Somente online","type":"checkbox","name":"online"}},{"componentRef":"row","children":[{"componentRef":"action","props":{"label":"Aplicar filtro","action":"applyFilters"}},{"componentRef":"action","props":{"label":"Limpar filtros","action":"resetFilters","variant":"secondary"}}]}]},{"componentRef":"section","children":[{"componentRef":"headline","props":{"text":"Profissionais próximos","level":2}},{"componentRef":"text","props":{"text":"Mapa e lista usam sempre o mesmo recorte."}},{"componentRef":"location_map"},{"componentRef":"list","props":{"dataRef":"professionals","empty":"Nenhum profissional encontrado."}}]}],"states":{"initial":{"label":"Inicial"},"no_results":{"label":"Sem resultados","emptyData":"professionals"}}},"professional_profile":{"title":"Perfil profissional","tab":"Profissional","layoutRef":"client_shell","main":[{"componentRef":"card","children":[{"componentRef":"headline","props":{"text":"Rafael Costa","fromSelection":"title"}},{"componentRef":"text","props":{"text":"OAB SP 445566 · Criminal · Trabalhista","fromSelection":"detail"}},{"componentRef":"text","props":{"text":"Online","fromSelection":"status"}}]},{"componentRef":"card","children":[{"componentRef":"field","props":{"label":"Tipo de atendimento","options":["Consultoria","Contato prioritário"]}},{"componentRef":"field","props":{"label":"Área","options":["Selecione","Criminal","Trabalhista"]}},{"componentRef":"field","props":{"label":"Descrição (opcional)","type":"textarea"}},{"componentRef":"action","props":{"label":"Solicitar atendimento","previewOnly":true}}]}]},"client_requests":{"title":"Minhas solicitações","tab":"Solicitações","layoutRef":"client_shell","main":[{"componentRef":"text","props":{"text":"Acompanhe solicitações pendentes, aceitas e recusadas."}},{"componentRef":"choices","props":{"label":"Status da solicitação","options":["Todas","Pendentes","Aceitas","Recusadas","Canceladas","Encerradas","Expiradas"],"initial":"Todas","filterData":"requests","valueMap":{"Encerradas":"Encerrada","Expiradas":"Expirada"}}},{"componentRef":"list","props":{"dataRef":"requests","empty":"Nenhuma solicitação neste status."}}],"states":{"history":{"label":"Com histórico"},"empty":{"label":"Sem solicitações","emptyData":"requests"}}},"client_request_detail":{"title":"Detalhes da solicitação","tab":"Detalhe","layoutRef":"client_shell","main":[{"componentRef":"card","children":[{"componentRef":"headline","props":{"text":"Cível","fromSelection":"title"}},{"componentRef":"text","props":{"text":"Ravi Simulação · Consultoria","fromSelection":"detail"}},{"componentRef":"headline","props":{"text":"Expirada","fromSelection":"status","level":2}},{"componentRef":"text","props":{"text":"Solicitação fictícia para homologação"}}]},{"componentRef":"action","props":{"label":"Voltar às solicitações","screenRef":"client_requests","variant":"secondary"}}]},"client_contacts":{"title":"Contatos liberados","tab":"Contatos","layoutRef":"client_shell","main":[{"componentRef":"text","props":{"text":"Acompanhe os contatos aceitos e liberados."}},{"componentRef":"card","props":{"align":"center"},"children":[{"componentRef":"headline","props":{"text":"Nenhum contato liberado.","level":2}},{"componentRef":"text","props":{"text":"As solicitações aparecerão aqui quando forem criadas."}}]}]},"client_profile":{"title":"Meu perfil","tab":"Perfil","layoutRef":"client_shell","main":[{"componentRef":"card","children":[{"componentRef":"headline","props":{"text":"Identidade"}},{"componentRef":"field","props":{"label":"Nome civil","initial":"Mara Cenário"}},{"componentRef":"field","props":{"label":"Data de nascimento","type":"date","initial":"1990-01-01"}},{"componentRef":"text","props":{"text":"CPF não pode ser alterado por esta tela."}}]}]},"plans":{"title":"Planos","tab":"Planos","layoutRef":"client_shell","main":[{"componentRef":"choices","props":{"label":"Visão de planos","options":["Disponíveis","Meus planos","Histórico"],"initial":"Disponíveis","previewOnly":true}},{"componentRef":"card","children":[{"componentRef":"headline","props":{"text":"Cliente Essencial"}},{"componentRef":"headline","props":{"text":"Gratuito","level":2}},{"componentRef":"text","props":{"text":"Busca de profissionais · Solicitações e histórico · Contatos liberados"}}]}]},"client_settings":{"title":"Configurações","tab":"Configurações","layoutRef":"client_shell","main":[{"componentRef":"card","children":[{"componentRef":"headline","props":{"text":"Como prefere ser contatado?"}},{"componentRef":"text","props":{"text":"Escolha os canais que funcionam para você."}},{"componentRef":"field","props":{"label":"WhatsApp","type":"checkbox","initial":true}},{"componentRef":"field","props":{"label":"Ligação","type":"checkbox","initial":false}},{"componentRef":"field","props":{"label":"E-mail","type":"checkbox","initial":true}}]}]},"client_location":{"title":"Minha localização","tab":"Localização","layoutRef":"client_shell","main":[{"componentRef":"card","children":[{"componentRef":"action","props":{"label":"Usar localização atual","previewOnly":true}}]}]}}}</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const viewTabs = [...get("viewTabs").querySelectorAll('[role="tab"]')];
+let currentView = document.body.dataset.mode;
+const viewport = get("viewport");
+const own = (value, key) => Object.hasOwn(value, key);
+const object = value => value && typeof value === "object" && !Array.isArray(value);
+const supported = new Set(["header","brand","title_header","menu_drawer","headline","text","section","card","row","action","field","choices","list","location_map"]);
+const regionIds = new Set(["header","title","main","overlay"]);
+const cssKeys = new Set(["backgroundColor","color","minHeight","paddingInline","padding","width","gap","fontSize","lineHeight","fontWeight","borderColor","borderRadius"]);
+const cssValue = /^(?:#[0-9a-f]{3,8}|-?\d+(?:\.\d+)?(?:px|rem|em|%)?)$/i;
+const sectionNames = {schema:"Formato",project:"Projeto",layouts:"Posições e layouts",components:"Componentes compartilhados",styles:"Estilos e tokens",implementations:"Implementações por tecnologia",data:"Dados de demonstração",screens:"Telas e estados"};
+const referencePaths = {layoutRef:["layouts"],componentRef:["components"],styleRef:["styles","rules"],screenRef:["screens"],dataRef:["data"]};
+const svgPaths = {
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',
+  pin:'<path d="M19 9c0 5-7 11-7 11S5 14 5 9a7 7 0 1 1 14 0Z"/><circle cx="12" cy="9" r="2.6"/><path d="M6 16c-3 1-4 2-4 3.3C2 22 8 23 12 23s10-1 10-3.7c0-1.3-1-2.3-4-3.3"/>'
+};
+let model, current, stateId, selected, menuOpen, radius, online, rangeDraft, onlineDraft, requestStatus;
+let mobile = false, showRegions = false, triggerMenu;
+const treeNodes = new Map();
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function button(label, onClick, className) {
+  const node = element("button", className, label);
+  node.type = "button";
+  node.addEventListener("click", onClick);
+  return node;
+}
+function status(message, error = false) {
+  get("status").textContent = message;
+  get("status").classList.toggle("error", error);
+}
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden","true");
+  svg.setAttribute("fill","none");
+  svg.setAttribute("stroke","currentColor");
+  svg.setAttribute("stroke-width", name === "pin" ? "1.2" : "1.6");
+  svg.setAttribute("stroke-linecap","round");
+  if (own(svgPaths,name)) svg.innerHTML = svgPaths[name];
+  return svg;
+}
+function lookup(source, path) {
+  return path.reduce((value,key) => value && own(value,key) ? value[key] : undefined,source);
+}
+
+function validate(value) {
+  function fail(message) { throw new Error(message); }
+  if (!object(value) || value.schema !== "advogadoja-piloto-cliente/1")
+    fail("Formato esperado: advogadoja-piloto-cliente/1.");
+  for (const key of ["project","layouts","components","styles","implementations","data","screens"])
+    if (!object(value[key])) fail("Seção inválida ou ausente: " + key);
+  if (!object(value.styles.rules) || !object(value.styles.tokens)) fail("Estilos e tokens inválidos.");
+  const known = key => typeof key === "string" && !["__proto__","prototype","constructor"].includes(key);
+  function walk(node, depth = 0) {
+    if (depth > 40 || !object(node) || !known(node.componentRef) || !own(value.components,node.componentRef))
+      fail("Instância inválida ou componente ausente: " + (node?.componentRef ?? ""));
+    if (node.props !== undefined && !object(node.props)) fail("Propriedades de instância inválidas.");
+    if (node.children !== undefined && !Array.isArray(node.children)) fail("Filhos devem ser uma lista.");
+    for (const child of node.children ?? []) walk(child,depth+1);
+  }
+  for (const [id, config] of Object.entries(value.components)) {
+    if (!supported.has(id) || !object(config) || !own(value.styles.rules,config.styleRef))
+      fail("Componente sem renderizador ou estilo: " + id);
+    if (config.children !== undefined && (id !== "header" || !Array.isArray(config.children)))
+      fail("Composição compartilhada inválida: " + id);
+    for (const child of config.children ?? []) {
+      walk(child);
+      if (!["action","brand"].includes(child.componentRef)) fail("Filho incompatível no cabeçalho.");
+    }
+  }
+  for (const layout of Object.values(value.layouts)) {
+    if (!object(layout) || !own(value.styles.rules,layout.styleRef) || !Array.isArray(layout.regions))
+      fail("Layout inválido.");
+    const slots = new Set();
+    for (const {id,componentRef} of layout.regions) {
+      if (!regionIds.has(id) || slots.has(id)) fail("Região inválida ou repetida: " + id);
+      slots.add(id);
+      if (id !== "main" && componentRef !== {header:"header",title:"title_header",overlay:"menu_drawer"}[id])
+        fail("Componente incompatível com a região " + id);
+      if (componentRef && !own(value.components,componentRef)) fail("Componente de região ausente: " + componentRef);
+    }
+    if (!slots.has("main")) fail("O layout precisa de uma região main.");
+  }
+  for (const [id, screen] of Object.entries(value.screens)) {
+    if (!known(id) || !object(screen) || !Array.isArray(screen.main) || !own(value.layouts,screen.layoutRef))
+      fail("Tela, estrutura ou layout inválido: " + id);
+    for (const node of screen.main) walk(node);
+  }
+  if (!own(value.screens,value.project.initialScreen)) fail("A tela inicial não está no catálogo.");
+  function checkRefs(node) {
+    if (!object(node) && !Array.isArray(node)) return;
+    for (const [key, child] of Object.entries(node)) {
+      if (own(referencePaths,key) && (typeof child !== "string" || lookup(value,[...referencePaths[key],child]) === undefined))
+        fail("Referência inexistente: " + key + " " + child);
+      checkRefs(child);
+    }
+  }
+  checkRefs(value);
+}
+
+function style(node, styleRef) {
+  for (const [key, raw] of Object.entries(model.styles.rules[styleRef] ?? {})) {
+    const value = String(lookup(model,["styles","tokens",raw]) ?? raw);
+    if (cssKeys.has(key) && cssValue.test(value)) node.style[key] = value;
+  }
+  return node;
+}
+function syncTokens() {
+  viewport.removeAttribute("style");
+  for (const [name,value] of Object.entries(model.styles.tokens))
+    if (/^[A-Za-z][A-Za-z0-9]*$/.test(name) && cssValue.test(value)) viewport.style.setProperty("--"+name,value);
+}
+function navigate(id, record) {
+  if (!own(model.screens,id)) return;
+  current = id;
+  selected = record;
+  stateId = "";
+  requestStatus = "";
+  menuOpen = false;
+  renderPreview();
+}
+function catalog(dataRef) {
+  if (model.screens[current].states?.[stateId]?.emptyData === dataRef) return [];
+  const data = model.data[dataRef];
+  if (!Array.isArray(data)) return [];
+  if (dataRef === "professionals")
+    return data.filter(value => value.distanceKm <= radius && (!online || value.status === "Online"));
+  if (dataRef === "requests" && requestStatus) return data.filter(value => value.status === requestStatus);
+  return data;
+}
+function perform(props, source) {
+  if (props.screenRef) navigate(props.screenRef);
+  else if (props.action === "openMenu") {
+    triggerMenu = source;
+    menuOpen = true;
+    renderPreview();
+    viewport.querySelector("[data-close-menu]")?.focus();
+  } else if (props.action === "applyFilters") {
+    radius = rangeDraft;
+    online = onlineDraft;
+    renderPreview();
+    status("Filtro aplicado à lista fictícia.");
+  } else if (props.action === "resetFilters") {
+    radius = rangeDraft = initialRadius();
+    online = onlineDraft = false;
+    renderPreview();
+    status("Filtros limpos.");
+  } else if (props.previewOnly) status("Ação disponível apenas para inspeção visual nesta prévia.");
+}
+function initialRadius() {
+  const find = nodes => {
+    for (const node of nodes) {
+      if (node.props?.name === "radius" && Number.isFinite(node.props.initial)) return node.props.initial;
+      const nested = find(node.children ?? []);
+      if (nested !== undefined) return nested;
+    }
+  };
+  return find(model.screens[model.project.initialScreen].main) ?? 10;
+}
+function drawField(props, styleRef) {
+  const label = element("label", "field-label");
+  if (props.type === "checkbox") {
+    const check = element("input");
+    check.type = "checkbox";
+    check.checked = props.name === "online" ? onlineDraft : Boolean(props.initial);
+    if (props.name === "online") check.onchange = () => { onlineDraft = check.checked; };
+    label.className = "check";
+    label.append(check,document.createTextNode(props.label));
+    return label;
+  }
+  label.append(element("span", null, props.label));
+  if (props.type === "range") {
+    const range = element("input");
+    const number = element("input");
+    range.type = "range";
+    number.type = "number";
+    for (const control of [range,number]) {
+      control.min = props.min;
+      control.max = props.max;
+      control.value = rangeDraft;
+    }
+    range.setAttribute("aria-label",props.label+" em "+props.unit);
+    number.setAttribute("aria-label",props.label+" exato em "+props.unit);
+    range.oninput = () => { rangeDraft = Number(range.value); number.value = range.value; };
+    number.onchange = () => {
+      rangeDraft = Math.max(props.min,Math.min(props.max,Math.round(Number(number.value) || 0)));
+      range.value = number.value = rangeDraft;
+    };
+    const line = element("span","range-line");
+    line.append(range,style(number,styleRef));
+    label.append(line);
+    return label;
+  }
+  const control = element(props.options ? "select" : props.type === "textarea" ? "textarea" : "input");
+  if (control.tagName === "INPUT") control.type = props.type === "date" ? "date" : "text";
+  if (props.options) for (const option of props.options) control.append(element("option", null, option));
+  if (props.initial !== undefined) control.value = props.initial;
+  label.append(style(control,styleRef));
+  return label;
+}
+function mapPlaceholder(props) {
+  return element("div", "map", props.text ?? "Mapa indisponível nesta prévia offline. Confira os resultados na lista.");
+}
+const htmlAdapters = {mapPlaceholder};
+function draw(instance) {
+  const props = instance.props ?? {};
+  const {styleRef} = model.components[instance.componentRef];
+  const value = selected?.[props.fromSelection] ?? props.text;
+  const children = () => (instance.children ?? []).map(draw);
+  let node;
+  switch (instance.componentRef) {
+    case "headline": node = element(props.level === 2 ? "h2" : "h1", null, value); break;
+    case "text": node = element("p", null, value); break;
+    case "field": return drawField(props,styleRef);
+    case "card": case "section": case "row":
+      node = element("section", {card:"card",section:"stack",row:"row"}[instance.componentRef]);
+      if (props.align === "center") node.style.textAlign = "center";
+      node.append(...children());
+      break;
+    case "action":
+      node = button(props.icon ? "" : props.label, event => perform(props,event.currentTarget),
+        props.icon ? "icon-button" : props.variant === "secondary" ? "secondary" : "primary");
+      if (props.icon) { node.append(icon(props.icon)); node.setAttribute("aria-label",props.label); }
+      if (props.action === "openMenu") node.setAttribute("aria-expanded",String(menuOpen));
+      break;
+    case "brand": {
+      node = element("div","brand");
+      const mark = element("span","brand-mark");
+      mark.append(icon(props.symbol),element("span",null,props.name));
+      mark.lastChild.append(element("em",null,props.emphasis));
+      node.append(mark,element("small",null,props.area));
+      break;
+    }
+    case "choices": {
+      node = element("div","choices");
+      node.setAttribute("role","group");
+      node.setAttribute("aria-label",props.label);
+      node.append(element("span","choices-label",props.label));
+      for (const label of props.options ?? []) {
+        const control = button(label,event => {
+          if (props.previewOnly) { perform(props); return; }
+          if (props.filterData === "requests") {
+            requestStatus = label === props.initial ? "" : (props.valueMap?.[label] ?? label);
+            renderPreview();
+            return;
+          }
+          for (const item of node.querySelectorAll("button")) item.setAttribute("aria-pressed",String(item === event.currentTarget));
+        });
+        const active = props.filterData === "requests" && requestStatus
+          ? (props.valueMap?.[label] ?? label) === requestStatus : label === props.initial;
+        control.setAttribute("aria-pressed",String(active));
+        node.append(control);
+      }
+      break;
+    }
+    case "list": {
+      node = element("div","stack");
+      const items = catalog(props.dataRef);
+      if (!items.length) node.append(element("p","muted",props.empty));
+      for (const entry of items) {
+        const link = button("",() => navigate(entry.screenRef,entry),"item");
+        const copy = element("span");
+        copy.append(element("strong",null,entry.title),element("small",null,entry.detail));
+        link.append(copy,element("span","pill",entry.status));
+        node.append(link);
+      }
+      break;
+    }
+    case "location_map": {
+      const target = model.implementations.html?.overrides?.location_map;
+      node = (own(htmlAdapters,target?.adapter) ? htmlAdapters[target.adapter] : mapPlaceholder)(props);
+      break;
+    }
+    default: throw new Error("Componente fora da região apropriada: " + instance.componentRef);
+  }
+  return style(node,styleRef);
+}
+function closeMenu() {
+  if (!menuOpen) return;
+  menuOpen = false;
+  renderPreview();
+  const control = viewport.querySelector('button[aria-label="Abrir menu"]');
+  (control ?? triggerMenu)?.focus();
+}
+function drawer() {
+  const layer = element("div","drawer-layer");
+  const panel = style(element("aside","drawer"),model.components.menu_drawer.styleRef);
+  panel.setAttribute("aria-label","Menu Cliente");
+  const top = element("div","drawer-top");
+  const close = button("Fechar",closeMenu);
+  close.dataset.closeMenu = "";
+  top.append(element("strong",null,"Área Cliente"),close);
+  const details = element("details");
+  details.open = true;
+  const nav = element("nav");
+  const items = model.data[model.components.menu_drawer.dataRef];
+  for (const item of Array.isArray(items) ? items : []) {
+    const link = button(item.label,() => navigate(item.screenRef));
+    if (current === item.screenRef) link.setAttribute("aria-current","true");
+    nav.append(link);
+  }
+  details.append(element("summary",null,"Navegação Cliente"),nav);
+  panel.append(top,details);
+  const backdrop = button("",closeMenu,"backdrop");
+  backdrop.setAttribute("aria-label","Fechar menu lateral");
+  layer.append(panel,backdrop);
+  return layer;
+}
+function renderPreview() {
+  const screen = model.screens[current];
+  const layout = model.layouts[screen.layoutRef];
+  viewport.replaceChildren();
+  viewport.classList.toggle("mobile",mobile);
+  viewport.dataset.inspect = String(showRegions);
+  const app = style(element("article","app"),layout.styleRef);
+  for (const {id,componentRef} of layout.regions) {
+    const region = element("div");
+    region.dataset.region = id;
+    region.dataset.inspectLabel = id + (componentRef ? " → " + componentRef : "");
+    if (id === "header") {
+      const header = style(element("header","portal-header"),model.components[componentRef].styleRef);
+      header.append(...(model.components[componentRef].children ?? []).map(draw));
+      region.append(header);
+    } else if (id === "title") {
+      region.append(style(element("div","portal-title",screen.title),model.components[componentRef].styleRef));
+    } else if (id === "main") {
+      const main = element("div","main");
+      main.append(...screen.main.map(draw));
+      region.append(main);
+    } else if (id === "overlay" && menuOpen) region.append(drawer());
+    app.append(region);
+  }
+  viewport.append(app);
+  get("tabs").replaceChildren(...Object.entries(model.screens).map(([id,entry]) => {
+    const tab = button(entry.tab ?? entry.title,() => navigate(id));
+    if (id === current) tab.setAttribute("aria-current","true");
+    return tab;
+  }));
+  const states = Object.entries(screen.states ?? {});
+  const statePicker = get("statePicker");
+  statePicker.replaceChildren(...(states.length ? states : [["",{label:"Padrão"}]]).map(([id,value]) => {
+    const option = element("option",null,value.label);
+    option.value = id;
+    return option;
+  }));
+  statePicker.disabled = states.length <= 1;
+  if (states.some(([id]) => id === stateId)) statePicker.value = stateId;
+}
+function treeEntry(key,value,path) {
+  if (value === null || typeof value !== "object") {
+    const line = element("div","leaf");
+    line.append(element("strong",null,key+"  "),document.createTextNode(JSON.stringify(value)));
+    if (own(referencePaths,key) && typeof value === "string") {
+      const destination = [...referencePaths[key],value];
+      if (lookup(model,destination) !== undefined)
+        line.append(document.createTextNode("  "),button("Abrir referência",() => openReference(destination)));
+    }
+    return line;
+  }
+  const node = element("details");
+  treeNodes.set(JSON.stringify(path),node);
+  const entries = Object.entries(value);
+  const name = path.length === 1 ? sectionNames[key] ?? key : key;
+  const summary = element("summary",null,name);
+  summary.append(element("span","tree-count",(Array.isArray(value) ? "[" : "{") + entries.length + (Array.isArray(value) ? "]" : "}")));
+  const branch = element("div","branch");
+  node.append(summary,branch);
+  node.materialize = () => {
+    if (node.dataset.built) return;
+    branch.append(...entries.map(([key,entry]) => treeEntry(key,entry,[...path,key])));
+    node.dataset.built = "true";
+  };
+  node.addEventListener("toggle",() => { if (node.open) node.materialize(); });
+  return node;
+}
+function openReference(path) {
+  let node;
+  for (let depth = 1; depth <= path.length; depth++) {
+    node = treeNodes.get(JSON.stringify(path.slice(0,depth)));
+    if (!node) return;
+    node.open = true;
+    node.materialize();
+  }
+  get("tree").querySelector(".highlight")?.classList.remove("highlight");
+  node.classList.add("highlight");
+  node.querySelector("summary").focus();
+  node.scrollIntoView({block:"nearest"});
+}
+function renderTree() {
+  treeNodes.clear();
+  get("tree").replaceChildren(...Object.entries(model).map(([key,value]) => treeEntry(key,value,[key])));
+}
+function markdownSections() {
+  return Object.entries(model).map(([key,value]) => ({
+    title: sectionNames[key] ?? key,
+    blocks: key === "screens"
+      ? Object.entries(value).map(([id,screen]) => ({
+          title: (screen.tab ?? screen.title ?? id) + " · " + id,
+          payload: {[id]:screen}
+        }))
+      : [{payload:{[key]:value}}]
+  }));
+}
+function renderMarkdown() {
+  const documentTitle = element("h1",null,model.project.name+" · "+model.project.scope);
+  const sections = markdownSections().map(({title,blocks}) => {
+    const section = element("section");
+    section.append(element("h2",null,title));
+    for (const {title,payload} of blocks) {
+      if (title) section.append(element("h3",null,title));
+      const pre = element("pre");
+      pre.append(element("code",null,JSON.stringify(payload,null,2)));
+      section.append(element("span","md-format","JSON"),pre);
+    }
+    return section;
+  });
+  get("markdown").replaceChildren(documentTitle,...sections);
+}
+function asMarkdown() {
+  const fence = String.fromCharCode(96).repeat(3);
+  const heading = value => String(value).replace(/[\r\n]+/g," ");
+  const lines = ["# "+heading(model.project.name+" · "+model.project.scope),""];
+  for (const {title,blocks} of markdownSections()) {
+    lines.push("## "+heading(title),"");
+    for (const {title,payload} of blocks) {
+      if (title) lines.push("### "+heading(title),"");
+      lines.push(fence+"json",JSON.stringify(payload,null,2),fence,"");
+    }
+  }
+  return lines.join("\n");
+}
+function showView(view, focus = false) {
+  currentView = viewTabs.some(tab => tab.dataset.view === view) ? view : "visual";
+  for (const tab of viewTabs) {
+    const active = tab.dataset.view === currentView;
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex = active ? 0 : -1;
+    get(tab.getAttribute("aria-controls")).hidden = !active;
+    if (active && focus) tab.focus();
+  }
+  get("previewControls").hidden = currentView !== "visual";
+  get("tabs").hidden = currentView !== "visual";
+  get("treeControls").hidden = currentView !== "json";
+  get("markdownControls").hidden = currentView !== "markdown";
+}
+function renderDocument() {
+  radius = rangeDraft = initialRadius();
+  online = onlineDraft = false;
+  syncTokens();
+  navigate(model.project.initialScreen);
+  renderTree();
+  renderMarkdown();
+}
+function load(value) {
+  validate(value);
+  const previous = model;
+  model = value;
+  try {
+    renderDocument();
+  } catch (error) {
+    model = previous;
+    if (previous) renderDocument();
+    throw new Error("O JSON não pôde ser exibido. "+error.message);
+  }
+  status(Object.keys(value.screens).length+" telas · "+Object.keys(value.components).length+" componentes");
+}
+get("importButton").onclick = () => get("inputFile").click();
+get("inputFile").onchange = async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 5_000_000) throw new Error("O limite do piloto é 5 MB.");
+    load(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));
+  } catch (error) { status(error.message,true); }
+  finally { input.value = ""; }
+};
+function download(content,type,name) {
+  const url = URL.createObjectURL(new Blob([content],{type}));
+  const link = element("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+get("exportButton").onclick = () => {
+  if (model) download(JSON.stringify(model,null,2)+"\n","application/json","Piloto_Jornada_Cliente.json");
+};
+get("downloadMarkdown").onclick = () => {
+  if (model) download(asMarkdown(),"text/markdown;charset=utf-8","Piloto_Jornada_Cliente.md");
+};
+get("expandButton").onclick = () => {
+  for (const section of get("tree").children) if (section.tagName === "DETAILS") section.open = true;
+};
+get("collapseButton").onclick = () => get("tree").querySelectorAll("details").forEach(item => { item.open = false; });
+get("widthButton").onclick = event => {
+  mobile = !mobile;
+  event.currentTarget.setAttribute("aria-pressed",String(mobile));
+  viewport.classList.toggle("mobile",mobile);
+};
+get("regionsButton").onclick = event => {
+  showRegions = !showRegions;
+  event.currentTarget.setAttribute("aria-pressed",String(showRegions));
+  viewport.dataset.inspect = String(showRegions);
+};
+get("statePicker").onchange = event => { stateId = event.currentTarget.value; renderPreview(); };
+document.addEventListener("keydown",event => { if (event.key === "Escape") closeMenu(); });
+for (const [index,tab] of viewTabs.entries()) {
+  tab.onclick = () => showView(tab.dataset.view);
+  tab.onkeydown = event => {
+    const last = viewTabs.length-1;
+    const targets = {ArrowLeft:(index+last)%viewTabs.length,ArrowRight:(index+1)%viewTabs.length,Home:0,End:last};
+    if (!own(targets,event.key)) return;
+    event.preventDefault();
+    showView(viewTabs[targets[event.key]].dataset.view,true);
+  };
+}
+showView(currentView);
+try { load(JSON.parse(get("seed").textContent)); }
+catch (error) { status(error.message,true); }
+</script>
+</body>
+</html>
