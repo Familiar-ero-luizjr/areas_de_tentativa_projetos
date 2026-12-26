@@ -178,6 +178,17 @@
     "professional_list": {
       "label": "Cartões dos profissionais",
       "styleRef": "stack"
+    },
+    "query_feedback": {
+      "label": "Estado da consulta",
+      "styleRef": "bodyText",
+      "accepts": [
+        "loading",
+        "error"
+      ],
+      "actionRefs": [
+        "retryProfessionals"
+      ]
     }
   },
   "styles": {
@@ -782,6 +793,10 @@
               "id": "applied_filters"
             },
             {
+              "id": "query_feedback",
+              "componentRef": "query_feedback"
+            },
+            {
               "componentRef": "sort_summary",
               "props": {
                 "title": "Ordenado por proximidade",
@@ -826,9 +841,90 @@
           "filters": {
             "radius": 0
           }
+        },
+        "combined": {
+          "label": "Duas áreas e Consultoria",
+          "filters": {
+            "areas": [
+              "Cível",
+              "Criminal"
+            ],
+            "serviceType": "Consultoria"
+          }
         }
       },
-      "mainStyle": "dashboard"
+      "mainStyle": "dashboard",
+      "stateDimensions": {
+        "query": {
+          "label": "Consulta de profissionais",
+          "initial": "settled",
+          "scope": "screen_instance",
+          "states": {
+            "settled": {
+              "label": "Concluída",
+              "outcomes": [
+                "results",
+                "empty"
+              ]
+            },
+            "loading": {
+              "label": "Carregando",
+              "message": "Carregando..."
+            },
+            "error": {
+              "label": "Falha na consulta",
+              "message": "Não foi possível carregar os dados.",
+              "actionRef": "retryProfessionals"
+            }
+          },
+          "transitions": {
+            "retryProfessionals": {
+              "from": "error",
+              "via": "loading",
+              "success": "settled",
+              "failure": "error",
+              "scope": "offline_simulation"
+            }
+          }
+        },
+        "studentPlan": {
+          "label": "Plano Estudante",
+          "initial": "none",
+          "scope": "preview_context",
+          "binding": "context.studentPlan",
+          "decisionRefs": [
+            "DEC-EDU-006"
+          ],
+          "source": "data/telas/cliente/client_home.json#/states",
+          "states": {
+            "none": {
+              "label": "Sem plano",
+              "sourceStateIds": [
+                0,
+                2
+              ]
+            },
+            "pending": {
+              "label": "Pagamento pendente",
+              "sourceStateIds": [
+                3
+              ]
+            },
+            "active": {
+              "label": "Plano ativo",
+              "sourceStateIds": [
+                4
+              ]
+            },
+            "expired": {
+              "label": "Plano vencido",
+              "sourceStateIds": [
+                5
+              ]
+            }
+          }
+        }
+      }
     },
     "professional_profile": {
       "title": "Perfil profissional",

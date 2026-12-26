@@ -78,6 +78,10 @@
 .drawer-footer button:last-child{text-align:center;background:#ffffff19;border-radius:30px}
 @container(max-width:600px){.map-visual{height:260px}}
 @container(max-width:420px){.search-card .row{display:grid;grid-template-columns:1fr}.radius-field .range-line{grid-template-columns:minmax(0,1fr) 96px}}
+.query-feedback{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--white)}
+.query-feedback .secondary{justify-self:start}
+.dimension-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dimension-controls label{font-size:13px}
 </style>
 </head>
 <body data-mode="__MODE__">
@@ -98,7 +102,11 @@
   <div id="previewControls" class="tabs" hidden>
     <button id="widthButton" type="button" aria-pressed="false">Modo celular</button>
     <button id="regionsButton" type="button" aria-pressed="false">Mostrar regiões</button>
-    <label>Estado <select id="statePicker"></select></label>
+    <label id="statePickerLabel">Estado <select id="statePicker"></select></label>
+    <div id="dimensionControls" class="dimension-controls" hidden>
+      <label>Consulta <select id="queryPicker" aria-label="Consulta"></select></label>
+      <label>Plano Estudante <select id="studentPlanPicker" aria-label="Plano Estudante"></select></label>
+    </div>
   </div>
   <nav id="tabs" class="tabs" aria-label="Telas da jornada" hidden></nav>
   <div id="treeControls" class="tabs" hidden>
@@ -124,7 +132,7 @@ let currentView = document.body.dataset.mode;
 const viewport = get("viewport");
 const own = (value, key) => Object.hasOwn(value, key);
 const object = value => value && typeof value === "object" && !Array.isArray(value);
-const supported = new Set(["header","brand","title_header","menu_drawer","headline","text","section","card","row","action","field","choices","list","location_map","area_filter","results_heading","applied_filters","sort_summary","professional_list"]);
+const supported = new Set(["header","brand","title_header","menu_drawer","headline","text","section","card","row","action","field","choices","list","location_map","area_filter","results_heading","applied_filters","query_feedback","sort_summary","professional_list"]);
 const regionIds = new Set(["header","title","main","overlay"]);
 const cssKeys = new Set(["backgroundColor","color","minHeight","paddingInline","padding","width","gap","fontSize","lineHeight","fontWeight","borderColor","borderRadius"]);
 const cssValue = /^(?:#[0-9a-f]{3,8}|-?\d+(?:\.\d+)?(?:px|rem|em|%)?)$/i;
@@ -138,6 +146,9 @@ const svgPaths = {
 let model, current, stateId, selected, menuOpen, radius, online, rangeDraft, onlineDraft, requestStatus;
 let mobile = false, showRegions = false, triggerMenu;
 let areaDraft = [], areas = [], typeDraft = "Todos", type = "Todos", selectedProfessional;
+let queryState, studentPlan, queryRevision = 0;
+const queryOptions = new Set(["settled","loading","error"]);
+const planOptions = new Set(["none","pending","active","expired"]);
 const numberLabel = value => Number(value).toLocaleString("pt-BR");
 const treeNodes = new Map();
 
@@ -214,6 +225,17 @@ function validate(value) {
     if (!known(id) || !object(screen) || !Array.isArray(screen.main) || !own(value.layouts,screen.layoutRef))
       fail("Tela, estrutura ou layout inválido: " + id);
     for (const node of screen.main) walk(node);
+    if (screen.stateDimensions !== undefined) {
+      if (!object(screen.stateDimensions)) fail("Dimensões da tela inválidas: " + id);
+      for (const [name, dimension] of Object.entries(screen.stateDimensions)) {
+        const possible = name === "query" ? queryOptions : name === "studentPlan" ? planOptions : null;
+        if (!possible || !object(dimension) || !object(dimension.states) ||
+            !own(dimension.states,dimension.initial) ||
+            Object.entries(dimension.states).some(([key,record]) =>
+              !possible.has(key) || !object(record) || typeof record.label !== "string"))
+          fail("Dimensão inválida: "+id+"/"+name);
+      }
+    }
   }
   if (!own(value.screens,value.project.initialScreen)) fail("A tela inicial não está no catálogo.");
   function checkRefs(node) {
@@ -245,6 +267,8 @@ function syncTokens() {
 function navigate(id, record) {
   if (!own(model.screens,id)) return;
   current = id;
+  queryRevision++;
+  queryState = model.screens[id].stateDimensions?.query?.initial ?? "settled";
   selected = record;
   stateId = Object.keys(model.screens[id].states ?? {})[0] ?? "";
   requestStatus = "";
@@ -255,6 +279,7 @@ function catalog(dataRef) {
   if (model.screens[current].states?.[stateId]?.emptyData === dataRef) return [];
   const data = model.data[dataRef];
   if (!Array.isArray(data)) return [];
+  if (dataRef === "professionals" && queryState !== "settled") return [];
   if (dataRef === "professionals")
     return data.filter(value => value.distanceKm <= radius && (!online || value.status === "Online") &&
       (!areas.length || areas.some(area => value.areas?.includes(area))) &&
@@ -360,6 +385,34 @@ function embeddedAsset(id, alt) {
 function menuVisible() {
   return model.components.menu_drawer?.states?.[menuOpen ? "open" : "closed"]?.visible ?? menuOpen;
 }
+function currentDimension(name) {
+  return model.screens[current].stateDimensions?.[name];
+}
+function syncDimension(select, dimension, value) {
+  const items = Object.entries(dimension?.states ?? {});
+  select.replaceChildren(...items.map(([key,entry]) => {
+    const option = element("option",null,entry.label);
+    option.value = key;
+    return option;
+  }));
+  select.disabled = !items.length;
+  select.value = value;
+}
+function retryProfessionals() {
+  const dimension = currentDimension("query");
+  const transition = dimension?.transitions?.retryProfessionals;
+  if (!transition || queryState !== transition.from ||
+      !own(dimension.states,transition.via) || !own(dimension.states,transition.success)) return;
+  const revision = ++queryRevision;
+  queryState = transition.via;
+  renderPreview();
+  get("queryPicker").focus();
+  setTimeout(() => {
+    if (queryRevision !== revision) return;
+    queryState = transition.success;
+    renderPreview();
+  },400);
+}
 function areaPicker(props) {
   const group = element("div","area-filter");
   const select = element("select");
@@ -396,7 +449,7 @@ function illustrativeMap() {
   const image=embeddedAsset(model.components.location_map.asset,"");
   if (image) map.append(image);
   const entries=catalog("professionals");
-  map.dataset.componentState=entries.length?"with_results":"no_results";
+  map.dataset.componentState=queryState !== "settled" ? queryState : entries.length ? "with_results" : "no_results";
   for (const entry of entries) {
     if (!Array.isArray(entry.point) || !entry.point.every(x => Number.isFinite(x) && x >= 0 && x <= 100)) continue;
     const marker=button(entry.initials,()=>selectProfessional(entry),"map-marker");
@@ -490,8 +543,8 @@ function draw(instance) {
       const copy=element("div");
       copy.append(element("h2",null,props.title),element("p",null,props.description));
       const count=catalog(props.dataRef).length;
-      const badge=element("span","result-count",String(count));
-      badge.setAttribute("aria-label",count+" profissionais");
+      const badge=element("span","result-count",queryState === "settled" ? String(count) : "–");
+      badge.setAttribute("aria-label",queryState === "settled" ? count+" profissionais" : "Contagem indisponível");
       node.append(copy,badge);
       return node;
     }
@@ -500,6 +553,18 @@ function draw(instance) {
       const labels=["Raio: "+numberLabel(radius)+" km",type==="Todos"?"Todos os atendimentos":type,...areas];
       if (online) labels.push("Somente online");
       node.append(...labels.map(label=>element("span",null,label)));
+      return node;
+    }
+    case "query_feedback": {
+      if (queryState === "settled") return document.createDocumentFragment();
+      const state=currentDimension("query")?.states?.[queryState];
+      if (!state) return document.createDocumentFragment();
+      node=element("div","query-feedback");
+      const message=element("p",null,state.message ?? state.label);
+      message.setAttribute("role",queryState === "error" ? "alert" : "status");
+      node.append(message);
+      if (state.actionRef === "retryProfessionals")
+        node.append(button("Tentar novamente",retryProfessionals,"secondary"));
       return node;
     }
     case "sort_summary": {
@@ -511,6 +576,7 @@ function draw(instance) {
       return node;
     }
     case "professional_list": {
+      if (queryState !== "settled") return document.createDocumentFragment();
       node=element("div","stack");
       const entries=catalog(props.dataRef);
       if (!entries.length) node.append(element("div","card",props.empty));
@@ -616,6 +682,11 @@ function renderPreview() {
   }));
   statePicker.disabled = states.length <= 1;
   if (states.some(([id]) => id === stateId)) statePicker.value = stateId;
+  const query=currentDimension("query");
+  const plan=currentDimension("studentPlan");
+  get("dimensionControls").hidden=!query && !plan;
+  syncDimension(get("queryPicker"),query,queryState);
+  syncDimension(get("studentPlanPicker"),plan,studentPlan);
 }
 function treeEntry(key,value,path) {
   if (value === null || typeof value !== "object") {
@@ -718,6 +789,7 @@ function renderDocument() {
   radius = rangeDraft = initialRadius();
   online = onlineDraft = false;
   areaDraft = []; areas = []; type = typeDraft = "Todos"; selectedProfessional = undefined;
+  studentPlan = model.screens.client_home?.stateDimensions?.studentPlan?.initial ?? "none";
   syncTokens();
   navigate(model.project.initialScreen);
   renderTree();
@@ -781,8 +853,18 @@ get("statePicker").onchange = event => {
   if (filters) {
     radius = rangeDraft = filters.radius ?? initialRadius();
     online = onlineDraft = Boolean(filters.online);
-    areas = []; areaDraft = []; type = typeDraft = "Todos"; selectedProfessional = undefined;
+    areas = [...(filters.areas ?? [])]; areaDraft = [...areas];
+    type = typeDraft = filters.serviceType ?? "Todos"; selectedProfessional = undefined;
   }
+  renderPreview();
+};
+get("queryPicker").onchange = event => {
+  queryRevision++;
+  queryState = event.currentTarget.value;
+  renderPreview();
+};
+get("studentPlanPicker").onchange = event => {
+  studentPlan = event.currentTarget.value;
   renderPreview();
 };
 document.addEventListener("keydown",event => { if (event.key === "Escape") closeMenu(); });

@@ -7,6 +7,8 @@
 
 **Linha de trabalho:** Projeto único → módulos e subitens → interfaces e funcionalidades → dados e relações explícitas → contrato JSON → motores. **Regra:** requisitos reais orientam os contratos; os motores não determinam, por inferência, os dados ou a experiência do produto.
 
+[Projeto 21 · Visualizador Cliente modular](projeto_21/)
+
 ## Sumário
 
 1. **Direção geral e fundamentos**
