@@ -14,3 +14,7 @@ O Markdown apresenta o documento mestre importado do repositório, de revisão d
 - docs/AdvogadoJa_Projeto_Universal.md contém o documento mestre.
 
 Na pasta projeto_21 execute `python -m http.server 5521 --bind 127.0.0.1` e acesse http://127.0.0.1:5521/.
+
+## JSON do frontend atual
+
+O arquivo data/AdvogadoJa_Frontend_Universal.json foi extraído diretamente de src e public do frontend Next.js. Organiza rotas, componentes, layouts, estilos, módulos, JSX, hooks e recursos por seções, com caminhos e hashes. Os trechos dinâmicos permanecem como código-fonte. A árvore aceita esse arquivo por importação. Para representar as telas no renderizador declarativo ainda é necessário um adaptador próprio e validação visual.

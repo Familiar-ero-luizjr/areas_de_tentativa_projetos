@@ -6,6 +6,10 @@ let active = "stage";
 let rendererReady = false;
 function sendToRenderer() {
   if (!rendererReady || !model) return;
+  const frontendOnly = Boolean(model.sections?.["08_implementacoes"]?.frontend_source && model.index?.provenance?.includes?.("frontend/src"));
+  get("screenRenderer").hidden = frontendOnly;
+  get("frontendNotice").hidden = !frontendOnly;
+  if (frontendOnly) return;
   const file = new File([JSON.stringify(model)], "AdvogadoJa_Universal.json", {type:"application/json"});
   get("screenRenderer").contentWindow.postMessage({type:"projeto21-json", file}, location.origin);
 }
@@ -93,7 +97,7 @@ get("inputFile").onchange = async event => {
     model = value;
     renderTree();
     sendToRenderer();
-    status("JSON importado para a árvore e para o renderizador.");
+    status(get("frontendNotice").hidden ? "JSON importado para a árvore e para o renderizador." : "JSON do frontend carregado na árvore. A prévia declarativa exige um adaptador.");
 
   } catch (error) { status("Falha na importação: " + error.message); }
   finally { input.value = ""; }
