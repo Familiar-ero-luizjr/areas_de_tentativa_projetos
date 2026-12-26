@@ -1,27 +1,14 @@
-# Projeto 21 · Visualizador Cliente
+# Projeto 21 · AdvogadoJá Plus completo
 
-Prévia modular do piloto Cliente com as abas Telas, Árvore JSON e Markdown.
-A aplicação abre o JSON em data e aceita importação e exportação pelo navegador.
+A aba Telas usa o protótipo autocontido de acompanhamento_advogadoJa_plus_v2. A Árvore JSON apresenta a proposta seccionada V3 completa de projeto_20, com importação e exportação. A aba Markdown apresenta o documento mestre completo e permite baixá-lo.
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| [index.html](index.html) | Estrutura da página, abas e controles. |
-| [css/visualizador.css](css/visualizador.css) | Estilos da interface e da prévia. |
-| [js/visualizador.js](js/visualizador.js) | Carregamento e validação do JSON, abas, árvore, Markdown, importação e exportação. |
-| [js/renderizador-html.js](js/renderizador-html.js) | Componentes HTML, composição das telas, interação local e estados da prévia. |
-| [data/Piloto_Jornada_Cliente.json](data/Piloto_Jornada_Cliente.json) | Fonte dos dados lidos pelas três abas. |
-| [docs/00_AdvogadoJa_Organizacao_Piloto_Cliente_Proposta.md](docs/00_AdvogadoJa_Organizacao_Piloto_Cliente_Proposta.md) | Recorte da organização da Home e de Solicitações. |
-| [docs/00_AdvogadoJa_Projeto_Universal_Piloto_Cliente_V6.md](docs/00_AdvogadoJa_Projeto_Universal_Piloto_Cliente_V6.md) | Referência declarativa V6. |
+Os arquivos têm origens e revisões distintas. O JSON V3 é uma proposta e o documento mestre contém registros importados. A equivalência entre as três fontes e a homologação visual individual não foram verificadas. A importação altera a árvore da sessão e sua exportação. A prévia usa os dados incorporados no protótipo.
 
-## Abrir localmente
+- index.html contém a interface.
+- css/visualizador.css contém estilos.
+- js/visualizador.js controla abas, árvore, importação, exportação e apresentação do Markdown.
+- prototipo_completo.html contém o motor e os dados da prévia de telas.
+- data/AdvogadoJa_Universal_Completo.json contém o JSON V3 seccionado.
+- docs/AdvogadoJa_Projeto_Universal.md contém o documento mestre.
 
-O navegador precisa servir esta pasta por HTTP para carregar os módulos e o JSON.
-Use [Projeto 21 no catálogo local](http://127.0.0.1:5501/areas_de_tentativa_projetos/projeto_21/)
-ou execute na pasta do projeto o comando abaixo e abra o endereço exibido.
-
-~~~powershell
-python -m http.server 5521 --bind 127.0.0.1
-~~~
-
-O formato carregado é advogadoja-piloto-cliente/1. O V6 permanece como
-documentação de referência. O adaptador para esse formato é uma etapa futura.
+Para executar localmente, na pasta projeto_21 execute `python -m http.server 5521 --bind 127.0.0.1` e acesse http://127.0.0.1:5521/.

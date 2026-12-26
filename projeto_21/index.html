@@ -1,51 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projeto 21 · Jornada Cliente</title>
-<link rel="stylesheet" href="./css/visualizador.css">
-</head>
-<body>
-<header class="toolbar">
-  <div class="toolbar-row">
-    <div><h1>Projeto 21 · Jornada Cliente</h1><small>AdvogadoJá Plus · prévia com dados fictícios</small></div>
-    <div class="tools">
-      <a href="./README.md">Documentação</a>
-      <button id="importButton" type="button">Importar JSON</button>
-      <input id="inputFile" type="file" accept=".json,application/json" hidden>
-      <button id="exportButton" type="button">Exportar JSON</button>
-    </div>
-  </div>
-  <div id="viewTabs" class="tabs view-tabs" role="tablist" aria-label="Visualização do piloto">
-    <button id="viewVisual" role="tab" type="button" data-view="visual" aria-controls="stage" aria-selected="false" tabindex="-1">Telas</button>
-    <button id="viewJson" role="tab" type="button" data-view="json" aria-controls="tree" aria-selected="false" tabindex="-1">Árvore JSON</button>
-    <button id="viewMarkdown" role="tab" type="button" data-view="markdown" aria-controls="markdown" aria-selected="false" tabindex="-1">Markdown</button>
-  </div>
-  <div id="previewControls" class="tabs" hidden>
-    <button id="widthButton" type="button" aria-pressed="false">Modo celular</button>
-    <button id="regionsButton" type="button" aria-pressed="false">Mostrar regiões</button>
-    <label id="statePickerLabel">Estado <select id="statePicker"></select></label>
-    <div id="dimensionControls" class="dimension-controls" hidden>
-      <label>Consulta <select id="queryPicker" aria-label="Consulta"></select></label>
-      <label>Plano Estudante <select id="studentPlanPicker" aria-label="Plano Estudante"></select></label>
-    </div>
-  </div>
-  <nav id="tabs" class="tabs" aria-label="Telas da jornada" hidden></nav>
-  <div id="treeControls" class="tabs" hidden>
-    <button id="expandButton" type="button">Abrir seções</button>
-    <button id="collapseButton" type="button">Recolher tudo</button>
-  </div>
-  <div id="markdownControls" class="tabs" hidden>
-    <button id="downloadMarkdown" type="button">Baixar Markdown</button>
-  </div>
-  <output id="status" class="status muted" aria-live="polite">Carregando o JSON do Projeto 21…</output>
-</header>
-<main>
-  <section id="stage" class="stage" role="tabpanel" aria-labelledby="viewVisual" hidden><div id="viewport" class="viewport"></div></section>
-  <section id="tree" class="inspector" role="tabpanel" aria-labelledby="viewJson" tabindex="0" hidden></section>
-  <section id="markdown" class="markdown" role="tabpanel" aria-labelledby="viewMarkdown" tabindex="0" hidden></section>
-</main>
-<script type="module" src="./js/visualizador.js"></script>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdvogadoJá · Projeto completo</title><link rel="stylesheet" href="./css/visualizador.css"><style>
+body{margin:0;font-family:system-ui,sans-serif}.toolbar{padding:12px 18px}.toolbar-row,.tools,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:1.2rem;margin:0}button,select{padding:7px}.stage{height:calc(100vh - 145px);min-height:550px}.stage iframe{width:100%;height:100%;border:0}.inspector,.markdown{padding:16px;overflow:auto}.branch{padding-left:20px;border-left:1px solid #ccd5de}.leaf{overflow-wrap:anywhere}.tree-count{margin-left:10px;color:#64748b}pre{white-space:pre-wrap;overflow-wrap:anywhere}.status{display:block}
+</style></head>
+<body><header class="toolbar"><div class="toolbar-row"><h1>AdvogadoJá Plus · Projeto completo</h1><div class="tools"><a href="./README.md">Documentação</a><button id="importButton" type="button">Importar JSON</button><input id="inputFile" type="file" accept=".json,application/json" hidden><button id="exportButton" type="button">Exportar JSON</button></div></div>
+<nav class="tabs" role="tablist" aria-label="Visualizações"><button id="tabScreens" role="tab" aria-controls="stage" aria-selected="true">Telas</button><button id="tabTree" role="tab" aria-controls="tree" aria-selected="false">Árvore JSON</button><button id="tabMarkdown" role="tab" aria-controls="markdown" aria-selected="false">Markdown</button></nav>
+<div id="treeControls" class="tabs" hidden><button id="expandButton">Abrir seções</button><button id="collapseButton">Recolher tudo</button></div><div id="markdownControls" class="tabs" hidden><button id="downloadMarkdown">Baixar Markdown</button></div><output id="status" class="status" aria-live="polite">Carregando projeto completo…</output></header>
+<main><section id="stage" class="stage" role="tabpanel" aria-labelledby="tabScreens"><iframe title="Protótipo completo do AdvogadoJá" src="./prototipo_completo.html"></iframe></section><section id="tree" class="inspector" role="tabpanel" aria-labelledby="tabTree" hidden></section><section id="markdown" class="markdown" role="tabpanel" aria-labelledby="tabMarkdown" hidden></section></main><script type="module" src="./js/visualizador.js"></script></body></html>
