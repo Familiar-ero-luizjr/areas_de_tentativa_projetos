@@ -3,6 +3,17 @@ const tabs = [...document.querySelectorAll('[role="tab"]')];
 let model;
 let markdown;
 let active = "stage";
+let rendererReady = false;
+function sendToRenderer() {
+  if (!rendererReady || !model) return;
+  const file = new File([JSON.stringify(model)], "AdvogadoJa_Universal.json", {type:"application/json"});
+  get("screenRenderer").contentWindow.postMessage({type:"projeto21-json", file}, location.origin);
+}
+window.addEventListener("message", event => {
+  if (event.origin !== location.origin || event.source !== get("screenRenderer").contentWindow || event.data?.type !== "projeto21-ready") return;
+  rendererReady = true;
+  sendToRenderer();
+});
 
 function status(message) { get("status").textContent = message; }
 function node(tag, text, className) {
@@ -78,9 +89,12 @@ get("inputFile").onchange = async event => {
     if (!file) return;
     const value = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("O JSON precisa conter um objeto.");
+    if (value.format !== "universal_project_sectioned" || !value.sections?.["14_telas"]?.screen) throw new Error("Selecione um JSON universal seccionado com telas.");
     model = value;
     renderTree();
-    status("JSON importado para a árvore. A prévia usa o catálogo do protótipo.");
+    sendToRenderer();
+    status("JSON importado para a árvore e para o renderizador.");
+
   } catch (error) { status("Falha na importação: " + error.message); }
   finally { input.value = ""; }
 };
@@ -96,10 +110,10 @@ async function initialize() {
     ]);
     if (!jsonResponse.ok || !mdResponse.ok) throw new Error("Não foi possível acessar os arquivos do projeto.");
     const [value, text] = await Promise.all([jsonResponse.json(), mdResponse.text()]);
-    if (!model) { model = value; renderTree(); }
+    if (!model) { model = value; renderTree(); sendToRenderer(); }
     markdown = text;
     renderMarkdown();
-    status("Protótipo completo · JSON seccionado V3 · documento mestre");
+    status("Prévia declarativa · JSON seccionado V3 · documento mestre");
   } catch (error) { status("Falha ao carregar: " + error.message); }
 }
 initialize();
