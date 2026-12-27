@@ -17,4 +17,14 @@ Na pasta projeto_21 execute `python -m http.server 5521 --bind 127.0.0.1` e aces
 
 ## JSON do frontend atual
 
-O arquivo data/AdvogadoJa_Frontend_Universal.json foi extraído diretamente de src e public do frontend Next.js. Organiza rotas, componentes, layouts, estilos, módulos, JSX, hooks e recursos por seções, com caminhos e hashes. Os trechos dinâmicos permanecem como código-fonte. A árvore aceita esse arquivo por importação. Para representar as telas no renderizador declarativo ainda é necessário um adaptador próprio e validação visual.
+O arquivo [AdvogadoJa_Frontend_Universal.json](data/AdvogadoJa_Frontend_Universal.json) reúne rotas, código Next.js e recursos extraídos de `src` e `public`. Clique em **Abrir frontend** para ver a Home Cliente na aba Telas. A tela usa dados fictícios, mapa ilustrativo e interações locais. As demais rotas estão catalogadas e aguardam implementação HTML.
+
+### Como criar uma tela HTML
+
+O Projeto 20 mostra a estrutura de referência com layout, formulário, mapa, lista e estados da Home Cliente. A especificação está em [04_Piloto_JSON_Universal_Cinco_Telas.md](../projeto_20/mds/04_Piloto_JSON_Universal_Cinco_Telas.md). Para ver o código pronto no formato do Projeto 21, abra na Árvore JSON `sections → 14_telas → screen → /cliente → payload → implementations`.
+
+1. Em `implementations.html.html`, escreva a marcação da tela como um fragmento de corpo HTML. Defina IDs para os controles e use atributos que identifiquem seus rótulos e estados.
+2. Em `implementations.html.css`, escreva as regras CSS para a marcação, incluindo as variações por largura. Recursos visuais embutidos podem usar URLs `data:`.
+3. Em `implementations.html.javascript`, coloque os eventos e a atualização do estado local. A Home Cliente faz o mapa e a lista lerem o mesmo conjunto filtrado. Use dados fictícios para as interações da prévia.
+4. Mantenha `implementations.nextjs` com `pageRef` e `mainRef`. As duas referências localizam o código em `sections.08_implementacoes.frontend_source`.
+5. Importe o JSON e selecione a rota na aba Telas. O motor em [frontend-preview.js](js/frontend-preview.js) monta os três campos em um iframe isolado. Importe arquivos de fonte confiável, pois a prévia executa o JavaScript fornecido no iframe.

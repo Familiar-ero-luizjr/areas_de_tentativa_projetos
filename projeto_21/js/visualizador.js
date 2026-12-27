@@ -1,22 +1,27 @@
+import {createFrontendPreview} from './frontend-preview.js';
 const get = id => document.getElementById(id);
+const loadFrontendPreview = createFrontendPreview({select: get('frontendScreen'), frame: get('frontendPreview'), status: get('frontendStatus')});
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 let model;
 let markdown;
 let active = "stage";
 let rendererReady = false;
+let loadSequence = 0;
 function sendToRenderer() {
-  if (!rendererReady || !model) return;
+  if (!model) return;
   const frontendOnly = Boolean(model.sections?.["08_implementacoes"]?.frontend_source && model.index?.provenance?.includes?.("frontend/src"));
   get("screenRenderer").hidden = frontendOnly;
   get("frontendNotice").hidden = !frontendOnly;
-  if (frontendOnly) return;
+  if (frontendOnly) { loadFrontendPreview(model); return; }
+  get("frontendPreview").removeAttribute("srcdoc");
+  if (!rendererReady) return;
   const file = new File([JSON.stringify(model)], "AdvogadoJa_Universal.json", {type:"application/json"});
   get("screenRenderer").contentWindow.postMessage({type:"projeto21-json", file}, location.origin);
 }
 window.addEventListener("message", event => {
   if (event.origin !== location.origin || event.source !== get("screenRenderer").contentWindow || event.data?.type !== "projeto21-ready") return;
   rendererReady = true;
-  sendToRenderer();
+  if (get("frontendNotice").hidden) sendToRenderer();
 });
 
 function status(message) { get("status").textContent = message; }
@@ -86,21 +91,41 @@ function download(text, type, name) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 get("importButton").onclick = () => get("inputFile").click();
+get("openFrontend").onclick = async () => {
+  const sequence = ++loadSequence;
+  try {
+    const response = await fetch(new URL("../data/AdvogadoJa_Frontend_Universal.json", import.meta.url));
+    if (!response.ok) throw new Error("Não foi possível carregar o JSON do frontend.");
+    const value = await response.json();
+    if (sequence !== loadSequence) return;
+    model = value;
+    renderTree();
+    sendToRenderer();
+    show("stage");
+    status("JSON do frontend carregado.");
+  } catch (error) {
+    if (sequence === loadSequence) status(error.message);
+  }
+};
 get("inputFile").onchange = async event => {
   const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  input.value = "";
+  const sequence = ++loadSequence;
   try {
-    const file = input.files[0];
-    if (!file) return;
     const value = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+    if (sequence !== loadSequence) return;
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("O JSON precisa conter um objeto.");
     if (value.format !== "universal_project_sectioned" || !value.sections?.["14_telas"]?.screen) throw new Error("Selecione um JSON universal seccionado com telas.");
     model = value;
     renderTree();
     sendToRenderer();
-    status(get("frontendNotice").hidden ? "JSON importado para a árvore e para o renderizador." : "JSON do frontend carregado na árvore. A prévia declarativa exige um adaptador.");
+    status(get("frontendNotice").hidden ? "JSON importado para a árvore e para o renderizador." : "JSON do frontend carregado. Selecione uma tela para consultar a implementação HTML.");
 
-  } catch (error) { status("Falha na importação: " + error.message); }
-  finally { input.value = ""; }
+  } catch (error) {
+    if (sequence === loadSequence) status("Falha na importação: " + error.message);
+  }
 };
 get("exportButton").onclick = () => { if (model) download(JSON.stringify(model, null, 2), "application/json", "AdvogadoJa_Universal_Completo.json"); };
 get("downloadMarkdown").onclick = () => { if (markdown) download(markdown, "text/markdown;charset=utf-8", "AdvogadoJa_Projeto_Universal.md"); };
@@ -117,7 +142,7 @@ async function initialize() {
     if (!model) { model = value; renderTree(); sendToRenderer(); }
     markdown = text;
     renderMarkdown();
-    status("Prévia declarativa · JSON seccionado V3 · documento mestre");
+    if (loadSequence === 0) status("Prévia declarativa · JSON seccionado V3 · documento mestre");
   } catch (error) { status("Falha ao carregar: " + error.message); }
 }
 initialize();
