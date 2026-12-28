@@ -25,7 +25,7 @@ export function createHomeController({view, fixtures, initialFilter, maxRadius=4
    case 'remove-area':s.draft.areas=s.draft.areas.filter(x=>x!==value);break;
    case 'online':s.draft.online=Boolean(value);break;
    case 'radius-slider':return radius(fromSlider(Number(value)));
-   case 'radius-exact':return radius(Math.min(maxRadius,Math.max(0,Number(String(value).replace(/\\D/g,''))||0)));
+   case 'radius-exact':return radius(Math.min(maxRadius,Math.max(0,Number(String(value).replace(/\D/g,''))||0)));
    case 'apply':s.filter=structuredClone(s.draft);return load();
    case 'clear':s.draft=reset();s.filter=reset();s.area='';return load();
    case 'retry-search':return load();

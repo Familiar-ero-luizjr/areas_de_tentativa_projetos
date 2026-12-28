@@ -9,6 +9,8 @@
 
 [Projeto 21 · Visualizador Cliente modular](projeto_21/)
 
+[Projeto 22 · Protótipo HTML da Home Cliente](projeto_22/)
+
 ## Sumário
 
 1. **Direção geral e fundamentos**

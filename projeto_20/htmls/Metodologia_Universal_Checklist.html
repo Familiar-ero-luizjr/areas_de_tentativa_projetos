@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metodologia universal — Checklist</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18283b;background:#f4f6f9;font-size:15px;--blue:#205dc7;--muted:#64748b;--border:#dfe5ec}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:36px 24px 64px}h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.04em;margin:0 0 8px}p{line-height:1.6;margin:0;color:var(--muted)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}button,select,input,textarea{font:inherit}button,select,input{min-height:40px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:9px 13px;color:#23374f}button{cursor:pointer;font-weight:600}button:hover{background:#eef3fa}button.primary{color:white;background:var(--blue);border-color:var(--blue)}button.primary:hover{background:#194fae}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a4c5ff;outline-offset:2px}.summary{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;margin:24px 0 16px;display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{border-left:3px solid #d5dee9;padding-left:12px}.metric:nth-child(2){border-color:#0f9f70}.metric:nth-child(3){border-color:#e8a12d}.metric:nth-child(4){border-color:#8a9ab0}.metric strong{font-size:27px;display:block;line-height:1.1}.metric span{font-size:12px;color:var(--muted)}.progress-title{display:flex;justify-content:space-between;font-weight:600;font-size:13px}.track{height:9px;background:#e8edf3;border-radius:9px;overflow:hidden;margin-top:7px}.track div{height:100%;background:#0f9f70;transition:width .2s}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}.toolbar input{flex:1;min-width:160px}.toolbar select{max-width:100%}.group{margin:24px 0}.group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.group h2{font-size:17px;letter-spacing:-.02em;margin:0}.small{font-size:12px;color:var(--muted)}.item{background:white;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}.item.done{border-left:3px solid #0f9f70}.item.review{border-left:3px solid #e8a12d}.item-main{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:13px;padding:15px}.check{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:#0f9f70;cursor:pointer}.item h3{font-size:15px;margin:0 0 4px;line-height:1.4}.item p{font-size:14px;color:#526174;line-height:1.55}.number{color:var(--muted);font-weight:500;margin-right:6px}.item select{font-size:12px;min-height:34px;padding:6px 8px;max-width:140px}.item details{border-top:1px solid #edf0f4;margin:0 15px;padding:9px 0 12px 33px}.item summary{cursor:pointer;font-size:12px;font-weight:600;color:#526174}.note{width:100%;min-height:84px;resize:vertical;margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:10px;line-height:1.5;color:#18283b}.status{font-size:12px;color:#53647a;min-height:18px}.empty{text-align:center;padding:34px;border:1px dashed var(--border);border-radius:10px;background:#fff}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:32px}code{overflow-wrap:anywhere} .reference{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}.reference summary{font-weight:600;cursor:pointer;color:#23374f}.reference p{font-size:13px;margin-top:12px}.reference pre{border-radius:8px;background:#f4f6f9;padding:14px;overflow-x:auto;font-size:13px;line-height:1.55;color:#23374f;margin:12px 0}@media(max-width:620px){main{padding:24px 14px 40px}.metrics{grid-template-columns:repeat(2,1fr)}.item-main{grid-template-columns:auto 1fr;gap:10px;padding:13px}.item-main select{grid-column:2}.item details{padding-left:28px}.toolbar input,.toolbar select{width:100%}.toolbar button{flex:1}.actions{width:100%}.actions button{flex:1}} @media print{body{background:white}main{padding:0}.actions,.toolbar,.status,.check{display:none}.item{break-inside:avoid}.group{break-inside:auto}}
+</style>
+</head>
+<body><main>
+<header class="header"><div><h1>Metodologia universal</h1><p>AdvogadoJá Plus · Checklist de criação, revisão, documentação e implementação</p></div><div class="actions"><button id="import">Importar JSON</button><button id="export" class="primary">Exportar JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div></header>
+<section class="summary" aria-label="Progresso geral"><div class="metrics"><div class="metric"><strong id="total">31</strong><span>Total de pontos</span></div><div class="metric"><strong id="done">0</strong><span>Concluídos</span></div><div class="metric"><strong id="review">0</strong><span>Em revisão</span></div><div class="metric"><strong id="pending">31</strong><span>Pendentes</span></div></div><div><div class="progress-title"><span>Progresso geral</span><span id="percent">0%</span></div><div class="track" role="progressbar" aria-label="Pontos concluídos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar" style="width:0%"></div></div></div></section>
+<details class="reference"><summary>Estrutura ilustrativa do Markdown universal</summary><p>O importante é a separação lógica, a referenciação e a reutilização, e não a quantidade de arquivos ou pastas.</p><pre>Documento Markdown Universal
+├── Instruções dos agentes
+├── Contexto e objetivos do projeto
+├── Normas e procedimentos
+├── Decisões aprovadas
+├── Definições compartilhadas
+├── Macroseção: HTML/CSS/JavaScript
+│   ├── Especificações da tecnologia
+│   ├── Bibliotecas e recursos
+│   ├── Estilos e layouts
+│   ├── Componentes — registros JSON
+│   ├── Telas — registros JSON
+│   ├── Estados e interações
+│   └── Rotas e jornadas
+├── Macroseção: Next.js
+│   ├── Especificações da tecnologia
+│   ├── Bibliotecas e recursos
+│   ├── Estilos e layouts
+│   ├── Componentes
+│   ├── Telas
+│   ├── Estados e interações
+│   └── Rotas e jornadas
+├── Macroseção: Flutter
+│   └── Subseções próprias da tecnologia
+├── Outras tecnologias
+│   └── Subseções conforme suas necessidades
+└── Correspondências entre tecnologias</pre><p>A organização definitiva será determinada durante a análise dos quatro arquivos. Esta árvore é apenas ilustrativa.</p></details>
+<div class="toolbar"><input type="search" id="search" placeholder="Buscar ponto ou anotação..." aria-label="Buscar pontos"><select id="filter" aria-label="Filtrar por situação"><option value="all">Todas as situações</option><option value="pending">Pendente</option><option value="review">Em revisão</option><option value="done">Concluído</option></select><button id="expand">Expandir anotações</button></div>
+<div class="status" id="status" role="status" aria-live="polite"></div><div id="list"></div>
+<footer class="footer">O progresso fica salvo neste navegador, quando disponível. Exporte o JSON para fazer backup ou continuar em outro dispositivo.</footer>
+</main>
+<script>
+"use strict";
+const groups=[
+{title:"Objetivo e ambiente de desenvolvimento",items:[
+["Objetivo imediato","Finalizar e entregar o frontend Next.js e o protótipo HTML para avaliação do cliente."],
+["Aplicação funcional","Utilizar Backend e MongoDB reais, com os serviços externos inicialmente simulados pelo Mock, permitindo posteriormente conectar os provedores definitivos."],
+["Ambiente de prototipação","Utilizar HTML, CSS e JavaScript para criar, recriar, visualizar e experimentar telas."],
+["Liberdade de origem","Uma tela pode ser criada ou revisada a partir de HTML, imagem, descrição, protótipo existente ou código do frontend."],
+["Revisão tela por tela","Analisar aparência, componentes, bibliotecas, funcionalidades, estados, rotas e interações."],
+["Consolidação das decisões","Toda definição aprovada deve refletir no documento mestre, no JSON e nas implementações afetadas."]]},
+{title:"Estrutura e componentes",items:[
+["Referência estrutural","Utilizar o telas_v3.zip como exemplo de organização e relacionamento, sem obrigatoriedade de reproduzir sua estrutura física."],
+["Macroseções por tecnologia","Cada tecnologia deve possuir sua própria seção, com organização interna padronizada."],
+["Macroseção HTML/CSS/JavaScript","Conter tudo que é necessário para montar, visualizar e interagir com o protótipo."],
+["Catálogo de componentes","Possuir uma subseção específica com os componentes reutilizáveis, representados por JSONs estruturados e identificadores únicos."],
+["Catálogo de telas","Cada tela referencia os componentes existentes e contém somente suas definições particulares."],
+["Parametrização dos componentes","A tela envia propriedades, dados, contexto, variantes, estados e ações ao componente compartilhado, evitando duplicações."],
+["Reutilização contextual","Um mesmo componente pode atender diferentes situações, como criação, edição, validação, consulta e confirmação."],
+["Separação de responsabilidades","Distinguir componentes, layouts, estilos, bibliotecas, recursos, telas, estados, dados, eventos, rotas e jornadas."]]},
+{title:"Tecnologias e documentação",items:[
+["Bibliotecas por tecnologia","Identificar quais bibliotecas são necessárias em cada ambiente, inclusive no HTML, como Leaflet."],
+["Correspondência tecnológica","Documentar como cada elemento, componente ou funcionalidade será implementado nas demais tecnologias."],
+["Independência tecnológica","Cada tecnologia possui seus próprios componentes, bibliotecas, estilos, estruturas e implementações, relacionados por IDs comuns."],
+["Visualizador exclusivamente HTML","Não executar ou converter código Next.js, Flutter ou de outras tecnologias."],
+["Markdown organizado","Conter registros JSON bem seccionados, relacionados e de fácil manutenção."],
+["Especificação objetiva","Explicar como a estrutura funciona, como acrescentar informações, como reutilizar componentes e como registrar decisões, evitando documentação excessiva e redundante."]]},
+{title:"Evolução e conciliação",items:[
+["Preservação das decisões","Manter as definições já aprovadas, suas referências e seu histórico, sem rediscutir desnecessariamente."],
+["Expansão incremental","Permitir acrescentar novas telas, componentes, tecnologias e funcionalidades sem reconstruir a arquitetura existente."],
+["Sincronização das implementações","Após uma alteração aprovada, identificar e atualizar os registros e implementações efetivamente afetados."],
+["Metodologia universal","Criar um padrão aplicável ao AdvogadoJá Plus e a qualquer outro projeto futuro."],
+["Conciliação dos quatro arquivos","Aproveitar o conteúdo válido de data_acompanhamento.zip, projeto19_20_21_arvore.zip, telas_v3.zip e Documentos_Universais_Atualizados.zip, eliminando conflitos e redundâncias."]]},
+{title:"Organização lógica do documento",items:[
+["Organização lógica","Cada macroseção contém subseções, e cada subseção contém registros estruturados com responsabilidades específicas."],
+["Independência das tecnologias","As macroseções seguem uma lógica semelhante, mas suas estruturas internas são personalizadas conforme as necessidades de cada tecnologia."],
+["Relacionamento por referências","Os JSONs dos componentes ficam em sua subseção, enquanto os JSONs das telas ficam em outra, referenciando os componentes necessários."],
+["Instruções gerais","O documento pode conter, antes das macroseções tecnológicas, instruções para agentes, explicações, normas, decisões e procedimentos."],
+["Simplicidade estrutural","Evitar criar camadas, arquivos, catálogos ou abstrações que não tenham uma finalidade concreta."],
+["Estrutura extensível","Acrescentar uma tecnologia significa adicionar uma macroseção adequada às suas características, sem precisar reformular todo o documento."]]}
+];
+let n=0; const defaults=groups.flatMap(g=>g.items.map(([title,description])=>({id:"MET-"+String(++n).padStart(2,"0"),number:n,group:g.title,title,description,status:"pending",notes:""})));
+const schema="metodologia-universal-checklist", key="metodologia-universal-checklist-v1";
+const $=id=>document.getElementById(id);
+const statuses={pending:"Pendente",review:"Em revisão",done:"Concluído"};
+let items=structuredClone(defaults), expanded=new Set();
+function message(t){$("status").textContent=t}
+function validate(data){
+ if(!data||data.schema!==schema||![1,2].includes(data.version)||!Array.isArray(data.items)||data.items.length!==(data.version===1?25:defaults.length))throw Error("JSON incompatível com este checklist.");
+ const byId=new Map();
+ for(const item of data.items){if(!item||typeof item.id!=="string"||byId.has(item.id)||!Object.hasOwn(statuses,item.status)||typeof item.notes!=="string")throw Error("Registro inválido ou duplicado.");byId.set(item.id,item)}
+ const expected=defaults.slice(0,data.version===1?25:defaults.length);
+ for(const d of expected){if(!byId.has(d.id))throw Error("Ponto ausente: "+d.id)}
+ return defaults.map(d=>{const saved=byId.get(d.id);return saved?{...d,status:saved.status,notes:saved.notes}:{...d}});
+}
+function payload(){return {schema,version:2,project:"AdvogadoJá Plus",exportedAt:new Date().toISOString(),items}}
+function save(){try{localStorage.setItem(key,JSON.stringify(payload()));message("Alterações salvas neste navegador.")}catch(e){message("Armazenamento local indisponível. Exporte o JSON para preservar as alterações.")}}
+try{const saved=localStorage.getItem(key);if(saved)items=validate(JSON.parse(saved))}catch(e){message("Não foi possível recuperar o progresso local.")}
+function el(tag,cls,t){const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e}
+function metrics(){const d=items.filter(i=>i.status==="done").length,r=items.filter(i=>i.status==="review").length,p=Math.round(d/items.length*100);$("total").textContent=items.length;$("done").textContent=d;$("review").textContent=r;$("pending").textContent=items.length-d-r;$("percent").textContent=p+"%";$("bar").style.width=p+"%";$("bar").parentElement.setAttribute("aria-valuenow",p)}
+function update(item,value){item.status=value;save();render()}
+function render(){
+ metrics();const list=$("list");list.replaceChildren();const search=$("search").value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const f=$("filter").value;let count=0;
+ for(const group of groups){const source=items.filter(i=>i.group===group.title),entries=source.filter(i=>(f==="all"||i.status===f)&&[i.number,i.title,i.description,i.notes].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(search));if(!entries.length)continue;count+=entries.length;
+ const section=el("section","group"),head=el("div","group-head");head.append(el("h2","",group.title),el("span","small",source.filter(i=>i.status==="done").length+" de "+source.length+" concluídos"));section.append(head);
+ for(const item of entries){const card=el("article","item "+item.status),row=el("div","item-main"),check=el("input","check");check.type="checkbox";check.checked=item.status==="done";check.setAttribute("aria-label","Concluir "+item.title);check.addEventListener("change",()=>update(item,check.checked?"done":"pending"));
+ const content=el("div"),h=el("h3");h.append(el("span","number",item.number+"."),document.createTextNode(item.title));content.append(h,el("p","",item.description));
+ const select=el("select");select.setAttribute("aria-label","Situação de "+item.title);for(const [value,label] of Object.entries(statuses)){const opt=el("option","",label);opt.value=value;select.append(opt)}select.value=item.status;select.addEventListener("change",()=>update(item,select.value));
+ row.append(check,content,select);card.append(row);const details=el("details");details.open=expanded.has(item.id);const summary=el("summary","",item.notes.trim()?"Anotações e decisões • preenchido":"Anotações e decisões");details.append(summary);details.addEventListener("toggle",()=>{if(details.open)expanded.add(item.id);else expanded.delete(item.id)});
+ const note=el("textarea","note");note.value=item.notes;note.placeholder="Registre decisões, pendências, referências ou próximos passos...";note.setAttribute("aria-label","Anotações de "+item.title);note.addEventListener("input",()=>{item.notes=note.value;summary.textContent=item.notes.trim()?"Anotações e decisões • preenchido":"Anotações e decisões";save()});details.append(note);card.append(details);section.append(card)}
+ list.append(section)}
+ if(!count)list.append(el("div","empty","Nenhum ponto encontrado com esses filtros."));$("expand").textContent=expanded.size===items.length?"Recolher anotações":"Expandir anotações";
+}
+$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
+$("expand").addEventListener("click",()=>{expanded=expanded.size===items.length?new Set():new Set(items.map(i=>i.id));render()});
+$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:"application/json"}));const a=el("a");a.href=url;a.download="metodologia_universal_"+new Date().toLocaleDateString("sv-SE")+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);message("JSON exportado com os 31 pontos e suas anotações.")});
+$("import").addEventListener("click",()=>$("file").click());
+$("file").addEventListener("change",async()=>{const file=$("file").files[0];if(!file)return;try{const incoming=validate(JSON.parse(await file.text()));if(!confirm("Importar o JSON e substituir as situações e anotações atuais?"))return;items=incoming;save();render();message("JSON importado com sucesso. Seu progresso foi restaurado.")}catch(e){message("Não foi possível importar: "+e.message)}finally{$("file").value=""}});
+render();
+</script></body></html>

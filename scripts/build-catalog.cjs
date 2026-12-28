@@ -15,6 +15,7 @@ const projects = [
   "projeto_19",
   "projeto_20",
   "projeto_21",
+  "projeto_22",
 ];
 const prototype16 = path.join("projeto_16", "prototipo");
 
