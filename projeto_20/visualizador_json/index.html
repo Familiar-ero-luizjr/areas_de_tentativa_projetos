@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Visualizador JSON · Projeto 20</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="mark">{ }</div><div><strong>Visualizador JSON</strong><small>Projeto 20 · arquivos da pasta jsons</small></div></div>
+    <div class="actions">
+      <a class="btn dark" href="../">← Central</a>
+      <button class="btn dark" id="importTop">＋ Importar JSON</button>
+      <button class="btn primary" id="exportAllTop" disabled>↓ Exportar todos</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><div class="eyebrow">Visualizador universal de JSON</div><h1>Um arquivo, uma aba. Tudo conectado em uma coleção.</h1><p>Os arquivos da pasta <strong>jsons</strong> são carregados como abas independentes. Você também pode importar outros JSONs e explorar as seções em árvores colapsáveis.</p></div>
+      <div class="metrics"><div class="metric"><b id="docCount">0</b><span>JSONs carregados</span></div><div class="metric"><b id="totalSize">0 B</b><span>Tamanho da coleção</span></div></div>
+    </section>
+    <section class="workspace">
+      <div class="tabs-shell"><div class="tabs" id="tabs" role="tablist" aria-label="Arquivos JSON"><button role="tab" class="tab selected" data-tab="__all__" aria-selected="true">☷ <span class="filename">Todos</span><span class="count">0</span></button></div><button id="addTab" class="add-tab" title="Importar outros arquivos">＋</button></div>
+      <div class="tools">
+        <div><h2 class="section-title" id="viewTitle">Nenhum JSON carregado</h2><div class="section-sub" id="viewSubtitle">Selecione um ou vários arquivos JSON para começar.</div></div>
+        <div class="tool-right"><input id="search" class="search" type="search" placeholder="Buscar chave ou valor…" aria-label="Buscar no JSON" disabled><button id="expandTwo" class="btn small" disabled>Expandir 2 níveis</button><button id="collapseAll" class="btn small" disabled>Recolher</button><button id="moveUp" class="btn small icon" title="Mover aba para cima" disabled>↑</button><button id="moveDown" class="btn small icon" title="Mover aba para baixo" disabled>↓</button><button id="exportCurrent" class="btn small" disabled>↓ Exportar aba</button><button id="removeCurrent" class="btn small danger" disabled>✕ Remover</button></div>
+      </div>
+      <div class="search-area" id="searchArea"></div>
+      <div class="tree-stage" id="treeStage"><div class="empty"><div><div class="empty-icon">{…}</div><h2>Seu espaço está vazio</h2><p>Importe <strong>cliente.json</strong>, outros perfis ou qualquer JSON válido. Novos arquivos criam novas abas, sem apagar os anteriores.</p><button class="btn primary" id="importEmpty">＋ Escolher arquivos JSON</button></div></div></div>
+    </section>
+    <p class="helper"><strong>Formato do consolidado:</strong> um JSON válido com o campo <code>documents</code>, contendo as entradas na ordem em que foram adicionadas. Ele pode ser importado neste mesmo HTML para recriar todas as abas. Tudo funciona localmente no navegador, sem envio a servidores. Os arquivos da pasta jsons são recarregados automaticamente; os importados manualmente devem ser selecionados novamente.</p>
+  </main>
+  <footer class="footer">Projeto 20 · HTML, CSS e JavaScript · sem bibliotecas externas</footer>
+</div>
+<div class="drop-mask" id="dropMask"><div class="drop-target"><strong>Solte seus arquivos JSON aqui</strong><span>Cada JSON será adicionado como uma nova aba</span></div></div>
+<input id="fileInput" type="file" accept=".json,application/json,.jsonl,.txt" multiple hidden>
+<dialog id="valueDialog" aria-label="Conteúdo completo"><div class="dialog-head"><h3 id="dialogTitle">Conteúdo</h3><div class="small-actions"><button class="btn small" id="copyValue">Copiar valor</button><button class="btn small" id="closeDialog">Fechar ✕</button></div></div><div class="dialog-meta" id="dialogMeta"></div><pre class="dialog-text" id="dialogText"></pre></dialog>
+<script src="visualizador.js" defer></script>
+</body>
+</html>

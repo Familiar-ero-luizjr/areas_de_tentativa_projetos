@@ -57,3 +57,9 @@ As capturas do frontend orientam a prévia local. O mapa do piloto é
 ilustrativo. Suporte e saída aparecem para inspeção visual. O Menu do V2
 apresenta outro conjunto de itens e o recorte comparado do V2 não inclui
 o controle Somente online.
+
+## Visualizador de JSONs
+
+O [visualizador de JSONs](visualizador_json/) possui arquivos HTML, CSS e JavaScript separados. Ele lista os arquivos de `jsons/` em abas e árvores expansíveis, permite pesquisar, importar e exportar, sem alterar os arquivos originais. Use a central por um servidor local; abrir diretamente pelo sistema de arquivos pode impedir o carregamento automático.
+
+Quando o servidor não oferecer listagem de pastas, o visualizador usa `arquivos.json`. Após adicionar, excluir ou renomear arquivos, atualize o catálogo com `python -B scripts/catalogo.py`; em publicação, inclua o catálogo atualizado. JSONs grandes podem levar algum tempo para carregar.
