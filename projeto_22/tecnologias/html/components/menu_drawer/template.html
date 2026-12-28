@@ -1,0 +1,30 @@
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="account">
+    <span class="initials" aria-hidden="true">AJ</span>
+    <div><strong id="menu-title">Minha conta</strong><small>Área Cliente</small></div>
+    <button id="close-menu" class="icon-button" type="button" aria-label="Fechar menu" autofocus>×</button>
+  </div>
+  <nav aria-label="Menu principal">
+    <details open>
+      <summary>Área Cliente</summary>
+      <a href="/cliente" aria-current="page">Início</a>
+      <a href="/cliente/localizacao">Localização</a>
+      <a href="/cliente/solicitacoes">Minhas solicitações</a>
+      <a href="/cliente/contatos">Contatos liberados</a>
+      <a href="/conta/perfil">Meu perfil</a>
+      <a href="/planos">Planos</a>
+    </details>
+    <a href="/conta/configuracoes">Configurações</a>
+    <a href="/conta/suporte">Suporte</a>
+  </nav>
+  <div class="menu-footer">
+    <button id="exit" type="button">Sair</button>
+    <button id="exit-all" type="button">Sair de todos os dispositivos</button>
+    <div id="confirm" hidden>
+      <p id="exit-question"></p>
+      <button id="confirm-exit" type="button">Confirmar saída</button>
+      <button id="cancel-exit" type="button">Voltar</button>
+    </div>
+    <p id="exit-status" role="status"></p>
+  </div>
+</dialog>

@@ -1,5 +1,7 @@
 # AdvogadoJá Plus — projeto mestre incremental
 
+> Referência histórica preservada. A diretriz vigente de prototipação HTML e implementações nativas consta no Contrato Universal V6 atualizado e no documento mestre atual. Em caso de conflito, consulte essas fontes e a Central de Decisões.
+
 Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Seção vazia significa ainda não definida.
 
 ## 01. Manifesto

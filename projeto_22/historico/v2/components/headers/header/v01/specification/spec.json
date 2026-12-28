@@ -1,0 +1,39 @@
+{
+  "schema": "modular-specification",
+  "schemaVersion": "1.0",
+  "target": {
+    "type": "component",
+    "id": "home.header.v01",
+    "sourcePath": "components/headers/header/v01",
+    "screenKey": "cliente.home_cliente"
+  },
+  "meta": {
+    "name": "Cabeçalho",
+    "status": "observado_no_projeto_21",
+    "purpose": "Marca, perfil Cliente e notificações",
+    "summary": "Trecho da prévia HTML do Projeto 21.",
+    "pendingDecisions": []
+  },
+  "modules": [
+    {
+      "id": "structure",
+      "type": "structure",
+      "title": "Estrutura / UX / UI",
+      "required": true,
+      "content": {
+        "slot": "header",
+        "order": 10,
+        "markup": "template.html",
+        "styles": "engine/shell.css da tela",
+        "states": [
+          "padrão"
+        ],
+        "variants": [
+          "perfil Cliente"
+        ],
+        "responsiveBehavior": "Conforme CSS da Home de origem.",
+        "interactionNotes": "Eventos e estado local em engine/interactions.js."
+      }
+    }
+  ]
+}

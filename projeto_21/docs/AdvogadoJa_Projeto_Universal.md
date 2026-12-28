@@ -1,5 +1,13 @@
 # AdvogadoJá Plus — projeto mestre incremental
 
+## Diretriz vigente — protótipo HTML e implementações nativas
+
+O contrato universal reúne as definições comuns e as seções específicas por tecnologia, com IDs e referências preservados. O visualizador de prototipação usa exclusivamente as definições pertinentes e a implementação HTML, CSS e JavaScript, incluindo seus próprios recursos e bibliotecas. Next.js, Flutter e demais tecnologias são especificados separadamente e desenvolvidos em seus ambientes. Suas bibliotecas e códigos não são executados nem convertidos pelo visualizador HTML.
+
+A matriz de similaridades documenta correspondências e particularidades por tecnologia. O fluxo parte de uma ideia em HTML autocontido, passa pela revisão de aparência, estados, rotas e interações, pela separação dos arquivos quando necessária e pelo registro no contrato e no JSON. A comparação das aplicações reais com o protótipo ocorre em homologação autorizada. Aprovação visual do protótipo e homologação real são situações distintas.
+
+Não exigir tradução ou geração automática entre tecnologias. Adaptadores de integração internos às aplicações nativas continuam possíveis. Preservar decisões, IDs, histórico, seções existentes e política de fonte editável. Esta diretriz não muda automaticamente o motor, schema, autoridade documental, bibliotecas aprovadas ou fase de implementação. A situação do Flutter segue a fase documentada para cada projeto.
+
 Contrato de representação vigente: `Contrato_Universal_V5.md` (envelope 5.0.0). Protocolo documental complementar: `Contrato_Universal_V6.md`, preservando as regras V5; consultar `roteamento/Roteamento_Projeto.md` antes de editar. Editar por registro, não duplicar IDs. Seção vazia significa ainda não definida. A migração do renderizador não está homologada. Na transição, conferir a Central de Decisões atual; não tratar snapshots auxiliares ou o MD importado como autorização de sobrescrita dos JSONs operacionais.
 
 ## 01. Manifesto

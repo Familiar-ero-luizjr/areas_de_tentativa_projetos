@@ -1,5 +1,7 @@
 # Contrato Universal de Construção Incremental de Aplicações V5
 
+> Referência histórica preservada. A diretriz vigente de prototipação HTML e implementações nativas consta no Contrato Universal V6 atualizado e no documento mestre atual. Em caso de conflito, consulte essas fontes e a Central de Decisões.
+
 Versão 5.0.0 — proposta normativa, independente de projeto. O documento mestre é a fonte editável; JSONs e visualizadores são projeções quando esse modo de trabalho for adotado. Não manter duas fontes editáveis concorrentes.
 
 ## Protocolo incremental

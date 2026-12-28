@@ -1,5 +1,13 @@
 # Especificação universal de composição, representação e renderização de interfaces por JSON
 
+## Diretriz vigente — protótipo HTML e implementações nativas
+
+O contrato universal reúne as definições comuns e as seções específicas por tecnologia, com IDs e referências preservados. O visualizador de prototipação usa exclusivamente as definições pertinentes e a implementação HTML, CSS e JavaScript, incluindo seus próprios recursos e bibliotecas. Next.js, Flutter e demais tecnologias são especificados separadamente e desenvolvidos em seus ambientes. Suas bibliotecas e códigos não são executados nem convertidos pelo visualizador HTML.
+
+A matriz de similaridades documenta correspondências e particularidades por tecnologia. O fluxo parte de uma ideia em HTML autocontido, passa pela revisão de aparência, estados, rotas e interações, pela separação dos arquivos quando necessária e pelo registro no contrato e no JSON. A comparação das aplicações reais com o protótipo ocorre em homologação autorizada. Aprovação visual do protótipo e homologação real são situações distintas.
+
+Não exigir tradução ou geração automática entre tecnologias. Adaptadores de integração internos às aplicações nativas continuam possíveis. Preservar decisões, IDs, histórico, seções existentes e política de fonte editável. Esta diretriz não muda automaticamente o motor, schema, autoridade documental, bibliotecas aprovadas ou fase de implementação. A situação do Flutter segue a fase documentada para cada projeto.
+
 **Natureza:** especificação arquitetural complementar ao Contrato Universal V5  
 **Escopo:** aplicações, módulos, layouts, componentes, telas, estados, recursos, jornadas e implementações por tecnologia  
 **Objetivo:** permitir que um único JSON de projeto descreva integralmente a interface e sirva de fonte comum para visualização, construção, reconstrução, comparação e auditoria em diferentes tecnologias.  
@@ -38,8 +46,8 @@ Documento mestre editável (.md)
       └── Exportador e validador
           └── JSON integral do projeto
               ├── Visualizador HTML
-              ├── Gerador / adaptador Next.js
-              ├── Gerador / adaptador Flutter
+              ├── Especificação Next.js → implementação nativa
+              ├── Especificação Flutter → implementação nativa
               ├── Documentação e inventários
               └── Auditoria, testes e comparação
 ```
@@ -508,9 +516,9 @@ Em transição entre duas telas com a mesma casca, conservar o layout e os compo
 
 O seletor de cenários do visualizador pode acessar estados diretamente para inspeção. Isso não altera a navegação, as permissões ou as transições reais do produto e não deve aparecer na aplicação de produção.
 
-## 13. Motor universal de leitura e montagem
+## 13. Motor HTML de leitura e montagem
 
-O motor é responsável por interpretar o contrato; não contém definições particulares de páginas.
+O motor HTML interpreta as definições comuns e a seção HTML/CSS/JavaScript para montar o protótipo; não executa nem traduz implementações nativas.
 
 ### 13.1 Leitura e resolução
 
@@ -525,7 +533,7 @@ O motor é responsável por interpretar o contrato; não contém definições pa
 9. Montar a árvore semântica nas regiões do layout; aplicar propriedades, bindings, condições, repetição e slots.
 10. Resolver estilos e responsividade em ordem explícita.
 11. Criar uma árvore de renderização normalizada com regiões, identidades de instância, conteúdo, propriedades efetivas e recursos.
-12. Entregar essa árvore ao adaptador de tecnologia, conectar eventos e atualizações.
+12. Entregar essa árvore ao motor HTML e conectar eventos e atualizações da prévia.
 13. Renderizar, emitir diagnósticos e preservar rastreabilidade entre nó canônico e elemento renderizado.
 
 A árvore normalizada é um resultado intermediário gerado em memória, útil para auditoria. Não deve virar outra fonte editável. Referências são resolvidas conforme escopo, e IDs de instâncias repetidas são qualificados para evitar colisões.
@@ -600,30 +608,15 @@ O contrato canônico não escolhe elementos nativos por aparência isolada. Defi
 
 Os exemplos são correspondências possíveis, não novas bibliotecas aprovadas nem substituições obrigatórias da arquitetura existente.
 
-Para uma nova tecnologia:
+Para uma tecnologia nativa, documentar os IDs comuns, bibliotecas, propriedades, eventos, estados, rotas, dependências e particularidades aplicáveis. Desenvolver essa implementação em seu próprio ambiente e registrar capacidades, limitações e resultados de validação. A matriz documenta equivalências, sem executar uma tecnologia dentro de outra.
 
-1. Implementar leitor do mesmo JSON e validador de capacidades.
-2. Mapear primitivas, layouts, tokens, componentes, variantes, recursos, ações e navegação por IDs canônicos.
-3. Preservar hierarquia, acessibilidade, regras de layout, aparência efetiva e comportamento.
-4. Implementar adaptação de dados e permissão, distinguindo preview e produção.
-5. Executar os mesmos cenários e registrar capacidades não suportadas.
-6. Somente declarar equivalência após comparação e resolução das diferenças relevantes.
+### 15.1 Desenvolvimento de implementações nativas
 
-### 15.1 Dois modos válidos de consumo na construção do frontend
+As equipes desenvolvem as aplicações diretamente na tecnologia escolhida, consultando as definições comuns e a seção específica. O protótipo HTML fornece a referência visual aprovada. Não há exigência de conversão automática, gerador ou adaptador entre tecnologias no visualizador. Integrações internas das aplicações permanecem sob seus próprios contratos.
 
-**Interpretação:** a tecnologia monta a interface em tempo de execução a partir da definição declarativa e de seu registro de componentes.
+### 15.2 Montagem e homologação
 
-**Geração ou conciliação:** a tecnologia gera código nativo ou mantém implementações nativas rastreáveis ao JSON, respeitando separação de layout, composição, componentes e adaptadores. Uma alteração no modelo aciona geração ou análise de impacto.
-
-O V5 permite implementações independentes por tecnologia e não exige que React interprete JSON em produção. Portanto, um visualizador universal pode usar o contrato para reconstruir as telas enquanto o Next.js mantém sua arquitetura produtiva nativa.
-
-Para reduzir divergências na web, é possível compartilhar componentes e estilos executáveis entre o visualizador e o frontend quando a arquitetura permitir. Caso se adotem implementações distintas, ambas devem cumprir o mesmo contrato visual e funcional. Não criar duas definições semânticas de componente. A forma de compartilhar código é uma decisão técnica distinta da definição do JSON.
-
-### 15.2 Compilação e execução
-
-O arquivo JSON não é executável por si só. Cada destino precisa de motor, adaptador ou código gerado capaz de executar o contrato.
-
-Um visualizador preparado pode carregar novas telas, dados e configurações declarativas suportadas sem compilar novamente o Next.js. Um novo componente executável, ação, recurso ou linguagem de condições ainda não suportada pode exigir atualização e compilação do próprio motor/adaptador. A validação do frontend produtivo continua exigindo sua execução em ambiente representativo; no Next.js, a execução em desenvolvimento e a validação da build de produção são etapas distintas.
+O visualizador monta somente o protótipo HTML/CSS/JavaScript. A homologação autorizada compara as aplicações reais, executadas em seus ambientes, com o protótipo aprovado. A aprovação visual do protótipo e a homologação da aplicação real são registros distintos.
 
 ## 16. Comparação, auditoria e equivalência entre tecnologias
 
@@ -755,7 +748,7 @@ O JSON integral passa a representar o projeto como uma **interface declarativa c
 
 A tela é montada pelo layout que a contorna, pelas regiões que o layout define, pelos componentes e variantes que a tela referencia, pelos elementos exclusivos que ela fornece e pelos dados, estados e ações que governam sua apresentação.
 
-A mesma definição pode gerar uma imagem estática, uma tela HTML interativa, um catálogo, uma jornada, uma visualização comparativa ou uma implementação nativa. Não importa qual módulo originou a tela; o formato, as referências e o protocolo de montagem são os mesmos. Não importa se uma tecnologia usa elementos diferentes internamente; ela deverá entregar a mesma composição observável, aparência prevista e comportamento contratado, ressalvadas diferenças técnicas verificadas e tratadas explicitamente.
+A mesma definição pode orientar uma imagem estática, uma tela HTML interativa, um catálogo, uma jornada, uma visualização comparativa e o desenvolvimento de uma implementação nativa. Não importa qual módulo originou a tela; o formato, as referências e o protocolo de montagem são os mesmos. Não importa se uma tecnologia usa elementos diferentes internamente; ela deverá entregar a mesma composição observável, aparência prevista e comportamento contratado, ressalvadas diferenças técnicas verificadas e tratadas explicitamente.
 
 **Compartilhar o contrato e a identidade entre tecnologias; compartilhar a implementação dentro da tecnologia quando viável; validar o resultado em todas as implementações relevantes.**
 
@@ -764,9 +757,9 @@ A mesma definição pode gerar uma imagem estática, uma tela HTML interativa, u
 
 ### 22.1 Objetivo e limite da extração
 
-Identificar, compreender e reconstruir as telas de um frontend existente sem precisar iniciar seus servidores, gerar builds ou renderizar a aplicação original para cada análise.
+Identificar e compreender as telas de um frontend existente por inspeção estática, registrando evidências e limites. Criar ou recriar o protótipo HTML em seu próprio ambiente e comparar a aplicação real na homologação autorizada.
 
-O extrator deve inspecionar a estrutura real das fontes, identificar as dependências que compõem cada tela e produzir uma representação normalizada, capaz de ser interpretada pelo motor universal de visualização.
+O inventário deve inspecionar as fontes reais e identificar dependências de cada tela. A seção HTML registra a implementação própria do protótipo; os códigos nativos permanecem documentados por tecnologia e não são interpretados pelo visualizador.
 
 A análise deve distinguir:
 
@@ -789,11 +782,12 @@ Fontes de UI em qualquer tecnologia
   → Validação de evidências, referências e pendências
   → Registros canônicos no documento mestre
   → Exportador do JSON integral
-  → Motor de renderização universal
-  → Visualização, documentação, geração ou auditoria
+  → Definições comuns e seção HTML/CSS/JavaScript
+  → Motor HTML para visualização e revisão
+  → Implementações nativas em ambientes próprios; auditoria e comparação
 ```
 
-O extrator é o mecanismo de entrada; o renderizador é o mecanismo de saída. Ambos utilizam o mesmo contrato de identidade, composição e referência. Um novo frontend exige um adaptador de extração compatível com sua tecnologia e, quando necessário, um adaptador de renderização. Não exige um formato novo de projeto ou de tela.
+O inventário identifica informações e dependências nas fontes nativas. O visualizador usa a implementação HTML e as definições comuns. O inventário não converte nem executa código nativo para montar o protótipo. As implementações próprias de cada tecnologia preservam os IDs comuns.
 
 A atividade de extração e conciliação é distinta da atividade de alteração das fontes. O extrator não modifica o frontend, nem executa scripts de instalação, build ou desenvolvimento durante a auditoria estática. O uso de analisadores de sintaxe e resolução estática local é permitido dentro do escopo autorizado.
 
@@ -950,7 +944,7 @@ Não afirmar que CSS declarado é CSS computado. A cascata, especificidade, font
 
 Validar sintaxe, IDs, referências, propriedades/slots, estados, condições, ações, escopos, versões e cobertura de mapeamentos. Calcular evidências e pendências por tela/estado/propriedade.
 
-Entregar a composição reconstruída, as matrizes de relação e o relatório de divergências. O motor universal renderiza o JSON usando seus próprios adaptadores, sem a execução do frontend de origem. O resultado deve indicar quais configurações foram reconstruídas, quais permanecem condicionais, quais não puderam ser determinadas e quais ainda exigem execução para comprovação.
+Entregar o protótipo HTML reconstruído, as matrizes de relação e o relatório de divergências. O visualizador usa somente a seção HTML/CSS/JavaScript e definições comuns. Registrar configurações reconstruídas, condicionais, indeterminadas e aquelas que exigem execução nativa para comprovação.
 
 ### 22.7 Adaptadores de extração por tecnologia
 

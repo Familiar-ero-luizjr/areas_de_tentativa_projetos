@@ -1,0 +1,14 @@
+.results-title { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-top: 12px }
+.results-title h2 { font-size: 18px }
+.results-title p { margin-top: 5px; color: var(--muted); font-size: 12px }
+#count { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 99px; background: #e7f0ff; font-size: 12px; font-weight: 800 }
+.map { position: relative; height: 340px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: repeating-linear-gradient(0deg, transparent 0 31px, #cfddd7 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #cfddd7 31px 32px), #e8efe9 }
+.map-caption { position: absolute; inset: auto auto 8px 8px; z-index: 1; padding: 4px 8px; border-radius: 6px; background: white; font-size: 11px }
+.map-center, .marker { position: absolute; transform: translate(-50%, -50%) }
+.map-center { top: 50%; left: 50%; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: #397ec8 }
+.marker { min-width: 32px; min-height: 32px; border: 2px solid white; border-radius: 50%; background: var(--navy); color: white; font-size: 10px; font-weight: 800 }
+.marker[aria-pressed=true] { z-index: 1; background: #2769b0 }
+.summary { padding: 10px; border-color: #bfd5f2; background: #f6f9ff; font-size: 12px }
+#results { display: grid; gap: 12px; font-size: 13px }
+.profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; padding: 11px }
+.profile[aria-current=true] { border-color: #8db5eb; background: #f7faff }

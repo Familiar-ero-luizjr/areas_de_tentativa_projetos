@@ -1,0 +1,125 @@
+{
+  "schema": "modular-specification",
+  "schemaVersion": "1.0",
+  "target": {
+    "type": "screen",
+    "id": "cliente.home_cliente",
+    "sourcePath": "features/cliente/screens/home_cliente"
+  },
+  "meta": {
+    "name": "Home Cliente",
+    "status": "observado_no_projeto_21",
+    "purpose": "Busca simulada de profissionais fictícios.",
+    "summary": "Home do Projeto 21 organizada em componentes.",
+    "pendingDecisions": []
+  },
+  "modules": [
+    {
+      "id": "structure",
+      "type": "structure",
+      "title": "Estrutura / UX / UI",
+      "required": true,
+      "content": {
+        "source": "Projeto 21 /cliente",
+        "layout": {
+          "structure": "Cabeçalho, menu, título, introdução, filtros, mapa e resultados.",
+          "responsiveBehavior": "Conforme CSS original da prévia.",
+          "scrolling": "Rolagem da página."
+        },
+        "components": [
+          {
+            "id": "home.header.v01",
+            "area": "header",
+            "type": "shared",
+            "purpose": "Marca, perfil Cliente e notificações",
+            "states": [
+              "padrão"
+            ],
+            "variants": [
+              "perfil Cliente"
+            ]
+          },
+          {
+            "id": "home.menu.v01",
+            "area": "menu",
+            "type": "shared",
+            "purpose": "Navegação e confirmação local de saída",
+            "states": [
+              "fechado",
+              "aberto",
+              "confirmação"
+            ],
+            "variants": [
+              "saída",
+              "saída em todos dispositivos"
+            ]
+          },
+          {
+            "id": "home.title.v01",
+            "area": "header",
+            "type": "shared",
+            "purpose": "Título Início",
+            "states": [
+              "padrão"
+            ],
+            "variants": [
+              "texto de tela"
+            ]
+          },
+          {
+            "id": "cmp_cliente_home_intro",
+            "area": "main",
+            "type": "local",
+            "purpose": "Apresentação da busca",
+            "states": [
+              "padrão"
+            ],
+            "variants": []
+          },
+          {
+            "id": "cmp_cliente_home_filters",
+            "area": "main",
+            "type": "local",
+            "purpose": "Tipo, áreas, raio e disponibilidade",
+            "states": [
+              "padrão",
+              "edição",
+              "aplicado"
+            ],
+            "variants": [
+              "tipo",
+              "áreas",
+              "raio",
+              "online"
+            ]
+          },
+          {
+            "id": "cmp_cliente_home_results",
+            "area": "main",
+            "type": "local",
+            "purpose": "Mapa e lista com filtro comum",
+            "states": [
+              "resultados",
+              "vazio",
+              "selecionado"
+            ],
+            "variants": []
+          }
+        ],
+        "states": [
+          "filtros em edição",
+          "filtros aplicados",
+          "sem resultados",
+          "profissional selecionado",
+          "menu aberto",
+          "confirmação de saída"
+        ],
+        "interactionNotes": [
+          "Raio é aplicado imediatamente; demais filtros são aplicados pelo botão.",
+          "Mapa e lista usam o mesmo conjunto simulado."
+        ],
+        "screenManifest": "screen.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "screenKey": "cliente.home_cliente",
+  "canonicalRef": "client_home",
+  "status": "pilot_observed_not_homologated",
+  "entries": [
+    {
+      "id": "header",
+      "pilotId": "cmp_cliente_home_header",
+      "canonicalRef": "header",
+      "scope": "shared",
+      "template": "tecnologias/html/components/header/template.html",
+      "order": 10,
+      "slot": "header"
+    },
+    {
+      "id": "title",
+      "pilotId": "cmp_cliente_home_title",
+      "canonicalRef": "title_header",
+      "scope": "shared",
+      "template": "tecnologias/html/components/title_header/template.html",
+      "order": 30,
+      "slot": "header"
+    },
+    {
+      "id": "menu",
+      "pilotId": "cmp_cliente_home_menu",
+      "canonicalRef": "menu_drawer",
+      "scope": "shared",
+      "template": "tecnologias/html/components/menu_drawer/template.html",
+      "order": 20,
+      "slot": "menu"
+    },
+    {
+      "id": "intro",
+      "pilotId": "cmp_cliente_home_intro",
+      "canonicalRef": null,
+      "scope": "local",
+      "template": "tecnologias/html/screens/cliente/client_home/main/intro/template.html",
+      "order": 40,
+      "slot": "main"
+    },
+    {
+      "id": "filters",
+      "pilotId": "cmp_cliente_home_filters",
+      "canonicalRef": null,
+      "scope": "local",
+      "template": "tecnologias/html/screens/cliente/client_home/main/filters/template.html",
+      "order": 50,
+      "slot": "main"
+    },
+    {
+      "id": "results",
+      "pilotId": "cmp_cliente_home_results",
+      "canonicalRef": null,
+      "scope": "local",
+      "template": "tecnologias/html/screens/cliente/client_home/main/results/template.html",
+      "order": 60,
+      "slot": "main"
+    }
+  ],
+  "styles": [
+    "tecnologias/html/styles/global.css",
+    "tecnologias/html/components/header/style.css",
+    "tecnologias/html/components/title_header/style.css",
+    "tecnologias/html/layouts/main.css",
+    "tecnologias/html/screens/cliente/client_home/main/intro/style.css",
+    "tecnologias/html/styles/card.css",
+    "tecnologias/html/screens/cliente/client_home/main/filters/style.css",
+    "tecnologias/html/screens/cliente/client_home/main/results/style.css",
+    "tecnologias/html/styles/initials.css",
+    "tecnologias/html/screens/cliente/client_home/main/results/profile.css",
+    "tecnologias/html/components/menu_drawer/style.css",
+    "tecnologias/html/styles/responsive.css"
+  ],
+  "modules": {
+    "menu": "tecnologias/html/components/menu_drawer/interactions.js",
+    "screen": "tecnologias/html/screens/cliente/client_home/interactions.js"
+  },
+  "scenarios": [
+    {
+      "id": "initial",
+      "label": "Inicial"
+    },
+    {
+      "id": "editing",
+      "label": "Filtros em edição"
+    },
+    {
+      "id": "applied",
+      "label": "Filtros aplicados"
+    },
+    {
+      "id": "empty",
+      "label": "Resultado vazio"
+    },
+    {
+      "id": "selected",
+      "label": "Profissional selecionado"
+    },
+    {
+      "id": "menu",
+      "label": "Menu aberto"
+    },
+    {
+      "id": "exit",
+      "label": "Confirmação de saída"
+    }
+  ],
+  "origin": {
+    "project": "Projeto 21",
+    "file": "data/AdvogadoJa_Frontend_Universal.json",
+    "screen": "/cliente",
+    "sha256": "fd543f9c2d6357ff8222b90381ec39b6cca7b85d1204373256cd225ed6eb4514",
+    "status": "prévia visual ainda não homologada"
+  },
+  "limitations": [
+    "Mapa ilustrativo original; Leaflet/OSM pendente de conciliação.",
+    "Outras rotas não montadas.",
+    "Cenários locais do piloto não são IDs oficiais de estado."
+  ]
+}

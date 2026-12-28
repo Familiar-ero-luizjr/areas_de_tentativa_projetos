@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "5.0.0",
+  "package": {
+    "type": "composed-screen"
+  },
+  "screen": {
+    "key": "cliente.home_cliente",
+    "name": "Cliente · Home",
+    "feature": "cliente",
+    "featureLabel": "Cliente",
+    "section": "home",
+    "sectionLabel": "Home",
+    "order": 1,
+    "screenId": "scr_cliente_home_cliente",
+    "sourceRoute": "/cliente"
+  },
+  "layout": {
+    "preset": "mobile-first-adaptive",
+    "source": "Projeto 21 /cliente"
+  },
+  "state": {
+    "filters": {
+      "type": "Todos",
+      "radiusKm": 10,
+      "areas": [],
+      "online": false
+    },
+    "variants": [
+      "filtros em edição",
+      "filtros aplicados",
+      "resultado vazio",
+      "profissional selecionado",
+      "menu aberto",
+      "confirmação de saída"
+    ]
+  },
+  "slots": {
+    "header": {
+      "purpose": "Região header"
+    },
+    "main": {
+      "purpose": "Região main"
+    },
+    "navigation": {
+      "purpose": "Região navigation"
+    },
+    "menu": {
+      "purpose": "Região menu"
+    },
+    "modal": {
+      "purpose": "Região modal"
+    },
+    "popup": {
+      "purpose": "Região popup"
+    },
+    "alert": {
+      "purpose": "Região alert"
+    }
+  },
+  "composition": {
+    "header": [
+      {
+        "id": "header",
+        "order": 10,
+        "sourceType": "shared",
+        "enabled": true,
+        "required": true,
+        "slot": "header",
+        "componentId": "cmp_cliente_home_header",
+        "ref": "home.header.v01"
+      },
+      {
+        "id": "title",
+        "order": 30,
+        "sourceType": "shared",
+        "enabled": true,
+        "required": true,
+        "slot": "header",
+        "componentId": "cmp_cliente_home_title",
+        "ref": "home.title.v01"
+      }
+    ],
+    "main": [
+      {
+        "id": "intro",
+        "order": 40,
+        "sourceType": "local",
+        "enabled": true,
+        "required": true,
+        "slot": "main",
+        "componentId": "cmp_cliente_home_intro",
+        "source": "main/intro"
+      },
+      {
+        "id": "filters",
+        "order": 50,
+        "sourceType": "local",
+        "enabled": true,
+        "required": true,
+        "slot": "main",
+        "componentId": "cmp_cliente_home_filters",
+        "source": "main/filters"
+      },
+      {
+        "id": "results",
+        "order": 60,
+        "sourceType": "local",
+        "enabled": true,
+        "required": true,
+        "slot": "main",
+        "componentId": "cmp_cliente_home_results",
+        "source": "main/results"
+      }
+    ],
+    "navigation": [],
+    "menu": [
+      {
+        "id": "menu",
+        "order": 20,
+        "sourceType": "shared",
+        "enabled": true,
+        "required": true,
+        "slot": "menu",
+        "componentId": "cmp_cliente_home_menu",
+        "ref": "home.menu.v01"
+      }
+    ],
+    "modal": [],
+    "popup": [],
+    "alert": []
+  },
+  "origin": {
+    "project": "Projeto 21",
+    "file": "data/AdvogadoJa_Frontend_Universal.json",
+    "screen": "/cliente",
+    "sha256": "fd543f9c2d6357ff8222b90381ec39b6cca7b85d1204373256cd225ed6eb4514",
+    "status": "prévia visual ainda não homologada"
+  }
+}

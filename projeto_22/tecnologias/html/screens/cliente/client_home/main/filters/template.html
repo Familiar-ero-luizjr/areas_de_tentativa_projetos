@@ -1,0 +1,34 @@
+<section class="card filters" aria-labelledby="filter-heading">
+    <h3 id="filter-heading">Filtrar profissionais</h3>
+    <div class="field">
+      <span id="type-label">Tipo de atendimento</span>
+      <div id="types" class="pills" role="group" aria-labelledby="type-label">
+        <button type="button" aria-pressed="true">Todos</button>
+        <button type="button" aria-pressed="false">Contato prioritário</button>
+        <button type="button" aria-pressed="false">Consultoria</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Áreas</span>
+      <div class="area-pick">
+        <select id="area" aria-label="Escolher área para adicionar"></select>
+        <button id="add-area" class="secondary" type="button" disabled>Adicionar</button>
+      </div>
+      <div id="areas" class="chips"></div>
+    </div>
+    <div class="field">
+      <label for="radius-slider">Raio de busca: <span id="radius-value">10</span> km</label>
+      <div class="radius-controls">
+        <div class="radius-track">
+          <input id="radius-slider" type="range" min="0" max="1000" step="1" value="250" aria-label="Raio da busca">
+          <div class="radius-ends"><span>0 km</span><span>4.178 km</span></div>
+        </div>
+        <div class="radius-exact"><input id="radius-exact" type="text" inputmode="numeric" value="10" aria-label="Raio exato em quilômetros"><span aria-hidden="true">km</span></div>
+      </div>
+    </div>
+    <label class="online"><input id="online" type="checkbox">Somente online</label>
+    <div class="actions">
+      <button id="apply" type="button">Aplicar filtro</button>
+      <button id="reset" class="secondary" type="button">Limpar filtros</button>
+    </div>
+  </section>

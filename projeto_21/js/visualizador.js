@@ -140,7 +140,7 @@ get("expandButton").onclick = () => get("tree").querySelectorAll(":scope > detai
 get("collapseButton").onclick = () => get("tree").querySelectorAll("details").forEach(item => { item.open = false; });
 async function initialize() {
   try {
-    const jsonResponse = await fetch(new URL("../data/AdvogadoJa_Universal_Completo.json", import.meta.url));
+    const jsonResponse = await fetch(new URL("../data/AdvogadoJa_Frontend_Universal.json", import.meta.url));
     if (!jsonResponse.ok) throw new Error("Não foi possível acessar o JSON do projeto.");
     const value = await jsonResponse.json();
     if (loadSequence === 0 && !model) {
@@ -148,7 +148,7 @@ async function initialize() {
       renderTree();
       renderMarkdown();
       sendToRenderer();
-      status("Prévia declarativa · JSON seccionado V3");
+      status("Home Cliente · JSON do frontend carregado.");
     }
   } catch (error) {
     if (loadSequence === 0) status("Falha ao carregar: " + error.message);

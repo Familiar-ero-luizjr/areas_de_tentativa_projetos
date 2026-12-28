@@ -1,0 +1,15 @@
+#menu { position: fixed; inset: 0 auto 0 0; width: min(300px, 88vw); max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; color: white; background: var(--drawer); box-shadow: 8px 0 24px #10233f30 }
+#menu[open] { display: flex; flex-direction: column }
+#menu::backdrop { background: #07101e99 }
+.account { display: flex; align-items: center; gap: 12px; padding: 26px 18px 17px }
+.account .initials { width: 52px; height: 52px; border-radius: 50%; font-size: 18px }
+.account small { display: block; margin-top: 4px; color: #bfd4f4; font-size: 10px; text-transform: uppercase }
+#close-menu { margin-left: auto }
+#menu nav { flex: 1; min-height: 0; overflow: auto; padding: 12px }
+#menu summary { padding: 12px 8px 7px; color: #dbe6fc; font-size: 11px; font-weight: 800; text-transform: uppercase; cursor: pointer }
+#menu a { display: flex; align-items: center; min-height: 48px; padding: 10px; border-radius: 9px; color: white; text-decoration: none; font-size: 13px; font-weight: 600 }
+#menu a:hover, #menu a[aria-current=page] { background: #ffffff1c }
+.menu-footer { display: grid; gap: 10px; padding: 12px; border-top: 1px solid #ffffff20; background: #00000019; font-size: 13px }
+.menu-footer button { min-height: 38px; padding: 8px; border: 0; border-radius: 9px; background: #ffffff19; color: white; font-weight: 800 }
+#confirm p { margin-bottom: 8px }
+#exit-status:empty { display: none }

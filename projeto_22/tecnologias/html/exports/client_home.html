@@ -1,0 +1,409 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Cliente · V3</title><style>:root {
+  --navy: #10233f;
+  --drawer: #394675;
+  --paper: #fff;
+  --border: #dbe2eb;
+  --muted: #667085;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+  background: #eef2f6;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+button, input, select { font: inherit }
+button { cursor: pointer }
+button:disabled { cursor: not-allowed; opacity: .55 }
+:focus-visible { outline: 2px solid #397ec8; outline-offset: 2px }
+.commercial-header { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; color: white; background: var(--navy) }
+.icon-button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: #ffffff12; color: white; text-decoration: none; font-size: 21px }
+.identity { display: grid; gap: 1px; line-height: 1.1; font-size: 11px; font-weight: 700 }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 16px }
+.brand img { object-fit: contain }
+.brand small { display: inline-block; transform: translateY(-3px) rotate(-16deg); color: #d9b65b; font-size: 10px }
+.notifications { margin-left: auto }
+.page-title { display: flex; align-items: center; min-height: 40px; padding: 9px 18px; background: white; border-bottom: 1px solid #dbe3ee; font-size: 13px }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 1120px; margin: auto; padding: 20px 16px }
+.intro { padding: 4px 0 8px; font-size: clamp(20px, 3vw, 24px); line-height: 1.25 }
+.card { min-width: 0; padding: 16px; background: white; border: 1px solid var(--border); border-radius: 12px }
+.filters { display: grid; gap: 18px; border-radius: 14px; box-shadow: 0 4px 12px #0f172a09 }
+.filters h3 { font-size: 16px }
+.field { display: grid; gap: 7px; min-width: 0; font-size: 12px; font-weight: 800 }
+.pills, .chips { display: flex; flex-wrap: wrap; gap: 7px }
+.pills button, .chips button, .chips span { min-height: 29px; padding: 5px 9px; border: 1px solid #dbe3ee; border-radius: 999px; background: #f8fafc; color: #172033; font-size: 11px; font-weight: 800 }
+.pills button { min-height: 34px; padding: 7px 10px }
+.pills button[aria-pressed=true] { background: #e7f0ff; border-color: #a9c6ee }
+.area-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px }
+.area-pick select, .radius-exact input { width: 100%; min-height: 40px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 9px; background: white; color: var(--navy) }
+.area-pick button, .actions button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--navy); border-radius: 8px; background: var(--navy); color: white; font-size: 12px; font-weight: 800 }
+.actions .secondary, .area-pick .secondary { color: var(--navy); background: white }
+.area-pick .secondary { border-color: #a9c6ee; background: #e7f0ff }
+.radius-controls { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; align-items: center }
+.radius-track { display: grid; gap: 5px }
+.radius-track input { width: 100%; height: 26px; margin: 0; accent-color: var(--navy) }
+.radius-ends { display: flex; justify-content: space-between; color: #64748b; font-size: 10px }
+.radius-exact { position: relative }
+.radius-exact input { padding-right: 31px; text-align: right }
+.radius-exact span { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 11px; pointer-events: none }
+.online { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700 }
+.online input { accent-color: var(--navy) }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px }
+.results-title { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-top: 12px }
+.results-title h2 { font-size: 18px }
+.results-title p { margin-top: 5px; color: var(--muted); font-size: 12px }
+#count { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 99px; background: #e7f0ff; font-size: 12px; font-weight: 800 }
+.map { position: relative; height: 340px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: repeating-linear-gradient(0deg, transparent 0 31px, #cfddd7 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #cfddd7 31px 32px), #e8efe9 }
+.map-caption { position: absolute; inset: auto auto 8px 8px; z-index: 1; padding: 4px 8px; border-radius: 6px; background: white; font-size: 11px }
+.map-center, .marker { position: absolute; transform: translate(-50%, -50%) }
+.map-center { top: 50%; left: 50%; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: #397ec8 }
+.marker { min-width: 32px; min-height: 32px; border: 2px solid white; border-radius: 50%; background: var(--navy); color: white; font-size: 10px; font-weight: 800 }
+.marker[aria-pressed=true] { z-index: 1; background: #2769b0 }
+.summary { padding: 10px; border-color: #bfd5f2; background: #f6f9ff; font-size: 12px }
+#results { display: grid; gap: 12px; font-size: 13px }
+.profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; padding: 11px }
+.profile[aria-current=true] { border-color: #8db5eb; background: #f7faff }
+.initials { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px; background: #e6efff; color: var(--navy); font-size: 11px; font-weight: 900 }
+.profile-info { min-width: 0; overflow-wrap: anywhere }
+.profile-info button { padding: 0; border: 0; background: none; color: var(--navy); text-align: left; font-weight: 800 }
+.profile-info p { margin-top: 4px; color: var(--muted); font-size: 10px }
+.availability { padding: 5px 6px; border-radius: 99px; background: #f1f4f8; color: #64748b; font-size: 9px }
+.availability.online { background: #e8fff1; color: #087a3c }
+.profile a { color: var(--navy); text-decoration: none; text-align: center; font-size: 20px }
+#menu { position: fixed; inset: 0 auto 0 0; width: min(300px, 88vw); max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; color: white; background: var(--drawer); box-shadow: 8px 0 24px #10233f30 }
+#menu[open] { display: flex; flex-direction: column }
+#menu::backdrop { background: #07101e99 }
+.account { display: flex; align-items: center; gap: 12px; padding: 26px 18px 17px }
+.account .initials { width: 52px; height: 52px; border-radius: 50%; font-size: 18px }
+.account small { display: block; margin-top: 4px; color: #bfd4f4; font-size: 10px; text-transform: uppercase }
+#close-menu { margin-left: auto }
+#menu nav { flex: 1; min-height: 0; overflow: auto; padding: 12px }
+#menu summary { padding: 12px 8px 7px; color: #dbe6fc; font-size: 11px; font-weight: 800; text-transform: uppercase; cursor: pointer }
+#menu a { display: flex; align-items: center; min-height: 48px; padding: 10px; border-radius: 9px; color: white; text-decoration: none; font-size: 13px; font-weight: 600 }
+#menu a:hover, #menu a[aria-current=page] { background: #ffffff1c }
+.menu-footer { display: grid; gap: 10px; padding: 12px; border-top: 1px solid #ffffff20; background: #00000019; font-size: 13px }
+.menu-footer button { min-height: 38px; padding: 8px; border: 0; border-radius: 9px; background: #ffffff19; color: white; font-weight: 800 }
+#confirm p { margin-bottom: 8px }
+#exit-status:empty { display: none }
+@media (min-width: 768px) { main { padding: 32px } .filters { padding: 24px } }
+@media (max-width: 600px) { .map { height: 260px } }
+@media (max-width: 420px) { .radius-controls { grid-template-columns: minmax(0, 1fr) 96px; gap: 8px } .actions { grid-template-columns: 1fr } .profile { gap: 7px; padding: 9px } }
+
+</style></head><body><header class="commercial-header">
+  <button id="menu-trigger" class="icon-button" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
+  <div class="identity">
+    <span class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K" width="28" height="28" alt=""><strong>AdvogadoJá <small>Plus</small></strong></span>
+    <span>Cliente</span>
+  </div>
+  <a class="icon-button notifications" href="/conta/notificacoes" aria-label="Notificações"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=" width="24" height="24" alt=""></a>
+</header>
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="account">
+    <span class="initials" aria-hidden="true">AJ</span>
+    <div><strong id="menu-title">Minha conta</strong><small>Área Cliente</small></div>
+    <button id="close-menu" class="icon-button" type="button" aria-label="Fechar menu" autofocus>×</button>
+  </div>
+  <nav aria-label="Menu principal">
+    <details open>
+      <summary>Área Cliente</summary>
+      <a href="/cliente" aria-current="page">Início</a>
+      <a href="/cliente/localizacao">Localização</a>
+      <a href="/cliente/solicitacoes">Minhas solicitações</a>
+      <a href="/cliente/contatos">Contatos liberados</a>
+      <a href="/conta/perfil">Meu perfil</a>
+      <a href="/planos">Planos</a>
+    </details>
+    <a href="/conta/configuracoes">Configurações</a>
+    <a href="/conta/suporte">Suporte</a>
+  </nav>
+  <div class="menu-footer">
+    <button id="exit" type="button">Sair</button>
+    <button id="exit-all" type="button">Sair de todos os dispositivos</button>
+    <div id="confirm" hidden>
+      <p id="exit-question"></p>
+      <button id="confirm-exit" type="button">Confirmar saída</button>
+      <button id="cancel-exit" type="button">Voltar</button>
+    </div>
+    <p id="exit-status" role="status"></p>
+  </div>
+</dialog>
+<h1 class="page-title">Início</h1>
+<main><h2 class="intro">Encontre profissionais perto de você</h2>
+<section class="card filters" aria-labelledby="filter-heading">
+    <h3 id="filter-heading">Filtrar profissionais</h3>
+    <div class="field">
+      <span id="type-label">Tipo de atendimento</span>
+      <div id="types" class="pills" role="group" aria-labelledby="type-label">
+        <button type="button" aria-pressed="true">Todos</button>
+        <button type="button" aria-pressed="false">Contato prioritário</button>
+        <button type="button" aria-pressed="false">Consultoria</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Áreas</span>
+      <div class="area-pick">
+        <select id="area" aria-label="Escolher área para adicionar"></select>
+        <button id="add-area" class="secondary" type="button" disabled>Adicionar</button>
+      </div>
+      <div id="areas" class="chips"></div>
+    </div>
+    <div class="field">
+      <label for="radius-slider">Raio de busca: <span id="radius-value">10</span> km</label>
+      <div class="radius-controls">
+        <div class="radius-track">
+          <input id="radius-slider" type="range" min="0" max="1000" step="1" value="250" aria-label="Raio da busca">
+          <div class="radius-ends"><span>0 km</span><span>4.178 km</span></div>
+        </div>
+        <div class="radius-exact"><input id="radius-exact" type="text" inputmode="numeric" value="10" aria-label="Raio exato em quilômetros"><span aria-hidden="true">km</span></div>
+      </div>
+    </div>
+    <label class="online"><input id="online" type="checkbox">Somente online</label>
+    <div class="actions">
+      <button id="apply" type="button">Aplicar filtro</button>
+      <button id="reset" class="secondary" type="button">Limpar filtros</button>
+    </div>
+  </section>
+<div class="results-title">
+    <div><h2>Profissionais próximos</h2><p>Mapa e lista usam sempre o mesmo recorte.</p></div>
+    <output id="count" aria-label="Quantidade de profissionais">0</output>
+  </div>
+  <section class="map" aria-label="Mapa ilustrativo com dados fictícios">
+    <span class="map-caption">Mapa ilustrativo</span>
+    <span class="map-center" title="Localização de referência" aria-hidden="true"></span>
+    <div id="markers"></div>
+  </section>
+  <div id="applied" class="chips" aria-label="Filtros aplicados"></div>
+  <p id="summary" class="card summary" hidden></p>
+  <section id="results" aria-label="Lista de profissionais"></section>
+</main><p id="route-status" role="status"></p><script>const maxRadius = 4178;
+const legalAreas = ['Cível', 'Trabalhista', 'Família', 'Criminal', 'Consumidor', 'Previdenciário', 'Tributário', 'Empresarial', 'Imobiliário', 'Bancário', 'Trânsito', 'Direito Intelectual'];
+const center = { lat: -23.55, lon: -46.63 };
+const professionals = [
+  { id: 'demo-1', name: 'Profissional simulado A', initials: 'PA', online: true, areas: ['Cível', 'Família'], types: ['Consultoria', 'Contato prioritário'], lat: -23.524, lon: -46.657 },
+  { id: 'demo-2', name: 'Profissional simulado B', initials: 'PB', online: false, areas: ['Trabalhista'], types: ['Consultoria'], lat: -23.586, lon: -46.588 },
+  { id: 'demo-3', name: 'Profissional simulado C', initials: 'PC', online: true, areas: ['Consumidor'], types: ['Contato prioritário'], lat: -23.477, lon: -46.735 }
+];
+
+function initMenu(root=document) {
+const byId=id=>root.querySelector('#'+id);
+const menu = byId('menu');
+const trigger = byId('menu-trigger');
+const confirmation = byId('confirm');
+trigger.addEventListener('click', () => {
+  menu.showModal();
+  trigger.setAttribute('aria-expanded', 'true');
+});
+byId('close-menu').addEventListener('click', () => menu.close());
+menu.addEventListener('click', event => {
+  if (event.target !== menu) return;
+  const bounds = menu.getBoundingClientRect();
+  if (event.clientX > bounds.right) menu.close();
+});
+menu.addEventListener('close', () => {
+  trigger.setAttribute('aria-expanded', 'false');
+  confirmation.hidden = true;
+  byId('exit-status').textContent = '';
+  trigger.focus();
+});
+function confirmExit(all) {
+  byId('exit-status').textContent = '';
+  byId('exit-question').textContent = all ? 'Encerrar todas as sessões?' : 'Encerrar a sessão atual?';
+  confirmation.hidden = false;
+  byId('confirm-exit').focus();
+}
+byId('exit').addEventListener('click', () => confirmExit(false));
+byId('exit-all').addEventListener('click', () => confirmExit(true));
+byId('cancel-exit').addEventListener('click', () => {
+  confirmation.hidden = true;
+  byId('exit').focus();
+});
+byId('confirm-exit').addEventListener('click', () => {
+  confirmation.hidden = true;
+  byId('exit-status').textContent = 'Saída simulada. Esta prévia usa uma conta fictícia.';
+  byId('exit').focus();
+});
+
+return menu;
+}
+
+function initHome(root=document, scenario='initial') {
+const byId = id => root.querySelector('#'+id);
+const number = new Intl.NumberFormat('pt-BR');
+const distanceLabel = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const initialFilters = () => ({ radius: 10, type: 'Todos', areas: [], online: false });
+let draft = initialFilters();
+let applied = initialFilters();
+let selected;
+
+function distance(a, b) {
+  const radians = degrees => degrees * Math.PI / 180;
+  const h = Math.sin(radians(b.lat - a.lat) / 2) ** 2
+    + Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * Math.sin(radians(b.lon - a.lon) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, h)));
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function syncAreas() {
+  const select = byId('area');
+  select.replaceChildren(new Option('Todas as áreas', ''), ...legalAreas
+    .filter(area => !draft.areas.includes(area))
+    .map(area => new Option(area, area)));
+  byId('add-area').disabled = true;
+
+  const chips = draft.areas.map(area => {
+    const chip = element('button', '', area + ' ×');
+    chip.type = 'button';
+    chip.setAttribute('aria-label', 'Remover ' + area);
+    chip.addEventListener('click', () => {
+      draft.areas = draft.areas.filter(value => value !== area);
+      syncAreas();
+      select.focus();
+    });
+    return chip;
+  });
+  byId('areas').replaceChildren(...(chips.length ? chips : [element('span', '', 'Todas as áreas')]));
+}
+
+function syncRadius(moveSlider = true) {
+  const label = number.format(draft.radius);
+  byId('radius-value').textContent = label;
+  byId('radius-exact').value = label;
+  if (moveSlider) byId('radius-slider').value = draft.radius <= 20
+    ? draft.radius * 25
+    : Math.round(500 + (draft.radius - 20) * 500 / (maxRadius - 20));
+  byId('radius-slider').setAttribute('aria-valuetext', label + ' km');
+}
+
+function updateSelection(id) {
+  selected = id;
+  for (const marker of byId('markers').children) {
+    marker.setAttribute('aria-pressed', String(marker.dataset.id === selected));
+  }
+  for (const profile of byId('results').querySelectorAll('.profile')) {
+    profile.setAttribute('aria-current', String(profile.dataset.id === selected));
+  }
+}
+
+function renderResults() {
+  const visible = professionals
+    .map(person => ({ ...person, distance: distance(center, person) }))
+    .filter(person => person.distance <= applied.radius
+      && (!applied.online || person.online)
+      && (applied.type === 'Todos' || person.types.includes(applied.type))
+      && (!applied.areas.length || person.areas.some(area => applied.areas.includes(area))))
+    .sort((a, b) => a.distance - b.distance);
+
+  const labels = ['Raio: ' + number.format(applied.radius) + ' km',
+    applied.type === 'Todos' ? 'Todos os atendimentos' : applied.type, ...applied.areas];
+  if (applied.online) labels.push('Somente online');
+  byId('applied').replaceChildren(...labels.map(label => element('span', '', label)));
+  byId('count').value = visible.length;
+
+  const summary = byId('summary');
+  summary.hidden = !visible.length;
+  summary.textContent = 'Ordenado por proximidade · Até ' + number.format(applied.radius) + ' km';
+
+  const scale = Math.max(0.06, ...visible.map(person => Math.max(
+    Math.abs(person.lat - center.lat), Math.abs(person.lon - center.lon)
+  )));
+  byId('markers').replaceChildren(...visible.map(person => {
+    const marker = element('button', 'marker', person.initials);
+    marker.type = 'button';
+    marker.dataset.id = person.id;
+    marker.style.left = 50 + (person.lon - center.lon) * 37 / scale + '%';
+    marker.style.top = 50 - (person.lat - center.lat) * 37 / scale + '%';
+    marker.setAttribute('aria-label', 'Selecionar ' + person.name + ' no mapa');
+    marker.addEventListener('click', () => updateSelection(person.id));
+    return marker;
+  }));
+
+  const cards = visible.map(person => {
+    const card = element('article', 'card profile', '');
+    card.dataset.id = person.id;
+    const initials = element('span', 'initials', person.initials);
+    initials.setAttribute('aria-hidden', 'true');
+    const info = element('div', 'profile-info', '');
+    const locate = element('button', '', person.name);
+    locate.type = 'button';
+    locate.setAttribute('aria-label', 'Mostrar ' + person.name + ' no mapa');
+    locate.addEventListener('click', () => updateSelection(person.id));
+    info.append(locate, element('p', '', person.areas.join(' · ') + ' · ' + distanceLabel.format(person.distance) + ' km'));
+    const badge = element('strong', person.online ? 'availability online' : 'availability', person.online ? 'ONLINE' : 'OFFLINE');
+    const link = element('a', '', '›');
+    link.href = '/cliente/profissional?id=' + encodeURIComponent(person.id);
+    link.setAttribute('aria-label', 'Ver perfil de ' + person.name);
+    card.append(initials, info, badge, link);
+    return card;
+  });
+  const empty = 'Nenhum profissional encontrado. ' + (applied.radius < maxRadius ? 'Experimente ampliar o raio.' : 'Revise os filtros.');
+  byId('results').replaceChildren(...(cards.length ? cards : [element('p', 'card', empty)]));
+  updateSelection(visible.some(person => person.id === selected) ? selected : undefined);
+}
+
+function setRadius(radius, moveSlider = true) {
+  draft.radius = Math.max(0, Math.min(maxRadius, radius));
+  applied.radius = draft.radius;
+  syncRadius(moveSlider);
+  renderResults();
+}
+
+const types = [...byId('types').querySelectorAll('button')];
+function syncTypes() {
+  types.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === draft.type)));
+}
+types.forEach(button => button.addEventListener('click', () => {
+  draft.type = button.textContent;
+  syncTypes();
+}));
+byId('area').addEventListener('change', () => { byId('add-area').disabled = !byId('area').value; });
+byId('add-area').addEventListener('click', () => {
+  const area = byId('area').value;
+  if (!area) return;
+  draft.areas.push(area);
+  syncAreas();
+  byId('area').focus();
+});
+byId('radius-slider').addEventListener('input', event => {
+  const position = event.target.valueAsNumber;
+  setRadius(position <= 500 ? Math.round(position / 25) : Math.round(20 + (position - 500) * (maxRadius - 20) / 500), false);
+});
+byId('radius-exact').addEventListener('input', event => setRadius(Number(event.target.value.replace(/\D/g, '')) || 0));
+byId('online').addEventListener('change', event => { draft.online = event.target.checked; });
+byId('apply').addEventListener('click', () => {
+  applied = { ...draft, areas: [...draft.areas] };
+  renderResults();
+});
+byId('reset').addEventListener('click', () => {
+  draft = initialFilters();
+  applied = initialFilters();
+  selected = undefined;
+  byId('online').checked = draft.online;
+  syncTypes();
+  syncAreas();
+  syncRadius();
+  renderResults();
+});
+
+
+syncAreas();
+syncRadius();
+renderResults();
+
+
+if(scenario==='empty'){draft.radius=0;applied.radius=0;syncRadius();renderResults();}
+if(scenario==='editing'){draft.online=true;byId('online').checked=true;}
+if(scenario==='applied'){draft.online=true;applied.online=true;byId('online').checked=true;renderResults();}
+if(scenario==='selected'){const marker=byId('markers').firstElementChild;if(marker) marker.click();}
+}
+
+const scenario=new URLSearchParams(location.search).get('scenario')||'initial';
+const menu=initMenu(document);initHome(document,scenario);
+if(scenario==='menu'||scenario==='exit')document.querySelector('#menu-trigger').click();
+if(scenario==='exit')document.querySelector('#exit').click();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();if(menu.open)menu.close();if(a.getAttribute('href')!=='/cliente'){document.getElementById('route-status').textContent='Destino não montado: '+a.getAttribute('href');}});
+</script></body></html>

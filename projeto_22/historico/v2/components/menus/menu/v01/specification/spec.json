@@ -1,0 +1,42 @@
+{
+  "schema": "modular-specification",
+  "schemaVersion": "1.0",
+  "target": {
+    "type": "component",
+    "id": "home.menu.v01",
+    "sourcePath": "components/menus/menu/v01",
+    "screenKey": "cliente.home_cliente"
+  },
+  "meta": {
+    "name": "Menu",
+    "status": "observado_no_projeto_21",
+    "purpose": "Navegação e confirmação local de saída",
+    "summary": "Trecho da prévia HTML do Projeto 21.",
+    "pendingDecisions": []
+  },
+  "modules": [
+    {
+      "id": "structure",
+      "type": "structure",
+      "title": "Estrutura / UX / UI",
+      "required": true,
+      "content": {
+        "slot": "menu",
+        "order": 20,
+        "markup": "template.html",
+        "styles": "engine/shell.css da tela",
+        "states": [
+          "fechado",
+          "aberto",
+          "confirmação"
+        ],
+        "variants": [
+          "saída",
+          "saída em todos dispositivos"
+        ],
+        "responsiveBehavior": "Conforme CSS da Home de origem.",
+        "interactionNotes": "Eventos e estado local em engine/interactions.js."
+      }
+    }
+  ]
+}

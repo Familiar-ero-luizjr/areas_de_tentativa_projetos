@@ -1,0 +1,5 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Cliente · V3</title><body><div id="screen-root"></div><script type="module">
+import {mount} from '../../../engine/renderer.js';
+const root=document.querySelector('#screen-root');
+try{const r=await fetch('./prototype.json');if(!r.ok)throw Error('Configuração indisponível');await mount(root,await r.json(),new URL('../../../../../',location.href),new URLSearchParams(location.search).get('scenario')||'initial');}catch(e){root.textContent='Falha de montagem: '+e.message;}
+</script></body></html>
