@@ -8,7 +8,7 @@ const out = path.join(front, "out");
 const dist = path.join(root, "dist");
 const projects = [
   ...Array.from({ length: 9 }, (_, i) => `Projeto_${i + 1}`),
-  ...Array.from({ length: 4 }, (_, i) => `projeto_${i + 10}`),
+  ...Array.from({ length: 6 }, (_, i) => `projeto_${i + 10}`),
   "projeto_16",
   "projeto_17",
   "projeto_18",
@@ -111,7 +111,7 @@ function assemble(source = root, compiled = out, target = dist) {
   });
   fs.writeFileSync(treePath, JSON.stringify(tree));
   const viewer = path.join(target, 'projeto_20');
-  const catalog = Object.fromEntries(Object.entries({ mds: /\.md$/i, htmls: /\.html?$/i }).map(([dir, pattern]) => [
+  const catalog = Object.fromEntries(Object.entries({ mds: /\.md$/i, htmls: /\.html?$/i, jsons: /\.json$/i }).map(([dir, pattern]) => [
     dir,
     fs.readdirSync(path.join(viewer, dir), { withFileTypes: true })
       .filter(entry => entry.isFile() && pattern.test(entry.name))
