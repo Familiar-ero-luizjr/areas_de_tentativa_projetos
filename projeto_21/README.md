@@ -4,7 +4,7 @@ A aba Telas usa o renderizador declarativo do Universal JSON Studio V3, adaptado
 
 O renderizador oferece prévia técnica, com diagnósticos, e não executa operações de negócio. A equivalência visual e funcional com o frontend e as decisões aprovadas precisa ser auditada. Alterações feitas no editor interno do renderizador são propostas locais próprias e não alteram a árvore principal.
 
-O Markdown apresenta o documento mestre importado do repositório, de revisão diferente do JSON seccionado. Ambos precisam de conciliação antes de serem tratados como fonte única.
+A aba Markdown apresenta e exporta as seções do JSON selecionado. O documento mestre permanece disponível em docs para consulta.
 
 - index.html contém a interface.
 - css/visualizador.css contém estilos.

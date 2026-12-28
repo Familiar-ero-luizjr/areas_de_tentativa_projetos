@@ -3,7 +3,6 @@ const get = id => document.getElementById(id);
 const loadFrontendPreview = createFrontendPreview({select: get('frontendScreen'), frame: get('frontendPreview'), status: get('frontendStatus')});
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 let model;
-let markdown;
 let active = "stage";
 let rendererReady = false;
 let loadSequence = 0;
@@ -53,24 +52,30 @@ function treeEntry(key, value) {
 function renderTree() {
   get("tree").replaceChildren(...Object.entries(model).map(([key, value]) => treeEntry(key, value)));
 }
+function markdownSections() {
+  if (!model) return [];
+  return Object.entries(model).map(([key, value]) => ({key, value}));
+}
 function renderMarkdown() {
-  const matches = [...markdown.matchAll(/^## (.+)$/gm)];
   const container = get("markdown");
-  container.replaceChildren(node("h1", "AdvogadoJá Plus · Projeto mestre"));
-  const intro = node("pre", markdown.slice(0, matches[0]?.index ?? markdown.length));
-  container.append(intro);
-  matches.forEach((match, index) => {
+  container.replaceChildren(node("h1", "Projeto selecionado · Markdown"));
+  for (const {key, value} of markdownSections()) {
     const details = node("details");
-    details.append(node("summary", match[1].trim()));
+    details.append(node("summary", key));
     details.addEventListener("toggle", () => {
       if (!details.open || details.dataset.built) return;
-      const end = matches[index + 1]?.index ?? markdown.length;
-      details.append(node("pre", markdown.slice(match.index + match[0].length, end).trim()));
+      details.append(node("pre", JSON.stringify(value, null, 2)));
       details.dataset.built = "true";
     });
     container.append(details);
-  });
+  }
 }
+function markdownText() {
+  const fence = String.fromCharCode(96).repeat(3);
+  return ["# Projeto selecionado", "", ...markdownSections().flatMap(({key, value}) =>
+    ["## " + key, "", fence + "json", JSON.stringify(value, null, 2), fence, ""])].join("\n");
+}
+
 function show(id) {
   active = id;
   for (const tab of tabs) {
@@ -100,6 +105,7 @@ get("openFrontend").onclick = async () => {
     if (sequence !== loadSequence) return;
     model = value;
     renderTree();
+    renderMarkdown();
     sendToRenderer();
     show("stage");
     status("JSON do frontend carregado.");
@@ -120,6 +126,7 @@ get("inputFile").onchange = async event => {
     if (value.format !== "universal_project_sectioned" || !value.sections?.["14_telas"]?.screen) throw new Error("Selecione um JSON universal seccionado com telas.");
     model = value;
     renderTree();
+    renderMarkdown();
     sendToRenderer();
     status(get("frontendNotice").hidden ? "JSON importado para a árvore e para o renderizador." : "JSON do frontend carregado. Selecione uma tela para consultar a implementação HTML.");
 
@@ -128,21 +135,23 @@ get("inputFile").onchange = async event => {
   }
 };
 get("exportButton").onclick = () => { if (model) download(JSON.stringify(model, null, 2), "application/json", "AdvogadoJa_Universal_Completo.json"); };
-get("downloadMarkdown").onclick = () => { if (markdown) download(markdown, "text/markdown;charset=utf-8", "AdvogadoJa_Projeto_Universal.md"); };
+get("downloadMarkdown").onclick = () => { if (model) download(markdownText(), "text/markdown;charset=utf-8", "AdvogadoJa_Projeto_Selecionado.md"); };
 get("expandButton").onclick = () => get("tree").querySelectorAll(":scope > details").forEach(item => { item.open = true; });
 get("collapseButton").onclick = () => get("tree").querySelectorAll("details").forEach(item => { item.open = false; });
 async function initialize() {
   try {
-    const [jsonResponse, mdResponse] = await Promise.all([
-      fetch(new URL("../data/AdvogadoJa_Universal_Completo.json", import.meta.url)),
-      fetch(new URL("../docs/AdvogadoJa_Projeto_Universal.md", import.meta.url))
-    ]);
-    if (!jsonResponse.ok || !mdResponse.ok) throw new Error("Não foi possível acessar os arquivos do projeto.");
-    const [value, text] = await Promise.all([jsonResponse.json(), mdResponse.text()]);
-    if (!model) { model = value; renderTree(); sendToRenderer(); }
-    markdown = text;
-    renderMarkdown();
-    if (loadSequence === 0) status("Prévia declarativa · JSON seccionado V3 · documento mestre");
-  } catch (error) { status("Falha ao carregar: " + error.message); }
+    const jsonResponse = await fetch(new URL("../data/AdvogadoJa_Universal_Completo.json", import.meta.url));
+    if (!jsonResponse.ok) throw new Error("Não foi possível acessar o JSON do projeto.");
+    const value = await jsonResponse.json();
+    if (loadSequence === 0 && !model) {
+      model = value;
+      renderTree();
+      renderMarkdown();
+      sendToRenderer();
+      status("Prévia declarativa · JSON seccionado V3");
+    }
+  } catch (error) {
+    if (loadSequence === 0) status("Falha ao carregar: " + error.message);
+  }
 }
 initialize();
