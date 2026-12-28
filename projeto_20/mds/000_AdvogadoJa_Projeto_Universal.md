@@ -1,8 +1,26 @@
 # AdvogadoJá Plus — projeto mestre incremental
 
-> Referência histórica preservada. A diretriz vigente de prototipação HTML e implementações nativas consta no Contrato Universal V6 atualizado e no documento mestre atual. Em caso de conflito, consulte essas fontes e a Central de Decisões.
+## Diretriz vigente — protótipo HTML e implementações nativas
 
-Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Seção vazia significa ainda não definida.
+O contrato universal reúne as definições comuns e as seções específicas por tecnologia, com IDs e referências preservados. O visualizador de prototipação usa exclusivamente as definições pertinentes e a implementação HTML, CSS e JavaScript, incluindo seus próprios recursos e bibliotecas. Next.js, Flutter e demais tecnologias são especificados separadamente e desenvolvidos em seus ambientes. Suas bibliotecas e códigos não são executados nem convertidos pelo visualizador HTML.
+
+A matriz de similaridades documenta correspondências e particularidades por tecnologia. O fluxo parte de uma ideia em HTML autocontido, passa pela revisão de aparência, estados, rotas e interações, pela separação dos arquivos quando necessária e pelo registro no contrato e no JSON. A comparação das aplicações reais com o protótipo ocorre em homologação autorizada. Aprovação visual do protótipo e homologação real são situações distintas.
+
+Não exigir tradução ou geração automática entre tecnologias. Adaptadores de integração internos às aplicações nativas continuam possíveis. Preservar decisões, IDs, histórico, seções existentes e política de fonte editável. Esta diretriz não muda automaticamente o motor, schema, autoridade documental, bibliotecas aprovadas ou fase de implementação. A situação do Flutter segue a fase documentada para cada projeto.
+
+Contrato de representação vigente: `Contrato_Universal_V6.md` (envelope V5 5.0.0 preservado). Protocolo documental complementar: `Contrato_Universal_V6.md`, preservando as regras V5; consultar `roteamento/Roteamento_Projeto.md` antes de editar. Editar por registro, não duplicar IDs. Seção vazia significa ainda não definida. A migração do renderizador não está homologada. Na transição, conferir a Central de Decisões atual; não tratar snapshots auxiliares ou o MD importado como autorização de sobrescrita dos JSONs operacionais.
+
+## Norma consolidada — separação de responsabilidades (28/12/2026)
+
+Esta norma prevalece sobre qualquer redação histórica que sugira um renderizador multitecnologia, conversão automática ou execução de código nativo no protótipo. O contrato continua universal; somente o ambiente de prototipação é HTML/CSS/JavaScript. O termo adaptador, quando usado em registros históricos, significa exclusivamente integração interna de uma tecnologia (API, biblioteca, dados ou serviço), nunca tradução de interface entre tecnologias. Extratores de código são ferramentas de inventário e evidência, não motores de renderização.
+
+Fluxo obrigatório para novas propostas visuais: HTML autocontido → revisão de conteúdo, aparência, estados, rotas e interações → aprovação → separação modular quando necessária → atualização dos registros comuns e das seções tecnológicas → implementação própria de cada tecnologia no escopo autorizado → homologação real quando autorizada. Uma tela nova pode ser criada em HTML antes da modelagem; uma implementação existente pode ser analisada estaticamente para documentar o que está comprovado, sem convertê-la em HTML nem confundir reconstrução com captura real.
+
+O visualizador lê somente os registros comuns pertinentes e os recursos HTML/CSS/JS. Deve permitir selecionar telas, estados, cenários, jornadas e viewports e executar interações simuladas. Não depende de JSX, TSX, Dart, pacotes React/Flutter, runtime Next.js ou APIs reais. A comparação com a aplicação real é uma atividade separada. O HTML autocontido pode usar recursos externos expressamente aprovados, com dependência e fallback documentados; autocontido não significa necessariamente offline.
+
+O Markdown mestre é a fonte editável no fluxo documental adotado; o JSON integral é projeção estruturada. Na transição de um projeto existente, manter a autoridade operacional documentada e conciliar com a Central de Decisões antes de substituir dados. A edição visual deve produzir uma proposta ou atualização rastreável à fonte responsável, não uma segunda fonte concorrente. Preservar envelope 5.0.0, oito blocos, IDs, histórico, catálogos e 18 seções; não declarar migração de schema ou aprovação de bibliotecas por esta revisão. Novos campos estruturados devem ser validados antes de integração operacional.
+
+Cada seção tecnológica distingue especificado, proposto, observado no código, implementado e homologado; registra bibliotecas e versões somente quando comprovadas ou explicitamente propostas. Não exigir preenchimento fictício de tecnologia ainda não definida. A matriz de similaridades é documentação de correspondências por ID, não um programa de conversão. A ausência de correspondência nativa não impede visualizar o HTML, mas permanece pendência para a implementação nativa correspondente.
 
 ## 01. Manifesto
 
@@ -16,13 +34,13 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
   "source": "ZIP (10)",
   "payload": {
     "projectId": "advogadoja",
-    "revision": 1,
+    "revision": 3,
     "contractVersion": "5.0.0",
     "sourceSchema": "2.0.0-visual-draft",
     "screenCount": 130,
     "stateCount": 332,
     "migrationStatus": "imported_not_validated_v5",
-    "nextDecision": 1
+    "nextDecision": 2
   }
 }
 ```
@@ -46,7 +64,38 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
       "Next.js",
       "Flutter"
     ],
-    "note": "Flutter futuro; não implementado nesta entrega"
+    "note": "Flutter futuro; não implementado nesta entrega",
+    "prototypingDirective": {
+      "source": "Diretriz_Prototipacao_HTML_e_Implementacoes_Nativas.md",
+      "scope": "documental; sem migração de schema ou alteração de regras de produto",
+      "prototypeTechnology": "HTML/CSS/JavaScript",
+      "viewerInputs": [
+        "definições comuns pertinentes",
+        "implementação HTML/CSS/JavaScript"
+      ],
+      "crossTechnologyConversion": false,
+      "nativeImplementationsIndependent": true,
+      "workflow": [
+        "HTML autocontido",
+        "revisão e aprovação",
+        "modularização quando necessária",
+        "registro no Markdown e projeção JSON",
+        "implementação própria autorizada",
+        "homologação autorizada"
+      ],
+      "technologySections": [
+        "HTML/CSS/JavaScript",
+        "Next.js",
+        "Flutter",
+        "Backend Node.js",
+        "MongoDB",
+        "Mock"
+      ],
+      "similarityMatrixRef": "similaridades_tecnologicas",
+      "authority": "Preservar fonte operacional vigente e conciliar Central de Decisões; não substituir automaticamente",
+      "implementationStatus": "não alterada nesta revisão",
+      "validationStatus": "documental; não homologada"
+    }
   }
 }
 ```
@@ -724,7 +773,8 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
     "sourceRefs": [
       "Q015",
       "C01-P05",
-      "C01-D12"
+      "C01-D12",
+      "Responsável · revisão do Login nesta sessão"
     ],
     "scopes": [
       "geral"
@@ -733,12 +783,24 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
     "rules": [
       "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
       "Manter recuperação por e-mail conforme decisões de autenticação.",
-      "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
+      "Na V1, acesso comercial por e-mail e senha. Em homologação, Google pode simular cadastro e autenticação pelo Mock, mediado pelo Backend. Preservar o separador e os botões. Apple permanece desabilitado nesta definição."
     ],
     "acceptance": [
       "Validar limite mínimo e confirmação; não bloquear senha válida por ausência de símbolos."
     ],
-    "notes": ""
+    "notes": "",
+    "historico_revisao": {
+      "rules": [
+        "Permitir colar, mostrar/ocultar, usar gerenciadores e confirmar a senha.",
+        "Manter recuperação por e-mail conforme decisões de autenticação.",
+        "V1 somente e-mail e senha; preservar botões Google e Apple, separador, textos e layout, desabilitados e sem chamadas externas. Login social adiado, não autorizado nesta versão."
+      ],
+      "sourceRefs": [
+        "Q015",
+        "C01-P05",
+        "C01-D12"
+      ]
+    }
   }
 }
 ```
@@ -1752,18 +1814,18 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
     "scopes": [
       "geral"
     ],
-    "decision": "Manter opções 5, 10 e 20 km, com 10 km inicial. Usar distância geográfica em linha reta, sem API de rotas; sugerir ampliação explícita quando não houver resultados, sem modificar automaticamente o raio.",
+    "decision": "A Home Cliente usa raio de busca inteiro de 0 a 4.178 km, com 10 km inicial. A barra dá maior precisão nos primeiros 20 km e o campo numérico permite qualquer valor exato. Distância em linha reta entre as coordenadas do Cliente e do profissional, sem API de rotas. A alteração aplica imediatamente o mesmo recorte à lista e ao mapa.",
     "rules": [
-      "Respeitar raio presencial livre do profissional e DEC-DISP-003; atendimento online não tem limite de distância. Exposição e disponibilidade conforme DEC-BUS-004; recuperação de busca conforme DEC-BUS-006.",
+      "O raio da Home Cliente se aplica a profissionais elegíveis Online e Offline. A disponibilidade e o raio de atendimento presencial do profissional seguem as decisões próprias; a busca não altera filtros sem ação do Cliente.",
       "HTML/JSON/JS: cálculo local de distância com coordenadas fictícias. React/Node/MongoDB: índice geoespacial 2dsphere para busca regional; reutilizar dados válidos, calcular/ordenar localmente quando suficiente.",
       "Flutter/Firebase: consultar apenas a região necessária com índices, mantendo cache de cobertura e validade; calcular distância em Dart (Haversine), filtrar e ordenar localmente; consultar novamente somente se insuficiente ou desatualizado. Não baixar toda a coleção para filtrar.",
       "A estratégia de consulta regional (incluindo eventual Geohash) deve ser validada por volume, falsos positivos e leituras faturáveis; não é obrigatório usar Geohash."
     ],
     "acceptance": [
-      "Testar 5/10/20 km, limites de distância, ausência de resultado e ampliação explícita; validar raio presencial e elegibilidade online sem confundir distância com percurso.",
+      "Testar 0, 5, 10, 20 e 4.178 km; valores exatos no campo numérico; seleção na barra; marcador e cartão derivados das mesmas coordenadas; ausência de resultado e ampliação explícita.",
       "Comparar resultados de referência entre as três tecnologias; verificar contagem de leituras, transferência e latência em volumes representativos."
     ],
-    "notes": "Cache não substitui verificação de autorização ou disponibilidade atual para operações críticas. Estratégia regional final sujeita a medição."
+    "notes": "Cache não substitui verificação de autorização ou disponibilidade atual para operações críticas. Estratégia regional final sujeita a medição. Revisão aprovada pelo responsável em 22/12/2026: substitui as três opções fixas na Home Cliente por barra 0–4.178 km e campo numérico. Limite baseado na distância aproximada em linha reta Oiapoque–Chuí."
   }
 }
 ```
@@ -4461,6 +4523,267 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
     "relatedDecisions": [
       "DEC-CAD-009"
     ]
+  }
+}
+```
+
+### decision / DEC-CLI-002
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-CLI-002",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-CLI-002",
+    "category": "jornadas",
+    "title": "Contatos alternativos e períodos preferidos do Cliente",
+    "status": "approved",
+    "date": "2026-12-22",
+    "sourceRefs": [
+      "Aprovação expressa do responsável em 2026-12-22"
+    ],
+    "scopes": [
+      "J03",
+      "Configurações do Cliente",
+      "Solicitações"
+    ],
+    "decision": "O Cliente pode escolher vários períodos entre Manhã, Tarde e Noite. WhatsApp e e-mail alternativos são opcionais; quando vazios, usar telefone e e-mail da conta. O e-mail alternativo não exige confirmação adicional.",
+    "rules": [
+      "Canais e períodos são opcionais, sem pré-seleção; permitir Agora não.",
+      "Ligação continua usando o telefone da conta.",
+      "Contatos alternativos são privados e somente podem ser liberados após aceite e autorização bilateral do canal, conforme DEC-SOL-006.",
+      "Preservar valores legados de melhor horário sem usá-los para pré-selecionar períodos não reconhecidos."
+    ],
+    "acceptance": [
+      "Salvar nenhum, um ou vários canais e períodos; revisar nas Configurações do Cliente.",
+      "Liberar contato alternativo do Cliente somente no canal em comum após aceite; campo vazio usa o contato da conta.",
+      "Validar formato de e-mail alternativo e número internacional de WhatsApp, sem confirmação de e-mail adicional."
+    ],
+    "notes": "Composição visual aprovada: cartões de canais e períodos, campos alternativos condicionais, aviso de privacidade e ações Salvar e continuar, Agora não e Voltar."
+  }
+}
+```
+
+### decision / DEC-EDU-005
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-EDU-005",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-EDU-005",
+    "category": "produto",
+    "title": "Catálogo no aplicativo e conteúdo na The Members",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Definição do responsável nesta conversa em 2026-12-21"
+    ],
+    "scopes": [
+      "J11",
+      "frontend",
+      "backend",
+      "mock"
+    ],
+    "decision": "A contratação dos planos permanece no AdvogadoJá Plus. O aplicativo apresenta a lista de cursos e direciona o usuário autorizado à The Members. Vídeos, materiais, módulos e progresso dos cursos ficam na The Members, sem reprodução dessas funções no aplicativo.",
+    "rules": [
+      "Preservar a consulta ao catálogo no aplicativo e o controle de acesso ligado ao plano; retirar da interface interna a lista de módulos, a indicação de progresso e o registro de conclusão.",
+      "O destino externo depende da integração autorizada com a The Members; o Mock pode simular a resposta sem acessar o serviço real."
+    ],
+    "acceptance": [
+      "Catálogo consultável no aplicativo; contratação dos planos mantida; acesso autorizado encaminhado à The Members; nenhuma tela interna apresenta módulos, vídeos, materiais ou progresso do curso."
+    ],
+    "notes": "Revisa DEC-EDU-002 e DEC-EDU-003 apenas quanto à localização de módulos e progresso. Integração real, autenticação e sincronização com a The Members permanecem pendentes de homologação.",
+    "relatedDecisions": [
+      "DEC-EDU-002",
+      "DEC-EDU-003"
+    ]
+  }
+}
+```
+
+### decision / DEC-EDU-006
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-EDU-006",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-EDU-006",
+    "category": "produto",
+    "title": "Área Estudante concedida pelo plano",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Esclarecimento expresso do responsável nesta conversa em 2026-12-21"
+    ],
+    "scopes": [
+      "J11",
+      "navegação",
+      "frontend",
+      "backend",
+      "mock"
+    ],
+    "decision": "Estudante não é um perfil isolado. A conta mantém perfil Cliente ou Advogado; o plano Estudante ativo concede acesso à Área Estudante em qualquer dos dois casos.",
+    "rules": [
+      "Mostrar a seção Estudante no menu somente enquanto o plano Estudante estiver ativo; manter as seções dos perfis próprios da conta e a ordem visual aprovada.",
+      "Antes da ativação, permitir a consulta e o envio dos dados acadêmicos a partir de Planos, sem expor a Área Estudante no menu.",
+      "Preservar a validação acadêmica exigida para contratação e acesso aos cursos; verificar a vigência do plano na API e na sessão."
+    ],
+    "acceptance": [
+      "Cliente e Advogado com plano ativo alcançam a Área Estudante sem adquirir perfil Estudante; contas sem plano ativo não recebem a seção nem acesso aos cursos; dados acadêmicos continuam acessíveis pelos Planos."
+    ],
+    "notes": "Revisa a interpretação de perfil Estudante em DEC-ID-001 e complementa DEC-EDU-005. A prévia estática de estados do protótipo continua disponível para inspeção, sem conceder autorização comercial.",
+    "relatedDecisions": [
+      "DEC-ID-001",
+      "DEC-NAV-003",
+      "DEC-EDU-005"
+    ]
+  }
+}
+```
+
+### decision / DEC-VIS-J03-001
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-VIS-J03-001",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-VIS-J03-001",
+    "category": "design",
+    "title": "Composição e atualização do raio na Home Cliente",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Proposta visual aprovada expressamente pelo responsável nesta conversa em 2026-12-21"
+    ],
+    "scopes": [
+      "client_home",
+      "J03",
+      "J04",
+      "H01",
+      "frontend",
+      "prototipo",
+      "visualizador V5"
+    ],
+    "decision": "Manter Início como title header, usar uma única introdução curta, remover visualmente os dois textos explicativos repetidos e separar melhor filtros, mapa e resultados. Aplicar imediatamente a seleção do raio aos resultados apresentados.",
+    "rules": [
+      "Preservar controles e ordem dos blocos da Home.",
+      "Raio inicial 10 km, opções 5, 10 e 20 km; indicador, contagem, mapa e lista devem refletir o raio escolhido.",
+      "Demais filtros preservam a ação Aplicar filtro."
+    ],
+    "acceptance": [
+      "Conferir raio 5, 10 e 20 km, limpar filtros e estados da Home em larguras móvel, tablet e desktop."
+    ],
+    "notes": "Aprovação visual da composição não comprova homologação do Backend ou de dados reais.",
+    "relatedDecisions": [
+      "DEC-BUS-002",
+      "DEC-BUS-003",
+      "DEC-V9-13"
+    ]
+  }
+}
+```
+
+### decision / DEC-VIS-J05-001
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-VIS-J05-001",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-VIS-J05-001",
+    "category": "design",
+    "title": "Hierarquia existente da Home Advogado",
+    "status": "approved",
+    "date": "2026-12-21",
+    "sourceRefs": [
+      "Confirmação do responsável nesta conversa: a main da Home no protótipo já está correta; Início é a Home e Novas solicitações tem outro papel"
+    ],
+    "scopes": [
+      "lawyer_home",
+      "J05",
+      "J06",
+      "J07",
+      "frontend",
+      "prototipo",
+      "visualizador V5"
+    ],
+    "decision": "Reproduzir na rota /advogado a composição existente de lawyer_home: Início como título da Home; saudação, disponibilidade e resumo de Novas solicitações na main. A lista completa permanece em Atendimentos. Não tratar Novas solicitações como título da Home.",
+    "rules": [
+      "Preservar a distinção entre o título Início e a seção Novas solicitações.",
+      "Preservar os estados existentes de OAB validada Online ou Offline e OAB pendente.",
+      "Usar as mesmas APIs e regras vigentes para disponibilidade e solicitações."
+    ],
+    "acceptance": [
+      "Conferir a Home em 390, 768 e 1440 px e nos estados OAB validada e pendente.",
+      "Confirmar navegação para detalhe e lista de Atendimentos."
+    ],
+    "notes": "Confirmação da hierarquia já existente no protótipo; não presume homologação visual integral nem integração real aprovada.",
+    "relatedDecisions": [
+      "DEC-OAB-002",
+      "DEC-SOL-005",
+      "DEC-BUS-004",
+      "DEC-V9-12",
+      "DEC-V9-13"
+    ]
+  }
+}
+```
+
+### decision / DEC-0001
+
+```json
+{
+  "kind": "decision",
+  "id": "DEC-0001",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "id": "DEC-0001",
+    "category": "design",
+    "title": "Preservação do Header e Menu aprovados; visibilidade e expansão das áreas",
+    "status": "approved",
+    "date": "2026-12-23",
+    "sourceRefs": [
+      "Esclarecimento expresso do responsável nesta conversa de 2026-12-23: três padrões de Header já aprovados, fundo do Menu correto, áreas colapsáveis ainda pendentes; Escritório deriva de Advogado; Estudante condicionado ao plano.",
+      "DEC-ID-001",
+      "DEC-NAV-001",
+      "DEC-NAV-003",
+      "DEC-SEG-001",
+      "DEC-OAB-002",
+      "DEC-ESC-001",
+      "DEC-EDU-006",
+      "DEC-V9-13",
+      "DEC-V9-14",
+      "prototipo/docs/04_Macro_Layout_e_Componentes.md §3",
+      "prototipo/docs/03_Padrao_Visual_e_Design_System.md §1"
+    ],
+    "scopes": [
+      "geral"
+    ],
+    "decision": "Preservar os três padrões de Header aprovados e a identidade visual/fundo do Menu. Corrigir a implementação do Menu para representar somente áreas autorizadas e organizar as áreas de forma colapsável. Não reabrir decisões visuais já aprovadas.",
+    "rules": [
+      "H1, H2 e H3 são as configurações documentadas; H0 é ausência de Header compartilhado, não um quarto padrão. Preservar as condições de uso conforme DEC-NAV-003 e documentação de macro layout.",
+      "Cliente e Advogado podem coexistir na mesma identidade. Escritório é subordinado à Área Profissional e só é exibido após criação ou vínculo efetivo, sujeito a OAB validada e permissões do vínculo. Estudante não é perfil independente: Cliente ou Advogado com plano Estudante ativo recebe a área; antes da ativação, a consulta e os dados acadêmicos continuam acessíveis conforme DEC-EDU-006.",
+      "Preservar Configurações independentes, ordenação, opções condicionais, Home inicial, estados, marca, ícones e demais definições vigentes. Ocultar UI não substitui autorização do Backend.",
+      "Padronizar por equivalência de finalidade, responsabilidade e contrato, preservando variantes e contextos; um botão de login e um link do Menu não são necessariamente equivalentes."
+    ],
+    "acceptance": [
+      "Critérios técnicos de verificação: conferir H0/H1/H2/H3 e fundo existente; expandir/recolher áreas autorizadas sem alterar a sessão ou o direito de acesso; testar Cliente, Advogado, ambos, OAB pendente/validada/revogação, vínculo de escritório e plano Estudante ativo/inativo; preservar acessos autorizados e rejeitar acesso direto indevido."
+    ],
+    "notes": "Consolida esclarecimentos explícitos do responsável; não substitui decisões relacionadas nem altera regras de negócio. A organização colapsável e a visibilidade foram relatadas como pendências de implementação, não como falhas verificadas por teste de navegador nesta entrega. Critérios de teste não estabelecem novos defaults de expansão."
   }
 }
 ```
@@ -7576,6 +7899,25 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
 ## 07. Recursos
 
 ## 08. Implementações por tecnologia
+
+### 08.1 HTML/CSS/JavaScript — protótipo
+Estrutura HTML, CSS (tokens, regras, variantes e responsividade), JavaScript (estado, eventos, rotas e cenários), componentes, recursos, assets, bibliotecas próprias, referências aos IDs comuns e origem da aprovação. Registrar HTML autocontido e arquivos modulares quando existirem; manter uma origem editável por escopo.
+
+### 08.2 Next.js — implementação web
+Linguagem, framework, versões, rotas, layouts, componentes, estilos, propriedades, hooks/estado, eventos, clientes de API, bibliotecas, dependências, arquivos e evidências. Não fornecer código ao visualizador.
+
+### 08.3 Flutter — implementação em Dart
+Widgets, composição, temas, propriedades, gerenciamento de estado, navegação, serviços, bibliotecas, arquivos e evidências, quando definidos. Preservar a fase documentada; especificar não implica implementar.
+
+### 08.4 Backend Node.js — implementação de serviços
+Rotas/API, controladores, serviços, validação, autorização, regras, persistência, erros, contratos e integrações. Registrar somente o escopo aplicável e decisões comprovadas.
+
+### 08.5 MongoDB — persistência
+Entidades, collections, campos, tipos, índices, vínculos, integridade, migrações, retenção e evidências conforme modelagem aprovada. Não inferir schema físico a partir do protótipo.
+
+### 08.6 Mock — simulação e assistência
+Cenários, contratos, respostas, eventos, integrações simuladas e operações autorizadas. Não substituir regras de negócio ou persistência real na arquitetura V9. Outros alvos tecnológicos podem ser acrescentados sem renumerar as seções comuns.
+
 
 ## 09. Entidades e campos
 
@@ -311612,6 +311954,8 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
 
 ## 15. Matriz de reutilização
 
+### 15.1 Reutilização de componentes
+
 ### matrix / component_refs
 
 ```json
@@ -312004,6 +312348,95 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
 }
 ```
 
+### 15.2 Similaridades tecnológicas
+
+### matrix / similaridades_tecnologicas
+
+```json
+{
+  "kind": "matrix",
+  "id": "similaridades_tecnologicas",
+  "status": "draft",
+  "source": "Diretriz_Prototipacao_HTML_e_Implementacoes_Nativas.md",
+  "payload": {
+    "purpose": "Documentar correspondências; nunca executar conversão ou renderizar tecnologias nativas.",
+    "rowFields": [
+      "canonicalRef",
+      "technology",
+      "symbol",
+      "file",
+      "library",
+      "version",
+      "properties",
+      "slots",
+      "styles",
+      "states",
+      "actions",
+      "routes",
+      "dependencies",
+      "differences",
+      "evidence",
+      "specificationStatus",
+      "implementationStatus",
+      "validationStatus"
+    ],
+    "examplesStatus": "ilustrativos; não comprovam biblioteca instalada ou decisão nova",
+    "examples": [
+      {
+        "concept": "Contêiner",
+        "HTML": "div e CSS",
+        "Next.js": "Componente React",
+        "Flutter": "Container"
+      },
+      {
+        "concept": "Linha/coluna",
+        "HTML": "Flexbox",
+        "Next.js": "Composição e estilos",
+        "Flutter": "Row/Column"
+      },
+      {
+        "concept": "Campo",
+        "HTML": "input",
+        "Next.js": "Componente de formulário",
+        "Flutter": "TextFormField"
+      },
+      {
+        "concept": "Botão",
+        "HTML": "button",
+        "Next.js": "Componente React",
+        "Flutter": "Widget de botão"
+      },
+      {
+        "concept": "Modal",
+        "HTML": "dialog",
+        "Next.js": "Componente de diálogo",
+        "Flutter": "Dialog"
+      },
+      {
+        "concept": "Estado",
+        "HTML": "JavaScript",
+        "Next.js": "Hooks/estado",
+        "Flutter": "Estado conforme padrão"
+      },
+      {
+        "concept": "Navegação",
+        "HTML": "Rotas simuladas JS",
+        "Next.js": "App Router conforme projeto",
+        "Flutter": "Navegação conforme padrão"
+      },
+      {
+        "concept": "Mapa",
+        "HTML": "Leaflet/OSM conforme definição",
+        "Next.js": "Implementação web aprovada",
+        "Flutter": "A definir"
+      }
+    ],
+    "verifiedMappings": [],
+    "pending": "Preencher correspondências efetivas por ID com evidência, sem inventar bibliotecas, caminhos ou implementação. Backend, MongoDB e Mock: relações de contratos e dados, não equivalências visuais."
+  }
+}
+```
+
 ## 16. Pendências
 
 ### pending / migration_v5
@@ -312043,6 +312476,71 @@ Contrato: `Contrato_Universal_V5.md`. Editar por registro, não duplicar IDs. Se
     "components": 8,
     "decisions": 123,
     "method": "preservação integral dos objetos JSON de origem; sem migração semântica"
+  }
+}
+```
+
+### import / import_0002
+
+```json
+{
+  "kind": "import",
+  "id": "import_0002",
+  "status": "imported",
+  "source": "data/controle/03_Central_de_Decisoes/data.json",
+  "payload": {
+    "date": "2026-12-23",
+    "method": "Conciliação seletiva de decisões com a Central do ZIP atual e esclarecimento do responsável; sem migração de tela, schema ou motor.",
+    "baseRevision": 1,
+    "previousDecisionCount": 123,
+    "centralDecisionCountBeforeClarification": 128,
+    "currentDecisionCount": 129,
+    "addedDecisionIds": [
+      "DEC-CLI-002",
+      "DEC-EDU-005",
+      "DEC-EDU-006",
+      "DEC-VIS-J03-001",
+      "DEC-VIS-J05-001",
+      "DEC-0001"
+    ],
+    "updatedDecisionIds": [
+      "DEC-BUS-003"
+    ],
+    "previousRecords": [
+      {
+        "kind": "decision",
+        "id": "DEC-BUS-003",
+        "status": "imported",
+        "source": "data/controle/03_Central_de_Decisoes/data.json",
+        "payload": {
+          "id": "DEC-BUS-003",
+          "category": "produto",
+          "title": "Raio de busca e distância geográfica",
+          "status": "approved",
+          "date": "2026-12-11",
+          "sourceRefs": [
+            "Q026"
+          ],
+          "scopes": [
+            "geral"
+          ],
+          "decision": "Manter opções 5, 10 e 20 km, com 10 km inicial. Usar distância geográfica em linha reta, sem API de rotas; sugerir ampliação explícita quando não houver resultados, sem modificar automaticamente o raio.",
+          "rules": [
+            "Respeitar raio presencial livre do profissional e DEC-DISP-003; atendimento online não tem limite de distância. Exposição e disponibilidade conforme DEC-BUS-004; recuperação de busca conforme DEC-BUS-006.",
+            "HTML/JSON/JS: cálculo local de distância com coordenadas fictícias. React/Node/MongoDB: índice geoespacial 2dsphere para busca regional; reutilizar dados válidos, calcular/ordenar localmente quando suficiente.",
+            "Flutter/Firebase: consultar apenas a região necessária com índices, mantendo cache de cobertura e validade; calcular distância em Dart (Haversine), filtrar e ordenar localmente; consultar novamente somente se insuficiente ou desatualizado. Não baixar toda a coleção para filtrar.",
+            "A estratégia de consulta regional (incluindo eventual Geohash) deve ser validada por volume, falsos positivos e leituras faturáveis; não é obrigatório usar Geohash."
+          ],
+          "acceptance": [
+            "Testar 5/10/20 km, limites de distância, ausência de resultado e ampliação explícita; validar raio presencial e elegibilidade online sem confundir distância com percurso.",
+            "Comparar resultados de referência entre as três tecnologias; verificar contagem de leituras, transferência e latência em volumes representativos."
+          ],
+          "notes": "Cache não substitui verificação de autorização ou disponibilidade atual para operações críticas. Estratégia regional final sujeita a medição."
+        }
+      }
+    ],
+    "sourceArchiveSha256": "bdd6c5121e8ac65624466ea3b2743de1fc41726c2ffd5b803ef5657b4d3a0d58",
+    "notes": "DEC-VIS-J03-001 permanece aprovado nos demais aspectos; trecho de três opções fixas de raio foi superado pela revisão expressa de DEC-BUS-003 em 22/12/2026. Evidência importada antiga e demais fontes auxiliares preservadas como snapshots; não são autoridade de aprovação."
   }
 }
 ```

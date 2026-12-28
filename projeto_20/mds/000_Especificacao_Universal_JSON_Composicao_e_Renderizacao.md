@@ -8,12 +8,24 @@ A matriz de similaridades documenta correspondências e particularidades por tec
 
 Não exigir tradução ou geração automática entre tecnologias. Adaptadores de integração internos às aplicações nativas continuam possíveis. Preservar decisões, IDs, histórico, seções existentes e política de fonte editável. Esta diretriz não muda automaticamente o motor, schema, autoridade documental, bibliotecas aprovadas ou fase de implementação. A situação do Flutter segue a fase documentada para cada projeto.
 
-**Natureza:** especificação arquitetural complementar ao Contrato Universal V5  
+**Natureza:** especificação arquitetural complementar ao Contrato Universal V6, envelope V5  
 **Escopo:** aplicações, módulos, layouts, componentes, telas, estados, recursos, jornadas e implementações por tecnologia  
 **Objetivo:** permitir que um único JSON de projeto descreva integralmente a interface e sirva de fonte comum para visualização, construção, reconstrução, comparação e auditoria em diferentes tecnologias.  
 **Situação:** proposta de implementação derivada das diretrizes aprovadas na conversa; não substitui automaticamente o contrato vigente, decisões de negócio nem schemas existentes.
 
 ---
+
+## Norma consolidada — separação de responsabilidades (28/12/2026)
+
+Esta norma prevalece sobre qualquer redação histórica que sugira um renderizador multitecnologia, conversão automática ou execução de código nativo no protótipo. O contrato continua universal; somente o ambiente de prototipação é HTML/CSS/JavaScript. O termo adaptador, quando usado em registros históricos, significa exclusivamente integração interna de uma tecnologia (API, biblioteca, dados ou serviço), nunca tradução de interface entre tecnologias. Extratores de código são ferramentas de inventário e evidência, não motores de renderização.
+
+Fluxo obrigatório para novas propostas visuais: HTML autocontido → revisão de conteúdo, aparência, estados, rotas e interações → aprovação → separação modular quando necessária → atualização dos registros comuns e das seções tecnológicas → implementação própria de cada tecnologia no escopo autorizado → homologação real quando autorizada. Uma tela nova pode ser criada em HTML antes da modelagem; uma implementação existente pode ser analisada estaticamente para documentar o que está comprovado, sem convertê-la em HTML nem confundir reconstrução com captura real.
+
+O visualizador lê somente os registros comuns pertinentes e os recursos HTML/CSS/JS. Deve permitir selecionar telas, estados, cenários, jornadas e viewports e executar interações simuladas. Não depende de JSX, TSX, Dart, pacotes React/Flutter, runtime Next.js ou APIs reais. A comparação com a aplicação real é uma atividade separada. O HTML autocontido pode usar recursos externos expressamente aprovados, com dependência e fallback documentados; autocontido não significa necessariamente offline.
+
+O Markdown mestre é a fonte editável no fluxo documental adotado; o JSON integral é projeção estruturada. Na transição de um projeto existente, manter a autoridade operacional documentada e conciliar com a Central de Decisões antes de substituir dados. A edição visual deve produzir uma proposta ou atualização rastreável à fonte responsável, não uma segunda fonte concorrente. Preservar envelope 5.0.0, oito blocos, IDs, histórico, catálogos e 18 seções; não declarar migração de schema ou aprovação de bibliotecas por esta revisão. Novos campos estruturados devem ser validados antes de integração operacional.
+
+Cada seção tecnológica distingue especificado, proposto, observado no código, implementado e homologado; registra bibliotecas e versões somente quando comprovadas ou explicitamente propostas. Não exigir preenchimento fictício de tecnologia ainda não definida. A matriz de similaridades é documentação de correspondências por ID, não um programa de conversão. A ausência de correspondência nativa não impede visualizar o HTML, mas permanece pendência para a implementação nativa correspondente.
 
 ## 1. Princípio central
 
@@ -105,19 +117,58 @@ Preservar as 18 seções do modelo V5. Elas organizam a edição e o índice ló
 | 05. Layouts | Regiões, posicionamento, responsividade, políticas de ocupação e composição global. |
 | 06. Componentes | Identidade, propriedades, slots, estrutura, variantes, estados e eventos reutilizáveis. |
 | 07. Recursos | Capacidades funcionais compartilhadas, contratos e resultados. |
-| 08. Implementações por tecnologia | Correspondência entre IDs canônicos e implementações, bibliotecas, adaptadores e limitações. |
+| 08. Implementações por tecnologia | Seções independentes de HTML/CSS/JS, Next.js, Flutter, Backend, MongoDB e Mock; correspondências, bibliotecas e limitações. |
 | 09. Entidades e campos | Modelos semânticos de dados, tipos, formatos e referências de origem. |
 | 10. Estados e cenários | Configurações observáveis, fixtures e combinações relevantes para teste e visualização. |
 | 11. Ações e eventos | Intenções, entradas, pré-condições, resultados, efeitos e tratamento de falhas. |
 | 12. Permissões e rotas | Requisitos de acesso, parâmetros, entradas, saídas e destinos reconhecidos. |
 | 13. Jornadas | Sequências de telas, estados, decisões e transições. |
 | 14. Telas | Composição específica de cada tela, referências e conteúdo exclusivo. |
-| 15. Matriz de reutilização | Consumidores, dependências, correspondências e impacto de alterações. |
+| 15. Matriz de reutilização | Consumidores, dependências, similaridades tecnológicas documentais e impacto de alterações. |
 | 16. Pendências | Lacunas, decisões não tomadas, limitações e bloqueios de conformidade. |
 | 17. Importações e histórico | Proveniência, versões, migrações e conciliação de fontes. |
 | 18. Fontes auxiliares e assets | Manifestos de imagens, fontes, ícones e outras evidências ou recursos referenciados. |
 
 Não criar uma categoria paralela apenas porque uma definição se originou de HTML, React, Flutter, imagem ou outro formato.
+
+### 2.3 Subdivisão tecnológica e matriz documental
+
+#### 08.1 HTML/CSS/JavaScript — protótipo
+Estrutura HTML, CSS (tokens, regras, variantes e responsividade), JavaScript (estado, eventos, rotas e cenários), componentes, recursos, assets, bibliotecas próprias, referências aos IDs comuns e origem da aprovação. Registrar HTML autocontido e arquivos modulares quando existirem; manter uma origem editável por escopo.
+
+#### 08.2 Next.js — implementação web
+Linguagem, framework, versões, rotas, layouts, componentes, estilos, propriedades, hooks/estado, eventos, clientes de API, bibliotecas, dependências, arquivos e evidências. Não fornecer código ao visualizador.
+
+#### 08.3 Flutter — implementação em Dart
+Widgets, composição, temas, propriedades, gerenciamento de estado, navegação, serviços, bibliotecas, arquivos e evidências, quando definidos. Preservar a fase documentada; especificar não implica implementar.
+
+#### 08.4 Backend Node.js — implementação de serviços
+Rotas/API, controladores, serviços, validação, autorização, regras, persistência, erros, contratos e integrações. Registrar somente o escopo aplicável e decisões comprovadas.
+
+#### 08.5 MongoDB — persistência
+Entidades, collections, campos, tipos, índices, vínculos, integridade, migrações, retenção e evidências conforme modelagem aprovada. Não inferir schema físico a partir do protótipo.
+
+#### 08.6 Mock — simulação e assistência
+Cenários, contratos, respostas, eventos, integrações simuladas e operações autorizadas. Não substituir regras de negócio ou persistência real na arquitetura V9. Outros alvos tecnológicos podem ser acrescentados sem renumerar as seções comuns.
+
+#### 15.1 Reutilização de componentes
+Manter relações entre IDs canônicos, variantes, instâncias, telas, estados, layouts e consumidores; registrar dependências e impacto. Índices deriváveis não são definições concorrentes.
+
+#### 15.2 Matriz de similaridades tecnológicas
+Cada linha identifica um ID canônico (ou conceito explicitamente ilustrativo), tecnologia, símbolo/arquivo, biblioteca e versão, propriedades/slots, estilos, estados, ações, rotas, dependências, divergências, evidência e situação de especificação/implementação/validação. Correspondências podem ser muitos-para-muitos; não exigir equivalência de nomes ou sintaxe. Não usar esta matriz como configuração executável do visualizador.
+
+| Conceito ilustrativo | HTML/CSS/JS | Next.js | Flutter |
+|---|---|---|---|
+| Contêiner | div e CSS | Componente React | Container |
+| Linha / coluna | Flexbox | Composição e estilos | Row / Column |
+| Campo | input | Componente de formulário | TextFormField |
+| Botão | button | Componente React | Widget de botão |
+| Modal | dialog | Componente de diálogo | Dialog |
+| Estado | JavaScript | Hooks/estado conforme padrão | Estado conforme padrão |
+| Navegação | Rotas simuladas JS | App Router conforme projeto | Navegação conforme padrão |
+| Mapa | Leaflet/OSM conforme definição | Implementação web aprovada | Implementação a definir |
+
+Os exemplos não aprovam bibliotecas, versões, IDs novos ou substituições. Para Backend, MongoDB e Mock, registrar correspondências de ações, contratos, dados e resultados, não equivalências visuais.
 
 ## 3. Hierarquia de montagem
 
@@ -146,7 +197,7 @@ Projeto
         └── Bindings, dados, eventos, navegação e cenários
 ```
 
-O layout determina **onde**. O componente determina **o que é reutilizável e como funciona**. A tela determina **o que ocupa cada região, com quais valores e em qual situação**. O cenário determina **as condições em que a composição será apresentada**. O adaptador determina **como a tecnologia executa o contrato**.
+O layout determina **onde**. O componente determina **o que é reutilizável e como funciona**. A tela determina **o que ocupa cada região, com quais valores e em qual situação**. O cenário determina **as condições em que a composição será apresentada**. A seção tecnológica documenta **como implementar o contrato no ambiente próprio**; o visualizador monta exclusivamente HTML/CSS/JS.
 
 ## 4. Projeto, áreas e módulos
 
@@ -162,7 +213,7 @@ O módulo deve:
 
 Uma definição reaproveitável pode ter escopo global, de área ou módulo; seu escopo de aplicação é declarado. A reutilização transversal depende da identidade comprovada e das decisões vigentes, não da localização física do arquivo.
 
-A inclusão de um módulo deve preservar a renderização e o comportamento dos módulos existentes. O motor não recebe tratamentos especiais para nomes de telas ou módulos; interpreta o contrato. Uma nova capacidade exige extensão coordenada de schema, catálogo e adaptadores, não uma exceção codificada dentro de uma página.
+A inclusão de um módulo deve preservar a renderização e o comportamento dos módulos existentes. O motor não recebe tratamentos especiais para nomes de telas ou módulos; interpreta o contrato. Uma nova capacidade do protótipo exige extensão coordenada de schema, catálogo e implementação HTML, não exceção codificada por página. As implementações nativas evoluem separadamente.
 
 ## 5. Layout: estrutura que contorna e organiza a tela
 
@@ -250,7 +301,7 @@ Exemplo: o mesmo contêiner principal pode receber uma composição de filtros e
 
 ## 7. Tokens, estilos e especificação visual
 
-O JSON não precisa conter CSS, JSX ou Dart arbitrários para especificar o visual. Define propriedades semânticas e normas de apresentação que cada tecnologia traduz.
+Os registros comuns definem propriedades semânticas e normas de apresentação. A seção HTML contém ou referencia HTML/CSS/JS próprios; as seções nativas documentam suas implementações sem serem executadas pelo visualizador.
 
 ### 7.1 Níveis de estilo
 
@@ -272,7 +323,7 @@ A ordem efetiva de resolução e as exceções devem ser formalizadas no schema/
 - regras de ocupação por viewport, orientação, densidade e tamanho de conteúdo;
 - animações e transições quando fazem parte do comportamento aprovado.
 
-Adotar medidas lógicas canônicas, com unidade e política de conversão definidas. CSS px, pixels físicos e unidades lógicas de Flutter não são automaticamente a mesma medida; considerar escala de dispositivo, fonte, viewport e acessibilidade. Um adaptador deve traduzir essas regras, não ignorá-las.
+Adotar medidas lógicas canônicas, com unidade e política de conversão definidas. CSS px, pixels físicos e unidades lógicas de Flutter não são automaticamente a mesma medida; considerar escala de dispositivo, fonte, viewport e acessibilidade. Cada implementação própria deve respeitar essas regras e documentar diferenças de unidades e escala.
 
 Assets são identificados por referências estáveis e manifesto, preservando formatos e aliases existentes. Para execução totalmente offline, os bytes e dependências autorizados precisam ser incorporados ou disponibilizados no pacote; um JSON com URL de mapa, fonte ou imagem não garante funcionamento sem rede.
 
@@ -305,7 +356,7 @@ Cada nó possui `id` local e exatamente um de `type` ou `componentRef` conforme 
 - `visibleWhen`: condição declarativa de visibilidade.
 - `repeat`: repetição sobre coleção, com alias e identidade estável, sem duplicar manualmente cartões ou linhas.
 
-A árvore representa o significado e a organização da interface, não o DOM de uma determinada biblioteca. O adaptador pode usar div, Flexbox, React components, Row, Column ou widgets equivalentes, desde que preserve o contrato observável.
+A árvore representa o significado e a organização da interface, não o DOM de uma determinada biblioteca. O protótipo usa elementos HTML e CSS próprios; Next.js e Flutter implementam os conceitos com seus componentes e widgets próprios, sem tradução pelo visualizador.
 
 ### 8.2 Exemplo didático de composição de tela
 
@@ -527,13 +578,13 @@ O motor HTML interpreta as definições comuns e a seção HTML/CSS/JavaScript p
 3. Resolver referências tipadas e aliases registrados; verificar compatibilidade e status.
 4. Identificar a tela, estado, perfil, cenário, modo de visualização e dimensões solicitadas.
 5. Descobrir a cadeia de layouts, componentes, variantes, recursos, entidades, ações, estilos e assets requeridos pela tela.
-6. Verificar referências órfãs, dependências circulares, propriedades, slots, cardinalidade, escopos e capacidades do adaptador.
+6. Verificar referências órfãs, dependências circulares, propriedades, slots, cardinalidade, escopos e capacidades da implementação HTML.
 7. Carregar contexto inicial, dados locais e dados externos/simulados conforme modo.
 8. Selecionar estado e estrutura pela regra determinística do contrato.
 9. Montar a árvore semântica nas regiões do layout; aplicar propriedades, bindings, condições, repetição e slots.
 10. Resolver estilos e responsividade em ordem explícita.
 11. Criar uma árvore de renderização normalizada com regiões, identidades de instância, conteúdo, propriedades efetivas e recursos.
-12. Entregar essa árvore ao motor HTML e conectar eventos e atualizações da prévia.
+12. Montar essa árvore com a implementação HTML/CSS/JS e conectar eventos e atualizações da prévia.
 13. Renderizar, emitir diagnósticos e preservar rastreabilidade entre nó canônico e elemento renderizado.
 
 A árvore normalizada é um resultado intermediário gerado em memória, útil para auditoria. Não deve virar outra fonte editável. Referências são resolvidas conforme escopo, e IDs de instâncias repetidas são qualificados para evitar colisões.
@@ -579,7 +630,7 @@ Nenhum dos modos abaixo exige criar outra descrição de tela. Eles selecionam, 
 | Catálogo | Componente e variantes/cenários | Exibição isolada de definições compartilhadas e seus estados. |
 | Comparativo | Duas revisões ou implementações, mesma referência de cenário | Diferenças semânticas, geométricas, visuais e funcionais. |
 | Documental | Registros e referências selecionados | Markdown, tabelas, diagramas, matrizes e especificações rastreáveis. |
-| Aplicação real | Projeto/revisão, rota, sessão efetiva, serviços reais | Interface de produção construída segundo o contrato, com autorização e dados reais. |
+| Aplicação real (fora do visualizador) | Projeto/revisão, rota, sessão efetiva, serviços reais | Interface implementada e executada no ambiente próprio para homologação autorizada. |
 
 ### 14.1 Reorganização de uma visualização
 
@@ -593,7 +644,7 @@ Uma tela de lista é congelada no cenário inicial, em seguida exibida interativ
 
 ## 15. Implementações por tecnologia e independência de framework
 
-O contrato canônico não escolhe elementos nativos por aparência isolada. Define significado, comportamento e resultado esperado; cada tecnologia possui mapeamentos e adaptadores reutilizáveis.
+O contrato canônico não escolhe elementos nativos por aparência isolada. Define significado, comportamento e resultado esperado; cada tecnologia possui especificações de correspondência e implementações próprias reutilizáveis, sem adaptadores entre tecnologias.
 
 | Conceito canônico | HTML / JavaScript | React / Next.js | Flutter |
 |---|---|---|---|
@@ -624,7 +675,7 @@ A comparação não é entre sintaxes, classes CSS, elementos HTML ou nomes de w
 
 ### 16.1 Matriz de correspondência
 
-Cada implementação registra o ID canônico, sua origem tecnológica, propriedades mapeadas, variantes, regiões, dependências, capacidades e consumidores. Adaptadores ou extratores geram uma representação normalizada do que é observável; não presumir equivalência a partir de um nome parecido.
+Cada implementação registra o ID canônico, sua origem tecnológica, propriedades mapeadas, variantes, regiões, dependências, capacidades e consumidores. Inventários e extratores estáticos podem documentar uma representação normalizada do que é observável; não presumir equivalência a partir de um nome parecido.
 
 ### 16.2 Níveis de verificação
 
@@ -669,7 +720,7 @@ O local da alteração é decidido pela responsabilidade, não pelo lugar onde o
 | Posição/presença global de uma região | Layout e regras aplicáveis. |
 | Comportamento de um recurso reutilizável | Contrato do recurso e implementações afetadas. |
 | Transição de fluxo ou regra de negócio | Decisão competente, ação/jornada/rota e consumidores. |
-| Diferença exclusiva de implementação | Adaptador/mapeamento da tecnologia, sem duplicar o modelo. |
+| Diferença exclusiva de implementação | Seção tecnológica e código próprio, sem duplicar o modelo. |
 | Novo módulo | Registros do módulo e referências aos catálogos existentes. |
 | Nova capacidade do motor | Proposta coordenada de schema, validação, implementação e migração. |
 
@@ -733,8 +784,8 @@ A implementação deve comprovar que:
 - [ ] Uma alteração de componente é propagada aos consumidores corretos, com análise de regressão.
 - [ ] A mesma tela é renderizada estática, interativa, por cenários e responsivamente sem cópias de sua definição.
 - [ ] Há transições locais e navegação entre telas/módulos de acordo com o contrato, preservando estados quando previsto.
-- [ ] As ações e recursos funcionam por adaptadores, com simulação explicitamente separada da produção.
-- [ ] O mesmo agregado pode ser lido por outro adaptador tecnológico sem redefinir telas, identidade ou regras.
+- [ ] As ações e recursos funcionam no protótipo por JavaScript e bibliotecas HTML próprias, com simulação separada da produção.
+- [ ] O agregado documenta as correspondências de cada tecnologia sem exigir outro renderizador ou conversão automática; a ausência de código nativo não bloqueia o protótipo.
 - [ ] A renderização aponta cada instância para sua origem canônica e permite diagnosticar divergências.
 - [ ] As definições visuais e funcionais são comparadas em condições equivalentes; nos viewports do contrato V5, inclusive 360, 390, 430, 768, 1024 e 1440 px, quando aplicáveis.
 - [ ] O ajuste de dados, conteúdo, composição e variantes suportadas pode ser visualizado sem recompilar o Next.js.
@@ -946,16 +997,16 @@ Validar sintaxe, IDs, referências, propriedades/slots, estados, condições, a�
 
 Entregar o protótipo HTML reconstruído, as matrizes de relação e o relatório de divergências. O visualizador usa somente a seção HTML/CSS/JavaScript e definições comuns. Registrar configurações reconstruídas, condicionais, indeterminadas e aquelas que exigem execução nativa para comprovação.
 
-### 22.7 Adaptadores de extração por tecnologia
+### 22.7 Inventários e extratores estáticos por tecnologia
 
 | Tecnologia | Inspecionar prioritariamente |
 |---|---|
 | HTML/CSS/JavaScript | Entradas, templates, includes, markup semântico, CSS e ordem de importação, JS declarativo, eventos, assets e dependências. Conteúdo produzido em tempo de execução pode exigir condição ou pendência. |
 | React/Next.js | Rotas e layouts efetivos, módulos, page/main quando aplicável, componentes JSX/TSX, imports e aliases, props, Context/providers, guardas, estilos, tema, handlers, hooks, serviços e condições de renderização. |
 | Flutter | Rotas, widgets, composição declarada, construtores, temas, providers/controladores, estado, propriedades, serviços, recursos, dependências e condições de build. |
-| Outras tecnologias | Adaptador que identifique entradas, árvore de UI, estilos, estados, eventos, dependências e mapeamentos semânticos no mesmo contrato. |
+| Outras tecnologias | Inventário ou extrator estático que identifique entradas, árvore de UI, estilos, estados, eventos, dependências e mapeamentos semânticos no mesmo contrato. |
 
-Não usar uma ferramenta específica de linguagem como fonte de verdade universal. Cada adaptador produz evidência normalizada com as mesmas identidades e relações, independentemente da sintaxe original.
+Não usar uma ferramenta específica de linguagem como fonte de verdade universal. Cada extrator produz evidência normalizada com as mesmas identidades e relações, independentemente da sintaxe original.
 
 Em Next.js, analisar uma página sem seus layouts ancestrais, providers e dependências de estilo pode produzir uma imagem incorreta. Em Flutter, analisar o widget principal sem tema, restrições ancestrais e estado também seria insuficiente. A cadeia contextual de montagem é obrigatória.
 
@@ -999,7 +1050,7 @@ O relatório de cobertura deve informar quantidades de propriedades/relações c
 
 ### 22.9 Leitura dirigida e análise de impacto
 
-Com os índices e o grafo de dependências, o agente, conversor ou renderizador pode consultar uma única tela sem ler manualmente a descrição inteira do projeto.
+Com os índices e o grafo de dependências, o agente, extrator ou visualizador pode consultar uma única tela sem ler manualmente a descrição inteira do projeto.
 
 Consultas mínimas previstas:
 

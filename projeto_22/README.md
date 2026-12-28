@@ -13,3 +13,7 @@ Abra `tecnologias/html/exports/client_home.html` diretamente para prévia autoco
 
 ## Limites
 Mapa ilustrativo original, sem Leaflet/OSM ainda; dados fictícios; rotas externas ao piloto sinalizadas como não implementadas. A divisão CSS preserva ordem original; regras responsivas e alguns estilos compartilhados continuam comuns. O motor genérico monta fragmentos, mas os módulos de interação atuais pertencem à Home e Menu; novas telas exigem seus próprios módulos. Não há homologação visual em navegador, nem validação integral de schema.
+
+## Proposta documental para revisão
+
+O visualizador oferece client_home_documento como proposta separada para revisão. A proposta usa a revisão V2 em documentacao/propostas/AdvogadoJa_Universal_Piloto_Home_Cliente_V2.md, com 230 registros. Os registros HTML da Home coincidem com a revisão anterior. A cópia anterior foi preservada como histórico. A montagem usa a seção HTML/CSS/JS. O mapa apresenta indisponibilidade, pois o uso de rede da biblioteca está proposto e não foi autorizado. A proposta requer homologação visual e conciliação de Menu e estados.

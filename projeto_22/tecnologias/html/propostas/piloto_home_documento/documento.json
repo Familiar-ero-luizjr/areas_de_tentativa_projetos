@@ -1,0 +1,380 @@
+{
+  "components": {
+    "brand": "<span class=\"brand\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Tw61tYm9sbyBBZHZvZ2Fkb0rDoTwvdGl0bGU+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTUwIDdDMzQuOCA3IDIzIDE4LjcgMjMgMzQuMmMwIDE3IDI3IDQ2LjggMjcgNDYuOHMyNy0yOS44IDI3LTQ2LjhDNzcgMTguNyA2NS4yIDcgNTAgN1oiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM0IiByPSI5LjMiLz4NCiAgICA8cGF0aCBkPSJNMjggNjAuNUMxNS4xIDY0LjEgOCA3MC4yIDggNzcuMiA4IDg4LjYgMjYuOCA5NyA1MCA5N3M0Mi04LjQgNDItMTkuOGMwLTctNy4xLTEzLjEtMjAtMTYuNyIvPg0KICAgIDxwYXRoIGQ9Ik0zNS41IDY4LjJDMjcgNzAuNCAyMiA3NCAyMiA3OGMwIDYgMTIuNSAxMC41IDI4IDEwLjVTNzggODQgNzggNzhjMC00LTUtNy42LTEzLjUtOS44Ii8+DQogIDwvZz4NCjwvc3ZnPg0K\" alt=\"\"><span>AdvogadoJá<span class=\"plus\">Plus</span></span></span>",
+    "header": "<header class=\"header\"><button class=\"icon-button\" data-action=\"toggle-menu\" aria-label=\"Menu\" aria-expanded=\"false\">☰</button><div class=\"identity\"><span data-slot=\"brand\"></span><span data-bind=\"area\"></span></div><a class=\"notification\" data-destination=\"/conta/notificacoes\" aria-label=\"Notificações\"><img src=\"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY29sb3I9InJnYigyNTUsIDI1NSwgMjU1KSIgc3Ryb2tlPSJyZ2IoMjU1LCAyNTUsIDI1NSkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xOCA4YTYgNiAwIDAgMC0xMiAwYzAgNy0zIDctMyA5aDE4YzAtMi0zLTItMy05TTEwIDIxaDQiLz48L3N2Zz4=\" width=\"24\" height=\"24\" alt=\"\"></a></header>",
+    "title_header": "<h1 class=\"title-header\" data-bind=\"title\"></h1>",
+    "layout_base": "<div class=\"frame\"><div data-slot=\"header\"></div><div data-slot=\"menu\"></div><div data-slot=\"title\"></div><main class=\"content\" data-slot=\"main\"></main></div>",
+    "menu_drawer": "<div class=\"menu-layer\" hidden><button class=\"backdrop\" data-action=\"close-menu\" aria-label=\"Fechar menu\"></button><aside class=\"menu-panel\" aria-label=\"Menu lateral\"><div class=\"account\"><span class=\"initials\" data-bind=\"initials\"></span><div><strong data-bind=\"userName\"></strong><small data-bind=\"area\"></small></div></div><nav class=\"navigation\" data-slot=\"links\" aria-label=\"Menu principal\"></nav><footer class=\"menu-footer\" data-slot=\"logout\"></footer></aside></div>",
+    "ref_location_map": "<div class=\"map-area\"><div class=\"map\" aria-label=\"Mapa de localização\"></div><p class=\"map-error\" role=\"status\" hidden>Mapa indisponível. Você pode continuar sem a visualização. <button data-action=\"retry-map\">Tentar novamente</button></p><small class=\"map-simulated\" hidden>Coordenada simulada para homologação; não representa uma localização verificada.</small><small class=\"map-reference\" hidden>Mapa de referência, não representa sua localização.</small></div>",
+    "ref_remote_status": "<div class=\"remote-status\"><p class=\"loading\" role=\"status\" aria-live=\"polite\" hidden>Carregando...</p><div class=\"remote-error\" hidden><p class=\"notice\" role=\"alert\" data-bind=\"error\"></p><button class=\"secondary\" data-action=\"retry-search\">Tentar novamente</button></div></div>",
+    "ref_client_home_intro": "<div class=\"intro\"><h2 data-bind=\"heading\"></h2></div>",
+    "ref_client_home_filters": "<section class=\"card filters\"><h3>Filtrar profissionais</h3><div class=\"field-group\"><span>Tipo de atendimento</span><div class=\"pills\" role=\"group\" aria-label=\"Tipo de atendimento\" data-slot=\"types\"></div></div><div class=\"field-group\"><span>Áreas</span><div class=\"area-pick\"><select class=\"select\" aria-label=\"Escolher área para adicionar\" data-action=\"choose-area\"></select><button class=\"secondary add-area\" data-action=\"add-area\">Adicionar</button></div><div class=\"chips\" data-slot=\"areas\"></div></div><div class=\"field-group\"><span>Raio de busca: <span data-bind=\"draftRadius\"></span> km</span><div class=\"radius-controls\"><div class=\"radius-track\"><input type=\"range\" min=\"0\" max=\"1000\" step=\"1\" aria-label=\"Raio da busca\" data-action=\"radius-slider\"><div class=\"radius-ends\"><span>0 km</span><span>4.178 km</span></div></div><div class=\"radius-exact\"><input type=\"text\" inputmode=\"numeric\" aria-label=\"Raio exato em quilômetros\" data-action=\"radius-exact\"><span>km</span></div></div></div><label class=\"online\"><input type=\"checkbox\" data-action=\"online\">Somente online</label><div class=\"actions\"><button class=\"button\" data-action=\"apply\">Aplicar filtro</button><button class=\"secondary\" data-action=\"clear\">Limpar filtros</button></div></section>",
+    "ref_professional_card": "<article class=\"card profile\"><span class=\"avatar\" aria-hidden=\"true\" data-bind=\"initials\"></span><div class=\"profile-info\"><button data-action=\"select-professional\" data-bind=\"displayName\"></button><p data-bind=\"description\"></p></div><strong class=\"status\" data-bind=\"onlineLabel\"></strong><a class=\"profile-link\" data-action=\"open-profile\" aria-label=\"{{profileLabel}}\">›</a></article>",
+    "ref_client_home_results": "<section class=\"results-title\"><div><h2>Profissionais próximos</h2><p>Mapa e lista usam sempre o mesmo recorte.</p></div><span class=\"count\" data-bind=\"count\"></span></section><div data-slot=\"map\"></div><div class=\"applied\" aria-label=\"Filtros aplicados\" data-slot=\"applied\"></div><div data-slot=\"remote\"></div><section class=\"card summary\" hidden><span class=\"summary-icon\" aria-hidden=\"true\">KM</span><div><strong>Ordenado por proximidade</strong><p data-bind=\"summary\"></p></div></section><div class=\"profiles\" data-slot=\"profiles\"></div><section class=\"card empty\" hidden data-bind=\"emptyMessage\"></section>"
+  },
+  "fixtures": {
+    "location": {
+      "lat": -23.55,
+      "lon": -46.63,
+      "simulated": true
+    },
+    "professionals": [
+      {
+        "id": "demo-1",
+        "name": "Profissional simulado A",
+        "online": true,
+        "areas": [
+          "Cível",
+          "Família"
+        ],
+        "types": [
+          "Consultoria",
+          "Contato prioritário"
+        ],
+        "distanceKm": 4.0,
+        "oab": "DEMO",
+        "mapPoint": {
+          "lat": -23.524,
+          "lon": -46.657,
+          "simulated": true
+        }
+      },
+      {
+        "id": "demo-2",
+        "name": "Profissional simulado B",
+        "online": false,
+        "areas": [
+          "Trabalhista"
+        ],
+        "types": [
+          "Consultoria"
+        ],
+        "distanceKm": 5.9,
+        "oab": "DEMO",
+        "mapPoint": {
+          "lat": -23.586,
+          "lon": -46.588,
+          "simulated": true
+        }
+      },
+      {
+        "id": "demo-3",
+        "name": "Profissional simulado C",
+        "online": true,
+        "areas": [
+          "Consumidor"
+        ],
+        "types": [
+          "Contato prioritário"
+        ],
+        "distanceKm": 13.4,
+        "oab": "DEMO",
+        "mapPoint": {
+          "lat": -23.477,
+          "lon": -46.735,
+          "simulated": true
+        }
+      }
+    ],
+    "source": "telas_v3 fixtures.js; distances calculated from coordinates; OAB DEMO added solely for display, no real identity",
+    "context": {
+      "roles": [
+        "Cliente"
+      ],
+      "studentAccess": false,
+      "userName": "Cliente simulado"
+    },
+    "scenarios": [
+      {
+        "id": "loading",
+        "stateRef": "loading"
+      },
+      {
+        "id": "error",
+        "stateRef": "error"
+      },
+      {
+        "id": "populated",
+        "stateRef": "populated"
+      },
+      {
+        "id": "empty",
+        "stateRef": "empty"
+      }
+    ],
+    "mapNetworkFailure": "simulate only actual map error condition",
+    "noRealAPI": true
+  },
+  "filters": {
+    "initial": {
+      "radius": 10,
+      "areas": [],
+      "type": "Todos",
+      "online": false
+    },
+    "maxRadius": 4178,
+    "legalAreas": [
+      "Cível",
+      "Trabalhista",
+      "Família",
+      "Criminal",
+      "Consumidor",
+      "Previdenciário",
+      "Tributário",
+      "Empresarial",
+      "Imobiliário",
+      "Bancário",
+      "Trânsito",
+      "Direito Intelectual"
+    ],
+    "types": [
+      "Todos",
+      "Contato prioritário",
+      "Consultoria"
+    ],
+    "radiusSlider": {
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "toRadius": "position<=500 ? round(position/25) : round(20+(position-500)*(4178-20)/500)",
+      "fromRadius": "radius<=20 ? radius*25 : round(500+(radius-20)*500/(4178-20))"
+    }
+  },
+  "routes": [
+    {
+      "ref": "client_home",
+      "name": "Home Cliente",
+      "route": "/cliente",
+      "labels": [
+        "Início"
+      ],
+      "nextjsPage": "src/app/cliente/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "pilot"
+    },
+    {
+      "ref": "ref_cliente_localizacao",
+      "name": "Localização",
+      "route": "/cliente/localizacao",
+      "labels": [
+        "Localização"
+      ],
+      "nextjsPage": "src/app/cliente/localizacao/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_cliente_solicitacoes",
+      "name": "Minhas solicitações",
+      "route": "/cliente/solicitacoes",
+      "labels": [
+        "Minhas solicitações"
+      ],
+      "nextjsPage": "src/app/cliente/solicitacoes/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_cliente_contatos",
+      "name": "Contatos liberados",
+      "route": "/cliente/contatos",
+      "labels": [
+        "Contatos liberados"
+      ],
+      "nextjsPage": "src/app/cliente/contatos/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_conta_perfil",
+      "name": "Meu perfil",
+      "route": "/conta/perfil",
+      "labels": [
+        "Meu perfil"
+      ],
+      "nextjsPage": "src/app/conta/perfil/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_planos",
+      "name": "Planos",
+      "route": "/planos",
+      "labels": [
+        "Planos",
+        "Minha assinatura"
+      ],
+      "nextjsPage": "src/app/planos/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_advogado",
+      "name": "Home Advogado",
+      "route": "/advogado",
+      "labels": [
+        "Início"
+      ],
+      "nextjsPage": "src/app/advogado/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_advogado_atendimentos",
+      "name": "Atendimentos",
+      "route": "/advogado/atendimentos",
+      "labels": [
+        "Atendimentos"
+      ],
+      "nextjsPage": "src/app/advogado/atendimentos/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_advogado_dados_profissionais",
+      "name": "Dados profissionais",
+      "route": "/advogado/dados-profissionais",
+      "labels": [
+        "Dados profissionais"
+      ],
+      "nextjsPage": "src/app/advogado/dados-profissionais/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_advogado_disponibilidade",
+      "name": "Disponibilidade",
+      "route": "/advogado/disponibilidade",
+      "labels": [
+        "Disponibilidade"
+      ],
+      "nextjsPage": "src/app/advogado/disponibilidade/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_advogado_ia",
+      "name": "IA Jurídica",
+      "route": "/advogado/ia",
+      "labels": [
+        "IA Jurídica"
+      ],
+      "nextjsPage": "src/app/advogado/ia/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_escritorio",
+      "name": "Escritório",
+      "route": "/escritorio",
+      "labels": [
+        "Escritório"
+      ],
+      "nextjsPage": "src/app/escritorio/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_estudante",
+      "name": "Início Estudante",
+      "route": "/estudante",
+      "labels": [
+        "Início Estudante"
+      ],
+      "nextjsPage": "src/app/estudante/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_estudante_catalogo",
+      "name": "Catálogo",
+      "route": "/estudante/catalogo",
+      "labels": [
+        "Catálogo"
+      ],
+      "nextjsPage": "src/app/estudante/catalogo/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_estudante_meus_cursos",
+      "name": "Meus cursos",
+      "route": "/estudante/meus-cursos",
+      "labels": [
+        "Meus cursos"
+      ],
+      "nextjsPage": "src/app/estudante/meus-cursos/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_estudante_dados_academicos",
+      "name": "Dados acadêmicos",
+      "route": "/estudante/dados-academicos",
+      "labels": [
+        "Dados acadêmicos"
+      ],
+      "nextjsPage": "src/app/estudante/dados-academicos/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_conta_configuracoes",
+      "name": "Configurações",
+      "route": "/conta/configuracoes",
+      "labels": [
+        "Configurações"
+      ],
+      "nextjsPage": "src/app/conta/configuracoes/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_conta_suporte",
+      "name": "Suporte",
+      "route": "/conta/suporte",
+      "labels": [
+        "Suporte"
+      ],
+      "nextjsPage": "src/app/conta/suporte/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_conta_notificacoes",
+      "name": "Notificações",
+      "route": "/conta/notificacoes",
+      "labels": [
+        "Notificações"
+      ],
+      "nextjsPage": "src/app/conta/notificacoes/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    },
+    {
+      "ref": "ref_cliente_profissional",
+      "name": "Perfil do profissional",
+      "route": "/cliente/profissional",
+      "labels": [
+        "Perfil do profissional"
+      ],
+      "nextjsPage": "src/app/cliente/profissional/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending",
+      "parameters": {
+        "id": "professional.id (URL encoded)"
+      }
+    },
+    {
+      "ref": "ref_entrar",
+      "name": "Login",
+      "route": "/entrar",
+      "labels": [
+        "Login"
+      ],
+      "nextjsPage": "src/app/entrar/page.tsx",
+      "nextjsStatus": "source_present",
+      "htmlStatus": "named_destination_pending"
+    }
+  ]
+}
